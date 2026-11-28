@@ -57,5 +57,5 @@ export const ogSvg = (name: string, tagline: string): string => `<svg xmlns="htt
 export const iconSvg = (name: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="${escapeHtml(name)}">
   <rect width="192" height="192" rx="28" fill="#e8607f"/>
-  <text x="96" y="126" font-family="Georgia, serif" font-size="84" font-weight="700" fill="#fffdf9" text-anchor="middle">H&amp;G</text>
+  <text x="96" y="122" font-family="Georgia, serif" font-size="62" font-weight="700" fill="#fffdf9" text-anchor="middle">H&amp;G</text>
 </svg>`;
