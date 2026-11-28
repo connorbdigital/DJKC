@@ -14,13 +14,15 @@
     "readiness": "tsx scripts/readiness.mts",
     "margins": "tsx scripts/margins.mts",
     "queue": "tsx scripts/queue.mts",
-    "links": "tsx scripts/affiliate-links.mts"
+    "links": "tsx scripts/affiliate-links.mts",
+    "art": "tsx scripts/make-art.mts"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "22.19.17",
+    "tsx": "^4.19.2",
     "typescript": "5.9.3",
-    "vitest": "4.1.12",
-    "tsx": "^4.19.2"
+    "vitest": "4.1.12"
   },
   "engines": {
     "node": ">=22.12.0"

@@ -17,7 +17,7 @@ describe("structured data", () => {
     expect(ld.name).toBe("Heavyweight organic hoodie");
     expect(ld.brand).toEqual({ "@type": "Brand", name: "Northline" });
     expect(ld.sku).toBe("HOOD-CHR-S");
-    expect(ld.gtin13).toBe("5061234567890");
+    expect(ld.gtin13).toBe("5061234567894");
     expect(ld.offer ?? ld.offers).toBeDefined();
 
     const offer = ld.offers;

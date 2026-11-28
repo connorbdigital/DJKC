@@ -25,8 +25,11 @@ catalogue/
 ├── site.ts               the brand, the delivery promises and twelve departments with aliases
 ├── render.ts             the CSS, the basket JavaScript and every page component
 ├── products.csv          32 demo products across eight departments, twelve spec columns
+├── editorial.ts          original copy per SKU: living with it, what it is not for, before you order
+├── artwork.ts            the placeholder art, described once as SVG
+├── art/                  the committed PNGs: 32 products, a social card, three icons (npm run art)
 ├── scripts/build-site.mts  the whole shop: pages, schema, feed, llms.txt, sitemap, robots
-└── dist/                 generated: 45 HTML pages, 33 SVGs, feed, JSON, llms.txt
+└── dist/                 generated: 62 HTML pages, 36 PNGs, feed, JSON, llms.txt
 
 feeds/                    downloaded supplier files (git-ignored) + a redacted manifest
 scripts/fetch-feed.mts    npm run feed — fetch, date, hash and describe a supplier feed
@@ -34,7 +37,7 @@ COMMISSION.md             margin, marketplace commission and affiliate rates, wo
 SUPPLIERS.md              where the CSVs come from, with links
 GAPS.md                   what a real store has that this does not
 FULFILMENT.md             a paid basket to a parcel: the state machine, the supplier contract, what to build
-SEO-AEO.md                what the build already emits, and the five gaps that cost money
+SEO-AEO.md                what the build emits, the four gaps closed this pass, and what is honestly left
 RESEARCH.md               five suppliers in depth, Stripe at catalogue scale, the BigBuy verdict
 GETTING-SET-UP.md         the clicks: Stripe, KV, Prodigi sandbox, BigBuy, Aosom, and what £3.71 means
 AWIN.md                   earning commission with no Stripe, no stock: joining, links, disclosure, counting
@@ -72,7 +75,8 @@ The demo images are generated placeholders; the products are invented. The impor
 | `products.json`, `google-feed.csv` | The catalogue as data: for the search box, for Merchant Center, for anything else |
 | `llms.txt`, `llms-full.txt` | The shop's facts in the shape answer engines ask for, with a canonical URL per line |
 | `sitemap.xml`, `robots.txt` | `robots.txt` explicitly allows GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and CCBot — being absent from an answer is a choice, not an accident |
-| `assets/*.svg` × 33 | Deterministic placeholders, labelled as placeholders in the alt text |
+| `assets/*.png` × 36 | Raster placeholders — 32 product cards, a 1200×630 social card, icons at 180/192/512 — labelled as placeholders in the alt text, and PNG because Merchant Center rejects SVG `image_link` and no social card will unfurl one |
+| `guides/*.html` × 6 | Five answer-first guides and a hub: firewood indoors, rented kitchen shelves, gifts under £50, a garden with no shed, a bed that is too hot |
 
 Schema.org emitted: `OnlineStore`, `WebSite` with `SearchAction`, `ItemList`, `CollectionPage`, `Product` with `Offer`, `MerchantReturnPolicy`, `OfferShippingDetails` (the real £3.95, not a zero), `BreadcrumbList` and `FAQPage`.
 
