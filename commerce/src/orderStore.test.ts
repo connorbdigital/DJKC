@@ -95,6 +95,52 @@ describe("the Upstash store", () => {
   });
 });
 
+describe("listing the queue", () => {
+  it("walks the keyspace with SCAN rather than blocking with KEYS", async () => {
+    const calls: unknown[][] = [];
+    const responses: unknown[] = [
+      ["7", ["order:ord_1", "order:ord_2"]],
+      ["0", []],
+      [JSON.stringify({ ...order("ord_1"), createdAt: 1_000 }), JSON.stringify({ ...order("ord_2"), createdAt: 2_000 })],
+    ];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init: RequestInit) => {
+        calls.push(JSON.parse(String(init.body)));
+        return new Response(JSON.stringify({ result: responses.shift() }), { status: 200 });
+      }),
+    );
+
+    const store = kvStore({ url: "https://kv.example", token: "t" });
+    const orders = await store.list(10);
+    vi.unstubAllGlobals();
+
+    expect(calls[0]![0]).toBe("SCAN");
+    expect(calls[1]![0]).toBe("SCAN");
+    expect(calls[2]![0]).toBe("MGET");
+    /* Newest first, which is what a fulfilment queue wants. */
+    expect(orders.map((entry) => entry.id)).toEqual(["ord_2", "ord_1"]);
+  });
+
+  it("skips an unreadable order rather than hiding the rest", async () => {
+    const responses: unknown[] = [["0", ["order:a", "order:b"]], ["{broken", JSON.stringify(order("ord_b"))]];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(JSON.stringify({ result: responses.shift() }), { status: 200 })),
+    );
+    const store = kvStore({ url: "https://kv.example", token: "t" });
+    const orders = await store.list(10);
+    vi.unstubAllGlobals();
+    expect(orders.map((entry) => entry.id)).toEqual(["ord_b"]);
+    expect(orders).toHaveLength(1);
+  });
+
+  it("returns an empty queue when nothing has been written", async () => {
+    const store = memoryStore();
+    expect(await store.list()).toEqual([]);
+  });
+});
+
 describe("the session id", () => {
   it("gives the same order id to the same session, so a retry lands on the same order", () => {
     expect(orderIdForSession("cs_test_a1")).toBe(orderIdForSession("cs_test_a1"));

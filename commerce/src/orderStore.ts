@@ -26,6 +26,12 @@ export interface OrderStore {
   put(order: Order): Promise<void>;
   /** Refunds arrive with a payment intent and no order id. */
   findByPaymentIntent(paymentIntentId: string): Promise<Order | null>;
+  /**
+   * The fulfilment queue: recent orders, newest first. Not a report — there is
+   * no query language here, and a shop with enough orders to need one has
+   * outgrown this file.
+   */
+  list(limit?: number): Promise<Order[]>;
 }
 
 export function memoryStore(seed: Order[] = []): OrderStore & { all(): Order[] } {
@@ -44,6 +50,9 @@ export function memoryStore(seed: Order[] = []): OrderStore & { all(): Order[] }
     async findByPaymentIntent(paymentIntentId) {
       const id = intents.get(paymentIntentId);
       return id ? (orders.get(id) ?? null) : null;
+    },
+    async list(limit = 50) {
+      return [...orders.values()].sort((a, b) => b.createdAt - a.createdAt).slice(0, limit);
     },
     all() {
       return [...orders.values()];
@@ -99,6 +108,37 @@ export function kvStore(config: KvConfig): OrderStore {
     async findByPaymentIntent(paymentIntentId) {
       const id = await command(config, ["GET", intentKey(paymentIntentId)]);
       return typeof id === "string" && id ? this.get(id) : null;
+    },
+    /**
+     * `SCAN` rather than `KEYS`: a cursor loop is slower and does not block the
+     * database, which matters the moment there is any traffic at all. Capped, so
+     * a broken loop cannot become an outage.
+     */
+    async list(limit = 50) {
+      const keys: string[] = [];
+      let cursor = "0";
+      for (let page = 0; page < 20 && keys.length < limit; page += 1) {
+        const result = (await command(config, ["SCAN", cursor, "MATCH", "order:*", "COUNT", String(limit)])) as
+          | [string, string[]]
+          | null;
+        if (!Array.isArray(result)) break;
+        cursor = String(result[0] ?? "0");
+        for (const key of result[1] ?? []) if (typeof key === "string") keys.push(key);
+        if (cursor === "0") break;
+      }
+      if (!keys.length) return [];
+      const values = (await command(config, ["MGET", ...keys.slice(0, limit)])) as unknown;
+      if (!Array.isArray(values)) return [];
+      const orders: Order[] = [];
+      for (const value of values) {
+        if (typeof value !== "string" || !value) continue;
+        try {
+          orders.push(JSON.parse(value) as Order);
+        } catch {
+          /* one unreadable order must not hide the rest of the queue */
+        }
+      }
+      return orders.sort((a, b) => b.createdAt - a.createdAt);
     },
   };
 }

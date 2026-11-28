@@ -4,9 +4,41 @@ The companion to `RESEARCH.md` (what each supplier is), `FULFILMENT.md` (how an
 order moves) and `SUPPLIERS.md` (who exists). This is the "what do I actually do
 on Monday" version, in order, with the things I cannot do for you marked plainly.
 
+## The links, in full
+
+| What | URL |
+| --- | --- |
+| The shop | <https://ecommerce-two-psi-13.vercel.app> |
+| What is configured | <https://ecommerce-two-psi-13.vercel.app/api/readiness> |
+| Checkout status (GET) | <https://ecommerce-two-psi-13.vercel.app/api/checkout> |
+| Stripe webhook endpoint (POST only) | `https://ecommerce-two-psi-13.vercel.app/api/stripe-webhook` |
+| Aosom trade account | <https://www.aosom.co.uk/page/business> |
+| BigBuy | <https://www.bigbuy.eu> · docs <https://api.bigbuy.eu/rest/doc> |
+| BigBuy sandbox base | `https://api.sandbox.bigbuy.eu` |
+| Prodigi sandbox base | `https://api.sandbox.prodigi.com/v4.0` |
+
 Run `npm run readiness` in `commerce/` at any point — it prints exactly which
 pieces are configured and the next one to do. The deployed shop answers the same
 question at `GET /api/readiness`.
+
+---
+
+## No Stripe account yet? Start here
+
+Everything below the line does not need Stripe, a card, or a company number:
+
+| Do this | Command / link | What it gives you |
+| --- | --- | --- |
+| Choose what to sell, and at what price | `npm run margins` | every product in a feed with its real profit, and the price that would clear 10% |
+| Apply for an Aosom trade account | <https://www.aosom.co.uk/page/business> | a feed with UK stock, GTINs and real dispatch times |
+| Import that feed | `npm run feed -- --url "…" --name aosom` then `npm run site` | a shop built from their stock instead of the invented one |
+| Place orders by hand when sales start | `npm run queue` | the exact text for their portal, and one command to record the reference |
+| Prove the supplier chain for free | Prodigi sandbox, step 4 below | quote → order → status, with no parcel and no money |
+| Earn commission with no stock | <https://www.awin.com> | 5–10% on other shops' checkouts |
+
+The shop can also take orders *before* Stripe exists, by the oldest method there
+is: an email address and an invoice. The catalogue is real, the prices are real,
+the legal pages are real; only the card form is missing.
 
 ---
 
