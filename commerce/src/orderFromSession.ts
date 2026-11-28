@@ -42,6 +42,28 @@ export function encodeCart(cart: CartLine[]): string {
   return cart.map((line) => `${line.id}x${line.qty}`).join(",");
 }
 
+/**
+ * The cart out of a session's metadata, whether it was written as one value or as
+ * `cart_0 … cart_n` with a `cart_count`.
+ *
+ * Both shapes have to keep working: sessions created before the chunking existed
+ * are still live for an hour, and Stripe replays webhooks for three days.
+ */
+export function decodeCartFromMetadata(metadata: Record<string, unknown>): CartLine[] | null {
+  const single = decodeCart(metadata.cart);
+  if (single) return single;
+
+  const count = Number(metadata.cart_count);
+  if (!Number.isInteger(count) || count < 1 || count > 50) return null;
+  const parts: string[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const value = metadata[`cart_${index}`];
+    if (typeof value !== "string" || !value) return null;
+    parts.push(value);
+  }
+  return decodeCart(parts.join(","));
+}
+
 export function decodeCart(value: unknown): CartLine[] | null {
   if (typeof value !== "string" || !value.trim()) return null;
   const lines: CartLine[] = [];
@@ -89,7 +111,7 @@ export function buildOrderFromSession(input: {
   if (!sessionId) problems.push("The session has no id.");
 
   const metadata = (input.session.metadata as Record<string, unknown> | undefined) ?? {};
-  const cart = decodeCart(metadata.cart);
+  const cart = decodeCartFromMetadata(metadata);
   if (!cart) problems.push("The session carries no readable cart, so the lines cannot be rebuilt.");
   if (!cart) return { ok: false, problems };
 

@@ -13,6 +13,34 @@
 
 export const DELIVERY = { freeOver: 4000, standard: 395, express: 595, expressInDays: [1, 2] };
 
+/** Stripe's limit for one metadata value, and the most values it will keep. */
+export const CART_VALUE_LIMIT = 500;
+export const CART_VALUE_COUNT = 50;
+
+/**
+ * A cart string cut into Stripe-sized values, on the commas so no line is split.
+ *
+ * Returns at most `CART_VALUE_COUNT` chunks; a basket larger than that is beyond
+ * what a metadata-only record can hold, and `buildOrderFromSession` says so
+ * rather than inventing a line.
+ */
+export function splitCart(cart, limit = CART_VALUE_LIMIT, count = CART_VALUE_COUNT) {
+  if (!cart) return [];
+  const chunks = [];
+  let current = "";
+  for (const part of cart.split(",")) {
+    const next = current ? `${current},${part}` : part;
+    if (next.length > limit) {
+      if (current) chunks.push(current);
+      current = part.slice(0, limit);
+    } else {
+      current = next;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks.slice(0, count);
+}
+
 const minor = (value) => Math.round(Number(String(value).replace(/[^0-9.]/g, "")) * 100) || 0;
 const quantity = (value) => Math.max(1, Math.min(10, Number.parseInt(String(value), 10) || 1));
 
@@ -106,11 +134,21 @@ export function sessionBody({ lines, shipping, baseUrl, successPath, cancelPath,
 
   /* The basket, in the smallest form that can be rebuilt: ids and quantities.
      The webhook reads this, re-prices every line from the catalogue and refuses
-     the order if the total does not agree. Stripe allows 500 characters, which
-     is about forty different products; a larger basket is not silently truncated
-     — it is left off, and the webhook reports that it could not rebuild it. */
+     the order if the total does not agree.
+
+     Stripe allows 500 characters per metadata *value* but 50 values. So a basket
+     too long for one value is not dropped: it is written as `cart_0`, `cart_1`, …
+     with `cart_count` saying how many to read. Dropping it meant a big basket
+     paid for and recorded with no lines in it, which is the one failure a shop
+     cannot absorb. */
   const cart = lines.map((line) => `${line.id}x${line.qty}`).join(",");
-  if (cart.length <= 500) body.set("metadata[cart]", cart);
+  const chunks = splitCart(cart, CART_VALUE_LIMIT);
+  if (chunks.length === 1) {
+    body.set("metadata[cart]", chunks[0]);
+  } else {
+    body.set("metadata[cart_count]", String(chunks.length));
+    chunks.forEach((chunk, index) => body.set(`metadata[cart_${index}]`, chunk));
+  }
 
   lines.forEach((line, index) => {
     body.set(`line_items[${index}][quantity]`, String(line.qty));
