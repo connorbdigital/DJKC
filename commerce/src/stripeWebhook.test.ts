@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { eventToChange, parseEvent, verifySignature } from "./stripeWebhook";
 import { memoryStore } from "./orderStore";
 import { handleStripeWebhook } from "./stripeWebhookHandler";
-import { buildOrderFromSession, decodeCart, encodeCart } from "./orderFromSession";
+import { buildOrderFromSession, decodeCart, decodeCartFromMetadata, encodeCart } from "./orderFromSession";
 import type { CatalogueEntry } from "./orderFromSession";
 import type { SupplierAdapter } from "./orders";
 
@@ -105,6 +105,26 @@ describe("the basket Stripe carries", () => {
   it("round-trips ids and quantities", () => {
     const cart = [{ id: "HG-1001", qty: 2 }, { id: "HG-1004", qty: 1 }];
     expect(decodeCart(encodeCart(cart))).toEqual(cart);
+  });
+
+  it("reads a chunked cart, and still reads the old single value", () => {
+    const big = { cart_count: "3", cart_0: "HG-1001x1,HG-1002x2", cart_1: "HG-1003x1", cart_2: "HG-1004x3" };
+    expect(decodeCartFromMetadata(big)).toEqual([
+      { id: "HG-1001", qty: 1 },
+      { id: "HG-1002", qty: 2 },
+      { id: "HG-1003", qty: 1 },
+      { id: "HG-1004", qty: 3 },
+    ]);
+    expect(decodeCartFromMetadata({ cart: "HG-1001x2" })).toEqual([{ id: "HG-1001", qty: 2 }]);
+  });
+
+  it("says so when a chunked cart is incomplete, instead of ordering half of it", () => {
+    /* A missing chunk is a basket nobody can price. Refusing is the only safe
+       answer; guessing would ship something the customer did not buy. */
+    expect(decodeCartFromMetadata({ cart_count: "3", cart_0: "HG-1001x1" })).toBeNull();
+    expect(decodeCartFromMetadata({ cart_count: "0" })).toBeNull();
+    expect(decodeCartFromMetadata({ cart_count: "999", cart_0: "HG-1001x1" })).toBeNull();
+    expect(decodeCartFromMetadata({})).toBeNull();
   });
 
   it("refuses anything it cannot read, rather than guessing", () => {

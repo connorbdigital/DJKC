@@ -198,7 +198,7 @@ catalogue in a nightly job with idempotency keys — never by hand.
 | Limit | What it is | What happens at 1,000 products |
 | --- | --- | --- |
 | **100 line items per session** (payment mode) | Stripe's documented maximum; it recommends consolidating beyond a few dozen | A 1,000-SKU catalogue is fine — a *basket* of 100 is the limit. Nobody buys 100 different things; a wholesale account would, so that path needs consolidation into one "Trade order (N items)" line plus our own record |
-| **500 characters per metadata value**, 50 keys | Where the basket is remembered | `HG-1001x1,HG-1004x2` is about 10 characters a line, so ~40 products fit. The checkout omits it beyond that and the webhook reports that it could not rebuild the order rather than guessing |
+| **500 characters per metadata value**, 50 keys | Where the basket is remembered | `HG-1001x1,HG-1004x2` is about 10 characters a line, so ~40 products fit in one value. Past that the checkout writes `cart_0…cart_n` with a `cart_count` — 50 values is ~250 lines — and a cart that is still too long is reported by the webhook rather than half-built |
 | **Webhooks have no line items** | `line_items` is an "includable": the webhook never has it, and fetching it is a second API call (paginated, 100/page) | Avoided entirely: the order is rebuilt from `metadata.cart` and re-priced from the repository's catalogue. One fewer call and one fewer way to be wrong |
 
 ### What it costs

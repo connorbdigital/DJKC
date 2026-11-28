@@ -87,11 +87,11 @@ describe("pricing a basket on the server", () => {
     expect(cart.length).toBeLessThanOrEqual(500);
   });
 
-  it("leaves the basket off rather than truncating it", () => {
+  it("splits a basket too long for one metadata value, rather than losing it", () => {
     const lines = Array.from({ length: 60 }, (_, index) => ({
       id: `HG-${1000 + index}`,
       name: `Thing ${index}`,
-      image: "assets/x.svg",
+      image: "assets/x.png",
       unitMinor: 100,
       qty: 1,
       lineMinor: 100,
@@ -103,10 +103,37 @@ describe("pricing a basket on the server", () => {
       successPath: "/done",
       cancelPath: "/shop",
     });
-    /* 60 lines of ids is over Stripe's 500-character metadata limit, and a
-       half-written cart would be worse than none: the webhook refuses to build
-       an order it cannot read, so the sale is flagged instead of mis-shipped. */
+    /* Stripe allows 500 characters per value but 50 values. A basket of 60 lines
+       is ~660 characters: it used to be left off entirely, which meant a paid
+       order with no lines in it. Now it is chunked, and this proves the chunks
+       reassemble into exactly what was sent. */
     expect(body.get("metadata[cart]")).toBeNull();
+
+    const count = Number(body.get("metadata[cart_count]"));
+    expect(count).toBeGreaterThan(1);
+    expect(count).toBeLessThanOrEqual(50);
+
+    const rebuilt: string[] = [];
+    for (let index = 0; index < count; index += 1) {
+      const chunk = body.get(`metadata[cart_${index}]`)!;
+      expect(chunk.length).toBeLessThanOrEqual(500);
+      rebuilt.push(chunk);
+    }
+    expect(rebuilt.join(",")).toBe(lines.map((line) => `${line.id}x${line.qty}`).join(","));
+  });
+
+  it("keeps a normal basket in the one value the webhook already reads", () => {
+    /* The single-value shape has to stay for sessions already open in a browser. */
+    const priced = priceBasket(CATALOGUE, [{ id: shelf.id, qty: 1 }]);
+    const body = sessionBody({
+      lines: priced.lines,
+      shipping: priced.shipping,
+      baseUrl: "https://shop.example",
+      successPath: "/done",
+      cancelPath: "/shop",
+    });
+    expect(body.get("metadata[cart]")).toBe(`${shelf.id}x1`);
+    expect(body.get("metadata[cart_count]")).toBeNull();
   });
 
   it("keeps the shop and the checkout reading the same prices", () => {
