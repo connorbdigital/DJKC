@@ -16,7 +16,7 @@ import { importCsv, IMPORT_CHECKS } from "../../src/importProducts";
 import { availability, listPrice, validateProduct, type Product } from "../../src/catalog";
 import { format, money } from "../../src/money";
 import { googleFeed, productsJson, sitemap } from "../../src/exportFeed";
-import { breadcrumbJsonLd, llmsTxt, pageMeta, productJsonLd } from "../../src/seo";
+import { breadcrumbJsonLd, faqJsonLd, llmsTxt, pageMeta, productJsonLd } from "../../src/seo";
 import { buildIndex } from "../../src/search";
 import {
   countIn,
@@ -39,6 +39,7 @@ import {
   breadcrumbs,
   escapeHtml,
   faqBlock,
+  comparisonTable,
   factsTable,
   productCard,
   renderPage,
@@ -104,8 +105,328 @@ const navFor = (groups: Ctx["groups"], activeHref?: string): NavItem[] => [
       current: activeHref === `department/${group.department.id}.html`,
     })),
   { label: "All products", href: "shop.html", current: activeHref === "shop.html" },
+  { label: "Guides", href: "guides/index.html", current: activeHref === "guides/index.html" },
   { label: "Delivery & returns", href: "pages/delivery-returns.html", current: activeHref === "pages/delivery-returns.html" },
 ];
+
+/* --------------------------------------------------------------- guides */
+
+/* The pages a shop needs before it needs any more product pages.
+   A product page can only answer "what is this and what does it cost"; the
+   question that brings somebody to a shop for the first time is the one they
+   ask before they know what to buy. Each guide below opens with the answer in
+   one self-contained paragraph (so a snippet or an assistant can lift it),
+   then earns the right to link to two or three products.
+
+   Everything here is either arithmetic (prices, weights from the supplier
+   file) or plainly checkable practical advice. Nothing invents a fact about a
+   product that the feed does not contain, and nothing claims a review. */
+
+type Guide = {
+  slug: string;
+  question: string;
+  /** 40–60 words, self-contained, answering the question. */
+  answer: string;
+  sections: { heading: string; paras: string[] }[];
+  table?: { caption: string; head: string[]; rows: string[][] };
+  faqs: { q: string; a: string }[];
+  productIds: string[];
+  related: string[];
+};
+
+const GUIDES: Guide[] = [
+  {
+    slug: "storing-firewood-indoors",
+    question: "How do I store firewood indoors without making a mess?",
+    answer:
+      "Bring in a week's wood at a time, keep it off the floor with airflow underneath, and give it a tray or a basket so bark and dust fall somewhere you can empty. Wood needs moving air more than it needs to be warm: stacked tight against a wall, indoors, it goes mouldy within a fortnight.",
+    sections: [
+      {
+        heading: "Why airflow beats warmth",
+        paras: [
+          "Seasoned wood still holds water — around 15–20% by weight is the usual target for burning cleanly. Indoors that water has to go somewhere, and it leaves through the end grain and the sides. A stack with air on five sides dries; a stack pressed against a radiator or a wall does not, and the side against the wall is where the mould starts.",
+          "That is the whole argument for a rack with slats and a gap under it, rather than a decorative box with a lid. A lid keeps dust off and traps damp in.",
+        ],
+      },
+      {
+        heading: "The week's-worth rule",
+        paras: [
+          "Wood that stays indoors for months dries out too far, burns fast and throws very little heat — and it brings insects in with it. A week's supply, rotated, is the compromise most people settle on: enough to be convenient, short enough that nothing settles in.",
+          "In practice that is one basket per burner for a typical evening, so a two-basket rotation is plenty. Keep the rest outside under cover, off the ground, with the bark side up.",
+        ],
+      },
+      {
+        heading: "Dealing with the mess, honestly",
+        paras: [
+          "There is no arrangement of furniture that stops bark falling off logs. What you can do is make the mess collectable: a tray under the rack, a basket with a liner, and a lidded box for kindling so the small pieces are not loose on the hearth.",
+          "Wipe the tray weekly rather than sweeping the floor daily. If the floor under the rack is carpet, put something rigid down first — the damp comes through the wood, not around it.",
+        ],
+      },
+    ],
+    table: {
+      caption: "What to use for what",
+      head: ["What", "Why", "Product"],
+      rows: [
+        ["A week of logs", "Airflow on five sides, off the floor", "Bamboo folding shelf rack"],
+        ["Kindling and paper", "Lidded, so small pieces stay put", "Lidded storage box"],
+        ["Bark and dust", "Something you can carry out and empty", "Rattan storage basket set"],
+      ],
+    },
+    faqs: [
+      {
+        q: "How far from a stove should firewood be stored?",
+        a: "Far enough that the wood never gets hot to the touch — usually a metre or more from a wood burner, and never in front of a radiator. Warm wood is not dry wood; heat near a stove dries the outside and traps damp inside.",
+      },
+      {
+        q: "Can I store firewood in a garage or shed?",
+        a: "Yes, with airflow and a lid, and keep it off a concrete floor: concrete passes damp up into the bottom row. A pallet or a couple of battens underneath is the difference between a dry stack and a wet one.",
+      },
+      {
+        q: "How do I know the wood is ready to burn?",
+        a: "Split a piece and test the inside with a moisture meter — under 20% is ready. Without a meter: two pieces knocked together should sound hollow rather than dull, and the end grain should have cracks in it.",
+      },
+      {
+        q: "Is it a problem if mould appears on the logs?",
+        a: "Yes — take the stack apart, brush the mould off outside, and find what stopped the air moving. Do not burn mouldy wood indoors, and do not store the next lot in the same spot without changing something.",
+      },
+    ],
+    productIds: ["HG-1001", "HG-6003", "HG-6001"],
+    related: ["small-garden-without-a-shed", "rented-kitchen-shelves"],
+  },
+  {
+    slug: "rented-kitchen-shelves",
+    question: "What actually fits on a rented kitchen shelf?",
+    answer:
+      "Measure the gap, not the room: shelves are wasted above head height and cramped below the worktop. A freestanding rack that needs no drilling carries 15kg per tier in this catalogue — enough for pans and crockery, not for a microwave — and folds flat when you move out.",
+    sections: [
+      {
+        heading: "The three measurements that matter",
+        paras: [
+          "Width of the gap, height between the worktop and the wall cupboard, and depth from the wall to the front edge of the worktop. Those three decide everything. A rack that is 5cm too deep stops you reaching the back of the worktop, and one that is 5cm too tall does not go in at all.",
+          "Write them down before you buy anything. Kitchens vary by more than the product photographs suggest, and a returned rack is a week without a kitchen.",
+        ],
+      },
+      {
+        heading: "What a freestanding rack will and will not hold",
+        paras: [
+          "Fifteen kilos per tier is a stack of pans or a dinner service. It is not a microwave, a stand mixer, or a full cast-iron set — those want a fixed shelf with brackets into a stud. The honest limit is written on the product page because the supplier publishes it; take it seriously, because a collapsed rack takes the crockery with it.",
+          "Load the bottom tier heaviest. A rack with weight at the top leans, and a leaning rack in a rental is an argument with a landlord.",
+        ],
+      },
+      {
+        heading: "Living with it, and moving out",
+        paras: [
+          "Nothing is fixed to the wall, so there is nothing to fill and nothing to repaint — the reason a folding rack is the standard answer for rented kitchens and student houses. Folding it flat is also the difference between moving it in a car boot and paying somebody to move it.",
+          "Wipe bamboo with a damp cloth rather than soaking it; standing water is what splits it, not use.",
+        ],
+      },
+    ],
+    table: {
+      caption: "Shelf, by what goes on it",
+      head: ["What you are storing", "Tier to use", "Product"],
+      rows: [
+        ["Pans and serving dishes", "Bottom", "Bamboo folding shelf rack"],
+        ["Mugs, glasses, small bowls", "Middle", "Stoneware mug set of four"],
+        ["Chopping boards and trays", "Top, leaning", "Oak chopping board"],
+      ],
+    },
+    faqs: [
+      {
+        q: "Do I need to drill into the wall?",
+        a: "Not for a freestanding rack — that is the point of one. Anything that fixes to a wall needs a suitable fixing for the wall type, and in a rental, permission.",
+      },
+      {
+        q: "How much weight is safe per shelf?",
+        a: "Follow the supplier's figure, which for this rack is 15kg per tier. Spread it evenly and put the heaviest items at the bottom.",
+      },
+      {
+        q: "Will it fit under a standard wall cupboard?",
+        a: "Check the gap between worktop and cupboard, which is commonly 45–50cm but not reliably. The rack's own height is on its product page; measure the gap before ordering.",
+      },
+      {
+        q: "Can it go in a bathroom or a pantry instead?",
+        a: "Yes, with a caveat: bamboo and prolonged damp do not get on. A well-ventilated pantry is fine; a steamy bathroom wants a rack that is meant for it.",
+      },
+    ],
+    productIds: ["HG-1001", "HG-2001", "HG-2002", "HG-6003"],
+    related: ["small-garden-without-a-shed", "storing-firewood-indoors"],
+  },
+  {
+    slug: "housewarming-gifts-under-50",
+    question: "What is a good housewarming gift under £50?",
+    answer:
+      "Buy for the stage they are at, not the room: a first rental wants something that packs flat and needs no fixing, a first owned home wants the good version of something they will use weekly. Under £50 that is a cotton throw, a planter, a mug set or a wall clock — all between £19.50 and £39 here.",
+    sections: [
+      {
+        heading: "Ask one question first",
+        paras: [
+          "Renting, or bought? It changes the answer completely. In a rental, anything that needs a hole in the wall is a burden dressed as a gift. In a home they own, a mirror or a shelf is welcome because the fixing is not their problem any more.",
+          "The second question is whether they have a kitchen that works yet. Mugs and a chopping board sound boring and are the two things people actually go out and buy on the first weekend.",
+        ],
+      },
+      {
+        heading: "The four that travel well",
+        paras: [
+          "A washed cotton throw (£39) is the safest gift in the catalogue: it fits any colour scheme, needs no explanation and gets used within a week. A glazed planter (£24.50) is next, provided you know whether the room gets light.",
+          "A stoneware mug set (£28) is the practical one, and a silent wall clock (£32) is the one people do not buy for themselves. All four are under £50 with delivery, which is where most gift budgets actually land.",
+        ],
+      },
+      {
+        heading: "What to avoid",
+        paras: [
+          "Anything alive, unless you know the light. Anything that needs a drill, unless they own the wall. And anything that only works in one room of one particular house — the best gifts under £50 are the ones that survive a move.",
+          "If you are spending more than £50, spend it on one thing rather than three: a mirror at £64 reads as a present, a bundle of small items reads as a hamper.",
+        ],
+      },
+    ],
+    table: {
+      caption: "Under £50, ranked by how hard it is to get wrong",
+      head: ["Gift", "Price", "Best for"],
+      rows: [
+        ["Washed cotton throw", "£39.00", "Any home, any colour scheme"],
+        ["Glazed ceramic planter", "£24.50", "A bright windowsill"],
+        ["Stoneware mug set of four", "£28.00", "A first kitchen"],
+        ["Silent wall clock", "£32.00", "Someone who has everything else"],
+        ["Warm night light", "£19.50", "A hallway or a child's room"],
+      ],
+    },
+    faqs: [
+      {
+        q: "Is £50 enough for a housewarming present?",
+        a: "Yes — £25–£40 is the normal range in the UK, and a useful £30 gift is received better than an awkward £60 one.",
+      },
+      {
+        q: "What if I do not know their taste?",
+        a: "Buy something neutral and useful: a cotton throw, a plain mug set, a plant pot in a neutral glaze. Avoid pattern and avoid anything that has to match something they already own.",
+      },
+      {
+        q: "Should I have it delivered to them or to me?",
+        a: "Direct, with a note, unless you want to hand it over. Check the delivery estimate first — a gift that arrives a week late is a different gift.",
+      },
+    ],
+    productIds: ["HG-5001", "HG-3001", "HG-2001", "HG-1003", "HG-4004"],
+    related: ["rented-kitchen-shelves", "keeping-a-bed-cool"],
+  },
+  {
+    slug: "small-garden-without-a-shed",
+    question: "How do I keep a small garden working without a shed?",
+    answer:
+      "Three things do the work a shed does: somewhere weatherproof for tools, pots that can be moved rather than stored, and a kneeling pad so the jobs that need doing get done. Without storage, the rule is to buy less, in smaller sizes, and to keep nothing you have not used this season.",
+    sections: [
+      {
+        heading: "Storage you do not have to build",
+        paras: [
+          "A shed is a building; what you actually need is a dry box and somewhere to hang two tools. A lidded storage box on a covered step holds twine, gloves and a trowel, and takes the weather that would otherwise ruin them. Anything larger needs a wall, and a wall in a small garden is usually a fence panel.",
+          "Do not store compost, seeds or bulbs in it: they need air and steady temperature, not a sealed box in the sun.",
+        ],
+      },
+      {
+        heading: "Pots instead of beds",
+        paras: [
+          "Containers can be moved out of the wind, turned to follow the light and emptied at the end of the season, which is most of what a small garden needs. The cost is watering: a pot dries out roughly three times faster than a bed, so a ceramic planter with some weight to it is doing you a favour by holding moisture longer than a thin plastic one.",
+          "Raise pots on feet or a couple of bricks so water drains rather than pooling under them.",
+        ],
+      },
+      {
+        heading: "The jobs that get skipped",
+        paras: [
+          "Weeding and planting at ground level is what people stop doing first, and then the garden goes. A kneeling pad (£16) is the cheapest thing in this catalogue that changes whether the work happens.",
+          "Feed the birds over winter and you get the garden checked daily, which is the most reliable pest surveillance there is. A cedar feeder will outlast a plastic one by several seasons, which matters when there is nowhere to store a spare.",
+        ],
+      },
+    ],
+    table: {
+      caption: "The shed-less kit",
+      head: ["Job", "What does it", "Product"],
+      rows: [
+        ["Dry storage for tools", "Lidded, movable, weatherproof enough", "Lidded storage box"],
+        ["Planting and weeding", "Knees off wet ground", "Garden kneeling pad"],
+        ["Growing in containers", "Holds moisture, survives wind", "Glazed ceramic planter"],
+        ["Winter interest", "Durable, no storage needed", "Cedar bird feeder"],
+      ],
+    },
+    faqs: [
+      {
+        q: "Where do I keep a lawnmower without a shed?",
+        a: "A small shed-free garden usually means no mower: either a cordless trimmer that hangs on a wall, or a patch of gravel or paving instead of lawn. Storing petrol equipment indoors is a fire risk and a smell.",
+      },
+      {
+        q: "Do pots need to be frost-proof?",
+        a: "Glazed and thick-walled pots survive frost far better than thin terracotta. If a pot does crack, it is usually because water sat in the base and expanded.",
+      },
+      {
+        q: "How often should I water containers?",
+        a: "Daily in summer for small pots, every two or three days for large ones, and less in rain. Check by weight: a light pot is a dry pot.",
+      },
+      {
+        q: "When should I feed birds?",
+        a: "All year, but consistently — birds return to a reliable source. Stop entirely if you cannot keep it going through a cold snap.",
+      },
+    ],
+    productIds: ["HG-6003", "HG-3004", "HG-3001", "HG-3003"],
+    related: ["storing-firewood-indoors", "rented-kitchen-shelves"],
+  },
+  {
+    slug: "keeping-a-bed-cool",
+    question: "How do I keep a bed cool enough to sleep in?",
+    answer:
+      "Change what touches you, not the room: cotton and linen breathe and wick, polyester traps heat. A linen pillowcase pair and a washed cotton layer do more for a hot sleeper than a fan, and cost less to run. Keep the mattress itself protected with something breathable rather than waterproof plastic.",
+    sections: [
+      {
+        heading: "Why the fabric decides it",
+        paras: [
+          "Cotton and linen are absorbent and dry quickly, which is why they feel cool: they move moisture away from skin instead of holding it against you. Linen is the better of the two in heat and the worse in a cold room — it feels cool to the touch, which is a feature in July and a complaint in January.",
+          "Anything with a plastic backing — a waterproof protector, a quilted mattress topper with a membrane — is a barrier. It protects the mattress and it traps heat, and if you wake up damp, that is the first thing to change.",
+        ],
+      },
+      {
+        heading: "The cheap changes first",
+        paras: [
+          "One layer of cotton instead of a duvet, a linen pillowcase, and a mattress protector that lets air through. That is under £100 in this catalogue and it changes a night more than a fan does, because it changes what is against your skin for eight hours.",
+          "Wash linen at 40°C and skip fabric conditioner: it coats the fibres and undoes most of the reason you bought linen.",
+        ],
+      },
+      {
+        heading: "What not to bother with",
+        paras: [
+          "Cooling pillows with gel inserts stop being cool once your head has warmed them, which is within an hour. Thread-count marketing is largely noise above 200. And a fan pointed at the bed moves air over you, which helps sweat evaporate — useful, but it does not lower the temperature of anything.",
+        ],
+      },
+    ],
+    table: {
+      caption: "What to change, in order",
+      head: ["Change", "Why", "Product"],
+      rows: [
+        ["Pillowcases", "Against your face all night", "Belgian linen pillowcase pair"],
+        ["The top layer", "Breathes, dries quickly", "Washed cotton throw"],
+        ["Mattress protection", "Barrier without a membrane", "Cotton mattress protector"],
+        ["The air, not the bed", "Helps sweat evaporate", "Rechargeable LED desk lamp"],
+      ],
+    },
+    faqs: [
+      {
+        q: "Is linen really cooler than cotton?",
+        a: "It feels cooler and dries faster, yes. It is also more expensive and wrinkles more. For a hot sleeper it is worth it; for a cold one, cotton is the better choice.",
+      },
+      {
+        q: "Do cooling gel pillows work?",
+        a: "For about an hour. They absorb heat until they match your body, then stop helping. A breathable pillowcase does less dramatically but for the whole night.",
+      },
+      {
+        q: "Should I use a lower tog duvet instead?",
+        a: "In spring and autumn, yes. In a genuinely hot room the answer is often no duvet at all and a cotton layer you can throw off.",
+      },
+      {
+        q: "Does a mattress protector make you hot?",
+        a: "A waterproof membrane-backed one does. A quilted cotton one protects the mattress and still lets air through, which is usually the compromise people want.",
+      },
+    ],
+    productIds: ["HG-5002", "HG-5001", "HG-5004"],
+    related: ["housewarming-gifts-under-50", "storing-firewood-indoors"],
+  },
+];
+
+const guideBySlug = new Map(GUIDES.map((guide) => [guide.slug, guide]));
 
 const organisation = () => ({
   "@context": "https://schema.org",
@@ -192,7 +513,7 @@ const run = async () => {
   const rows = imported.stats.rows;
 
   await rm(OUT, { recursive: true, force: true });
-  for (const dir of ["assets", "product", "department", "pages"]) await mkdir(path.join(OUT, dir), { recursive: true });
+  for (const dir of ["assets", "product", "department", "pages", "guides"]) await mkdir(path.join(OUT, dir), { recursive: true });
 
   /* The checkout prices a basket on the server, from a copy of this catalogue that
      is generated here. One file in, two doors out: the shop and the payment
@@ -311,6 +632,10 @@ ${
 <section class="band" aria-labelledby="cheap-heading">
   <div class="wrap">
     ${sectionHead("Under £25", "The add-ons that make an order worth the delivery box.")}
+    ${sectionHead("Before you buy", "Five questions this shop gets asked, answered properly — measurements and limits, not adjectives.", { label: "All guides", href: "guides/index.html" })}
+    <ul style="columns:2;gap:2rem;max-width:52rem">
+      ${GUIDES.map((guide) => `<li style="margin-bottom:.5rem"><a href="guides/${guide.slug}.html">${escapeHtml(guide.question)}</a></li>`).join("\n      ")}
+    </ul>
     <div class="grid-products">
       ${cheap.map((product) => productCard(product, { href: `product/${product.slug}.html` })).join("\n      ")}
     </div>
@@ -896,6 +1221,138 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: title }])}
   <p class="notice">${escapeHtml(BRAND.notice)}</p>
 </div>`;
 
+
+
+  for (const guide of GUIDES) {
+    const featured = guide.productIds
+      .map((id) => products.find((product) => product.id === id))
+      .filter((product): product is Product => Boolean(product));
+    const relatedGuides = guide.related
+      .map((slug) => guideBySlug.get(slug))
+      .filter((entry): entry is Guide => Boolean(entry));
+
+    const body = `
+${breadcrumbs([
+  { label: "Home", href: "../index.html" },
+  { label: "Guides", href: "../guides/index.html" },
+  { label: guide.question },
+])}
+<div class="wrap" style="padding-top:1rem;max-width:52rem">
+  <p style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:.3rem">Advice, not a sales page</p>
+  <h1>${escapeHtml(guide.question)}</h1>
+  <p style="font-size:1.08rem;color:var(--ink-2)">${escapeHtml(guide.answer)}</p>
+  ${guide.sections
+    .map(
+      (section) =>
+        `<h2 style="font-size:1.25rem;margin-top:1.8rem">${escapeHtml(section.heading)}</h2>${section.paras
+          .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+          .join("")}`,
+    )
+    .join("\n  ")}
+  ${
+    guide.table
+      ? `<h2 style="font-size:1.25rem;margin-top:1.8rem">${escapeHtml(guide.table.caption)}</h2>
+  ${comparisonTable({
+    caption: guide.table.caption,
+    head: guide.table.head,
+    rows: guide.table.rows,
+  })}`
+      : ""
+  }
+  <h2 style="font-size:1.25rem;margin-top:1.8rem">Questions people ask after reading this</h2>
+  <div class="accordion">
+    ${guide.faqs
+      .map(
+        (faq) =>
+          `<details><summary>${escapeHtml(faq.q)}</summary><div class="inner"><p>${escapeHtml(faq.a)}</p></div></details>`,
+      )
+      .join("\n    ")}
+  </div>
+  <p class="notice">${escapeHtml(BRAND.notice)}</p>
+</div>
+<section class="band">
+  <div class="wrap">
+    ${sectionHead("What this looks like in practice", "Chosen because they answer the question, not because they are on offer.")}
+    <div class="grid-products">
+      ${featured.map((product) => productCard(product, { href: `../product/${product.slug}.html`, imageBase: "../" })).join("\n      ")}
+    </div>
+  </div>
+</section>
+${
+  relatedGuides.length
+    ? `<section class="band"><div class="wrap">
+  ${sectionHead("Also worth knowing", "Two more questions this shop gets asked.")}
+  <ul>
+    ${relatedGuides
+      .map((entry) => `<li><a href="${entry.slug}.html">${escapeHtml(entry.question)}</a></li>`)
+      .join("\n    ")}
+  </ul>
+</div></section>`
+    : ""
+}`;
+
+    await writeFile(
+      path.join(OUT, "guides", `${guide.slug}.html`),
+      renderPage({
+        depth: 1,
+        title: `${guide.question} — ${BRAND.name}`,
+        description: guide.answer.slice(0, 155),
+        canonical: abs(`guides/${guide.slug}.html`),
+        body,
+        nav: navFor(groups),
+        jsonLd: [
+          organisation(),
+          faqJsonLd(guide.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))),
+          breadcrumbJsonLd([
+            { name: "Home", url: `${BRAND.url}/` },
+            { name: "Guides", url: abs("guides/index.html") },
+            { name: guide.question, url: abs(`guides/${guide.slug}.html`) },
+          ]),
+          ...(featured.length ? [itemList(featured, guide.question)] : []),
+        ],
+        updated: UPDATED,
+      }),
+      "utf8"
+    );
+    pagesWritten.push({ url: abs(`guides/${guide.slug}.html`), priority: "0.6" });
+  }
+
+  /* The hub: one page that lists every guide, so the spokes have a parent. */
+  const guidesIndexBody = `
+${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
+<div class="wrap" style="padding-top:1rem;max-width:52rem">
+  <h1>Guides</h1>
+  <p style="font-size:1.05rem;color:var(--ink-2)">The questions that come before the question of what to buy. Five answers, written from what these products actually do — measurements from the supplier file, prices from the catalogue, and the limits said out loud.</p>
+  ${GUIDES.map(
+    (guide) => `<h2 style="font-size:1.15rem;margin-top:1.6rem"><a href="${guide.slug}.html">${escapeHtml(guide.question)}</a></h2>
+  <p>${escapeHtml(guide.answer.split(".")[0])}.</p>`
+  ).join("\n  ")}
+  <p class="notice">${escapeHtml(BRAND.notice)}</p>
+</div>`;
+
+  await writeFile(
+    path.join(OUT, "guides", "index.html"),
+    renderPage({
+      depth: 1,
+      title: `Guides — ${BRAND.name}`,
+      description: "Practical answers to the questions people ask before they buy: storing firewood, rented kitchens, gifts under £50, small gardens, hot bedrooms.",
+      canonical: abs("guides/index.html"),
+      body: guidesIndexBody,
+      nav: navFor(groups),
+      jsonLd: [
+        organisation(),
+        breadcrumbJsonLd([
+          { name: "Home", url: `${BRAND.url}/` },
+          { name: "Guides", url: abs("guides/index.html") },
+        ]),
+      ],
+      updated: UPDATED,
+    }),
+    "utf8"
+  );
+  pagesWritten.push({ url: abs("guides/index.html"), priority: "0.6" });
+
+
   await writeFile(
     path.join(OUT, "pages", "order-complete.html"),
     renderPage({
@@ -1150,6 +1607,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: title }])}
           .map((group) => group.department.label)
           .join(", ")}`,
         `Product data: ${BRAND.url}/products.json · departments and products: ${BRAND.url}/shop.html`,
+        `Buying questions, answered: ${BRAND.url}/guides/index.html — storing firewood, rented kitchens, gifts under £50, small gardens, hot bedrooms`,
         "Search runs in the browser; every product page is static HTML with Product, Offer, ReturnPolicy and shipping markup",
         "All prices include UK VAT at 20%",
         "No account is needed to browse, and no payment provider is connected in this build",

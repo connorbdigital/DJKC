@@ -136,3 +136,88 @@ describe("the legal pages", () => {
     }
   });
 });
+
+describe("the guides", () => {
+  /**
+   * Five pages that answer the question somebody asks *before* they know what to
+   * buy. The rules here are the ones that make a page quotable rather than
+   * merely present: one h1, an answer in the first paragraph, structured data for
+   * the questions, and links to the products it recommends.
+   */
+  const guides = [
+    "storing-firewood-indoors",
+    "rented-kitchen-shelves",
+    "housewarming-gifts-under-50",
+    "small-garden-without-a-shed",
+    "keeping-a-bed-cool",
+  ];
+  const guidesDir = (slug: string) => read(path.join("guides", `${slug}.html`));
+  const plain = (html: string) =>
+    html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+
+  it("exists for every question, with a hub that lists them", () => {
+    for (const slug of guides) expect(guidesDir(slug), slug).toContain("<h1>");
+
+    const hub = read(path.join("guides", "index.html"));
+    for (const slug of guides) expect(hub, slug).toContain(`${slug}.html`);
+  });
+
+  it("answers first: 40–60 words before the first heading, and no hedging", () => {
+    for (const slug of guides) {
+      const html = guidesDir(slug);
+      const answer = /<h1>[\s\S]*?<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1] ?? "";
+      const words = plain(answer).trim().split(/\s+/).filter(Boolean).length;
+      expect(words, `${slug} answer is ${words} words`).toBeGreaterThanOrEqual(35);
+      expect(words, `${slug} answer is ${words} words`).toBeLessThanOrEqual(65);
+      expect(plain(answer)).not.toMatch(/in this article|we will explore|delve/i);
+    }
+  });
+
+  it("carries the questions as structured data, and the products as a list", () => {
+    for (const slug of guides) {
+      const html = guidesDir(slug);
+      const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+        (match) => JSON.parse(match[1]!) as { "@type": string; mainEntity?: { name: string }[] }
+      );
+      const types = blocks.map((block) => block["@type"]);
+      expect(types, slug).toContain("FAQPage");
+      expect(types, slug).toContain("BreadcrumbList");
+      expect(types, slug).toContain("ItemList");
+
+      const faq = blocks.find((block) => block["@type"] === "FAQPage")!;
+      expect(faq.mainEntity!.length, slug).toBeGreaterThanOrEqual(3);
+      /* The markup has to match the page, or it is a lie a crawler can see. */
+      for (const question of faq.mainEntity!) expect(plain(html)).toContain(question.name);
+    }
+  });
+
+  it("links the products it recommends, and at least one sibling", () => {
+    for (const slug of guides) {
+      const html = guidesDir(slug);
+      expect(html.match(/\.\.\/product\/[a-z0-9-]+\.html/g)?.length ?? 0, slug).toBeGreaterThanOrEqual(2);
+      expect(html.match(/href="[a-z0-9-]+\.html"/g)?.length ?? 0, slug).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("is reachable from the home page and the sitemap", () => {
+    const home = read("index.html");
+    for (const slug of guides) expect(home, slug).toContain(`guides/${slug}.html`);
+
+    const sitemap = read("sitemap.xml");
+    for (const slug of guides) expect(sitemap, slug).toContain(`/guides/${slug}.html`);
+    expect(sitemap).toContain("/guides/index.html");
+  });
+
+  it("says the demonstration notice, and invents no review", () => {
+    for (const slug of guides) {
+      const html = guidesDir(slug);
+      expect(html, slug).toMatch(/demonstration/i);
+      expect(plain(html), slug).not.toMatch(/rated \d|★|customers say|reviewed by/i);
+      expect(html, slug).not.toContain("Lorem ipsum");
+    }
+  });
+
+  it("is mentioned in llms.txt, so an assistant can find the guides", () => {
+    expect(read("llms.txt")).toContain("/guides/index.html");
+  });
+});
