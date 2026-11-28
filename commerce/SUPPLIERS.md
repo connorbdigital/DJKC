@@ -255,7 +255,18 @@ difference decides whether `SupplierAdapter` can be code or has to be a person.
 
 Nothing in the "portal" rows is a dead end. It is a five-minute job per order for
 the first hundred orders, and it sells real stock next week instead of after an
-integration. `FULFILMENT.md` describes that adapter.
+integration. `FULFILMENT.md` describes that adapter, and `src/suppliers/manual.ts`
+implements it as a queue rather than a promise:
+
+```bash
+npm run queue                            # what is paid and not yet placed, with the portal text
+npm run queue -- --record ord_abc=REF    # the supplier's reference, once you have placed it
+```
+
+Recording the same reference twice changes nothing, so a double-click is harmless.
+Until that reference is recorded the order stays `paid` and the customer is not
+told anything shipped — which is the only honest thing an adapter without an API
+can do.
 
 ## Where to start, in order
 
