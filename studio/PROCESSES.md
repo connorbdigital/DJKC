@@ -1,6 +1,6 @@
 # The process catalogue
 
-13 processes on 7 shelves, and 8 steps the builder itself runs. Each entry says what it does, why the site needs it, and what specifically breaks without it.
+14 processes on 7 shelves, and 8 steps the builder itself runs. Each entry says what it does, why the site needs it, and what specifically breaks without it.
 
 Generated from `studio/src/features.ts` — run `npm run processes` after changing the library.
 
@@ -8,7 +8,7 @@ Generated from `studio/src/features.ts` — run `npm run processes` after changi
 
 - [Bookings & enquiries](#bookings-enquiries) — 2 processes
 - [Running the desk](#running-the-desk) — 4 processes
-- [Marketing](#marketing) — 1 process
+- [Marketing](#marketing) — 2 processes
 - [Store & catalogue](#store-catalogue) — 2 processes
 - [Design & conversion](#design-conversion) — 2 processes
 - [Search & AI answers](#search-ai-answers) — 1 process
@@ -122,6 +122,18 @@ _Getting one booking is expensive; getting the second from the same person is ne
 - Install after: storage-kv
 - By hand: Choose where the list should live long-term — a provider with unsubscribe links is the honest answer; Update the copy in the sign-up card
 
+### A page checker for SEO, AEO and GEO
+
+**What it does.** One engine that reads a page and the three files beside it — robots.txt, sitemap.xml, llms.txt — and judges it for a search engine, an answer engine and a generative engine, with the evidence it found and the fix for each failure. Ships as a serverless endpoint and a page you can paste an address into.
+
+**Why the site needs it.** Three different readers now decide whether a page is worth anything, and they fail in different ways: a crawler wants a canonical and a sitemap, an answer engine wants a question-shaped heading and a dated claim, a generative engine wants text in the HTML and the AI crawlers let in. Without a checker, every one of those is a guess somebody makes from memory.
+
+**What breaks without it.** A site redesigns on vibes, ships an empty div where the text should be, blocks GPTBot by accident in a security header, and then wonders why the traffic that arrives is worth less every quarter.
+
+- Version: 1.0.0 · source: `connorbdigital/DJKC`
+- Files: `commerce/src/siteAudit.ts` (needs editing), `commerce/api/audit.ts`, `commerce/catalogue/audit-client.ts`, `commerce/src/siteAudit.test.ts`, `commerce/src/auditEndpoint.test.ts`, `commerce/src/liveCheck.ts`
+- By hand: Point it at your own pages first — /audit.html?url= — and fix what it says before showing it to a customer; Decide whether the endpoint is public or behind a rate limit; it fetches arbitrary URLs by design; Replace the User-Agent in api/audit.ts with a URL that names you, so a site owner can find out who called; Add the four checks you care about most as tests against a page you know is good, or a rule will drift
+
 ## Store & catalogue
 
 _A shop is a catalogue plus arithmetic plus a payment. This shelf is the first two: pricing that is exact, products a search engine and an AI agent can read, and a supplier spreadsheet that becomes a store instead of a spreadsheet._
@@ -147,7 +159,7 @@ _A shop is a catalogue plus arithmetic plus a payment. This shelf is the first t
 **What breaks without it.** Someone retypes fifty products into a CMS, the descriptions stay supplier boilerplate, the Merchant feed gets rejected for missing images, and the pages do not exist until a front end is built.
 
 - Version: 1.0.0 · source: `connorbdigital/DJKC`
-- Files: `commerce/src/csv.ts`, `commerce/src/importProducts.ts` (needs editing), `commerce/src/exportFeed.ts`, `commerce/catalogue/site.ts` (needs editing), `commerce/catalogue/render.ts`, `commerce/src/referrer.ts`, `commerce/catalogue/scripts/build-site.mts` (needs editing), `commerce/catalogue/products.csv` (needs editing), `commerce/catalogue/scripts/serve.mjs`, `commerce/catalogue/editorial.ts` (needs editing), `commerce/catalogue/artwork.ts`, `commerce/scripts/make-art.mts`, `commerce/src/feedSource.ts`, `commerce/scripts/fetch-feed.mts`, `commerce/feeds/README.md`, `commerce/SUPPLIERS.md`, `commerce/COMMISSION.md`
+- Files: `commerce/src/csv.ts`, `commerce/src/importProducts.ts` (needs editing), `commerce/src/exportFeed.ts`, `commerce/catalogue/site.ts` (needs editing), `commerce/catalogue/render.ts`, `commerce/src/referrer.ts`, `commerce/catalogue/scripts/build-site.mts` (needs editing), `commerce/catalogue/audit-client.ts`, `commerce/catalogue/products.csv` (needs editing), `commerce/catalogue/scripts/serve.mjs`, `commerce/catalogue/editorial.ts` (needs editing), `commerce/catalogue/artwork.ts`, `commerce/scripts/make-art.mts`, `commerce/src/feedSource.ts`, `commerce/scripts/fetch-feed.mts`, `commerce/feeds/README.md`, `commerce/SUPPLIERS.md`, `commerce/COMMISSION.md`
 - Install after: store-core
 - By hand: Run npm run feed against the URL your supplier gives you, then npm run site on the file it saved; npm run serve:catalogue and read the home page on a phone before publishing anything; Read the issues list before publishing — every 'no GTIN' or 'repaired' line is a product that would fail later; Rewrite every supplier description — duplicate copy is the fastest way to be invisible; Write a paragraph per product in catalogue/editorial.ts — the build names any product without one, and a test fails until it is written; Replace the placeholder images with photography you have the rights to use, and run npm run art if you keep the generated ones; Add the build to CI so the catalogue cannot drift from the feed; Confirm VAT treatment and stock freshness for the supplier you chose
 
@@ -267,7 +279,7 @@ The steps above install a process. These are the steps the builder runs on itsel
 
 ## Dependencies
 
-Nothing has to be installed before: `storage-kv`, `booking-chat`, `calendar-feed`, `static-seo-pages`, `sticky-cta-bar`, `theme-colour`, `store-core`.
+Nothing has to be installed before: `storage-kv`, `booking-chat`, `calendar-feed`, `static-seo-pages`, `sticky-cta-bar`, `theme-colour`, `store-core`, `page-audit`.
 
 - `booking-form-deposits` needs `storage-kv` first
 - `booking-desk` needs `storage-kv` first

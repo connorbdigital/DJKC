@@ -35,6 +35,7 @@ import {
   titleFor,
 } from "../../src/siteModel";
 import { BRAND, DEPARTMENTS, SEARCH_SYNONYMS } from "../site";
+import { AUDIT_JS } from "../audit-client";
 import { iconSvg } from "../artwork";
 import { EDITORIAL } from "../editorial";
 import {
@@ -1075,6 +1076,85 @@ ${groups
     }),
     "utf8"
   );
+
+  /* --------------------------------------------------------------- audit */
+  /* The checker the shop gives away. It is the same engine that reads this build
+     (`src/siteAudit.ts`), pointed at somebody else's page through `/api/audit`, so
+     what it says about them is exactly what it would say about us. */
+  const auditBody = `
+<div class="wrap" style="padding-top:1.4rem;max-width:52rem">
+  <h1>Check any page for SEO, AEO and GEO</h1>
+  <p style="color:var(--muted);max-width:42rem">Paste an address. It fetches the page and the three files beside it — <code>robots.txt</code>, <code>sitemap.xml</code>, <code>llms.txt</code> — and reports what each of the three readers gets. Nothing is stored, and nothing needs an account.</p>
+
+  <form class="audit-form" data-audit-form novalidate>
+    <label class="visually-hidden" for="audit-url">Page address</label>
+    <input id="audit-url" type="url" name="url" inputmode="url" autocomplete="url" placeholder="https://example.co.uk/a-page" required>
+    <button class="btn" type="submit">Check the page</button>
+  </form>
+  <p class="notice" data-audit-status role="status" aria-live="polite"></p>
+  <div data-audit-out></div>
+
+  <h2 style="margin-top:2.2rem">What the three letters mean</h2>
+  <p><strong>SEO</strong> — being found by a search engine. Title, description, one clear heading, a canonical address, a sitemap, and a robots.txt that does not lock the door.</p>
+  <p><strong>AEO</strong> — being chosen as the answer. Question-shaped headings, an answer in the first paragraph, a visible date, a named author, and a link to the source of every number you state.</p>
+  <p><strong>GEO</strong> — being named by a generative engine. The text has to be in the HTML rather than assembled by JavaScript, the AI crawlers have to be let in, and the business has to be a described entity with links that confirm it is really you.</p>
+
+  <h2>What it cannot tell you</h2>
+  <p>Whether anyone searches for what you sell. How much traffic you get, where you rank, or who links to you — none of that is visible from outside, so none of it is guessed at here. A check that needed <code>robots.txt</code> and could not read it is reported as <em>could not be checked</em>, which is not the same as a pass.</p>
+  <p>It reads one page. Do the home page, a product page and a service page: they fail in different ways.</p>
+
+  <h2>Why a shop is giving this away</h2>
+  <p>Because this shop is the demonstration. The pages you are on, the Google and OpenAI feeds, the <a href="llms.txt">facts file for assistants</a> and the <code>/.well-known</code> profile were built to be read by all three of those readers, and this is the same engine checking its own work. If a rule here is wrong, it is wrong about us first.</p>
+</div>
+<script>${AUDIT_JS}</script>`;
+
+  await writeFile(
+    path.join(OUT, "audit.html"),
+    renderPage({
+      title: `Check a page for SEO, AEO and GEO — ${BRAND.name}`,
+      description:
+        "Paste any address: see what a search engine, an answer engine and a generative engine each get from it — titles, markup, robots.txt and sources.",
+      canonical: `${BRAND.url}/audit.html`,
+      body: auditBody,
+      nav: navFor(groups),
+      jsonLd: [
+        organisation(),
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "What is the difference between SEO, AEO and GEO?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "SEO is being found by a search engine: titles, headings, canonical addresses, sitemaps and crawlable HTML. AEO is being chosen as the answer: question-shaped headings, an answer in the first paragraph, a visible date, a named author and cited sources. GEO is being named by a generative engine: server-rendered text, AI crawlers allowed in robots.txt, and a described business entity.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Does this checker store the pages it reads?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "No. The page is fetched, judged and discarded in one request. Nothing is written to a database and no account is needed.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Can it tell me how much traffic a site gets?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "No. Traffic, rankings and backlinks are not visible from outside a site, so this checker does not guess at them. It reports only what the served bytes say, and marks anything it could not read as unchecked rather than passed.",
+              },
+            },
+          ],
+        },
+      ],
+      updated: UPDATED,
+    }),
+    "utf8"
+  );
+  pagesWritten.push({ url: `${BRAND.url}/audit.html`, priority: "0.6" });
 
   /* -------------------------------------------------------------- pages */
   const policyBody = (title: string, lede: string, sections: { heading: string; body: string[] }[]) => `

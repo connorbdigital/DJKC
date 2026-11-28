@@ -130,6 +130,28 @@ wrong one, and it lists every row it could not read, with the reason. Read that 
 
 ---
 
+## The thing that checks pages for SEO, AEO and GEO
+
+There is now a page on the shop — **`/audit.html`**, linked at the bottom of every page —
+where you paste any web address and it reads that page the way three different readers
+would:
+
+- **SEO** — a search engine: is there a title, a description, one clear heading, a
+  canonical address, a sitemap that lists it, and a robots.txt that does not lock the door?
+- **AEO** — an answer engine building a summary: are the headings phrased as questions,
+  is the answer in the first paragraph, is there a visible date, a named author, and a
+  link to wherever each number came from?
+- **GEO** — a generative engine deciding whether to name you: is the text in the HTML
+  rather than assembled by JavaScript, are the AI crawlers let in, and is the business a
+  described entity with links that confirm it is really you?
+
+It gives a tick, a cross or a question mark for each one, with what it actually found and
+the single fix. **A question mark means it could not check — which is not the same as a
+pass**, and it says so on the page.
+
+It cannot see your traffic, your rankings or who links to you, because none of that is
+visible from outside a site. It does not guess at them.
+
 ## The short version of everything else
 
 - **Stripe key and webhook:** <https://dashboard.stripe.com/apikeys> and
