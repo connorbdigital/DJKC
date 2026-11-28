@@ -42,6 +42,8 @@ FULFILMENT.md             a paid basket to a parcel: the state machine, the supp
 SEO-AEO.md                what the build emits, the four gaps closed this pass, and what is honestly left
 RESEARCH.md               five suppliers in depth, Stripe at catalogue scale, the BigBuy verdict
 GETTING-SET-UP.md         the clicks: Stripe, KV, Prodigi sandbox, BigBuy, Aosom, and what £3.71 means
+RUNBOOK.md                the seven steps that need your accounts, in order, with what to paste and how to check
+SITEBUILDUP-AUDIT-2026-11-20.md  sitebuildup.co.uk audited: trust, SEO, AEO, GEO, and what traffic can honestly be said
 AWIN.md                   earning commission with no Stripe, no stock: joining, links, disclosure, counting
 AWIN-APPROVAL.md          what Awin and each advertiser need to approve the site, against what it has
 AUDIT-2026-11-20.md       the whole shop audited after six rounds: what is live, what is tested, what blocks
@@ -49,7 +51,7 @@ GEO-AEO-2026-11-20.md     what the 2026 research says actually earns citations, 
 NEXT-PROMPT.md            the handover prompt: state, the next five, and the rules
 ```
 
-TypeScript throughout, no runtime dependencies and no React: `npm test` runs **309 tests** in 28 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
+TypeScript throughout, no runtime dependencies and no React: `npm test` runs **344 tests** in 30 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
 
 **What is still missing** is [`GAPS.md`](GAPS.md): every row compared against what Amazon, Argos, Wayfair and a default Shopify theme do — payments, order records, returns, reviews, facets, tax, analytics — with the five things to build next and four things not to build at all.
 
