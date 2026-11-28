@@ -43,6 +43,8 @@ GETTING-SET-UP.md         the clicks: Stripe, KV, Prodigi sandbox, BigBuy, Aosom
 AWIN.md                   earning commission with no Stripe, no stock: joining, links, disclosure, counting
 AWIN-APPROVAL.md          what Awin and each advertiser need to approve the site, against what it has
 AUDIT-2026-11-20.md       the whole shop audited after six rounds: what is live, what is tested, what blocks
+GEO-AEO-2026-11-20.md     what the 2026 research says actually earns citations, and what this shop can have
+NEXT-PROMPT.md            the handover prompt: state, the next five, and the rules
 ```
 
 TypeScript throughout, no runtime dependencies and no React: `npm test` runs **309 tests** in 28 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
