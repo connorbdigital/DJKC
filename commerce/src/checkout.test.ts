@@ -116,7 +116,7 @@ describe("pricing a basket on the server", () => {
     for (const product of CATALOGUE) {
       expect(product.priceMinor).toBeGreaterThan(0);
       expect(product.name.length).toBeGreaterThan(3);
-      expect(product.image).toMatch(/^assets\/.+\.svg$/);
+      expect(product.image).toMatch(/^assets\/.+\.png$/);
       expect(typeof product.available).toBe("boolean");
     }
     expect(new Set(CATALOGUE.map((product) => product.id)).size).toBe(CATALOGUE.length);

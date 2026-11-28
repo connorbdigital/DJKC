@@ -1,3 +1,4 @@
+import { gtinProblem } from "./gtin";
 import type { Currency, Money } from "./money";
 
 /**
@@ -60,7 +61,6 @@ export interface Product {
 export type Availability = "InStock" | "OutOfStock" | "BackOrder" | "PreOrder";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const GTIN = /^\d{8}$|^\d{12,14}$/;
 const CURRENCY: Currency[] = ["GBP", "EUR", "USD"];
 
 /** schema.org availability uses full URLs, not the word "InStock". */
@@ -133,8 +133,19 @@ export function validateProduct(product: Product): Issue[] {
       issues.push({ field: `variant.compareAt(${variant.sku})`, problem: "compare-at price is not higher than the price", because: "a fake was-price is a pricing-standards problem, not a badge" });
     }
     if (variant.stock < 0) issues.push({ field: `variant.stock(${variant.sku})`, problem: "stock is negative", because: "availability will be wrong in every feed" });
-    if (variant.gtin && !GTIN.test(variant.gtin)) {
-      issues.push({ field: `variant.gtin(${variant.sku})`, problem: "GTIN is not 8, 12, 13 or 14 digits", because: "malformed identifiers get the product demoted" });
+    /* A barcode is only usable if its check digit proves it is real. This is
+       stricter than "it is thirteen digits", and the difference is the whole
+       point: a plausible-looking but wrong GTIN attaches the listing to
+       somebody else's product. */
+    if (variant.gtin) {
+      const problem = gtinProblem(variant.gtin);
+      if (problem) {
+        issues.push({
+          field: `variant.gtin(${variant.sku})`,
+          problem,
+          because: "a barcode that fails its check digit is treated as no barcode at all; publishing it gets the item disapproved",
+        });
+      }
     }
     if (!variant.gtin && !variant.mpn) {
       issues.push({

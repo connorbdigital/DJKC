@@ -145,8 +145,9 @@ proven — price, order, callback, tracking — with no money and no parcel.
    **API / integrations** → generate a **sandbox** key.
 2. Pick one product from their catalogue you would actually sell (a framed print
    is the usual first). Note its **SKU**, e.g. `GLOBAL-CAN-16X20`.
-3. Put a print-ready PNG or JPEG somewhere public (1200px+, sRGB). The shop's SVG
-   placeholders **cannot** be printed, and the adapter refuses them by name.
+3. Put a print-ready PNG or JPEG somewhere public (1200px+, sRGB, 300dpi for the
+   print size). The shop's 600px placeholders **cannot** be printed, and the
+   adapter refuses them by name.
 4. In Vercel → **ecommerce** → Environment Variables:
 
    ```json
@@ -270,6 +271,36 @@ warning in `SEO-AEO.md`), and a real dispatch cut-off to put in the delivery
 promise instead of a placeholder.
 
 ---
+
+## The art and the copy: two commands, no design skills
+
+The shop ships **raster placeholders and original copy**, because the two things
+that make a catalogue look like a real shop are the two things a CSV cannot
+supply.
+
+**The art.** `catalogue/art/` holds 36 PNGs, committed: 32 product cards at
+600×600, a 1200×630 social card, and icons at 180, 192 and 512. `npm run site`
+copies them; it does not render them. If you change the palette or add products,
+re-render and commit:
+
+```bash
+cd commerce
+npm run art            # catalogue/art/*.png, using @resvg/resvg-js
+git add catalogue/art && git commit -m "art: regenerate"
+```
+
+Missing art is a **build failure** with that instruction in the message — never a
+catalogue with a broken image in it.
+
+**The copy.** `catalogue/editorial.ts` holds three short sections per SKU —
+`living` (what the size and material mean in a room), `notFor` (what it is not
+for, which is what makes a page quotable) and `tip` (the measurement that decides
+whether it works). Add a product to the CSV and the build reports it as missing
+copy; `src/editorial.test.ts` fails until it is written, and refuses any claim the
+catalogue cannot support: no warranty, no award, no rating, no review.
+
+Editing copy is plain TypeScript, no build step: change a sentence, run
+`npm run site`, look at it.
 
 ## The order I would do it in
 

@@ -9,6 +9,7 @@
  */
 import { availabilityUrl, availability, type Product, type Variant } from "./catalog";
 import { toDecimalString, type Currency } from "./money";
+import { gtinProblem } from "./gtin";
 
 export interface JsonLd {
   [key: string]: unknown;
@@ -86,7 +87,9 @@ export function productJsonLd(product: Product, variant: Variant, options: Produ
     offers: offer,
   };
 
-  if (variant.gtin) data.gtin13 = variant.gtin;
+  /* Only a barcode whose check digit proves it is real: an invalid GTIN in
+     structured data is a claim about identity that is not true. */
+  if (variant.gtin && !gtinProblem(variant.gtin)) data.gtin13 = variant.gtin;
   if (variant.mpn) data.mpn = variant.mpn;
   if (variant.weightGrams) {
     data.weight = { "@type": "QuantitativeValue", value: variant.weightGrams, unitCode: "GRM" };

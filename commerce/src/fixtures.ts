@@ -16,9 +16,9 @@ export const hoodie = (): Product => ({
     { url: "https://cdn.example.com/hoodie-back.jpg", alt: "Heavyweight organic hoodie in charcoal, back view" },
   ],
   variants: [
-    { sku: "HOOD-CHR-S", title: "Charcoal / S", options: [{ name: "Colour", value: "Charcoal" }, { name: "Size", value: "S" }], price: money(8900), stock: 4, gtin: "5061234567890", weightGrams: 900 },
-    { sku: "HOOD-CHR-M", title: "Charcoal / M", options: [{ name: "Colour", value: "Charcoal" }, { name: "Size", value: "M" }], price: money(8900), stock: 12, gtin: "5061234567890" },
-    { sku: "HOOD-CHR-L", title: "Charcoal / L", options: [{ name: "Colour", value: "Charcoal" }, { name: "Size", value: "L" }], price: money(8900), stock: 0, gtin: "5061234567890" },
+    { sku: "HOOD-CHR-S", title: "Charcoal / S", options: [{ name: "Colour", value: "Charcoal" }, { name: "Size", value: "S" }], price: money(8900), stock: 4, gtin: "5061234567894", weightGrams: 900 },
+    { sku: "HOOD-CHR-M", title: "Charcoal / M", options: [{ name: "Colour", value: "Charcoal" }, { name: "Size", value: "M" }], price: money(8900), stock: 12, gtin: "5061234567894" },
+    { sku: "HOOD-CHR-L", title: "Charcoal / L", options: [{ name: "Colour", value: "Charcoal" }, { name: "Size", value: "L" }], price: money(8900), stock: 0, gtin: "5061234567894" },
   ],
   returnPolicy: { days: 30, freeReturns: true, summary: "Free returns within 30 days." },
   attributes: { Material: "Organic cotton", Fit: "Boxy", Care: "Machine wash 30°" },

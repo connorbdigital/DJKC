@@ -413,6 +413,13 @@ export interface PageOptions {
   nav: NavItem[];
   jsonLd: object[];
   robots?: string;
+  /**
+   * The social card for this page, absolute. Product pages pass their own
+   * placeholder; everything else falls back to the shop-wide card. It has to be
+   * absolute and it has to be raster — a relative path is what an unfurler
+   * cannot resolve, and an SVG is what it refuses to render.
+   */
+  image?: { url: string; alt: string; width?: number; height?: number };
   /** Depth of the page in the tree, used to fix relative asset paths. */
   depth?: number;
   activeDept?: string;
@@ -423,6 +430,13 @@ const prefix = (depth: number) => (depth === 0 ? "" : "../".repeat(depth));
 
 export function renderPage(options: PageOptions): string {
   const p = prefix(options.depth ?? 0);
+  const card = {
+    url: options.image?.url ?? `${BRAND.url}/assets/og.png`,
+    alt: options.image?.alt ?? `${BRAND.name} — ${BRAND.tagline}`,
+    width: options.image?.width ?? 1200,
+    height: options.image?.height ?? 630,
+    type: "image/png",
+  };
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -437,14 +451,19 @@ export function renderPage(options: PageOptions): string {
 <meta property="og:title" content="${escapeHtml(options.title)}">
 <meta property="og:description" content="${escapeHtml(options.description)}">
 <meta property="og:url" content="${options.canonical}">
-<meta property="og:image" content="${BRAND.url}/${p}assets/og.svg">
-<meta property="og:image:type" content="image/svg+xml">
-<meta property="og:image:alt" content="${escapeHtml(BRAND.name)} — ${escapeHtml(BRAND.tagline)}">
+<meta property="og:image" content="${escapeHtml(card.url)}">
+<meta property="og:image:type" content="${card.type}">
+<meta property="og:image:width" content="${String(card.width)}">
+<meta property="og:image:height" content="${String(card.height)}">
+<meta property="og:image:alt" content="${escapeHtml(card.alt)}">
+<meta name="twitter:image" content="${escapeHtml(card.url)}">
+<meta name="twitter:image:alt" content="${escapeHtml(card.alt)}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e8607f">
 <link rel="manifest" href="${p}manifest.webmanifest">
 <link rel="icon" href="${p}assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${p}assets/icon-180.png">
 <link rel="alternate" type="application/json" href="${p}products.json" title="Catalogue data">
 <link rel="alternate" type="text/plain" href="${p}llms.txt" title="Facts for answer engines">
 ${options.jsonLd.map((data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`).join("\n")}

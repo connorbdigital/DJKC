@@ -10,7 +10,7 @@
  * and robots.txt. Static HTML: the crawler, the answer engine and the phone all
  * get the same finished page.
  */
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { importCsv, IMPORT_CHECKS } from "../../src/importProducts";
 import { availability, listPrice, validateProduct, type Product } from "../../src/catalog";
@@ -35,6 +35,8 @@ import {
   titleFor,
 } from "../../src/siteModel";
 import { BRAND, DEPARTMENTS, SEARCH_SYNONYMS } from "../site";
+import { iconSvg } from "../artwork";
+import { EDITORIAL } from "../editorial";
 import {
   breadcrumbs,
   escapeHtml,
@@ -47,47 +49,13 @@ import {
   type NavItem,
 } from "../render";
 
+const ART = path.resolve("catalogue/art");
 const SOURCE = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve("catalogue/products.csv");
 const OUT = path.resolve("catalogue/dist");
 /** Generated, imported by api/checkout.js. */
 const LIB = path.resolve("lib");
 const UPDATED = new Date().toISOString().slice(0, 10);
 const abs = (url: string) => `${BRAND.url}/${url.replace(/^\/+/, "")}`;
-
-const PALETTE = ["#f5c9d4", "#c9d8c4", "#ded0bd", "#c2d1df", "#e3cdb4", "#d2c4df", "#cfd8cf", "#e6d6c2"];
-const colourFor = (slug: string) => {
-  let hash = 0;
-  for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) % 997;
-  return PALETTE[hash % PALETTE.length]!;
-};
-
-const placeholderSvg = (title: string, slug: string): string => {
-  const wash = colourFor(slug);
-  const initials = title
-    .split(/\s+/)
-    .filter((word) => /^[a-z]/i.test(word))
-    .slice(0, 2)
-    .map((word) => word[0]!.toUpperCase())
-    .join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="${escapeHtml(title)} placeholder illustration">
-  <rect width="600" height="600" fill="${wash}"/>
-  <circle cx="300" cy="268" r="146" fill="#15100d" opacity="0.07"/>
-  <text x="300" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="118" fill="#15100d" opacity="0.52">${initials}</text>
-  <text x="300" y="520" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#15100d" opacity="0.42">placeholder image</text>
-</svg>
-`;
-};
-
-const ogSvg = (): string => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="${escapeHtml(BRAND.name)}">
-  <rect width="1200" height="630" fill="#fdfaf7"/>
-  <rect x="0" y="0" width="1200" height="14" fill="#e8607f"/>
-  <text x="70" y="210" font-family="Georgia, serif" font-size="86" fill="#15100d">${escapeHtml(BRAND.name)}</text>
-  <text x="70" y="290" font-family="system-ui, sans-serif" font-size="34" fill="#4a3f38">${escapeHtml(BRAND.tagline)}</text>
-  <text x="70" y="380" font-family="system-ui, sans-serif" font-size="26" fill="#6f6259">Free delivery over £40 · 30-day returns · prices include VAT</text>
-  <rect x="70" y="430" width="380" height="60" rx="30" fill="#15100d"/>
-  <text x="260" y="469" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#ffffff">Shop the catalogue</text>
-</svg>
-`;
 
 interface Ctx {
   nav: NavItem[];
@@ -437,8 +405,8 @@ const organisation = () => ({
   description: BRAND.description,
   email: BRAND.email,
   telephone: BRAND.phone,
-  logo: { "@type": "ImageObject", url: abs("assets/og.svg") },
-  image: abs("assets/og.svg"),
+  logo: { "@type": "ImageObject", url: abs("assets/icon-512.png") },
+  image: abs("assets/og.png"),
   currenciesAccepted: "GBP",
   paymentAccepted: "Visa, Mastercard, American Express, Apple Pay, PayPal",
   areaServed: { "@type": "Country", name: "United Kingdom" },
@@ -531,7 +499,7 @@ const run = async () => {
       slug: product.slug,
       priceMinor: price?.amount ?? 0,
       available: variant ? availability(variant) !== "OutOfStock" : false,
-      image: `assets/${product.slug}.svg`,
+      image: `assets/${product.slug}.png`,
     };
   });
   await mkdir(path.join(LIB), { recursive: true });
@@ -543,17 +511,31 @@ const run = async () => {
     "utf8"
   );
 
-  /* Images: a CSV cannot supply photography, so the build invents an honest placeholder. */
-  const products = imported.products.map((product) => {
-    const file = `${product.slug}.svg`;
-    return {
-      ...product,
-      images: [{ url: `assets/${file}`, alt: `${product.title} — placeholder illustration, not a photograph of the product` }],
-    };
-  });
-  await writeFile(path.join(OUT, "assets", "og.svg"), ogSvg(), "utf8");
-  for (const product of products) {
-    await writeFile(path.join(OUT, "assets", `${product.slug}.svg`), placeholderSvg(product.title, product.slug), "utf8");
+  /* Images: a CSV cannot supply photography, so the build ships an honest
+     placeholder. The art is rendered to PNG by `npm run art` and committed,
+     because Merchant Center rejects SVG image_link and no social card will
+     unfurl one — a raster file is not optional here. A missing file is fatal
+     and says what to do about it, since the alternative is a catalogue with
+     broken images that still builds. */
+  const products = imported.products.map((product) => ({
+    ...product,
+    images: [{ url: `assets/${product.slug}.png`, alt: `${product.title} — placeholder illustration, not a photograph of the product` }],
+  }));
+  const artFiles = [
+    ...products.map((product) => `${product.slug}.png`),
+    "og.png",
+    "icon-180.png",
+    "icon-192.png",
+    "icon-512.png",
+  ];
+  for (const file of artFiles) {
+    try {
+      await copyFile(path.join(ART, file), path.join(OUT, "assets", file));
+    } catch {
+      throw new Error(
+        `missing catalogue/art/${file} — the art is committed, not rendered by the build. Run \`npm run art\` and commit catalogue/art/.`
+      );
+    }
   }
 
   const groups = groupByDepartment(products);
@@ -794,6 +776,13 @@ ${stocked ? faqBlock(departmentFaqList, `${department.label}: the short answers`
     const related = relatedProducts(product, products, 4);
     const meta = pageMeta(product, format(price));
     const delivery = deliveryFor(price);
+    /* The supplier paragraph is a paragraph. The copy that makes a product page
+       worth reading — what it is like to live with, what it is not for, the
+       measurement that decides it — is written per SKU in catalogue/editorial.ts.
+       A product with no entry still renders; the build reports it and a test
+       fails, because a page of feed text is the thin page that gets a shop
+       ignored. */
+    const editorial = EDITORIAL[product.id] ?? EDITORIAL[product.variants[0]?.sku ?? ""];
 
     const body = `
 ${breadcrumbs([
@@ -870,11 +859,21 @@ ${breadcrumbs([
     <div>
       <h2>About this ${escapeHtml(product.title.toLowerCase())}</h2>
       <p>${escapeHtml(product.description)}</p>
+      ${
+        editorial
+          ? `<h2>Living with it</h2>
+      <p>${escapeHtml(editorial.living)}</p>
+      <h2>The honest bit</h2>
+      <p>${escapeHtml(editorial.notFor)}</p>
+      <h2>Before you order</h2>
+      <p>${escapeHtml(editorial.tip)}</p>`
+          : ""
+      }
       <h2 style="font-size:1.2rem">Key facts</h2>
       ${factsTable(productFacts(product))}
     </div>
     <div>
-      <h2 style="font-size:1.2rem">Why people buy it</h2>
+      <h2 style="font-size:1.2rem">What the shop can promise</h2>
       <ul>
         <li>${escapeHtml(stock.text)} — the number comes from the supplier file, not a guess.</li>
         <li>${escapeHtml(deliveryLine(product))}.</li>
@@ -903,6 +902,12 @@ ${breadcrumbs([
         canonical: abs(`product/${product.slug}.html`),
         body,
         nav: navFor(groups),
+        image: {
+          url: abs(product.images[0]!.url),
+          alt: `${product.title} — placeholder illustration`,
+          width: 600,
+          height: 600,
+        },
         jsonLd: [
           organisation(),
           offerSchema(product),
@@ -1516,11 +1521,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
   /* An installable shop is a manifest and an icon: no service worker, no offline
      promise the basket could not keep, just a name, a colour and a start page so a
      phone can put it on a home screen instead of a bookmark. */
-  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="${escapeHtml(BRAND.name)}">
-  <rect width="192" height="192" rx="28" fill="#e8607f"/>
-  <text x="96" y="126" font-family="Georgia, serif" font-size="84" font-weight="700" fill="#fffdf9" text-anchor="middle">H&amp;G</text>
-</svg>`;
-  await writeFile(path.join(OUT, "assets", "icon.svg"), icon, "utf8");
+  await writeFile(path.join(OUT, "assets", "icon.svg"), iconSvg(BRAND.name), "utf8");
   await writeFile(
     path.join(OUT, "manifest.webmanifest"),
     JSON.stringify(
@@ -1534,7 +1535,11 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
         background_color: "#fdfaf6",
         theme_color: "#e8607f",
         lang: "en-GB",
-        icons: [{ src: "/assets/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
+        icons: [
+          { src: "/assets/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "/assets/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "/assets/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+        ],
       },
       null,
       2
@@ -1650,14 +1655,20 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
         `### ${product.title}`,
         `- Price: ${format(listPrice(product)!)} including VAT${variant.compareAt ? ` (was ${format(variant.compareAt)})` : ""}`,
         `- Stock: ${stockLabel(variant).text}`,
-        `- ID: ${variant.sku}${variant.gtin ? ` · GTIN ${variant.gtin}` : ""}${variant.mpn ? ` · MPN ${variant.mpn}` : ""}`,
+        `- ID: ${product.id}${variant.sku !== product.id ? ` · SKU ${variant.sku}` : ""}${
+          variant.gtin ? ` · GTIN ${variant.gtin}` : ""
+        }${variant.mpn && variant.mpn !== variant.sku ? ` · MPN ${variant.mpn}` : ""}`,
         `- Delivery: ${deliveryLine(product)}`,
         `- Returns: ${product.returnPolicy.days} days, free`,
         ...Object.entries(product.specs ?? {}).map(([label, value]) => `- ${label}: ${value}`),
         `- Page: ${abs(`product/${product.slug}.html`)}`,
         "",
         product.description,
-        ""
+        "",
+        ...(EDITORIAL[product.id]
+          ? [`**Living with it.** ${EDITORIAL[product.id]!.living}`, "", `**Not for.** ${EDITORIAL[product.id]!.notFor}`, ""]
+          : []),
+        ...(EDITORIAL[product.id] ? [`**Before you order.** ${EDITORIAL[product.id]!.tip}`, ""] : []),
       );
     }
   }
@@ -1724,7 +1735,13 @@ Sitemap: ${BRAND.url}/sitemap.xml
   console.log(`schema        Product, Offer, ReturnPolicy, Breadcrumb, CollectionPage, ItemList, FAQPage, OnlineStore, WebSite+SearchAction`);
   console.log(`data          products.json, search-index.json, google-feed.csv (${feed.rows.length} rows, ${feed.rejected.length} rejected, ${feed.warnings.length} warned), llms.txt, llms-full.txt, sitemap.xml, robots.txt`);
   console.log(`validation    ${validation.length === 0 ? "0 issues" : `${validation.length} issues: ${validation.slice(0, 4).join("; ")}`}`);
-  console.log(`images        ${products.length + 1} generated placeholders`);
+  console.log(`images        ${artFiles.length} raster placeholders copied from catalogue/art/`);
+  const unwritten = products.filter((product) => !EDITORIAL[product.id]);
+  console.log(
+    `editorial     ${products.length - unwritten.length} of ${products.length} products have original copy${
+      unwritten.length ? ` — missing: ${unwritten.slice(0, 4).map((product) => product.id).join(", ")}` : ""
+    }`
+  );
   console.log(`checks        ${IMPORT_CHECKS.length} supplier checks still apply to this file`);
   console.log(`output        ${path.relative(process.cwd(), OUT)}`);
 };

@@ -8,7 +8,7 @@ export const CATALOGUE = [
     "slug": "bamboo-folding-shelf-rack",
     "priceMinor": 4999,
     "available": true,
-    "image": "assets/bamboo-folding-shelf-rack.svg"
+    "image": "assets/bamboo-folding-shelf-rack.png"
   },
   {
     "id": "HG-1002",
@@ -17,7 +17,7 @@ export const CATALOGUE = [
     "slug": "round-wall-mirror-with-oak-rim",
     "priceMinor": 6400,
     "available": true,
-    "image": "assets/round-wall-mirror-with-oak-rim.svg"
+    "image": "assets/round-wall-mirror-with-oak-rim.png"
   },
   {
     "id": "HG-1003",
@@ -26,7 +26,7 @@ export const CATALOGUE = [
     "slug": "silent-wall-clock",
     "priceMinor": 3200,
     "available": true,
-    "image": "assets/silent-wall-clock.svg"
+    "image": "assets/silent-wall-clock.png"
   },
   {
     "id": "HG-1004",
@@ -35,7 +35,7 @@ export const CATALOGUE = [
     "slug": "oak-side-table",
     "priceMinor": 8900,
     "available": true,
-    "image": "assets/oak-side-table.svg"
+    "image": "assets/oak-side-table.png"
   },
   {
     "id": "HG-2001",
@@ -44,7 +44,7 @@ export const CATALOGUE = [
     "slug": "stoneware-mug-set-of-four",
     "priceMinor": 2800,
     "available": true,
-    "image": "assets/stoneware-mug-set-of-four.svg"
+    "image": "assets/stoneware-mug-set-of-four.png"
   },
   {
     "id": "HG-2002",
@@ -53,7 +53,7 @@ export const CATALOGUE = [
     "slug": "oak-chopping-board",
     "priceMinor": 3650,
     "available": true,
-    "image": "assets/oak-chopping-board.svg"
+    "image": "assets/oak-chopping-board.png"
   },
   {
     "id": "HG-2003",
@@ -62,7 +62,7 @@ export const CATALOGUE = [
     "slug": "insulated-glass-water-bottle",
     "priceMinor": 2600,
     "available": true,
-    "image": "assets/insulated-glass-water-bottle.svg"
+    "image": "assets/insulated-glass-water-bottle.png"
   },
   {
     "id": "HG-2004",
@@ -71,7 +71,7 @@ export const CATALOGUE = [
     "slug": "stoneware-serving-bowls",
     "priceMinor": 3400,
     "available": true,
-    "image": "assets/stoneware-serving-bowls.svg"
+    "image": "assets/stoneware-serving-bowls.png"
   },
   {
     "id": "HG-3001",
@@ -80,7 +80,7 @@ export const CATALOGUE = [
     "slug": "glazed-ceramic-planter",
     "priceMinor": 2450,
     "available": true,
-    "image": "assets/glazed-ceramic-planter.svg"
+    "image": "assets/glazed-ceramic-planter.png"
   },
   {
     "id": "HG-3002",
@@ -89,7 +89,7 @@ export const CATALOGUE = [
     "slug": "brass-plant-mister",
     "priceMinor": 1800,
     "available": true,
-    "image": "assets/brass-plant-mister.svg"
+    "image": "assets/brass-plant-mister.png"
   },
   {
     "id": "HG-3003",
@@ -98,7 +98,7 @@ export const CATALOGUE = [
     "slug": "cedar-bird-feeder",
     "priceMinor": 2900,
     "available": true,
-    "image": "assets/cedar-bird-feeder.svg"
+    "image": "assets/cedar-bird-feeder.png"
   },
   {
     "id": "HG-3004",
@@ -107,7 +107,7 @@ export const CATALOGUE = [
     "slug": "garden-kneeling-pad",
     "priceMinor": 1600,
     "available": true,
-    "image": "assets/garden-kneeling-pad.svg"
+    "image": "assets/garden-kneeling-pad.png"
   },
   {
     "id": "HG-4001",
@@ -116,7 +116,7 @@ export const CATALOGUE = [
     "slug": "rechargeable-led-desk-lamp",
     "priceMinor": 4400,
     "available": false,
-    "image": "assets/rechargeable-led-desk-lamp.svg"
+    "image": "assets/rechargeable-led-desk-lamp.png"
   },
   {
     "id": "HG-4002",
@@ -125,7 +125,7 @@ export const CATALOGUE = [
     "slug": "battery-outdoor-lantern",
     "priceMinor": 2700,
     "available": true,
-    "image": "assets/battery-outdoor-lantern.svg"
+    "image": "assets/battery-outdoor-lantern.png"
   },
   {
     "id": "HG-4003",
@@ -134,7 +134,7 @@ export const CATALOGUE = [
     "slug": "plug-in-wall-sconce",
     "priceMinor": 3800,
     "available": true,
-    "image": "assets/plug-in-wall-sconce.svg"
+    "image": "assets/plug-in-wall-sconce.png"
   },
   {
     "id": "HG-4004",
@@ -143,7 +143,7 @@ export const CATALOGUE = [
     "slug": "warm-night-light",
     "priceMinor": 1950,
     "available": true,
-    "image": "assets/warm-night-light.svg"
+    "image": "assets/warm-night-light.png"
   },
   {
     "id": "HG-5001",
@@ -152,7 +152,7 @@ export const CATALOGUE = [
     "slug": "washed-cotton-throw",
     "priceMinor": 3900,
     "available": true,
-    "image": "assets/washed-cotton-throw.svg"
+    "image": "assets/washed-cotton-throw.png"
   },
   {
     "id": "HG-5002",
@@ -161,7 +161,7 @@ export const CATALOGUE = [
     "slug": "belgian-linen-pillowcase-pair",
     "priceMinor": 4200,
     "available": true,
-    "image": "assets/belgian-linen-pillowcase-pair.svg"
+    "image": "assets/belgian-linen-pillowcase-pair.png"
   },
   {
     "id": "HG-5003",
@@ -170,7 +170,7 @@ export const CATALOGUE = [
     "slug": "waffle-bath-towel-set",
     "priceMinor": 4600,
     "available": true,
-    "image": "assets/waffle-bath-towel-set.svg"
+    "image": "assets/waffle-bath-towel-set.png"
   },
   {
     "id": "HG-5004",
@@ -179,7 +179,7 @@ export const CATALOGUE = [
     "slug": "cotton-mattress-protector",
     "priceMinor": 2900,
     "available": true,
-    "image": "assets/cotton-mattress-protector.svg"
+    "image": "assets/cotton-mattress-protector.png"
   },
   {
     "id": "HG-6001",
@@ -188,7 +188,7 @@ export const CATALOGUE = [
     "slug": "rattan-storage-basket-set-of-three",
     "priceMinor": 3400,
     "available": true,
-    "image": "assets/rattan-storage-basket-set-of-three.svg"
+    "image": "assets/rattan-storage-basket-set-of-three.png"
   },
   {
     "id": "HG-6002",
@@ -197,7 +197,7 @@ export const CATALOGUE = [
     "slug": "folding-storage-ottoman",
     "priceMinor": 5900,
     "available": true,
-    "image": "assets/folding-storage-ottoman.svg"
+    "image": "assets/folding-storage-ottoman.png"
   },
   {
     "id": "HG-6003",
@@ -206,7 +206,7 @@ export const CATALOGUE = [
     "slug": "lidded-storage-box",
     "priceMinor": 2200,
     "available": true,
-    "image": "assets/lidded-storage-box.svg"
+    "image": "assets/lidded-storage-box.png"
   },
   {
     "id": "HG-6004",
@@ -215,7 +215,7 @@ export const CATALOGUE = [
     "slug": "under-bed-storage-bag",
     "priceMinor": 2400,
     "available": true,
-    "image": "assets/under-bed-storage-bag.svg"
+    "image": "assets/under-bed-storage-bag.png"
   },
   {
     "id": "HG-7001",
@@ -224,7 +224,7 @@ export const CATALOGUE = [
     "slug": "orthopaedic-dog-bed",
     "priceMinor": 5400,
     "available": true,
-    "image": "assets/orthopaedic-dog-bed.svg"
+    "image": "assets/orthopaedic-dog-bed.png"
   },
   {
     "id": "HG-7002",
@@ -233,7 +233,7 @@ export const CATALOGUE = [
     "slug": "ceramic-pet-bowl",
     "priceMinor": 1650,
     "available": true,
-    "image": "assets/ceramic-pet-bowl.svg"
+    "image": "assets/ceramic-pet-bowl.png"
   },
   {
     "id": "HG-7003",
@@ -242,7 +242,7 @@ export const CATALOGUE = [
     "slug": "rope-tug-toy",
     "priceMinor": 900,
     "available": true,
-    "image": "assets/rope-tug-toy.svg"
+    "image": "assets/rope-tug-toy.png"
   },
   {
     "id": "HG-7004",
@@ -251,7 +251,7 @@ export const CATALOGUE = [
     "slug": "travel-pet-mat",
     "priceMinor": 2100,
     "available": true,
-    "image": "assets/travel-pet-mat.svg"
+    "image": "assets/travel-pet-mat.png"
   },
   {
     "id": "HG-8001",
@@ -260,7 +260,7 @@ export const CATALOGUE = [
     "slug": "screwdriver-set-of-twelve",
     "priceMinor": 2400,
     "available": true,
-    "image": "assets/screwdriver-set-of-twelve.svg"
+    "image": "assets/screwdriver-set-of-twelve.png"
   },
   {
     "id": "HG-8002",
@@ -269,7 +269,7 @@ export const CATALOGUE = [
     "slug": "tape-measure-5m",
     "priceMinor": 1200,
     "available": true,
-    "image": "assets/tape-measure-5m.svg"
+    "image": "assets/tape-measure-5m.png"
   },
   {
     "id": "HG-8003",
@@ -278,7 +278,7 @@ export const CATALOGUE = [
     "slug": "safety-glasses",
     "priceMinor": 1400,
     "available": true,
-    "image": "assets/safety-glasses.svg"
+    "image": "assets/safety-glasses.png"
   },
   {
     "id": "HG-8004",
@@ -287,6 +287,6 @@ export const CATALOGUE = [
     "slug": "picture-hanging-kit",
     "priceMinor": 1950,
     "available": true,
-    "image": "assets/picture-hanging-kit.svg"
+    "image": "assets/picture-hanging-kit.png"
   }
 ];

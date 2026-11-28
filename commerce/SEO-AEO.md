@@ -1,130 +1,123 @@
-# Being found: what the shop already does, and the five things it does not
+# Being found: what the shop does now, and what only a supplier can fix
 
-Search engines and answer engines read the shop differently from the artist site
-(that one has its own record in `docs/seo-aeo-geo-2026-11-20.md`). The shop is a
-product catalogue, so what matters is different: a machine has to be able to
-parse a price, an availability, a delivery window and a return policy, and it has
-to be willing to *trust* the shop enough to quote it.
+Search engines and answer engines read this shop differently from the artist site
+(that one has its own record in `docs/seo-aeo-geo-2026-11-20.md`). A catalogue is
+machine-readable in a way a portfolio is not — price, availability, delivery
+window, return policy — so the work divides cleanly: the markup and the words are
+mine, the photography and the barcodes are a supplier's.
 
-Most of that is already built. This file exists so the remaining gaps are not
-guessed at.
+This file used to list five gaps. Four of them are closed. It now says what was
+done, how it is tested, and what is honestly left.
 
-## What the build already emits
+## What the build emits
 
 | Thing | Where | Why it matters |
 | --- | --- | --- |
-| `Product` + `Offer` JSON-LD, with price, currency, availability, condition, seller | `src/seo.ts` → every product page | what a shopping agent reads first |
-| `OfferShippingDetails` — rate, handling time, transit time, GB only | same | an agent can answer "how much and how long" without asking |
-| `hasMerchantReturnPolicy` — 14 days, return by mail, free or paid, stated | same | Google requires it for return-policy annotations |
-| `gtin13` / `mpn` passed through *when the supplier supplied them* | same | identifiers are what stop a product being a stranger |
-| `BreadcrumbList`, `CollectionPage` + `ItemList`, `FAQPage`, `WebSite` + `SearchAction`, `OnlineStore` | `src/seo.ts` / `build-site.mts` | hierarchy, category pages, and question markup |
-| Canonicals, `og:*` and `twitter:card` on every page | `catalogue/render.ts:433–444` | link previews, and a canonical URL in every share |
-| `robots.txt` that welcomes GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot | `build-site.mts:1225` | most AI crawlers do not run JavaScript, so this and the static HTML are the whole AEO story |
-| `llms.txt` + `llms-full.txt` | `build-site.mts:1138`, `:1213` | a quotable summary of the catalogue in one fetch |
-| `sitemap.xml` with `lastmod`, and out-of-stock products set to `noindex` | `build-site.mts:1216`, `:433` | nothing empty gets indexed |
-| Google Merchant feed with per-row rejection reasons | `src/exportFeed.ts` | the feed is honest about what it could not export |
+| `Product` + `Offer` JSON-LD with price, currency, availability, condition, seller | `src/seo.ts` → every product page | what a shopping agent reads first |
+| `OfferShippingDetails` — rate, handling time, transit time, GB only | same | an agent answers "how much and how long" without asking |
+| `hasMerchantReturnPolicy` — 14 days, by mail, stated | same | Google requires it for return annotations |
+| `gtin13` / `mpn`, **GTIN only when its check digit proves it is real** | `src/gtin.ts` → `src/seo.ts`, `src/catalog.ts`, `src/exportFeed.ts` | an invented barcode attaches the listing to somebody else's product |
+| `identifier_exists` on every feed row | `src/exportFeed.ts` | Google reads silence as "forgot", not as "none" |
+| `BreadcrumbList`, `CollectionPage` + `ItemList`, `FAQPage`, `WebSite` + `SearchAction`, `OnlineStore` | `src/seo.ts` / `build-site.mts` | hierarchy, categories, question markup |
+| Per-product `og:image` at 600×600, site card at 1200×630, both PNG and absolute | `catalogue/render.ts` | an unfurler cannot resolve a relative path and will not render an SVG |
+| PNG icons at 180/192/512 plus `apple-touch-icon` | `build-site.mts`, `scripts/make-art.mts` | iOS ignores SVG icons; the manifest needs raster |
+| `robots.txt` welcoming GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot | `build-site.mts` | most AI crawlers do not run JavaScript, so static HTML plus this *is* the AEO story |
+| `llms.txt` + `llms-full.txt`, now naming the guides | `build-site.mts` | a quotable summary in one fetch |
+| `sitemap.xml` with `lastmod`; out-of-stock products `noindex` | `build-site.mts` | nothing empty gets indexed |
+| Merchant feed with per-row rejection *and warning* reasons | `src/exportFeed.ts` | the feed says what it could not export |
 
-That is more than most small shops have. The gaps are not markup.
+## The four that were fixed, and how each is guarded
 
-## The five that are actually costing money
+### 1. Images were SVG. Now they are PNG.
 
-### 1. Every image is an SVG — and Merchant Center will not take them
+Merchant Center accepts JPEG, PNG, WebP and GIF; **SVG is not on the list**, so
+all 32 feed rows were rejectable on `image_link` alone. The same SVG was
+`og:image`, so every share showed no picture.
 
-`catalogue/dist/assets/*.svg` is what the pages, the feed and the social tags all
-point at. Google Merchant Center accepts JPEG, PNG, WebP and GIF; **SVG is not on
-the list**, so all 32 rows in `google-feed.csv` are rejectable for their
-`image_link` alone. The same SVG is `og:image` (`render.ts:440`), so X, LinkedIn,
-Facebook and WhatsApp show no picture when a product is shared — and every AI
-shopping surface that displays a product image shows nothing.
+Now: `npm run art` renders `catalogue/art/*.png` — 32 placeholders at 600×600, a
+1200×630 social card, and three icon sizes — and the build *copies* them. The
+renderer (`@resvg/resvg-js`) is a dev dependency used by that one script, not by
+the build, because rasterising text depends on installed fonts and a shop that
+looks different on every machine is not a shop you can check.
 
-This is the cheapest fix with the largest effect: raster 1200×1200 (square, white
-or lifestyle background) per product, plus a per-product `og:image` rather than
-one site-wide image. Nothing else in the pipeline changes; `images` is already an
-array of URLs.
+Guarded by: `shopStatic.test.ts` reads the PNG signature of every file and fails
+if a `<img>`, an `og:image` or a feed row points at `.svg`. It also fails when a
+product's art is missing, with the command to run.
 
-### 2. No identifiers, and no declaration that there are none
+**What this is not:** real photography. A placeholder cannot be indexed as the
+product, and no amount of PNG makes it one. The supplier feed replaces these —
+`npm run feed`, then `npm run art` is not needed because a feed brings image URLs.
 
-Every row in the feed has an empty `gtin`. For a made-up own-brand that is
-allowed — Merchant Center accepts `identifier_exists: no` — but the feed does not
-send that column, so the rows are either rejected or warned on. Either supply the
-supplier's real GTIN/EAN (most wholesale feeds have one), or declare the truth.
-Do not invent a barcode: a wrong GTIN attaches the listing to somebody else's
-product and the mismatch is what gets an account suspended.
+### 2. Barcodes are now either real or absent — never invented
 
-### 3. The descriptions are the supplier's, so they are everybody else's
+The demonstration catalogue carried twelve EANs, and every one of them failed its
+GS1 check digit. Two of the twelve were also the *same* invented prefix, so they
+claimed to be products the shop does not make.
 
-`product.description` is imported verbatim. Every other shop reselling that SKU
-publishes the same paragraph, which is the definition of duplicate content, and it
-also reads like a spec sheet rather than a reason to buy. The fix is editorial,
-not technical: 80–120 words of our own per product, opening with a 40–60 word
-answer-shaped sentence ("A three-tier bamboo shelf that folds flat, holds 15kg per
-shelf and fits a rented kitchen's worth of pans — £49.99, delivered in 1–3 days"),
-then the measurement, the material, who it is wrong for, and care. The `Key facts`
-table stays as the machine-readable half.
+Now `src/gtin.ts` computes the check digit at all four lengths (8, 12, 13, 14) and
+`isValidGtin()` is the only way a GTIN reaches the feed, the schema or the page. A
+GTIN that fails is published as *no* GTIN, with `identifier_exists: yes` supported
+by the brand and MPN we do assign, and a feed warning that says which digit was
+wrong. The invented EANs are gone from `products.csv`.
 
-This is also the E-E-A-T problem in one line: an invented brand with supplier copy
-and placeholder photographs has no experience behind it, and both Google and the
-answer engines now weight that. Real photos of the actual product, in an actual
-room, plus a named person and a returns address, do more than any further schema.
+Guarded by: `gtin.test.ts` (known-good GS1 values, one-digit mutations, the
+message for each kind of failure) and five tests across `catalog`, `exportFeed`
+and `shopStatic`.
 
-### 4. No reviews — so no stars, anywhere
+**What is still missing:** real GTINs. A feed supplies them; until then the MPN is
+the identifier and Shopping will show the product un-matched against other shops.
+That is the honest state, not a bug.
 
-`aggregateRating` is implemented and unused: no product has `rating.count > 0`.
-Star annotations in results and the "rated 4.6 by 38 people" line that AI answers
-quote both need real reviews collected after delivery (an email three days after
-`delivered`). Faking them is the one shortcut that reliably ends a Merchant
-Center account.
+### 3. Product copy is now ours, per product, and says what it is not for
 
-### 5. Nothing to rank for except the product pages
+The supplier paragraph is a paragraph. `catalogue/editorial.ts` adds three
+sections to all 32 product pages:
 
-The catalogue covers buying intent. There is no page for the question asked
-*before* buying, which is where most of the traffic and nearly all of the
-AI-answer citations are:
+- **Living with it** — what the size, weight and material mean in a room.
+- **The honest bit** — what the product is *not* for. This is the part that makes
+  the rest quotable: "It is not a bookcase. 15kg per shelf is a stack of pans."
+- **Before you order** — the measurement or habit that decides whether it works.
 
-- "how do I store firewood indoors without mess" → the basket and the kindling holder
-- "what actually fits on a rented kitchen shelf" → the folding rack
-- "best housewarming gift under £50" → a curated collection page
+Every line was written against the specs in the CSV and claims nothing they do not
+support: no warranty, no award, no rating, no review, no certification. Where a
+limit is an inference from the material (untreated cedar outdoors, board in a damp
+loft) it is phrased as an inference.
 
-Five of these, each with a real answer in the first paragraph, a comparison table,
-`FAQPage` markup (the helper exists), and links to the products, would do more for
-discovery than any tag added to a product page. And they are the pages an AI
-assistant can cite, because a product page has nothing to say about a question.
+Guarded by: `editorial.test.ts` — every SKU covered and no orphans, every section
+20–95 words and a complete sentence, no claim words (`guarantee`, `warranty`,
+`award-winning`, `rated`, `tested by`, `certified`), no duplicated paragraph
+anywhere, and spot checks that quoted measurements exist in the catalogue.
 
-## AEO, specifically for a shop
+### 4. There are pages for the question, not just the product
 
-An answer engine asked "where can I buy a folding bamboo shelf rack in the UK"
-wants, in this order: a name, a price, availability, a delivery window, a return
-promise, and a reason to trust the seller. All six are on the page and all six are
-in the JSON-LD — which is why the product pages are in better shape than most.
+Five guides under `guides/`, each answering before it sells: storing firewood
+indoors, shelving a rented kitchen, gifts under £50, a small garden with no shed, a
+bed that is too hot. Answer-first (40–60 words), a comparison table with a real
+`<caption>`, four FAQs marked up as `FAQPage`, links to the products they
+recommend, and links between siblings.
 
-What is missing for that use:
+Guarded by: `shopStatic.test.ts` asserts the answer length, that **every FAQ
+question in the markup appears in the visible text**, at least two product links
+and one sibling link, and that the hub is reachable from the home page, the nav,
+the sitemap and `llms.txt`.
 
-- **One sentence per product that answers the question, above the fold.** The
-  description starts with the supplier's spec; an agent quotes what it finds first.
-- **A `dateModified` that changes when the price or the copy does.** The pages
-  carry `updated` already; keep it honest as the catalogue churns.
-- **Comparison tables.** "X vs Y" is the shape of most AI shopping answers; a
-  table is what gets lifted.
-- **The limits, said out loud.** "This rack is not for books — 15kg per shelf is
-  the whole story" is what makes the rest of the page quotable.
+## What is honestly left
 
-## Measurement, which does not exist yet
+| Left | Why, and who |
+| --- | --- |
+| **Real photography** | Needs the supplier's image licence. Placeholders are labelled as placeholders, which is the correct thing to publish and not the thing that sells. |
+| **Real GTINs** | Same feed. |
+| **Reviews, and therefore stars** | Needs deliveries. `aggregateRating` is implemented and unused; faking it is the one shortcut that ends a Merchant Center account. |
+| **A domain, Search Console, Merchant Center** | A domain, then verify. `BRAND.url` is one constant. |
+| **Measurement** | Nothing on the site counts anything, on purpose. The scoreboard is: submit the feed and read the rejection reasons, and ask the same ten buyer questions of Google, ChatGPT and Perplexity once a month. |
+| **A named person** | The about page describes a build. E-E-A-T wants a name, a face and an address, and those are not mine to invent. |
 
-Nothing here can claim an improvement without a baseline. Once the shop is live:
-verify the domain in Search Console (the sitemap is ready), submit the Merchant
-feed and read the rejection reasons, and run the same ten buyer questions across
-Google, ChatGPT and Perplexity once a month, recording whether the shop is cited.
-That list is the only honest scoreboard.
+## Order of work now
 
-## Order of work
+1. **Supplier feed** (`npm run feed`) — photography, GTINs and stock in one step.
+2. **Domain, then Search Console and Merchant Center** — the feed's rejection
+   reasons are the only honest to-do list after this file.
+3. **Reviews after delivery**, once there are deliveries.
+4. **One new guide a month**, because a cluster is a habit rather than an event.
 
-1. **Raster images + per-product `og:image`.** Unblocks the feed, the previews and
-   the visual surfaces. *(Highest value per hour, no dependency.)*
-2. **`identifier_exists` told truthfully, or real GTINs imported.**
-3. **Own copy on the top 10 products** — the ones with the most stock and the best
-   margin, not all 32.
-4. **Five answer pages**, each with `FAQPage` markup and links to the products.
-5. **Reviews after delivery**, once there are deliveries.
-6. Merchant Center + Search Console, then measure.
-
-Nothing in this list needs a supplier, an API key or a paid plan.
+Nothing in the first two needs a decision from me.

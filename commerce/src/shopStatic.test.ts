@@ -3,6 +3,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import { beforeAll, describe, expect, it } from "vitest";
+import { parseCsv } from "./csv";
 
 /**
  * The two files a static shop cannot do without and a framework will not write
@@ -39,11 +40,17 @@ describe("the built shop", () => {
     expect(manifest.name).toBe("Hearth & Grain");
     expect(manifest.start_url).toBe("/index.html");
     expect(manifest.theme_color).toMatch(/^#[0-9a-f]{6}$/i);
-    expect(manifest.icons[0]?.type).toBe("image/svg+xml");
-    /* The icon the manifest names has to be there, or the install fails silently. */
-    const icon = path.join(out, manifest.icons[0]!.src.replace(/^\//, ""));
-    expect(existsSync(icon)).toBe(true);
-    expect(statSync(icon).size).toBeGreaterThan(100);
+    /* Raster first, at the sizes the manifest promises: iOS ignores SVG icons
+       and Android wants the 192 and 512 it can resample from. */
+    expect(manifest.icons[0]!.type).toBe("image/png");
+    expect(manifest.icons.map((entry) => entry.type)).toContain("image/png");
+    for (const entry of manifest.icons.filter((icon) => icon.type === "image/png")) {
+      /* The icon the manifest names has to be there, or the install fails silently. */
+      const icon = path.join(out, entry.src.replace(/^\//, ""));
+      expect(existsSync(icon), entry.src).toBe(true);
+      expect(statSync(icon).size, entry.src).toBeGreaterThan(200);
+    }
+    expect(read("index.html")).toContain("apple-touch-icon");
   });
 
   it("links the manifest and an icon from every page's head", () => {
@@ -219,5 +226,93 @@ describe("the guides", () => {
 
   it("is mentioned in llms.txt, so an assistant can find the guides", () => {
     expect(read("llms.txt")).toContain("/guides/index.html");
+  });
+});
+
+describe("the product pages", () => {
+  /**
+   * What separates a product page from a row of a supplier feed: copy somebody
+   * wrote about this object, rather than the same template with a different
+   * title in it. The rules here are the ones an answer engine and a disappointed
+   * customer both check — the page says what living with it is like, says what it
+   * is *not* for, and does not borrow a review it does not have.
+   */
+  const productFiles = () =>
+    readFileSync(path.join(out, "products.json"), "utf8")
+      ? (JSON.parse(readFileSync(path.join(out, "products.json"), "utf8")) as { products: { slug: string; sku: string }[] })
+          .products
+      : [];
+  const plain = (html: string) =>
+    html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+
+  it("carries original copy on every single product, not a template", () => {
+    const items = productFiles();
+    expect(items.length).toBe(32);
+    for (const item of items) {
+      const html = read(path.join("product", `${item.slug}.html`));
+      for (const heading of ["Living with it", "The honest bit", "Before you order"]) {
+        expect(html, `${item.slug} is missing “${heading}”`).toContain(heading);
+      }
+      expect(plain(html).length, item.slug).toBeGreaterThan(1200);
+    }
+  });
+
+  it("says what it is not for, and sells without inventing a review", () => {
+    for (const item of productFiles()) {
+      const body = plain(read(path.join("product", `${item.slug}.html`)));
+      expect(body, item.slug).not.toMatch(/rated \d(\.\d)?\/5|★|customers say|reviewed by|award-winning/i);
+      expect(body, item.slug).not.toMatch(/Lorem ipsum|TODO|coming soon/i);
+    }
+  });
+
+  it("uses images a crawler and a phone can actually read", () => {
+    const items = productFiles();
+    for (const item of items) {
+      const png = path.join(out, "assets", `${item.slug}.png`);
+      expect(existsSync(png), `${item.slug}.png is missing — run npm run art`).toBe(true);
+      const header = readFileSync(png).subarray(0, 8);
+      /* The PNG signature. A file named .png that is not a PNG is the failure a
+         feed cannot see and every browser can. */
+      expect([...header]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+      const html = read(path.join("product", `${item.slug}.html`));
+      expect(html, item.slug).toContain(`assets/${item.slug}.png`);
+      /* No <img> or social card may point at an SVG: one is rejected by Merchant
+         Center, the other is refused by every unfurler. The favicon is allowed to
+         stay vector — it is the one place SVG is the right answer. */
+      expect(html, item.slug).not.toMatch(/<img[^>]+\.svg/);
+      expect(html, item.slug).not.toMatch(/og:image[^>]+\.svg/);
+    }
+  });
+
+  it("gives every page a social card that unfurls", () => {
+    for (const file of ["index.html", path.join("product", "bamboo-folding-shelf-rack.html"), path.join("guides", "index.html")]) {
+      const html = read(file);
+      const image = /<meta property="og:image" content="([^"]+)">/.exec(html)?.[1] ?? "";
+      expect(image, file).toMatch(/^https:\/\/.+\.png$/);
+      /* Absolute and sized: an unfurler cannot resolve a relative path, and a
+         card without dimensions is re-fetched to find out how to crop it. */
+      expect(html, file).toMatch(/og:image:width" content="\d+"/);
+      expect(html, file).toMatch(/og:image:height" content="\d+"/);
+      expect(html, file).toContain('name="twitter:image"');
+    }
+    /* A product page unfurls as the product, not as the shop. */
+    const product = read(path.join("product", "bamboo-folding-shelf-rack.html"));
+    expect(product).toMatch(/og:image" content="https:\/\/.+bamboo-folding-shelf-rack\.png"/);
+  });
+
+  it("sends Merchant Center no image it will reject, and no invented barcode", () => {
+    const rows = parseCsv(readFileSync(path.join(out, "google-feed.csv"), "utf8")).rows;
+    expect(rows.length).toBe(32);
+    for (const row of rows) {
+      expect(row.image_link, row.id).toMatch(/\.png$/);
+      /* Every product in this catalogue has a brand and an MPN we assign, which
+         is a real identifier pair — so `yes` is honest here. The GTIN stays empty
+         because inventing one would attach the listing to somebody else's
+         product; `identifier_exists` says the identifier is the MPN. */
+      expect(row.gtin, row.id).toBe("");
+      expect(row.mpn, row.id).not.toBe("");
+      expect(row.identifier_exists, row.id).toBe("yes");
+    }
   });
 });

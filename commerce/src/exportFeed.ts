@@ -1,5 +1,6 @@
 import { availability, type Product } from "./catalog";
 import { stringifyCsv } from "./csv";
+import { gtinProblem } from "./gtin";
 import { toDecimalString } from "./money";
 
 /**
@@ -95,8 +96,13 @@ export function googleFeed(products: Product[], options: FeedOptions): FeedResul
     }
     /* Google needs to be told when a product genuinely has no barcode. Saying
        nothing is read as "forgot", and inventing one attaches the listing to
-       somebody else's product. */
-    const hasIdentifier = Boolean(variant.gtin || variant.mpn);
+       somebody else's product. A GTIN that fails its check digit counts as no
+       GTIN — it is published as absent, with the reason given. */
+    const gtin = variant.gtin && !gtinProblem(variant.gtin) ? variant.gtin : "";
+    if (variant.gtin && !gtin) {
+      warnings.push({ id: product.id, reason: `${gtinProblem(variant.gtin)} — sent as identifier_exists=no instead` });
+    }
+    const hasIdentifier = Boolean(gtin || variant.mpn);
 
     const price = `${toDecimalString(variant.price)} ${variant.price.currency}`;
     const category = options.googleCategory?.(product);
@@ -111,7 +117,7 @@ export function googleFeed(products: Product[], options: FeedOptions): FeedResul
       price,
       brand: product.brand,
       condition: "new",
-      gtin: variant.gtin ?? "",
+      gtin,
       mpn: variant.mpn ?? "",
       identifier_exists: hasIdentifier ? "yes" : "no",
       google_product_category: category ?? "",

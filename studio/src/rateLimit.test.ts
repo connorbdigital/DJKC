@@ -81,7 +81,11 @@ describe("the limiter", () => {
   });
 
   it("survives a nonsense configuration instead of dividing by zero", () => {
-    const limiter = createLimiter({ limit: 0, windowMs: 0 });
+    /* A frozen clock, because the point of the test is that 0 clamps to 1 rather
+       than dividing by zero. On a real clock the 1ms window can expire between the
+       two calls on a loaded machine, which made this fail once in CI and pass
+       everywhere else. */
+    const limiter = createLimiter({ limit: 0, windowMs: 0 }, () => 0);
     expect(limiter.check("a").allowed).toBe(true);
     expect(limiter.check("a").allowed).toBe(false);
   });

@@ -6,7 +6,7 @@ import { validateProduct } from "./catalog";
 
 const csv = [
   "Product ID,Product Name,Product Description,RRP,Stock,Stock Status,Image URL,Brand,Category,EAN,MPN",
-  'AOS-1,Bamboo shelf,"A three tier bamboo shelf that folds flat, holds 15kg per tier and needs no tools.",49.99,24,In stock,https://cdn.example.com/shelf.jpg,Harbour & Fen,Home,5061234567890,HF-1',
+  'AOS-1,Bamboo shelf,"A three tier bamboo shelf that folds flat, holds 15kg per tier and needs no tools.",49.99,24,In stock,https://cdn.example.com/shelf.jpg,Harbour & Fen,Home,5061234567894,HF-1',
   "AOS-2,Rattan basket,\"Three nesting baskets with washable cotton liners and cut out handles, sized 30cm, 25cm and 20cm wide.\",34.00,0,Out of stock,https://cdn.example.com/basket.jpg,Harbour & Fen,Home,,HF-2",
 ].join("\n");
 
@@ -79,7 +79,7 @@ describe("Google Merchant feed", () => {
 
   it("keeps the identifier fields it was given", () => {
     const row = parseCsv(feed.csv).rows[0]!;
-    expect(row.gtin).toBe("5061234567890");
+    expect(row.gtin).toBe("5061234567894");
     expect(row.mpn).toBe("HF-1");
     expect(row.brand).toBe("Harbour & Fen");
   });

@@ -31,8 +31,8 @@ Until both are done, applying is a rejection with a 7–14 day wait attached.
 | What they look for | Why | Where it stands |
 | --- | --- | --- |
 | **A working site on its own domain** | A `*.vercel.app` URL is a flag; a domain is a cost someone paid | **Missing.** Shop runs at `ecommerce-two-psi-13.vercel.app`. One domain, one constant (`BRAND.url`), one DNS change |
-| **Real content, more than product listings** | Product pages alone are a feed, not a publisher | **Done this pass.** Five guides, answer-first, with FAQ schema — `guides/` |
-| **Pages a person would read** | Grammar, specificity, no keyword stuffing | **Done.** The guides are 350–500 words each, with measurements and limits |
+| **Real content, more than product listings** | Product pages alone are a feed, not a publisher | **Done.** Five guides, answer-first, with FAQ schema — `guides/` — plus three sections of original copy on all 32 product pages (`catalogue/editorial.ts`) |
+| **Pages a person would read** | Grammar, specificity, no keyword stuffing | **Done.** The guides are 350–500 words each; every product page says what living with the thing is like, what it is *not* for, and the measurement that decides it |
 | **About and contact, with a human behind them** | The single most common rejection reason | **Partial.** Both pages exist and are honest; they describe a build, not a business |
 | **Privacy, cookie and returns policies** | Legal, and a credibility signal | **Done.** Four legal pages, written from what the code does |
 | **Affiliate disclosure** | CAP Code: paid links must be identifiable as advertising | **Built, not yet used.** `DISCLOSURE` + `rel="sponsored"` in `npm run links --markup` |
@@ -49,6 +49,10 @@ Until both are done, applying is a rejection with a 7–14 day wait attached.
   page has nothing to say about a question.
 - **A guides hub** at `guides/index.html`, linked from the main nav on every page
   and from the home page. Crawlable, and a reader can find them.
+- **Original copy on every product** — "Living with it", "The honest bit", "Before
+  you order" — written per SKU against the real specs, with no warranty, award or
+  rating claimed anywhere. It is the difference between a catalogue and a shop
+  somebody wrote.
 - **Schema that matches the page**: `FAQPage`, `BreadcrumbList` and `ItemList` per
   guide, asserted in tests so the markup cannot drift from the words.
 
@@ -56,15 +60,14 @@ Until both are done, applying is a rejection with a 7–14 day wait attached.
 
 | Done | Not done |
 | --- | --- |
-| Answer-first paragraphs on every guide | **SVG images** — Merchant Center rejects them, and no product has a social preview |
-| `FAQPage` + `BreadcrumbList` + `ItemList` markup, tested | **`identifier_exists`** is sent, but there are no real GTINs until a feed arrives |
-| Guides in the nav, the home page, the sitemap and `llms.txt` | **Own copy on product pages** — still the supplier's wording |
-| Internal links from guides to products and between guides | **No reviews**, so no star annotations anywhere |
-| `robots.txt` welcoming AI crawlers, `llms.txt` + `llms-full.txt` | **No Google Business Profile**, no backlinks, no measurement |
+| **PNG everywhere** — product art, a 1200×630 social card, icons at 180/192/512 | **Photography** — placeholders are honest, and they are still placeholders |
+| **Own copy on all 32 product pages**, plus five answer-first guides | **Real GTINs** — every feed row says `identifier_exists: yes` on brand + MPN, no barcode until a feed supplies one |
+| `FAQPage` + `BreadcrumbList` + `ItemList` markup, tested against the visible text | **No reviews**, so no star annotations anywhere |
+| Per-product `og:image`, so a shared link shows the product | **No Google Business Profile**, no backlinks, no measurement |
+| Guides in the nav, the home page, the sitemap and `llms.txt` | **No named person** — E-E-A-T wants a face and an address, and those are not mine to invent |
 
-The three that matter most, in order: raster images, real GTINs from a feed, and
-own copy on the top ten products. All three need a supplier, which is exactly why
-the feed comes before the application.
+The two that matter most now both need a supplier: photography, and real barcodes.
+That is why the feed comes before the application.
 
 ## The order of operations, then
 

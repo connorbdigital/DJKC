@@ -12,7 +12,7 @@ const aosom = [
 
 const shopify = [
   "Handle,Title,Body (HTML),Vendor,Type,Tags,Variant SKU,Variant Price,Variant Inventory Qty,Image Src,Image Alt Text,Variant Barcode",
-  'linen-cushion,Belgian linen cushion,"<p>Stonewashed linen with a hidden zip and a soft finish.</p>",Harbour & Fen,Home,"linen,cushion",CUSH-45,22.00,64,https://cdn.example.com/cushion.jpg,Linen cushion on a chair,5061234567890',
+  'linen-cushion,Belgian linen cushion,"<p>Stonewashed linen with a hidden zip and a soft finish.</p>",Harbour & Fen,Home,"linen,cushion",CUSH-45,22.00,64,https://cdn.example.com/cushion.jpg,Linen cushion on a chair,5061234567894',
 ].join("\n");
 
 describe("price parsing", () => {
@@ -77,7 +77,7 @@ describe("importing a feed", () => {
     expect(cushion.brand).toBe("Harbour & Fen");
     expect(cushion.variants[0]!.sku).toBe("CUSH-45");
     expect(cushion.variants[0]!.price.amount).toBe(2200);
-    expect(cushion.variants[0]!.gtin).toBe("5061234567890");
+    expect(cushion.variants[0]!.gtin).toBe("5061234567894");
     expect(cushion.description).toContain("<p>"); // stored as given; the feed strips it later
     expect(result.issues).toEqual([]);
   });
