@@ -42,6 +42,7 @@ FULFILMENT.md             a paid basket to a parcel: the state machine, the supp
 SEO-AEO.md                what the build emits, the four gaps closed this pass, and what is honestly left
 RESEARCH.md               five suppliers in depth, Stripe at catalogue scale, the BigBuy verdict
 GETTING-SET-UP.md         the clicks: Stripe, KV, Prodigi sandbox, BigBuy, Aosom, and what £3.71 means
+START-HERE.md             plain English: what this is, the four words, and the only two suppliers' links that matter
 RUNBOOK.md                the seven steps that need your accounts, in order, with what to paste and how to check
 LINKS.md                  every URL in one place: the live shop, each step, the audit's pages, the law
 SITEBUILDUP-AUDIT-2026-11-20.md  sitebuildup.co.uk audited: trust, SEO, AEO, GEO, and what traffic can honestly be said
