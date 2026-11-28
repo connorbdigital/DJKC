@@ -60,8 +60,9 @@ audit). Both are on the web here, so you can send a link instead of a file:
 
 | Link | What you do there |
 | --- | --- |
-| <https://vercel.com/connorbdigital/~/stores> | Create Database → Upstash Redis → connect to **ecommerce** |
-| <https://console.upstash.com/> | The same store from Upstash's own console, if you prefer |
+| <https://vercel.com/connorbdigital/~/stores> | Your database lives here. Creating it is not connecting it — open it and **Connect Project → ecommerce → production + preview + development** |
+| <https://vercel.com/connorbdigital/ecommerce/stores> | The same connection from inside the project (Storage tab) |
+| <https://console.upstash.com/> | The database's REST URL and token, if you would rather paste `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` by hand |
 | <https://vercel.com/connorbdigital/ecommerce/settings/environment-variables> | Where every variable goes |
 
 ## 5. Step 4 — a supplier

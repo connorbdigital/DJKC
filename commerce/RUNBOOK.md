@@ -130,8 +130,49 @@ the AI referrer counts, which stop resetting with the function.
    else is needed. `SUPPLIER_NAME` stays unset until step 4, which means "fulfil by
    hand" — a legitimate answer, not a broken one.
 
+### "I created the database — did I have to connect it?"
+
+Yes. **Creating a database and connecting it to a project are two different
+actions**, and only the second one does anything. A database sitting in your Vercel
+or Upstash account with no project attached is a database nothing can read: the
+ecommerce project still has zero environment variables, and the shop still says
+`"orders":"no store"`.
+
+The tell is the project's variable list, which is empty until the connection is made
+(I checked `prj_Ugr91fZ4HzPcOMKzZVqHDt96ntgl` and it has none). Nothing in the
+repository can fix that — the variables have to come from the store.
+
+**Connecting it, three ways, in order of least clicking:**
+
+1. **From the project (best):** Vercel → project **ecommerce** → **Storage** tab →
+   your database → **Connect Project** → choose **ecommerce** → tick **Production**,
+   **Preview** and **Development** → **Connect**. All three, not just Preview: a
+   store connected to preview only is the classic "it works on the branch" bug.
+2. **From the store:** Vercel → **Storage** (or <https://vercel.com/connorbdigital/~/stores>)
+   → your database → **Connect Project** → same three environments.
+3. **By hand, from Upstash:** <https://console.upstash.com> → the database →
+   **REST API** → copy the URL and the token → Vercel → **Settings → Environment
+   Variables** → add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for all
+   three environments. The code reads these names too, so this works without the
+   integration. Do not use the `redis://` connection string: the shop speaks REST,
+   because that is what survives a cold start.
+
+**Then redeploy.** Environment variables are baked into a deployment; adding one
+does not change the deployment that is already serving traffic. Every step below
+that says "add a variable" means "add it, then redeploy".
+
+**Two more things worth knowing while you are here:**
+
+- The free tier is 10,000 commands a day, and the shop uses about five per order.
+  It will not be the thing that costs money.
+- One store is enough. Do not create a second one "for testing": the code takes the
+  first of `KV_REST_API_URL` / `UPSTASH_REDIS_REST_URL` it finds, and two stores with
+  two sets of variables is how orders end up in the store nobody is reading.
+
 **How you know it worked:** `/api/checkout` → `"orders":"store"`, and
-`/api/referrer` → `"store":"kv"`. Then repeat the test checkout: the order should
+`/api/referrer` → `"store":"kv"`. If it still says `"no store"` after connecting,
+the variables went to the wrong environments or the deploy was not repeated — in
+that order, check both. Then repeat the test checkout: the order should
 appear in KV under `order:ord_cs_test_…` with `history` showing
 `pending → paid`.
 
