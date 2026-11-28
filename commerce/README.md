@@ -43,6 +43,7 @@ SEO-AEO.md                what the build emits, the four gaps closed this pass, 
 RESEARCH.md               five suppliers in depth, Stripe at catalogue scale, the BigBuy verdict
 GETTING-SET-UP.md         the clicks: Stripe, KV, Prodigi sandbox, BigBuy, Aosom, and what £3.71 means
 RUNBOOK.md                the seven steps that need your accounts, in order, with what to paste and how to check
+LINKS.md                  every URL in one place: the live shop, each step, the audit's pages, the law
 SITEBUILDUP-AUDIT-2026-11-20.md  sitebuildup.co.uk audited: trust, SEO, AEO, GEO, and what traffic can honestly be said
 AWIN.md                   earning commission with no Stripe, no stock: joining, links, disclosure, counting
 AWIN-APPROVAL.md          what Awin and each advertiser need to approve the site, against what it has
