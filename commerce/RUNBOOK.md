@@ -161,6 +161,36 @@ repository can fix that — the variables have to come from the store.
 does not change the deployment that is already serving traffic. Every step below
 that says "add a variable" means "add it, then redeploy".
 
+### What the connection actually writes
+
+The Vercel/Upstash integration adds **five** variables, all `sensitive`, all
+scoped to **preview and production** — and only two of them are used:
+
+| Variable | Used? | What it is |
+| --- | --- | --- |
+| `KV_REST_API_URL` | **yes** | The REST endpoint every command is POSTed to |
+| `KV_REST_API_TOKEN` | **yes** | The bearer token for it |
+| `KV_REST_API_READ_ONLY_TOKEN` | no | Read-only token, for a client that must not write |
+| `KV_URL` | no | `redis://` connection string |
+| `REDIS_URL` | no | The same, different name |
+
+The three unused ones are ignored on purpose, not by oversight: a serverless
+function that opens a TCP connection to Redis has to hold it across a cold start,
+and the shop would rather make one HTTPS request and forget about it. That is also
+why **no SDK is installed** — no `@upstash/redis`, no `ioredis`, no dependency at
+all. If a quickstart tells you to `npm install @upstash/redis`, that quickstart is
+for a Next.js app using the SDK; this build calls the REST API with `fetch`.
+
+Two things that follow from the scoping:
+
+- **There is no `development` environment**, so `vercel env pull .env.development.local`
+  gives you an empty file and a puzzle. For local work use
+  `vercel env pull .env.local --environment=production`.
+- **Connecting the store twice** (once from the store, once from the project) writes
+  the same five variables again rather than six. Harmless. Two *different* stores is
+  not: the code takes the first URL it finds, and orders then live somewhere nobody
+  is looking.
+
 **Two more things worth knowing while you are here:**
 
 - The free tier is 10,000 commands a day, and the shop uses about five per order.
