@@ -42,6 +42,13 @@ card (`4242 4242 4242 4242`, any future expiry, any CVC). Do that before you do
 anything with real money: a paid test order that appears in KV with the right lines
 is the only proof the loop closes.
 
+**One command instead of eleven browser tabs.** `npm run verify` checks the build in
+`catalogue/dist` with no network at all; `npm run verify -- --url https://your-domain.co.uk`
+checks the live deployment, including the functions, and prints a tick or a cross for
+each of the eleven things a shop has to answer — with the one next step at the bottom.
+It exits non-zero when something is wrong, so CI runs it too. Every "how you know it
+worked" below is a special case of that command.
+
 ---
 
 ## Step 1 — the Stripe secret key (10 minutes)
@@ -365,6 +372,8 @@ you should make once, not twice.
 - `/api/referrer` → `"store":"kv"`, so the referral counts are kept rather than
   remembered.
 - `https://your-domain.co.uk/sitemap.xml` exists, and every URL in it is your domain.
+- `npm run verify -- --url https://your-domain.co.uk` says **11 answered as expected,
+  0 did not**, and prints no `next:` line.
 
 Until all six are true the shop is a demonstration — a good one, with working pages,
 real prices and honest policies, but a demonstration. The six are clicks, not code.

@@ -55,3 +55,6 @@ jobs:
       - run: npm test
       - run: npm run site
       - run: test -s catalogue/dist/index.html && test -s catalogue/dist/google-feed.csv && grep -q "49.99 GBP" catalogue/dist/google-feed.csv
+      # The same checks a promoted deployment has to pass, run against the build.
+      # The functions cannot be read from disk, so this proves the static half.
+      - run: npm run verify
