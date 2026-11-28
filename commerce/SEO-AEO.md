@@ -23,8 +23,14 @@ done, how it is tested, and what is honestly left.
 | PNG icons at 180/192/512 plus `apple-touch-icon` | `build-site.mts`, `scripts/make-art.mts` | iOS ignores SVG icons; the manifest needs raster |
 | `robots.txt` welcoming GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot | `build-site.mts` | most AI crawlers do not run JavaScript, so static HTML plus this *is* the AEO story |
 | `llms.txt` + `llms-full.txt`, now naming the guides | `build-site.mts` | a quotable summary in one fetch |
-| `sitemap.xml` with `lastmod`; out-of-stock products `noindex` | `build-site.mts` | nothing empty gets indexed |
+| `sitemap.xml` where only the guides carry `lastmod`; out-of-stock products `noindex` | `build-site.mts` | a date every page shares is the build clock, and a crawler learns to ignore it |
 | Merchant feed with per-row rejection *and warning* reasons | `src/exportFeed.ts` | the feed says what it could not export |
+| **A named source in the sentence, plus a `Sources` list and `Article.citation`** | `catalogue/scripts/build-site.mts` → the five guides | the one on-page change with a measured citation lift: a quotation is worth up to +40%, a sourced statistic +33%, an inline attribution +28% |
+| **A visible "Checked <date>" line, and the same date as `dateModified`** | same | freshness, said honestly: only the guides claim a date, and a test compares the visible date to the schema |
+| **`openai-feed.csv`** — the Agentic Commerce Protocol shape | `src/exportFeed.ts` → `dist/openai-feed.csv` | ChatGPT does not read a Merchant Center feed: `79.99 GBP`, `in_stock`, GTIN-or-MPN, three policy URLs, `is_eligible_checkout=false` because there is no ACP checkout here |
+| **`/.well-known/ucp`** — the Universal Commerce Protocol profile | `build-site.mts` → `dist/.well-known/ucp` (+ `.json`) | version `2026-04-08`, catalog and cart capabilities, and a `status` block that says the cart half is waiting on the payment provider |
+| **A cookie-less AI referrer counter** | `src/referrer.ts`, `api/referrer.ts`, `catalogue/render.ts` | one POST from the browser when the referrer is an assistant, a counter in KV, `GET /api/referrer` for the week. No cookie, no path, no address |
+| **Which assistant sent the order** | `lib/pricing.js` metadata → `src/orderFromSession.ts` → `order.referrer` | visits are the vanity number; orders from an answer engine are the one that decides whether this is worth doing |
 
 ## The four that were fixed, and how each is guarded
 
@@ -109,11 +115,15 @@ the sitemap and `llms.txt`.
 | **Real GTINs** | Same feed. |
 | **Reviews, and therefore stars** | Needs deliveries. `aggregateRating` is implemented and unused; faking it is the one shortcut that ends a Merchant Center account. |
 | **A domain, Search Console, Merchant Center** | A domain, then verify. `BRAND.url` is one constant. |
-| **Measurement** | Nothing on the site counts anything, on purpose. The scoreboard is: submit the feed and read the rejection reasons, and ask the same ten buyer questions of Google, ChatGPT and Perplexity once a month. |
+| **Measurement** | The site now counts one thing, server-side and without a cookie: which assistant sent a visit, and which assistant sent an order. That is the whole scoreboard. Anything more (sessions, funnels, scroll depth) is a tag manager and a consent banner, and it is not worth either until there are orders to count. |
 | **A named person** | The about page describes a build. E-E-A-T wants a name, a face and an address, and those are not mine to invent. |
 
 ## Order of work now
 
+0. **Nothing in this file is waiting on me.** The five technical items from
+   `NEXT-PROMPT.md` — cited numbers, visible freshness, the OpenAI feed, the
+   referrer counter and the UCP profile — are built and tested. What is left needs
+   a supplier, a card and a domain.
 1. **Supplier feed** (`npm run feed`) — photography, GTINs and stock in one step.
 2. **Domain, then Search Console and Merchant Center** — the feed's rejection
    reasons are the only honest to-do list after this file.

@@ -98,6 +98,9 @@ const addressFrom = (session: Record<string, unknown>): OrderAddress | null => {
   };
 };
 
+/** Kept in step with `AI_SOURCES` in `src/referrer.ts` by the tests. */
+const AI_REFERRERS = ["chatgpt", "perplexity", "gemini", "copilot", "claude", "other-ai"];
+
 export function buildOrderFromSession(input: {
   session: Record<string, unknown>;
   catalogue: CatalogueEntry[];
@@ -111,6 +114,12 @@ export function buildOrderFromSession(input: {
   if (!sessionId) problems.push("The session has no id.");
 
   const metadata = (input.session.metadata as Record<string, unknown> | undefined) ?? {};
+  /* The one field here that came from the browser, and it came through Stripe's
+     metadata: a name from a fixed list, written by `api/checkout.js` after it
+     checked the list. Anything else is dropped rather than recorded. */
+  const referrer = AI_REFERRERS.includes(String(metadata.ai_ref ?? "").trim().toLowerCase())
+    ? String(metadata.ai_ref).trim().toLowerCase()
+    : null;
   const cart = decodeCartFromMetadata(metadata);
   if (!cart) problems.push("The session carries no readable cart, so the lines cannot be rebuilt.");
   if (!cart) return { ok: false, problems };
@@ -154,6 +163,7 @@ export function buildOrderFromSession(input: {
       shippingMinor,
       address: address!,
       supplier: input.supplier,
+      referrer,
     }),
   };
 }

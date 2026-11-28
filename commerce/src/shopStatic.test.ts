@@ -4,6 +4,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { beforeAll, describe, expect, it } from "vitest";
 import { parseCsv } from "./csv";
+import { BRAND } from "../catalogue/site";
 
 /**
  * The two files a static shop cannot do without and a framework will not write
@@ -226,6 +227,114 @@ describe("the guides", () => {
 
   it("is mentioned in llms.txt, so an assistant can find the guides", () => {
     expect(read("llms.txt")).toContain("/guides/index.html");
+  });
+
+  /**
+   * The two interventions with a measured effect on whether an answer engine
+   * quotes a page: a statistic with a named source in the sentence, and a visible
+   * date showing the page is maintained. Both are asserted here rather than
+   * trusted, because both are the kind of thing that quietly stops being true.
+   */
+  it("cites somebody, on the page, and links to them", () => {
+    for (const slug of guides) {
+      const html = guidesDir(slug);
+      const external = [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)]
+        .map((match) => match[1]!)
+        .filter((list) => /https:\/\/[^"]+/.test(list));
+      expect(external.length, `${slug} cites nothing`).toBeGreaterThanOrEqual(1);
+
+      /* Anchors only: a canonical link is not a citation. */
+      const urls = [...html.matchAll(/<a href="(https:\/\/[^"]+)"/g)].map((match) => match[1]!);
+      expect(urls.length, slug).toBeGreaterThanOrEqual(1);
+      for (const url of urls) {
+        /* A guide that "cites" only itself is not citing anybody. */
+        expect(url, slug).not.toContain(new URL(BRAND.url).host);
+        expect(url, slug).toMatch(/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}/i);
+      }
+      /* The claim and the source have to appear together, or the link is decoration. */
+      expect(html, slug).toMatch(/<a href="https:\/\/[^"]+" rel="noopener">[^<]{3,}<\/a>/);
+    }
+  });
+
+  it("says when it was checked, in words a reader can see, and in the schema", () => {
+    for (const slug of guides) {
+      const html = guidesDir(slug);
+      const checked = /Checked (\d{1,2} [A-Z][a-z]+ \d{4})/.exec(html)?.[1];
+      expect(checked, `${slug} does not say when it was checked`).toBeTruthy();
+
+      const article = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]!) as Record<string, unknown>)
+        .find((block) => block["@type"] === "Article");
+      expect(article, `${slug} has no Article schema`).toBeTruthy();
+      /* The machine-readable date and the visible one must be the same date. */
+      const modified = String(article!.dateModified);
+      expect(modified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const [year, month, day] = modified.split("-").map(Number);
+      expect(`${day} ${new Date(Date.UTC(year!, month! - 1, day!)).toLocaleString("en-GB", { month: "long", timeZone: "UTC" })} ${year}`)
+        .toBe(checked);
+      expect(Array.isArray(article!.citation) && (article!.citation as string[]).length).toBeTruthy();
+    }
+  });
+});
+
+describe("the machine-readable shop", () => {
+  /**
+   * Three files that only exist for a machine: the OpenAI product feed, the UCP
+   * profile, and the sitemap dates. Each is checked for the specific mistake its
+   * format punishes — a price Google's shape and OpenAI's shape disagree about, a
+   * capability claimed but not served, a date that is really the build clock.
+   */
+  it("writes the OpenAI ACP feed, with prices and availability in OpenAI's spelling", () => {
+    const feed = parseCsv(read("openai-feed.csv"));
+    expect(feed.rows.length).toBeGreaterThanOrEqual(30);
+    expect(feed.ragged).toBe(0);
+    const rows = feed.rows;
+    const head = feed.headers;
+    for (const column of ["item_id", "title", "description", "product_url", "image_url", "brand", "seller_name", "availability", "price"]) {
+      expect(head, column).toContain(column);
+    }
+    for (const row of rows) {
+      /* `79.99 GBP`, not `£79.99` and not `79.99`: the two feeds spell it differently. */
+      expect(row.price, row.item_id).toMatch(/^\d+\.\d{2} [A-Z]{3}$/);
+      expect(["in_stock", "out_of_stock", "pre_order", "backorder", "unknown"], row.item_id).toContain(row.availability);
+      expect(row.gtin || row.mpn, row.item_id).toBeTruthy();
+      expect(row.product_url, row.item_id).toMatch(/^https:\/\//);
+      expect(row.is_eligible_search, row.item_id).toBe("true");
+      /* Honest default: there is no ACP checkout here, so nothing claims one. */
+      expect(row.is_eligible_checkout, row.item_id).toBe("false");
+      for (const policy of ["seller_privacy_policy", "seller_tos", "seller_return_policy"]) {
+        expect(row[policy], `${row.item_id} ${policy}`).toMatch(/^https:\/\//);
+      }
+    }
+  });
+
+  it("publishes a UCP profile that says which half is live", () => {
+    const profile = JSON.parse(read(path.join(".well-known", "ucp"))) as {
+      ucp: { version: string };
+      services: { capabilities: { name: string }[] }[];
+      status: Record<string, string>;
+    };
+    expect(profile.ucp.version).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const capabilities = profile.services.flatMap((service) => service.capabilities.map((entry) => entry.name));
+    expect(capabilities).toContain("dev.ucp.shopping.cart");
+    expect(capabilities).toContain("dev.ucp.shopping.catalog");
+    /* The profile is generated where there is no Stripe key, and says so. */
+    expect(profile.status.cart).toMatch(/awaiting payment provider|live/);
+    /* Same document at both paths: hosts differ on whether they add the .json. */
+    expect(read(path.join(".well-known", "ucp.json"))).toBe(read(path.join(".well-known", "ucp")));
+  });
+
+  it("dates only the pages that have a date worth claiming", () => {
+    const sitemap = read("sitemap.xml");
+    const dated = [...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)];
+    expect(dated.length).toBeGreaterThanOrEqual(5);
+    for (const [, url, date] of dated) {
+      expect(url, "only the guides claim a review date").toContain("/guides/");
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+    /* Nothing else gets a date, because a build clock is not a change. */
+    const undated = [...sitemap.matchAll(/<loc>([^<]+)<\/loc><\/url>/g)].map((match) => match[1]!);
+    expect(undated.some((url) => url.includes("/product/"))).toBe(true);
   });
 });
 

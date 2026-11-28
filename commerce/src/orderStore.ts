@@ -73,7 +73,8 @@ export function kvConfig(env: Record<string, string | undefined>): KvConfig | nu
   return url && token ? { url: url.replace(/\/+$/, ""), token } : null;
 }
 
-async function command(config: KvConfig, args: (string | number)[]): Promise<unknown> {
+/** The one-line Redis client. Exported so the referrer counter reuses it. */
+export async function kvCommand(config: KvConfig, args: (string | number)[]): Promise<unknown> {
   const response = await fetch(config.url, {
     method: "POST",
     headers: { Authorization: `Bearer ${config.token}`, "Content-Type": "application/json" },
@@ -91,7 +92,7 @@ export const intentKey = (paymentIntentId: string) => `intent:${paymentIntentId}
 export function kvStore(config: KvConfig): OrderStore {
   return {
     async get(orderId) {
-      const raw = await command(config, ["GET", orderKey(orderId)]);
+      const raw = await kvCommand(config, ["GET", orderKey(orderId)]);
       if (typeof raw !== "string" || !raw) return null;
       try {
         return JSON.parse(raw) as Order;
@@ -100,13 +101,13 @@ export function kvStore(config: KvConfig): OrderStore {
       }
     },
     async put(order) {
-      await command(config, ["SET", orderKey(order.id), JSON.stringify(order)]);
+      await kvCommand(config, ["SET", orderKey(order.id), JSON.stringify(order)]);
       if (order.paymentIntentId) {
-        await command(config, ["SET", intentKey(order.paymentIntentId), order.id]);
+        await kvCommand(config, ["SET", intentKey(order.paymentIntentId), order.id]);
       }
     },
     async findByPaymentIntent(paymentIntentId) {
-      const id = await command(config, ["GET", intentKey(paymentIntentId)]);
+      const id = await kvCommand(config, ["GET", intentKey(paymentIntentId)]);
       return typeof id === "string" && id ? this.get(id) : null;
     },
     /**
@@ -118,7 +119,7 @@ export function kvStore(config: KvConfig): OrderStore {
       const keys: string[] = [];
       let cursor = "0";
       for (let page = 0; page < 20 && keys.length < limit; page += 1) {
-        const result = (await command(config, ["SCAN", cursor, "MATCH", "order:*", "COUNT", String(limit)])) as
+        const result = (await kvCommand(config, ["SCAN", cursor, "MATCH", "order:*", "COUNT", String(limit)])) as
           | [string, string[]]
           | null;
         if (!Array.isArray(result)) break;
@@ -127,7 +128,7 @@ export function kvStore(config: KvConfig): OrderStore {
         if (cursor === "0") break;
       }
       if (!keys.length) return [];
-      const values = (await command(config, ["MGET", ...keys.slice(0, limit)])) as unknown;
+      const values = (await kvCommand(config, ["MGET", ...keys.slice(0, limit)])) as unknown;
       if (!Array.isArray(values)) return [];
       const orders: Order[] = [];
       for (const value of values) {

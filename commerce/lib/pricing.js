@@ -122,7 +122,7 @@ export const formatMoney = pounds;
  * Stripe takes form-encoded nested keys, so `line_items[0][price_data][currency]`
  * is a literal key, not a nested object.
  */
-export function sessionBody({ lines, shipping, baseUrl, successPath, cancelPath, delivery = DELIVERY }) {
+export function sessionBody({ lines, shipping, baseUrl, successPath, cancelPath, aiRef = "", delivery = DELIVERY }) {
   const body = new URLSearchParams();
   body.set("mode", "payment");
   body.set("success_url", `${baseUrl}${successPath}?session_id={CHECKOUT_SESSION_ID}`);
@@ -149,6 +149,11 @@ export function sessionBody({ lines, shipping, baseUrl, successPath, cancelPath,
     body.set("metadata[cart_count]", String(chunks.length));
     chunks.forEach((chunk, index) => body.set(`metadata[cart_${index}]`, chunk));
   }
+
+  /* Which assistant sent this sale, if one did. A token from a fixed list, never
+     the referrer URL: the order needs to know ChatGPT sent it, not what the
+     customer was reading. `buildOrderFromSession` copies it onto the order. */
+  if (aiRef) body.set("metadata[ai_ref]", aiRef);
 
   lines.forEach((line, index) => {
     body.set(`line_items[${index}][quantity]`, String(line.qty));

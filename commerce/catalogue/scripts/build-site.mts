@@ -15,8 +15,8 @@ import path from "node:path";
 import { importCsv, IMPORT_CHECKS } from "../../src/importProducts";
 import { availability, listPrice, validateProduct, type Product } from "../../src/catalog";
 import { format, money } from "../../src/money";
-import { googleFeed, productsJson, sitemap } from "../../src/exportFeed";
-import { breadcrumbJsonLd, faqJsonLd, llmsTxt, pageMeta, productJsonLd } from "../../src/seo";
+import { googleFeed, openaiFeed, productsJson, sitemap } from "../../src/exportFeed";
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, llmsTxt, pageMeta, productJsonLd } from "../../src/seo";
 import { buildIndex } from "../../src/search";
 import {
   countIn,
@@ -55,6 +55,20 @@ const OUT = path.resolve("catalogue/dist");
 /** Generated, imported by api/checkout.js. */
 const LIB = path.resolve("lib");
 const UPDATED = new Date().toISOString().slice(0, 10);
+
+/* 20 November 2026 in words, for the "checked" line on each guide. Written out
+   rather than formatted from the machine's locale so the page reads the same
+   everywhere, and so the date a reader sees is the date in the schema. */
+const formatDate = (iso: string): string => {
+  const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+  const [year, month, day] = iso.split("-");
+  const name = months[Number(month) - 1];
+  if (!year || !name || !day) return iso;
+  return `${Number(day)} ${name} ${year}`;
+};
 const abs = (url: string) => `${BRAND.url}/${url.replace(/^\/+/, "")}`;
 
 interface Ctx {
@@ -100,6 +114,19 @@ type Guide = {
   faqs: { q: string; a: string }[];
   productIds: string[];
   related: string[];
+  /**
+   * The date somebody last checked this page against its sources, ISO. Rendered
+   * visibly and sent as `dateModified`, because a page that claims freshness it
+   * does not have is worse than one that claims none.
+   */
+  checked: string;
+  /**
+   * What the page cites, and who said it. The single intervention with a measured
+   * effect on AI citation (up to +40% for a quotation, +33% for a sourced
+   * statistic) is a claim attached to a named source; a page that only asserts is
+   * a page an engine has no reason to prefer.
+   */
+  sources: { claim: string; publisher: string; url: string }[];
 };
 
 const GUIDES: Guide[] = [
@@ -112,7 +139,7 @@ const GUIDES: Guide[] = [
       {
         heading: "Why airflow beats warmth",
         paras: [
-          "Seasoned wood still holds water — around 15–20% by weight is the usual target for burning cleanly. Indoors that water has to go somewhere, and it leaves through the end grain and the sides. A stack with air on five sides dries; a stack pressed against a radiator or a wall does not, and the side against the wall is where the mould starts.",
+          "Seasoned wood still holds water. The figure that matters is 20%: Ready to Burn, the certification scheme Defra backs, certifies logs at 20% moisture or less, and since 2021 wood sold in volumes under 2m³ in England has had to carry it. Indoors that water has to go somewhere, and it leaves through the end grain and the sides. A stack with air on five sides dries; a stack pressed against a radiator or a wall does not, and the side against the wall is where the mould starts.",
           "That is the whole argument for a rack with slats and a gap under it, rather than a decorative box with a lid. A lid keeps dust off and traps damp in.",
         ],
       },
@@ -159,6 +186,15 @@ const GUIDES: Guide[] = [
       },
     ],
     productIds: ["HG-1001", "HG-6003", "HG-6001"],
+    checked: "2026-11-20",
+    sources: [
+      {
+        claim:
+          "Defra's Ready to Burn scheme certifies firewood at 20% moisture or less, and since 2021 wood sold in volumes under 2m³ in England must carry that certification.",
+        publisher: 'Ready to Burn (Woodsure, backed by Defra)',
+        url: 'https://www.readytoburn.org/',
+      },
+    ],
     related: ["small-garden-without-a-shed", "rented-kitchen-shelves"],
   },
   {
@@ -184,7 +220,7 @@ const GUIDES: Guide[] = [
       {
         heading: "Living with it, and moving out",
         paras: [
-          "Nothing is fixed to the wall, so there is nothing to fill and nothing to repaint — the reason a folding rack is the standard answer for rented kitchens and student houses. Folding it flat is also the difference between moving it in a car boot and paying somebody to move it.",
+          "Nothing is fixed to the wall, so there is nothing to fill and nothing to repaint. That matters more than convenience: in England there is no statutory right to decorate, fixing a shelf to a wall is an alteration most tenancy agreements want written consent for, and fair wear and tear cannot be deducted from a deposit — a hole in the plaster can. It is the reason a folding rack is the standard answer for rented kitchens and student houses. Folding it flat is also the difference between moving it in a car boot and paying somebody to move it.",
           "Wipe bamboo with a damp cloth rather than soaking it; standing water is what splits it, not use.",
         ],
       },
@@ -217,6 +253,15 @@ const GUIDES: Guide[] = [
       },
     ],
     productIds: ["HG-1001", "HG-2001", "HG-2002", "HG-6003"],
+    checked: "2026-11-20",
+    sources: [
+      {
+        claim:
+          'In England there is no statutory right to decorate; fixing shelves to a wall is an alteration, and most tenancy agreements require written consent for it. Fair wear and tear cannot be deducted from a deposit.',
+        publisher: 'Marks Out Of Tenancy — what renters are allowed to do',
+        url: 'https://www.marksoutoftenancy.com/renters-rights/decorating-a-rental-property-what-are-tenants-allowed-to-do',
+      },
+    ],
     related: ["small-garden-without-a-shed", "storing-firewood-indoors"],
   },
   {
@@ -237,6 +282,7 @@ const GUIDES: Guide[] = [
         paras: [
           "A washed cotton throw (£39) is the safest gift in the catalogue: it fits any colour scheme, needs no explanation and gets used within a week. A glazed planter (£24.50) is next, provided you know whether the room gets light.",
           "A stoneware mug set (£28) is the practical one, and a silent wall clock (£32) is the one people do not buy for themselves. All four are under £50 with delivery, which is where most gift budgets actually land.",
+          "Buying online also gives the recipient a right a shop does not: under the Consumer Contracts Regulations 2013 they can cancel within 14 days of delivery, for any reason, and send it back within 14 more. Order early rather than on the day — a gift that arrives after the housewarming has used up half of that window.",
         ],
       },
       {
@@ -273,6 +319,15 @@ const GUIDES: Guide[] = [
       },
     ],
     productIds: ["HG-5001", "HG-3001", "HG-2001", "HG-1003", "HG-4004"],
+    checked: "2026-11-20",
+    sources: [
+      {
+        claim:
+          'Under the Consumer Contracts Regulations 2013 an online purchase can be cancelled within 14 days of delivery without a reason, and returned within 14 more.',
+        publisher: 'The Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, SI 2013/3134',
+        url: 'https://www.legislation.gov.uk/uksi/2013/3134/contents',
+      },
+    ],
     related: ["rented-kitchen-shelves", "keeping-a-bed-cool"],
   },
   {
@@ -291,7 +346,7 @@ const GUIDES: Guide[] = [
       {
         heading: "Pots instead of beds",
         paras: [
-          "Containers can be moved out of the wind, turned to follow the light and emptied at the end of the season, which is most of what a small garden needs. The cost is watering: a pot dries out roughly three times faster than a bed, so a ceramic planter with some weight to it is doing you a favour by holding moisture longer than a thin plastic one.",
+          "Containers can be moved out of the wind, turned to follow the light and emptied at the end of the season, which is most of what a small garden needs. Worth knowing what small means: ONS mapping analysis in April 2020 put the median private outdoor space for a house in Great Britain at 188m², and 139.6m² in London — so half of the houses in the country have less ground than a modest back garden looks like it should. The cost is watering: a pot dries out roughly three times faster than a bed, so a ceramic planter with some weight to it is doing you a favour by holding moisture longer than a thin plastic one.",
           "Raise pots on feet or a couple of bricks so water drains rather than pooling under them.",
         ],
       },
@@ -332,6 +387,15 @@ const GUIDES: Guide[] = [
       },
     ],
     productIds: ["HG-6003", "HG-3004", "HG-3001", "HG-3003"],
+    checked: "2026-11-20",
+    sources: [
+      {
+        claim:
+          'ONS mapping analysis from April 2020 put the median private outdoor space for a house in Great Britain at 188m², and 139.6m² in London.',
+        publisher: 'ONS 2020, summarised by The Room Study',
+        url: 'https://theroomstudy.com/statistics/great-britain-garden-size',
+      },
+    ],
     related: ["storing-firewood-indoors", "rented-kitchen-shelves"],
   },
   {
@@ -351,6 +415,7 @@ const GUIDES: Guide[] = [
         heading: "The cheap changes first",
         paras: [
           "One layer of cotton instead of a duvet, a linen pillowcase, and a mattress protector that lets air through. That is under £100 in this catalogue and it changes a night more than a fan does, because it changes what is against your skin for eight hours.",
+          "The room still has a say. The Sleep Charity puts the ideal bedroom at 16–18°C for most adults, and restless sleep above about 24°C. If you cannot move the thermostat, moving what touches you is the lever that is left.",
           "Wash linen at 40°C and skip fabric conditioner: it coats the fibres and undoes most of the reason you bought linen.",
         ],
       },
@@ -390,6 +455,15 @@ const GUIDES: Guide[] = [
       },
     ],
     productIds: ["HG-5002", "HG-5001", "HG-5004"],
+    checked: "2026-11-20",
+    sources: [
+      {
+        claim:
+          'The Sleep Charity puts the ideal bedroom temperature for most adults at 16–18°C, and notes that a room above about 24°C disturbs sleep.',
+        publisher: 'The Sleep Charity',
+        url: 'https://thesleepcharity.org.uk/',
+      },
+    ],
     related: ["housewarming-gifts-under-50", "storing-firewood-indoors"],
   },
 ];
@@ -481,7 +555,7 @@ const run = async () => {
   const rows = imported.stats.rows;
 
   await rm(OUT, { recursive: true, force: true });
-  for (const dir of ["assets", "product", "department", "pages", "guides"]) await mkdir(path.join(OUT, dir), { recursive: true });
+  for (const dir of ["assets", "product", "department", "pages", "guides", ".well-known"]) await mkdir(path.join(OUT, dir), { recursive: true });
 
   /* The checkout prices a basket on the server, from a copy of this catalogue that
      is generated here. One file in, two doors out: the shop and the payment
@@ -546,7 +620,7 @@ const run = async () => {
   const faqs = shopFaqs();
   const validation = products.flatMap((product) => validateProduct(product).map((issue) => `${product.slug}: ${issue.field}`));
 
-  const pagesWritten: { url: string; priority: string }[] = [];
+  const pagesWritten: { url: string; priority: string; lastmod?: string }[] = [];
 
   /* ---------------------------------------------------------------- home */
   const heroArt = [products[0], deals[0] ?? products[1], products[2]]
@@ -1246,6 +1320,7 @@ ${breadcrumbs([
   <p style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:.3rem">Advice, not a sales page</p>
   <h1>${escapeHtml(guide.question)}</h1>
   <p style="font-size:1.08rem;color:var(--ink-2)">${escapeHtml(guide.answer)}</p>
+  <p style="font-size:.8rem;color:var(--muted);margin:.4rem 0 1.2rem">Checked ${escapeHtml(formatDate(guide.checked))} · ${guide.sources.length === 1 ? "one source" : `${guide.sources.length} sources`}, named at the bottom of the page</p>
   ${guide.sections
     .map(
       (section) =>
@@ -1264,6 +1339,16 @@ ${breadcrumbs([
   })}`
       : ""
   }
+  <h2 style="font-size:1.25rem;margin-top:1.8rem">Where these numbers come from</h2>
+  <p style="color:var(--ink-2)">Every claim above that is not about our own products is attributed here, and named in the sentence that makes it — so somebody who stops reading at the third paragraph has still seen who said it.</p>
+  <ol style="font-size:.92rem;line-height:1.6;padding-left:1.2rem">
+    ${guide.sources
+      .map(
+        (source) =>
+          `<li style="margin-bottom:.5rem">${escapeHtml(source.claim)}<br><a href="${escapeHtml(source.url)}" rel="noopener">${escapeHtml(source.publisher)}</a></li>`,
+      )
+      .join("\n    ")}
+  </ol>
   <h2 style="font-size:1.25rem;margin-top:1.8rem">Questions people ask after reading this</h2>
   <div class="accordion">
     ${guide.faqs
@@ -1308,6 +1393,16 @@ ${
         jsonLd: [
           organisation(),
           faqJsonLd(guide.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))),
+          articleJsonLd({
+            headline: guide.question,
+            description: guide.answer,
+            url: abs(`guides/${guide.slug}.html`),
+            datePublished: guide.checked,
+            dateModified: guide.checked,
+            authorName: BRAND.name,
+            authorUrl: BRAND.url,
+            citations: guide.sources.map((source) => source.url),
+          }),
           breadcrumbJsonLd([
             { name: "Home", url: `${BRAND.url}/` },
             { name: "Guides", url: abs("guides/index.html") },
@@ -1319,7 +1414,7 @@ ${
       }),
       "utf8"
     );
-    pagesWritten.push({ url: abs(`guides/${guide.slug}.html`), priority: "0.6" });
+    pagesWritten.push({ url: abs(`guides/${guide.slug}.html`), priority: "0.6", lastmod: guide.checked });
   }
 
   /* The hub: one page that lists every guide, so the spokes have a parent. */
@@ -1507,6 +1602,76 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
   });
   await writeFile(path.join(OUT, "google-feed.csv"), feed.csv, "utf8");
 
+  /* The same catalogue, in the shape ChatGPT's Agentic Commerce Protocol wants.
+     Separate file on purpose: Merchant Center rejects unknown columns, and the
+     two feeds disagree about how to spell a price and an availability. */
+  const acp = openaiFeed(feedProducts, {
+    linkBase: BRAND.url,
+    sellerName: BRAND.name,
+    policies: {
+      privacy: abs("pages/privacy.html"),
+      terms: abs("pages/terms.html"),
+      returns: abs("pages/delivery-returns.html"),
+    },
+    checkout: false,
+  });
+  await writeFile(path.join(OUT, "openai-feed.csv"), acp.csv, "utf8");
+
+  /* /.well-known/ucp — the profile Google's Universal Commerce Protocol looks for.
+     Nothing here is a claim we cannot honour: the version is the one the cart
+     capability needs, the endpoints are ones this deployment really serves, and
+     the note says out loud which half depends on the payment provider. */
+  const ucp = {
+    ucp: { version: "2026-04-08" },
+    merchant: {
+      name: BRAND.name,
+      url: BRAND.url,
+      country: "GB",
+      currency: "GBP",
+      terms: abs("pages/terms.html"),
+      privacy: abs("pages/privacy.html"),
+      returns: abs("pages/delivery-returns.html"),
+    },
+    services: [
+      {
+        id: "dev.ucp.shopping",
+        transport: "https",
+        base_url: BRAND.url,
+        capabilities: [
+          {
+            name: "dev.ucp.shopping.catalog",
+            version: "2026-04-08",
+            method: "GET",
+            endpoint: abs("products.json"),
+            format: "application/json",
+            description: "Every product with price, availability, identifiers and images.",
+          },
+          {
+            name: "dev.ucp.shopping.cart",
+            version: "2026-04-08",
+            method: "POST",
+            endpoint: abs("api/checkout"),
+            format: "application/json",
+            request: { items: [{ id: "HG-1001", qty: 1 }] },
+            response: { url: "https://checkout.stripe.com/…" },
+            description:
+              "Prices the basket on the server from the same catalogue as the shop and returns a hosted checkout URL.",
+          },
+        ],
+      },
+    ],
+    /* Said plainly, because a profile that implies a working checkout and then
+       503s is worse than a profile that says which half is waiting. */
+    status: {
+      catalog: "live",
+      cart: (process.env.STRIPE_SECRET_KEY ?? "").trim() ? "live" : "awaiting payment provider",
+    },
+    updated: UPDATED,
+  };
+  for (const name of ["ucp", "ucp.json"]) {
+    await writeFile(path.join(OUT, ".well-known", name), `${JSON.stringify(ucp, null, 2)}\n`, "utf8");
+  }
+
   await writeFile(
     path.join(OUT, "products.json"),
     productsJson(
@@ -1683,9 +1848,15 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
 
   await writeFile(
     path.join(OUT, "sitemap.xml"),
+    /* No site-wide date. Only the guides claim one, because only the guides have
+       been checked against their sources on a day somebody can point at. A
+       sitemap that dates every page to the last deploy teaches a crawler to
+       ignore the field, and a page that claims freshness it does not have is
+       worse than one that claims none. */
     sitemap(
-      pagesWritten.sort((a, b) => Number(b.priority) - Number(a.priority)).map((entry) => entry.url),
-      UPDATED
+      [...pagesWritten]
+        .sort((a, b) => Number(b.priority) - Number(a.priority))
+        .map((entry) => ({ url: entry.url, lastmod: entry.lastmod }))
     ),
     "utf8"
   );
@@ -1733,7 +1904,7 @@ Sitemap: ${BRAND.url}/sitemap.xml
   console.log(`departments   ${groups.map((group) => `${group.department.id} ${group.products.length}`).join(", ")}`);
   console.log(`pages         home + ${groups.length} departments (${groups.filter((group) => !group.products.length).length} opening soon) + ${products.length} products + shop + search + 3 policy pages`);
   console.log(`schema        Product, Offer, ReturnPolicy, Breadcrumb, CollectionPage, ItemList, FAQPage, OnlineStore, WebSite+SearchAction`);
-  console.log(`data          products.json, search-index.json, google-feed.csv (${feed.rows.length} rows, ${feed.rejected.length} rejected, ${feed.warnings.length} warned), llms.txt, llms-full.txt, sitemap.xml, robots.txt`);
+  console.log(`data          products.json, search-index.json, google-feed.csv (${feed.rows.length} rows, ${feed.rejected.length} rejected, ${feed.warnings.length} warned), openai-feed.csv (${acp.rows.length} rows, ${acp.rejected.length} rejected), .well-known/ucp, llms.txt, llms-full.txt, sitemap.xml, robots.txt`);
   console.log(`validation    ${validation.length === 0 ? "0 issues" : `${validation.length} issues: ${validation.slice(0, 4).join("; ")}`}`);
   console.log(`images        ${artFiles.length} raster placeholders copied from catalogue/art/`);
   const unwritten = products.filter((product) => !EDITORIAL[product.id]);

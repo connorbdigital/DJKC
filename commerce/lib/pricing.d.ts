@@ -48,5 +48,7 @@ export function sessionBody(input: {
   baseUrl: string;
   successPath: string;
   cancelPath: string;
+  /** An assistant name from `AI_SOURCES`, or omitted. Stored, never trusted. */
+  aiRef?: string;
   delivery?: Delivery;
 }): URLSearchParams;
