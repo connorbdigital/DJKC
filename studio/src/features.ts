@@ -292,6 +292,36 @@ export const CAPABILITIES: Capability[] = [
     ],
   },
   {
+    id: "page-audit",
+    category: "marketing",
+    version: "1.0.0",
+    name: "A page checker for SEO, AEO and GEO",
+    summary:
+      "One engine that reads a page and the three files beside it — robots.txt, sitemap.xml, llms.txt — and judges it for a search engine, an answer engine and a generative engine, with the evidence it found and the fix for each failure. Ships as a serverless endpoint and a page you can paste an address into.",
+    why:
+      "Three different readers now decide whether a page is worth anything, and they fail in different ways: a crawler wants a canonical and a sitemap, an answer engine wants a question-shaped heading and a dated claim, a generative engine wants text in the HTML and the AI crawlers let in. Without a checker, every one of those is a guess somebody makes from memory.",
+    without:
+      "A site redesigns on vibes, ships an empty div where the text should be, blocks GPTBot by accident in a security header, and then wonders why the traffic that arrives is worth less every quarter.",
+    source: "connorbdigital/DJKC",
+    files: [
+      { path: "commerce/src/siteAudit.ts", role: "The rules: three readers, ~24 checks, evidence and fix per check, unknown never counted as a pass", adapt: true },
+      { path: "commerce/api/audit.ts", role: "GET /api/audit — fetches the page, refuses anything that is not the public internet, caps size and time" },
+      { path: "commerce/catalogue/audit-client.ts", role: "The inline page script: a form, a fetch, and a report built with textContent rather than innerHTML" },
+      { path: "commerce/src/siteAudit.test.ts", role: "Good and bad fixture pages: every rule must pass the good one and fail the bad one" },
+      { path: "commerce/src/auditEndpoint.test.ts", role: "Mostly a list of addresses the endpoint must refuse, including a redirect into the private network" },
+      { path: "commerce/src/liveCheck.ts", role: "The same idea for your own deployment: judge each path, print a tick or a cross" },
+    ],
+    expects: [],
+    env: [],
+    requires: [],
+    manual: [
+      "Point it at your own pages first — /audit.html?url= — and fix what it says before showing it to a customer",
+      "Decide whether the endpoint is public or behind a rate limit; it fetches arbitrary URLs by design",
+      "Replace the User-Agent in api/audit.ts with a URL that names you, so a site owner can find out who called",
+      "Add the four checks you care about most as tests against a page you know is good, or a rule will drift",
+    ],
+  },
+  {
     id: "supplier-catalogue",
     category: "store",
     version: "1.0.0",
@@ -311,6 +341,7 @@ export const CAPABILITIES: Capability[] = [
       { path: "commerce/catalogue/render.ts", role: "The CSS, the basket JavaScript and every page component the build assembles" },
       { path: "commerce/src/referrer.ts", role: "Which assistant a referrer came from, and the cookie-less counter that records it" },
       { path: "commerce/catalogue/scripts/build-site.mts", role: "CSV → the whole shop: home, departments, product pages, schema, feed, llms.txt, sitemap, robots", adapt: true },
+      { path: "commerce/catalogue/audit-client.ts", role: "The page checker's form script, inlined into the page the build writes" },
       { path: "commerce/catalogue/products.csv", role: "A worked example in a trade-feed shape — replace it", adapt: true },
       { path: "commerce/catalogue/scripts/serve.mjs", role: "A static server for previewing the built catalogue" },
       { path: "commerce/catalogue/editorial.ts", role: "Original copy per SKU: living with it, what it is not for, before you order", adapt: true },
