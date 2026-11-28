@@ -13,7 +13,8 @@
     "smoke:prodigi": "tsx scripts/prodigi-sandbox.mts",
     "readiness": "tsx scripts/readiness.mts",
     "margins": "tsx scripts/margins.mts",
-    "queue": "tsx scripts/queue.mts"
+    "queue": "tsx scripts/queue.mts",
+    "links": "tsx scripts/affiliate-links.mts"
   },
   "devDependencies": {
     "@types/node": "22.19.17",

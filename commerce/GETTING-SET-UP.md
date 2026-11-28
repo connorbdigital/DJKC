@@ -16,6 +16,8 @@ on Monday" version, in order, with the things I cannot do for you marked plainly
 | BigBuy | <https://www.bigbuy.eu> · docs <https://api.bigbuy.eu/rest/doc> |
 | BigBuy sandbox base | `https://api.sandbox.bigbuy.eu` |
 | Prodigi sandbox base | `https://api.sandbox.prodigi.com/v4.0` |
+| Awin (publisher sign-up) | <https://www.awin.com> |
+| Tracked outbound link | `https://ecommerce-two-psi-13.vercel.app/api/go?r=aosom&p=HG-1001` |
 
 Run `npm run readiness` in `commerce/` at any point — it prints exactly which
 pieces are configured and the next one to do. The deployed shop answers the same
@@ -34,7 +36,7 @@ Everything below the line does not need Stripe, a card, or a company number:
 | Import that feed | `npm run feed -- --url "…" --name aosom` then `npm run site` | a shop built from their stock instead of the invented one |
 | Place orders by hand when sales start | `npm run queue` | the exact text for their portal, and one command to record the reference |
 | Prove the supplier chain for free | Prodigi sandbox, step 4 below | quote → order → status, with no parcel and no money |
-| Earn commission with no stock | <https://www.awin.com> | 5–10% on other shops' checkouts |
+| Earn commission with no stock | <https://www.awin.com>, then `AWIN_PUBLISHER_ID=… npm run links` | 5–10% on other shops' checkouts — see `AWIN.md` |
 
 The shop can also take orders *before* Stripe exists, by the oldest method there
 is: an email address and an invoice. The catalogue is real, the prices are real,
@@ -280,7 +282,7 @@ promise instead of a placeholder.
 | Next | Aosom trade account + feed import | £0 | real stock, real GTINs, real margins |
 | Next | 20 orders by hand | £0 | you learn where the manual work actually hurts |
 | Later | BigBuy Ecommerce Pack | €178 in year one | only when volume pays for it |
-| Any time | Awin publisher account | £0 | commission needs nothing built |
+| Any time | Awin publisher account, then `npm run links` | £0 | the links and the counting are built; only the account is missing |
 
 ## What "working" looks like
 
