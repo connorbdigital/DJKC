@@ -341,6 +341,19 @@ Center will accept that proof instead of asking again.
 The feed is the scoreboard from here: a rejection reason is a real to-do, and a
 clean feed is the only definition of "listed" that means anything.
 
+**The other two machine files, when you want them**
+
+- `https://yourdomain.co.uk/openai-feed.csv` — the same catalogue in OpenAI's
+  Agentic Commerce Protocol shape, for when ChatGPT takes UK merchants directly.
+  Today the route in is a waitlist at <https://chatgpt.com/merchants>; nothing to
+  paste anywhere yet, and the file costs nothing to have ready. Its
+  `is_eligible_checkout` column is `false` on purpose: there is no ACP checkout
+  here, and a feed that claims one is a feed that fails a robot's test.
+- `https://yourdomain.co.uk/.well-known/ucp` — the UCP profile. Google's protocol
+  is US-only with no UK date, and merchants have to be selected; this is the
+  declaration, not an integration. It states which half is live, so it does not
+  lie in the meantime.
+
 ## Step 9 — Awin, once the site is on its own domain (10 minutes, then waiting)
 
 Apply *after* step 7, not before: a reviewer opens the site, and a `vercel.app`
@@ -426,6 +439,12 @@ Editing copy is plain TypeScript, no build step: change a sentence, run
 - `/api/checkout` → `"key":"set"`, `"webhook":"set"`, `"orders":"store"`.
 - A test order appears in KV with `history` showing `pending → paid → submitted`.
 - A refund in Stripe moves the same order to `refunded` without a second refund.
+- `/api/referrer` returns `"store":"kv"` — that is the same KV, so Step 3 switches
+  the AI referral counts from "for the life of the instance" to "kept". Nothing
+  else to do; the page reports the referrer itself, with no cookie.
+- Every guide says when it was checked, and the date on the page matches the
+  `dateModified` in its schema. That is the whole freshness claim; there is no
+  second date hiding anywhere.
 
 Until all four are true, the shop is a demonstration — a good one, with working
 pages, real prices and honest policies, but a demonstration. The four things

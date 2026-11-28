@@ -147,6 +147,41 @@ export function faqJsonLd(entries: FaqEntry[]): JsonLd {
 }
 
 /**
+ * An editorial page as an Article, with the sources it cites.
+ *
+ * Two fields do the work. `dateModified` is what tells an engine the page is
+ * maintained rather than abandoned — content under six months old is cited
+ * several times more often than older content — and `citation` lists the external
+ * sources, which is the machine-readable half of the one intervention with a
+ * measured citation lift: a page that cites somebody is preferred over a page
+ * that asserts.
+ */
+export function articleJsonLd(input: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+  authorName: string;
+  authorUrl: string;
+  citations: string[];
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.headline,
+    description: input.description,
+    url: input.url,
+    mainEntityOfPage: input.url,
+    datePublished: input.datePublished,
+    dateModified: input.dateModified,
+    author: { "@type": "Organization", name: input.authorName, url: input.authorUrl },
+    publisher: { "@type": "Organization", name: input.authorName, url: input.authorUrl },
+    ...(input.citations.length ? { citation: input.citations } : {}),
+  };
+}
+
+/**
  * llms.txt: a plain-text map for answer engines. Cheaper than hoping a crawler
  * works out the site from JavaScript, and it states the prices and policies
  * that must not be paraphrased wrongly.

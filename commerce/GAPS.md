@@ -85,8 +85,8 @@ month or more).
 | Abandoned cart recovery | Email/SMS sequence | — | **Missing** | Needs orders and email | M |
 | Mailing list | Sign-up, export, GDPR delete | Exists in the Studio library and the DJ site, not in `commerce/` | **Partial** | — | S to copy |
 | Reviews/email automation | Klaviyo-style flows | — | **Missing** | — | L |
-| Analytics + consent | GA4, server-side events, cookie banner | — | **Missing** | You cannot audit a checkout you do not measure; consent is a legal requirement in the UK/EU | M |
-| Feed destinations | Google, Meta, TikTok, Pinterest | Google Merchant feed written and validated | **Partial** | One format done properly; Meta/TikTok are near-copies | S each |
+| Analytics + consent | GA4, server-side events, cookie banner | A server-side counter for AI referrers only (`src/referrer.ts`, `api/referrer.ts`), plus `order.referrer` on every order it sends. No cookie, nothing to consent to, and nothing else measured | **Partial** | The number that decides whether answer engines are worth the work is orders from them, not sessions | Done for AI; M for the rest |
+| Feed destinations | Google, Meta, TikTok, Pinterest | Google Merchant feed **and** the OpenAI Agentic Commerce feed, both validated; a UCP profile at `/.well-known/ucp` | **Partial** | Two formats done properly, because they disagree about price and availability spelling; Meta/TikTok are near-copies of Google's | S each |
 | Affiliate / referral | Codes and tracking | `src/affiliate.ts` holds the rates, caps and gates for Amazon, AliExpress, eBay and Aosom, plus `routeFor()`. No link cloaking, no click logging, no attribution | **Partial** | Referring out is the cheapest route to first revenue when there is no stock and no checkout | M for the wiring |
 
 ## 7. Money, tax and law
@@ -149,6 +149,9 @@ processor behind it — but only if the clicks are tracked, which they are not.
 - **A CMS.** Static pages generated from a data file are the feature, not a
   limitation — they are why the catalogue is crawlable.
 - **Your own analytics stack.** Buy the boring one; spend the time on the checkout.
+  The one exception already built is the AI referrer counter, because an off-the-shelf
+  tag manager answers neither "which assistant sent this" nor "did it turn into an
+  order" without a consent banner and a third party in the request path.
 - **A marketplace sync before you have orders.** It is a month of work to automate
   a job you are doing by hand twice a day.
 

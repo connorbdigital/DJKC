@@ -15,7 +15,8 @@ commerce/
 ├── src/budget.ts     performance and accessibility budgets that fail a build
 ├── src/csv.ts        supplier CSV in, CSV out: quotes, BOMs, ragged rows, odd headers
 ├── src/importProducts.ts  four supplier column maps, price/stock coercion, per-row issues
-├── src/exportFeed.ts Google Merchant feed, products.json, sitemap
+├── src/exportFeed.ts Google Merchant feed, OpenAI ACP feed, products.json, sitemap
+├── src/referrer.ts   which assistant a visit came from, and the cookie-less counter
 ├── src/feedSource.ts feed URL checks, redaction, "what arrived in this file"
 ├── src/siteModel.ts  delivery promises, stock labels, key facts, related items, titles, FAQs
 ├── src/affiliate.ts  affiliate and marketplace rates as data: payout with caps, the route decision
@@ -29,8 +30,9 @@ catalogue/
 ├── artwork.ts            the placeholder art, described once as SVG
 ├── art/                  the committed PNGs: 32 products, a social card, three icons (npm run art)
 ├── scripts/build-site.mts  the whole shop: pages, schema, feed, llms.txt, sitemap, robots
-└── dist/                 generated: 62 HTML pages, 36 PNGs, feed, JSON, llms.txt
+└── dist/                 generated: 62 HTML pages, 36 PNGs, two feeds, JSON, .well-known/ucp, llms.txt
 
+api/                      checkout, Stripe webhook, readiness, referrer counter — the only server-side code
 feeds/                    downloaded supplier files (git-ignored) + a redacted manifest
 scripts/fetch-feed.mts    npm run feed — fetch, date, hash and describe a supplier feed
 COMMISSION.md             margin, marketplace commission and affiliate rates, worked out
@@ -75,11 +77,12 @@ The demo images are generated placeholders; the products are invented. The impor
 | `department/<id>.html` × 12 | The full taxonomy — home, kitchen, garden, lighting, bedding, storage, pets, DIY, toys, electricals, beauty, office — including the four shelves that are honest about being empty |
 | `product/<slug>.html` × 32 | Price, delivery cost before the click, stock from the file, key facts, delivery/returns/care accordions, related products |
 | `pages/{delivery-returns,about,contact}.html` | The policies an affiliate network or a payments provider asks for, written to be read |
-| `products.json`, `google-feed.csv` | The catalogue as data: for the search box, for Merchant Center, for anything else |
+| `products.json`, `google-feed.csv`, `openai-feed.csv` | The catalogue as data: for the search box, for Merchant Center, and in the Agentic Commerce Protocol shape ChatGPT takes — same products, different spelling of price and availability |
+| `.well-known/ucp` | The UCP profile: version `2026-04-08`, catalog and cart capabilities, and a `status` block that says which half is live |
 | `llms.txt`, `llms-full.txt` | The shop's facts in the shape answer engines ask for, with a canonical URL per line |
 | `sitemap.xml`, `robots.txt` | `robots.txt` explicitly allows GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and CCBot — being absent from an answer is a choice, not an accident |
 | `assets/*.png` × 36 | Raster placeholders — 32 product cards, a 1200×630 social card, icons at 180/192/512 — labelled as placeholders in the alt text, and PNG because Merchant Center rejects SVG `image_link` and no social card will unfurl one |
-| `guides/*.html` × 6 | Five answer-first guides and a hub: firewood indoors, rented kitchen shelves, gifts under £50, a garden with no shed, a bed that is too hot |
+| `guides/*.html` × 6 | Five answer-first guides and a hub: firewood indoors, rented kitchen shelves, gifts under £50, a garden with no shed, a bed that is too hot — each citing the regulation or the organisation it got its numbers from, each saying when it was checked |
 
 Schema.org emitted: `OnlineStore`, `WebSite` with `SearchAction`, `ItemList`, `CollectionPage`, `Product` with `Offer`, `MerchantReturnPolicy`, `OfferShippingDetails` (the real £3.95, not a zero), `BreadcrumbList` and `FAQPage`.
 

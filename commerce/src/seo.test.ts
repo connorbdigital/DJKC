@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { availabilityUrl, availability } from "./catalog";
-import { breadcrumbJsonLd, faqJsonLd, llmsTxt, pageMeta, productJsonLd } from "./seo";
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, llmsTxt, pageMeta, productJsonLd } from "./seo";
 import { money } from "./money";
 import { hoodie, thinMug } from "./fixtures";
 
@@ -97,5 +97,42 @@ describe("structured data", () => {
     product.variants[0]!.compareAt = money(9900);
     const ld = productJsonLd(product, product.variants[0]!, options) as Record<string, any>;
     expect(ld.offers.price).toBe("89.00");
+  });
+});
+
+/** An editorial page as an Article, with the sources it cites. */
+describe("article schema", () => {
+  const article = articleJsonLd({
+    headline: "How do I keep a bed cool enough to sleep in?",
+    description: "Change what touches you, not the room.",
+    url: "https://shop.example/guides/keeping-a-bed-cool.html",
+    datePublished: "2026-11-20",
+    dateModified: "2026-11-20",
+    authorName: "Hearth & Grain",
+    authorUrl: "https://shop.example/",
+    citations: ["https://thesleepcharity.org.uk/"],
+  }) as Record<string, unknown>;
+
+  it("is an Article with the dates a reader can check", () => {
+    expect(article["@type"]).toBe("Article");
+    expect(article.dateModified).toBe("2026-11-20");
+    expect(article.datePublished).toBe("2026-11-20");
+    expect(article.mainEntityOfPage).toBe(article.url);
+    expect((article.author as { name: string }).name).toBe("Hearth & Grain");
+  });
+
+  it("lists the sources, and omits the field rather than sending an empty one", () => {
+    expect(article.citation).toEqual(["https://thesleepcharity.org.uk/"]);
+    const bare = articleJsonLd({
+      headline: "A page with no sources",
+      description: "Which should not pretend otherwise.",
+      url: "https://shop.example/guides/bare.html",
+      datePublished: "2026-11-20",
+      dateModified: "2026-11-20",
+      authorName: "Hearth & Grain",
+      authorUrl: "https://shop.example/",
+      citations: [],
+    }) as Record<string, unknown>;
+    expect("citation" in bare).toBe(false);
   });
 });

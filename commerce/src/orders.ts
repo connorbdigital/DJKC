@@ -99,6 +99,13 @@ export interface Order {
     reference: string | null;
   };
   tracking: { carrier: string; number: string; url?: string } | null;
+  /**
+   * The assistant that sent this sale, if one did — `chatgpt`, `perplexity`, and
+   * so on, from a fixed list. A name, not a URL: the point of recording it is to
+   * answer "does an answer engine send orders worth having" without keeping a log
+   * of what the customer was reading.
+   */
+  referrer: string | null;
   /** Money already returned, so a partial refund cannot become a full one by accident. */
   refundedMinor: number;
   history: OrderHistory[];
@@ -278,6 +285,8 @@ export function newOrder(input: {
   shippingMinor: number;
   address: OrderAddress;
   supplier: string;
+  /** Optional: an order can arrive from a bookmark, an email or a typed address. */
+  referrer?: string | null;
 }): Order {
   if (!input.lines.length) throw new Error("An order with no lines is not an order.");
   if (input.lines.some((line) => line.quantity < 1 || !line.supplierSku)) {
@@ -295,8 +304,15 @@ export function newOrder(input: {
     address: input.address,
     supplier: { name: input.supplier, reference: null },
     tracking: null,
+    referrer: input.referrer ?? null,
     refundedMinor: 0,
-    history: [{ at: input.at, status: "pending", note: "Created from the basket" }],
+    history: [
+      {
+        at: input.at,
+        status: "pending",
+        note: input.referrer ? `Created from the basket, referred by ${input.referrer}` : "Created from the basket",
+      },
+    ],
   };
 }
 

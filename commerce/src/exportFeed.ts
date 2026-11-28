@@ -137,6 +137,120 @@ export function googleFeed(products: Product[], options: FeedOptions): FeedResul
   };
 }
 
+/**
+ * The OpenAI product feed — the Agentic Commerce Protocol shape.
+ *
+ * ChatGPT does not read Merchant Center feeds. It takes a catalogue through the
+ * ACP product spec, which is close to Google's but differs in the places that
+ * matter: prices are `79.99 GBP` (a decimal, a space, an ISO code), availability
+ * is exactly `in_stock` / `out_of_stock` / `pre_order` / `backorder` / `unknown`,
+ * identifiers are GTIN **or** MPN-with-brand, and the row must carry public
+ * return, privacy and terms URLs or checkout cannot be enabled on it.
+ *
+ * Two honest defaults: `is_eligible_search` is true, because the pages are
+ * public; `is_eligible_checkout` is false, because this shop has no ACP checkout
+ * integration and claiming one would be a lie a robot can test. Discovery is what
+ * a feed buys here; the purchase completes on the shop's own checkout, which is
+ * where OpenAI moved everything in March 2026 anyway.
+ */
+export const OPENAI_HEADERS = [
+  "item_id",
+  "title",
+  "description",
+  "product_url",
+  "image_url",
+  "brand",
+  "seller_name",
+  "availability",
+  "price",
+  "gtin",
+  "mpn",
+  "is_eligible_search",
+  "is_eligible_checkout",
+  "seller_privacy_policy",
+  "seller_tos",
+  "seller_return_policy",
+] as const;
+
+export interface OpenAiFeedOptions {
+  /** Absolute base for product pages, e.g. https://shop.example */
+  linkBase: string;
+  /** Who the buyer is buying from, as the row says it. */
+  sellerName: string;
+  /** Public policy pages. All three are required by the spec. */
+  policies: { privacy: string; terms: string; returns: string };
+  /** Enable checkout on the rows. Only true once an ACP integration exists. */
+  checkout?: boolean;
+}
+
+export function openaiFeed(products: Product[], options: OpenAiFeedOptions): FeedResult {
+  const rejected: FeedResult["rejected"] = [];
+  const warnings: FeedResult["warnings"] = [];
+  const rows: Record<string, string>[] = [];
+  const base = options.linkBase.replace(/\/$/, "");
+
+  for (const product of products) {
+    const variant = product.variants.find((entry) => availability(entry) !== "OutOfStock") ?? product.variants[0];
+    if (!variant) {
+      rejected.push({ id: product.id, reason: "no variants" });
+      continue;
+    }
+    if (!product.images.length) {
+      rejected.push({ id: product.id, reason: "no image_url (required)" });
+      continue;
+    }
+    if (plainText(product.description).length < 20) {
+      rejected.push({ id: product.id, reason: "description too short for a feed" });
+      continue;
+    }
+    if (!RECOGNISED_IMAGE.test(product.images[0]!.url)) {
+      warnings.push({ id: product.id, reason: "image_url is not JPEG, PNG, WebP or GIF" });
+    }
+
+    /* The spec accepts a GTIN of 8, 12, 13 or 14 digits with a valid check digit,
+       or an MPN — but an MPN only counts alongside a brand. No barcode is sent
+       unless it can be proved, for the same reason as the Google feed. */
+    const gtin = variant.gtin && !gtinProblem(variant.gtin) ? variant.gtin : "";
+    const mpn = variant.mpn ?? "";
+    if (!gtin && !mpn) {
+      rejected.push({ id: product.id, reason: "no GTIN and no MPN — the row cannot be matched to anything" });
+      continue;
+    }
+    if (!gtin && !product.brand) {
+      warnings.push({ id: product.id, reason: "MPN without a brand: the spec will not accept the row" });
+    }
+
+    rows.push({
+      item_id: product.id,
+      title: product.title.slice(0, 150),
+      description: plainText(product.description).slice(0, 5000),
+      product_url: `${base}/product/${product.slug}.html`,
+      image_url: product.images[0]!.url,
+      brand: product.brand,
+      seller_name: options.sellerName,
+      availability: availabilityFor(product),
+      price: `${toDecimalString(variant.price)} ${variant.price.currency}`,
+      gtin,
+      mpn,
+      is_eligible_search: "true",
+      is_eligible_checkout: options.checkout ? "true" : "false",
+      seller_privacy_policy: options.policies.privacy,
+      seller_tos: options.policies.terms,
+      seller_return_policy: options.policies.returns,
+    });
+  }
+
+  return {
+    csv: stringifyCsv(
+      [...OPENAI_HEADERS],
+      rows.map((row) => OPENAI_HEADERS.map((header) => row[header] ?? ""))
+    ),
+    rows,
+    rejected,
+    warnings,
+  };
+}
+
 /** The minimum representation a front end or an app needs. */
 export function productsJson(products: Product[], linkBase: string): string {
   return `${JSON.stringify(
@@ -166,10 +280,26 @@ export function productsJson(products: Product[], linkBase: string): string {
   )}\n`;
 }
 
-/** sitemap.xml for the catalogue, so the pages are discoverable on day one. */
-export function sitemap(urls: string[], lastmod?: string): string {
-  const entries = urls
-    .map((url) => `  <url><loc>${url}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`)
+export interface SitemapEntry {
+  url: string;
+  /** ISO date. Omitted means no claim, which is better than a false one. */
+  lastmod?: string;
+}
+
+/**
+ * sitemap.xml for the catalogue, so the pages are discoverable on day one.
+ *
+ * Entries can carry their own date: a page that has not changed should not claim
+ * it has. A single site-wide `lastmod` set to the build clock is the most common
+ * way a sitemap trains a crawler to ignore it.
+ */
+export function sitemap(entries: (string | SitemapEntry)[], lastmod?: string): string {
+  const xml = entries
+    .map((entry) => {
+      const url = typeof entry === "string" ? entry : entry.url;
+      const date = typeof entry === "string" ? lastmod : entry.lastmod ?? lastmod;
+      return `  <url><loc>${url}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
+    })
     .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xml}\n</urlset>\n`;
 }

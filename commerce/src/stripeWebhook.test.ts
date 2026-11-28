@@ -312,3 +312,34 @@ describe("the webhook, end to end", () => {
     expect(result.status).toBe(405);
   });
 });
+
+/**
+ * An order knows which assistant sent it, because the only number that decides
+ * whether any of this is worth doing is orders from an answer engine, not visits.
+ */
+describe("attribution on the order", () => {
+  const build = (metadata: Record<string, unknown>) =>
+    buildOrderFromSession({
+      session: session({ metadata: { cart: "HG-1001x1", ...metadata } }),
+      catalogue,
+      supplier: "prodigi",
+      at: NOW,
+    });
+
+  it("records which assistant sent the sale, by name", () => {
+    const built = build({ ai_ref: "chatgpt" });
+    expect(built.ok).toBe(true);
+    if (built.ok) {
+      expect(built.order.referrer).toBe("chatgpt");
+      expect(built.order.history[0]!.note).toContain("chatgpt");
+    }
+  });
+
+  it("records nothing rather than something it cannot vouch for", () => {
+    for (const metadata of [{}, { ai_ref: "google" }, { ai_ref: "https://chatgpt.com/c/abc" }, { ai_ref: 42 }]) {
+      const built = build(metadata as Record<string, unknown>);
+      expect(built.ok).toBe(true);
+      if (built.ok) expect(built.order.referrer, JSON.stringify(metadata)).toBeNull();
+    }
+  });
+});

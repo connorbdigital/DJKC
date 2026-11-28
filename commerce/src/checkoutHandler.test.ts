@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import handler from "../api/checkout.js";
+import handler, { AI_REF_SOURCES } from "../api/checkout.js";
+import { AI_SOURCES } from "./referrer";
 import { CATALOGUE } from "../lib/catalogue.js";
 
 const product = CATALOGUE[0]!;
@@ -101,6 +102,35 @@ describe("the checkout function", () => {
     expect(init.headers.Authorization).toBe("Bearer sk_test_example");
     expect(init.body.get("line_items[0][quantity]")).toBe("2");
     expect(init.body.get("success_url")).toContain("shop.example");
+  });
+
+  it("passes on which assistant sent the sale, and nothing else about the visit", async () => {
+    process.env.STRIPE_SECRET_KEY = "sk_test_example";
+    const spy = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      text: async () => JSON.stringify({ id: "cs_test_1", url: "https://checkout.stripe.com/c/pay/cs_test_1" }),
+    }));
+    vi.stubGlobal("fetch", spy);
+
+    const good = response();
+    await handler(request({ items: [{ id: product.id, qty: 1 }], ref: "perplexity" }), good.res);
+    const [, init] = spy.mock.calls[0] as unknown as [string, { body: URLSearchParams }];
+    expect(init.body.get("metadata[ai_ref]")).toBe("perplexity");
+    /* The basket is still there: attribution must not cost a line. */
+    expect(init.body.get("metadata[cart]")).toContain(product.id);
+
+    /* Anything the browser might invent is dropped, not recorded. */
+    for (const ref of ["https://chatgpt.com/c/abc", "google", 7, null]) {
+      const other = response();
+      await handler(request({ items: [{ id: product.id, qty: 1 }], ref }), other.res);
+      const [, sent] = spy.mock.calls.at(-1) as unknown as [string, { body: URLSearchParams }];
+      expect(sent.body.get("metadata[ai_ref]"), String(ref)).toBeNull();
+    }
+  });
+
+  it("keeps one list of assistants, shared with the counter and the order", () => {
+    expect(AI_REF_SOURCES).toEqual([...AI_SOURCES]);
   });
 
   it("passes Stripe's own complaint back rather than a bare status", async () => {

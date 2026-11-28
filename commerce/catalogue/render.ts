@@ -2,6 +2,7 @@ import { BRAND } from "./site";
 import { listPrice, type Product } from "../src/catalog";
 import { format, money } from "../src/money";
 import { deliveryLine, savingPercent, stockLabel, type Fact, type Faq } from "../src/siteModel";
+import { AI_REFERRER_HOSTS } from "../src/referrer";
 
 /**
  * The shop's look: one stylesheet, one page shell, and the components the pages
@@ -218,6 +219,23 @@ footer.site ul a{display:inline-flex;align-items:center;min-height:28px;padding:
 /** Basket persistence, search filtering and the demo notices. No framework, no network. */
 export const CLIENT_JS = `
 (function(){
+  /* Which assistant sent this visit, if any. Same table as the server's, shipped
+     so a normal visit sends nothing at all; no cookie, no id, no path stored. */
+  var AI_HOSTS=${JSON.stringify(AI_REFERRER_HOSTS)};
+  var aiSource=function(referrer){
+    var value=String(referrer||"").toLowerCase().replace(/^[a-z0-9+.-]+:\/\//,"");
+    var host=value.split(/[/?#]/)[0].replace(/^[^@]*@/,"").replace(/:\d+$/,"");
+    if(!host)return "";
+    for(var i=0;i<AI_HOSTS.length;i++){
+      var suffix=AI_HOSTS[i].suffix;
+      if(host===suffix||host.slice(-(suffix.length+1))==="."+suffix)return AI_HOSTS[i].source;
+    }
+    return "";
+  };
+  var AI_SRC=aiSource(document.referrer);
+  if(AI_SRC&&navigator.sendBeacon){
+    try{navigator.sendBeacon("/api/referrer",JSON.stringify({referrer:document.referrer,page:location.pathname,src:AI_SRC}))}catch(e){}
+  }
   var KEY="hearth-grain-basket";
   var FREE_OVER=${BRAND.delivery.freeOver};
   var SHIP=${BRAND.delivery.standard};
@@ -286,7 +304,7 @@ export const CLIENT_JS = `
     fetch("/api/checkout",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({items:lines.map(function(l){return {id:l.id,qty:l.qty}})})
+      body:JSON.stringify({items:lines.map(function(l){return {id:l.id,qty:l.qty}}),ref:AI_SRC||undefined})
     }).then(function(response){
       return response.json().catch(function(){return null}).then(function(data){
         if(!response.ok||!data||!data.ok){

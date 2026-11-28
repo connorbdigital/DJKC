@@ -32,6 +32,18 @@ const readBody = async (req) => {
 
 const keyOf = () => (process.env.STRIPE_SECRET_KEY ?? "").trim();
 
+/* Which assistants this shop attributes a sale to. The list is the same one in
+   src/referrer.ts; `checkoutHandler.test.ts` reads this export and fails if the
+   two ever disagree. Only the name is kept — never the referrer URL, which would
+   be a log of what the customer was reading. */
+export const AI_REF_SOURCES = ["chatgpt", "perplexity", "gemini", "copilot", "claude", "other-ai"];
+
+/** Anything the browser sends about its referrer is a hint, not a fact. */
+const aiRefOf = (payload) => {
+  const said = typeof payload?.ref === "string" ? payload.ref.trim().toLowerCase() : "";
+  return AI_REF_SOURCES.includes(said) ? said : "";
+};
+
 /** The site's own address: what Stripe sends the customer back to. */
 const baseUrlOf = (req) => {
   const configured = (process.env.SHOP_URL ?? "").trim();
@@ -103,6 +115,7 @@ async function handle(req, res) {
       baseUrl: baseUrlOf(req),
       successPath: "/pages/order-complete.html",
       cancelPath: "/shop.html?cancelled=1",
+      aiRef: aiRefOf(payload),
     });
     const upstream = await fetch(STRIPE, {
       method: "POST",
