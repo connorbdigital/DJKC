@@ -1226,6 +1226,8 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: title }])}
     `# ${BRAND.name} — static catalogue. Everything here is meant to be read.
 User-agent: *
 Allow: /
+# The endpoints are POST-only, a redirect or a JSON report: nothing to index.
+Disallow: /api/
 
 # Answer engines and AI crawlers: welcome, the facts are in /llms.txt
 User-agent: GPTBot
