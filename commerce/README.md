@@ -52,7 +52,7 @@ GEO-AEO-2026-11-20.md     what the 2026 research says actually earns citations, 
 NEXT-PROMPT.md            the handover prompt: state, the next five, and the rules
 ```
 
-TypeScript throughout, no runtime dependencies and no React: `npm test` runs **344 tests** in 30 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
+TypeScript throughout, no runtime dependencies and no React: `npm test` runs **361 tests** in 31 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
 
 **What is still missing** is [`GAPS.md`](GAPS.md): every row compared against what Amazon, Argos, Wayfair and a default Shopify theme do — payments, order records, returns, reviews, facets, tax, analytics — with the five things to build next and four things not to build at all.
 
