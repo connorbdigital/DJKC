@@ -46,6 +46,7 @@ START-HERE.md             plain English: what this is, the four words, and the o
 brand/                    the SiteBuildUp icon, in every size the web asks for, and where each one goes
 RUNBOOK.md                the seven steps that need your accounts, in order, with what to paste and how to check
 LINKS.md                  every URL in one place: the live shop, each step, the audit's pages, the law
+brand/README.md           the SiteBuildUp icon in every size the web asks for, and where each one goes
 SITEBUILDUP-AUDIT-2026-11-20.md  sitebuildup.co.uk audited: trust, SEO, AEO, GEO, and what traffic can honestly be said
 AWIN.md                   earning commission with no Stripe, no stock: joining, links, disclosure, counting
 AWIN-APPROVAL.md          what Awin and each advertiser need to approve the site, against what it has
@@ -54,7 +55,7 @@ GEO-AEO-2026-11-20.md     what the 2026 research says actually earns citations, 
 NEXT-PROMPT.md            the handover prompt: state, the next five, and the rules
 ```
 
-TypeScript throughout, no runtime dependencies and no React: `npm test` runs **361 tests** in 31 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
+TypeScript throughout, no runtime dependencies and no React: `npm test` runs **409 tests** in 33 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
 
 **What is still missing** is [`GAPS.md`](GAPS.md): every row compared against what Amazon, Argos, Wayfair and a default Shopify theme do — payments, order records, returns, reviews, facets, tax, analytics — with the five things to build next and four things not to build at all.
 
@@ -150,6 +151,26 @@ The default flow is 7 elements: email, name, address lookup, postcode, optional 
 ### Rule 5 — Budgets and accessibility checks that fail the build
 
 `budget.ts` holds the numbers as data with the reason attached — LCP ≤2.0s, INP ≤200ms, CLS ≤0.05, ≤120kB JS, ≤200kB largest image, ≤40 requests, contrast ≥4.5:1, tap targets ≥24px — and reports unmeasured metrics as **unproven**, not as passing. `auditMarkup()` catches the failures that block a screen reader: unnamed buttons, unlabelled inputs, visual-only validation, missing alt text, sub-24px targets, each tagged with the WCAG criterion.
+
+### The checker in the footer
+
+`/audit.html` is a page you can paste any address into, and `GET /api/audit?url=…` is
+what answers it. Both run the same engine, `src/siteAudit.ts`, which reads one page and
+the three files beside it — `robots.txt`, `sitemap.xml`, `llms.txt` — and judges it for
+three different readers: a search engine (SEO), an answer engine (AEO) and a generative
+engine (GEO). Every check carries the evidence it found and the fix that would change
+the verdict; anything that could not be read is reported as **could not be checked**,
+never as a pass.
+
+The endpoint fetches somebody else's website, so it refuses anything that is not the
+public internet — loopback, the RFC1918 ranges, the cloud metadata service, non-standard
+ports, and any redirect that lands in those — and caps the response and the clock. That
+refusal is the part with the tests: `src/auditEndpoint.test.ts` is mostly a list of
+addresses it must not fetch.
+
+It is pointed at this build first. `/audit.html?url=` the shop's own pages, and the
+findings are real: the guides pass because they cite a source and carry a date, the
+product pages fail because their questions are written but not marked up.
 
 ## 4. The scorecard
 

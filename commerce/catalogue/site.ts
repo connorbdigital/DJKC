@@ -44,6 +44,12 @@ export const BRAND = {
     "Dispatched from UK warehouses",
     "Prices include VAT",
   ],
+  /**
+   * Who built it. The footer credit is a link because it is the honest answer to
+   * "why does this shop behave like no other shop" — the pages, the feed and the
+   * facts file are all the same build.
+   */
+  builtBy: { name: "SiteBuildUp", url: "https://sitebuildup.co.uk" },
   /** The demo notice. It is on every page because the products are invented. */
   notice:
     "Demonstration catalogue: the brand, products and prices are invented to show the build. Nothing here can be bought.",

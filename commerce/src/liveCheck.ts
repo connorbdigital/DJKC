@@ -81,6 +81,8 @@ export const livePaths = [
   "/robots.txt",
   "/llms.txt",
   "/guides/keeping-a-bed-cool.html",
+  "/audit.html",
+  "/api/audit",
 ] as const;
 
 /**
@@ -103,6 +105,31 @@ export function judge(pathname: string, status: number, body: string): CheckResu
       fix: "Open the function's logs in Vercel; a 500 here is a bug, not a missing setting.",
     };
   }
+  /* `/api/audit` with no URL is *supposed* to answer 400 — it is asking for one. A
+     400 that names what it would check is the proof that the function is deployed
+     and running, so it is judged before the generic status rules. */
+  if (pathname === "/api/audit") {
+    const info = parseJson(body);
+    if (!info) {
+      if (status === 404) {
+        return {
+          name,
+          ok: false,
+          detail: "HTTP 404 — not in this deployment",
+          fix: "The code is in main, so this deployment is stale: promote a new one (Deployments → newest → Redeploy → Production).",
+        };
+      }
+      return { name, ok: false, detail: `HTTP ${status}, not JSON`, fix: "The endpoint answered with something else entirely." };
+    }
+    const lists = typeof info.checks === "string" && info.checks.includes("llms.txt");
+    return {
+      name,
+      ok: status === 400 && lists,
+      detail: `HTTP ${status} — ${firstLine(String(info.error ?? info.ok ?? ""))}`,
+      ...(status === 400 && lists ? {} : { fix: "Redeploy: this endpoint is in main, so a 404 or an empty 400 means the deployment is stale." }),
+    };
+  }
+
   if (status === 404) {
     return {
       name,
@@ -205,6 +232,17 @@ export function judge(pathname: string, status: number, body: string): CheckResu
       ok: typeof ucp.version === "string",
       detail: `version ${String(ucp.version ?? "missing")}, cart: ${String(statuses.cart ?? "?")}`,
       ...(typeof ucp.version === "string" ? {} : { fix: "The profile is unreadable; check the build wrote it." }),
+    };
+  }
+
+  if (pathname === "/audit.html") {
+    const form = body.includes("data-audit-form");
+    const endpoint = body.includes("api/audit");
+    return {
+      name,
+      ok: form && endpoint,
+      detail: form && endpoint ? `${body.length} bytes, the form and its endpoint are both there` : `form: ${form}, endpoint: ${endpoint}`,
+      ...(form && endpoint ? {} : { fix: "The page is built from the same script as the rest; a page without the form means a stale build." }),
     };
   }
 

@@ -133,6 +133,27 @@ describe("counting a feed", () => {
   });
 });
 
+describe("the checker page and its endpoint", () => {
+  it("wants the form and the endpoint on the page", () => {
+    const page = '<form data-audit-form><input name="url"></form><script>fetch("api/audit?url=" + x)</script>';
+    expect(judge("/audit.html", 200, page).ok).toBe(true);
+    expect(judge("/audit.html", 200, "<p>nothing here</p>").ok).toBe(false);
+  });
+
+  it("treats the endpoint's 400 as the proof it is deployed", () => {
+    const body = JSON.stringify({ ok: false, error: "Add ?url=https://example.com", checks: "title, robots.txt, llms.txt" });
+    const result = judge("/api/audit", 400, body);
+    expect(result.ok).toBe(true);
+    expect(result.detail).toContain("HTTP 400");
+  });
+
+  it("still calls a 404 on that endpoint a stale deployment", () => {
+    const result = judge("/api/audit", 404, "not found");
+    expect(result.ok).toBe(false);
+    expect(result.fix).toContain("stale");
+  });
+});
+
 describe("the summary", () => {
   const result = (name: string, ok: boolean, detail = "fine", fix?: string): CheckResult => ({ name, ok, detail, fix });
 

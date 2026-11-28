@@ -187,6 +187,27 @@ footer.site ul a{display:inline-flex;align-items:center;min-height:28px;padding:
 .notice{background:#fff5e5;border:1px solid #f0d9a8;border-radius:10px;padding:.7rem .8rem;font-size:.8rem;color:#6b4a12;margin-top:.7rem}
 .empty{color:var(--muted);font-size:.9rem}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.audit-form{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0 .4rem}
+.audit-form input{flex:1 1 20rem;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font:inherit;background:#fff}
+.audit-form input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.audit-head{display:flex;align-items:baseline;gap:.8rem;margin:1.6rem 0 0}
+.audit-score{font-size:2.4rem;font-weight:700;margin:0;font-variant-numeric:tabular-nums;color:#2c6350}
+.audit-kind{margin:0;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.audit-verdict{max-width:44rem;margin:.4rem 0 .5rem}
+.audit-counts,.audit-links{font-size:.84rem;color:var(--muted);margin:.2rem 0}
+.audit-links a{color:var(--accent)}
+.audit-group{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:1.6rem 0 .4rem;font-family:inherit}
+.audit-checks{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.check{border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;background:#fff}
+.check.is-fail{border-color:#e4b4b4;background:#fdf5f4}
+.check.is-unknown{border-color:#e6dcc8;background:#fdfaf2}
+.check-line{display:flex;gap:.55rem;align-items:baseline;margin:0;flex-wrap:wrap}
+.check-mark{font-family:ui-monospace,monospace;font-weight:700;width:1rem;flex:0 0 auto}
+.check.is-pass .check-mark{color:#2c6350}
+.check.is-fail .check-mark{color:#a3312f}
+.check.is-unknown .check-mark{color:#8a7333}
+.check-evidence{color:var(--muted);font-size:.85rem}
+.check-fix{margin:.35rem 0 0;font-size:.85rem;color:#5b3a1a}
 @media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.product-page{grid-template-columns:1fr}footer.site .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
   .head{grid-template-columns:1fr auto;grid-template-areas:"brand actions" "search search";gap:.6rem}
@@ -217,6 +238,25 @@ footer.site ul a{display:inline-flex;align-items:center;min-height:28px;padding:
 `;
 
 /** Basket persistence, search filtering and the demo notices. No framework, no network. */
+/**
+ * Every page declares itself as a `WebPage` with the date it was last generated.
+ *
+ * Two reasons, both of them measured rather than assumed. An answer engine quotes
+ * a dated fact and skips an undated one, so a page with no date anywhere is a page
+ * with nothing to prefer. And the footer already says "Updated 20 November 2026"
+ * in words — this is the same statement in the form a parser can read, so the
+ * visible claim and the markup cannot drift apart.
+ */
+const webPageJsonLd = (options: { canonical: string; title: string; updated: string }): object => ({
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${options.canonical}#webpage`,
+  url: options.canonical,
+  name: options.title,
+  dateModified: options.updated,
+  isPartOf: { "@id": `${BRAND.url}/#website` },
+});
+
 export const CLIENT_JS = `
 (function(){
   /* Which assistant sent this visit, if any. Same table as the server's, shipped
@@ -484,7 +524,9 @@ export function renderPage(options: PageOptions): string {
 <link rel="apple-touch-icon" href="${p}assets/icon-180.png">
 <link rel="alternate" type="application/json" href="${p}products.json" title="Catalogue data">
 <link rel="alternate" type="text/plain" href="${p}llms.txt" title="Facts for answer engines">
-${options.jsonLd.map((data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`).join("\n")}
+${[...options.jsonLd, webPageJsonLd(options)]
+  .map((data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`)
+  .join("\n")}
 <style>${CSS}</style>
 </head>
 <body>
@@ -553,6 +595,7 @@ ${options.body}
         <ul>
           <li><a href="${p}pages/contact.html">Contact</a></li>
           <li><a href="${p}pages/delivery-returns.html">Returns policy</a></li>
+          <li><a href="${p}audit.html">Check a page (SEO, AEO, GEO)</a></li>
           <li><a href="${p}llms.txt">Facts for AI assistants</a></li>
           <li><a href="${p}products.json">Product data (JSON)</a></li>
         </ul>
@@ -568,6 +611,7 @@ ${options.body}
     </div>
     <div class="legal">
       <p style="margin:0">${escapeHtml(BRAND.notice)} Updated ${options.updated}.</p>
+      <p style="margin:.3rem 0 0">Built by <a href="${BRAND.builtBy.url}" rel="noopener">${escapeHtml(BRAND.builtBy.name)}</a> — the pages, the feed and the facts file are one build. <a href="${p}audit.html">Check any page</a>, free.</p>
       <nav aria-label="Legal">
         <a href="${p}pages/privacy.html">Privacy</a> ·
         <a href="${p}pages/terms.html">Terms of sale</a> ·

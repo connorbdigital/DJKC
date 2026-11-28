@@ -30,6 +30,39 @@ beforeAll(async () => {
   });
 }, 130_000);
 
+describe("the checker in the footer and on its own page", () => {
+  it("credits the builder in the footer of every page, with a real link", () => {
+    for (const page of ["index.html", "shop.html", "search.html", "pages/about.html", "guides/index.html"]) {
+      const html = read(page);
+      expect(html, page).toContain(`href="${BRAND.builtBy.url}" rel="noopener"`);
+      expect(html, page).toContain(BRAND.builtBy.name);
+    }
+  });
+
+  it("ships the audit page, finds it from the footer, and lists it in the sitemap", () => {
+    const audit = read("audit.html");
+    expect(audit).toContain("data-audit-form");
+    expect(audit).toContain("api/audit");
+    expect(read("index.html")).toContain('href="audit.html"');
+    expect(read("sitemap.xml")).toContain("/audit.html");
+  });
+
+  it("declares itself as a WebPage with a date on every page, so a parser can date it", () => {
+    for (const page of ["index.html", "shop.html", "audit.html", "product/oak-chopping-board.html"]) {
+      const html = read(page);
+      expect(html, page).toContain('"@type":"WebPage"');
+      expect(html, page).toMatch(/"dateModified":"\d{4}-\d{2}-\d{2}"/);
+    }
+  });
+
+  it("keeps a meta description inside the length the checker asks for", () => {
+    const audit = read("audit.html");
+    const description = /<meta name="description" content="([^"]*)"/.exec(audit)?.[1] ?? "";
+    expect(description.length).toBeGreaterThanOrEqual(50);
+    expect(description.length).toBeLessThanOrEqual(160);
+  });
+});
+
 describe("the built shop", () => {
   it("ships a manifest that a phone can install", () => {
     const manifest = JSON.parse(read("manifest.webmanifest")) as {
