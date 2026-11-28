@@ -42,9 +42,10 @@ RESEARCH.md               five suppliers in depth, Stripe at catalogue scale, th
 GETTING-SET-UP.md         the clicks: Stripe, KV, Prodigi sandbox, BigBuy, Aosom, and what £3.71 means
 AWIN.md                   earning commission with no Stripe, no stock: joining, links, disclosure, counting
 AWIN-APPROVAL.md          what Awin and each advertiser need to approve the site, against what it has
+AUDIT-2026-11-20.md       the whole shop audited after six rounds: what is live, what is tested, what blocks
 ```
 
-Pure TypeScript, no runtime dependencies, no React. `npm test` runs 119 tests; `npm run typecheck` is clean.
+TypeScript throughout, no runtime dependencies and no React: `npm test` runs **309 tests** in 28 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
 
 **What is still missing** is [`GAPS.md`](GAPS.md): every row compared against what Amazon, Argos, Wayfair and a default Shopify theme do — payments, order records, returns, reviews, facets, tax, analytics — with the five things to build next and four things not to build at all.
 
