@@ -632,6 +632,21 @@ export function factsTable(facts: Fact[]): string {
   </tbody></table>`;
 }
 
+/**
+ * A comparison table for a guide: a caption a person can read, column headers
+ * that are real `<th scope="col">`, and no zebra-striping that only works in
+ * colour. Answer engines lift tables, so the caption says what is being compared.
+ */
+export function comparisonTable(input: { caption: string; head: string[]; rows: string[][] }): string {
+  return `<table class="facts">
+    <caption>${escapeHtml(input.caption)}</caption>
+    <thead><tr>${input.head.map((cell) => `<th scope="col">${escapeHtml(cell)}</th>`).join("")}</tr></thead>
+    <tbody>
+      ${input.rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("\n      ")}
+    </tbody>
+  </table>`;
+}
+
 export function sectionHead(title: string, note: string, link?: { label: string; href: string }): string {
   return `<div class="section-head"><div><h2>${escapeHtml(title)}</h2><p>${escapeHtml(note)}</p></div>${
     link ? `<a class="link-more" href="${link.href}">${escapeHtml(link.label)} →</a>` : ""

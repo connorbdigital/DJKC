@@ -38,6 +38,7 @@ SEO-AEO.md                what the build already emits, and the five gaps that c
 RESEARCH.md               five suppliers in depth, Stripe at catalogue scale, the BigBuy verdict
 GETTING-SET-UP.md         the clicks: Stripe, KV, Prodigi sandbox, BigBuy, Aosom, and what £3.71 means
 AWIN.md                   earning commission with no Stripe, no stock: joining, links, disclosure, counting
+AWIN-APPROVAL.md          what Awin and each advertiser need to approve the site, against what it has
 ```
 
 Pure TypeScript, no runtime dependencies, no React. `npm test` runs 119 tests; `npm run typecheck` is clean.
