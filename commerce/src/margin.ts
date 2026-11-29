@@ -87,6 +87,32 @@ export function marginFor(input: { retailMinor: number; tradeMinor: number; mode
   };
 }
 
+/**
+ * The same product at several landed costs, at one shelf price.
+ *
+ * This is the long-run lever, and it is worth seeing why: the retail price is
+ * set by the market, so a **price** cut gives away profit on every order, while a
+ * **cost** cut adds profit on every order and costs nothing in conversion. Each
+ * pound off the landed cost is a pound straight onto the bottom line — the
+ * equivalent of selling one order in eight more at the dearer cost.
+ */
+export interface CostRung {
+  tradeMinor: number;
+  profitMinor: number;
+  marginBps: number;
+  /** What this rung earns over the first rung, in pence. */
+  gainMinor: number;
+}
+
+export function costLadder(input: { retailMinor: number; tradesMinor: number[]; model?: Partial<CostModel> }): CostRung[] {
+  const rungs = input.tradesMinor.map((tradeMinor) => {
+    const margin = marginFor({ retailMinor: input.retailMinor, tradeMinor, model: input.model });
+    return { tradeMinor, profitMinor: margin.profitMinor, marginBps: margin.marginBps, gainMinor: 0 };
+  });
+  const first = rungs[0]?.profitMinor ?? 0;
+  return rungs.map((rung) => ({ ...rung, gainMinor: rung.profitMinor - first }));
+}
+
 export interface TargetPrice {
   retailMinor: number | null;
   achievable: boolean;
