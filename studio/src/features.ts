@@ -341,6 +341,7 @@ export const CAPABILITIES: Capability[] = [
       { path: "commerce/catalogue/render.ts", role: "The CSS, the basket JavaScript and every page component the build assembles" },
       { path: "commerce/src/referrer.ts", role: "Which assistant a referrer came from, and the cookie-less counter that records it" },
       { path: "commerce/catalogue/scripts/build-site.mts", role: "CSV → the whole shop: home, departments, product pages, schema, feed, llms.txt, sitemap, robots", adapt: true },
+      { path: "commerce/src/lanes.ts", role: "The four shipping lanes — UK, EU, US, China — with their windows, customs, returns addresses and the warehouses behind each one" },
       { path: "commerce/catalogue/audit-client.ts", role: "The page checker's form script, inlined into the page the build writes" },
       { path: "commerce/catalogue/products.csv", role: "A worked example in a trade-feed shape — replace it", adapt: true },
       { path: "commerce/catalogue/scripts/serve.mjs", role: "A static server for previewing the built catalogue" },

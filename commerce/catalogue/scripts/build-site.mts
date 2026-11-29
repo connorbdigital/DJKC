@@ -19,6 +19,16 @@ import { googleFeed, openaiFeed, productsJson, sitemap } from "../../src/exportF
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, llmsTxt, pageMeta, productJsonLd } from "../../src/seo";
 import { buildIndex } from "../../src/search";
 import {
+  LANES,
+  STOCKED_LANES,
+  IMPORT_THRESHOLD_MINOR,
+  deliveryPromise,
+  importChargesFor,
+  laneById,
+  partnersIn,
+  type LaneId,
+} from "../../src/lanes";
+import {
   countIn,
   deliveryFor,
   deliveryLine,
@@ -90,6 +100,7 @@ const navFor = (groups: Ctx["groups"], activeHref?: string): NavItem[] => [
   { label: "All products", href: "shop.html", current: activeHref === "shop.html" },
   { label: "Guides", href: "guides/index.html", current: activeHref === "guides/index.html" },
   { label: "Delivery & returns", href: "pages/delivery-returns.html", current: activeHref === "pages/delivery-returns.html" },
+  { label: "Where it ships from", href: "pages/where-it-ships-from.html", current: activeHref === "pages/where-it-ships-from.html" },
 ];
 
 /* --------------------------------------------------------------- guides */
@@ -1594,6 +1605,154 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
   );
   pagesWritten.push({ url: abs("pages/delivery-returns.html"), priority: "0.5" });
 
+  /* Where it ships from.
+
+     A shop that buys from more than one country is selling four different
+     promises, and the difference is not a footnote — it is customs, a delivery
+     window and a returns address. So the page names them, keeps the unconfirmed
+     partners visibly unconfirmed, and says what this shop does *not* do. */
+  const laneSection = (id: LaneId) => {
+    const lane = laneById(id);
+    const stocked = STOCKED_LANES.includes(id);
+    const quote = importChargesFor(id, IMPORT_THRESHOLD_MINOR);
+    return `<h2 style="font-size:1.3rem;margin-top:2rem">${escapeHtml(lane.label)}</h2>
+  <p style="color:var(--ink-2)">${escapeHtml(
+    stocked
+      ? "This is where every line currently in the shop comes from."
+      : "Not stocked today. This lane is here because a supplier in it is a real option, and a customer deserves to see the difference before the shop sells them anything from it."
+  )}</p>
+  ${factsTable([
+    { label: "Leaves from", value: lane.shipsFrom },
+    { label: "Delivery", value: `${deliveryPromise(id)} once dispatched` },
+    { label: "Dispatched by", value: lane.dispatchedBy },
+    { label: "Customs", value: lane.customs },
+    { label: "If it goes wrong", value: lane.returnsTo },
+    { label: "What this lane cannot promise", value: lane.cannotPromise },
+    { label: "At the £135 threshold", value: quote.headline },
+  ])}`;
+  };
+
+  const partnerTable = (id: LaneId) => {
+    const rows = partnersIn(id);
+    if (!rows.length) return "";
+    return `<table class="facts">
+    <caption>Warehouses and agents in the ${escapeHtml(id.toUpperCase())} lane</caption>
+    <thead><tr><th scope="col">Who</th><th scope="col">What they hold</th><th scope="col">Where</th><th scope="col">What we would use them for</th><th scope="col">Source</th></tr></thead>
+    <tbody>
+      ${rows
+        .map(
+          (partner) => `<tr>
+        <td><a href="${escapeHtml(partner.url)}" rel="noopener noreferrer">${escapeHtml(partner.name)}</a></td>
+        <td>${escapeHtml(partner.holds)}</td>
+        <td>${escapeHtml(partner.where)}</td>
+        <td>${escapeHtml(partner.use)}</td>
+        <td>${escapeHtml(partner.verified === "own-site" ? "their own page" : "not re-checked")}</td>
+      </tr>`
+        )
+        .join("\n      ")}
+    </tbody>
+  </table>`;
+  };
+
+  const whereItShipsBody = `
+${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ships from" }])}
+<div class="wrap" style="padding-top:1rem;max-width:58rem">
+  <h1>Where it ships from</h1>
+  <p class="lede" style="color:var(--ink-2)">
+    Every line in this shop leaves a warehouse in a named country, and there are only four
+    countries a parcel can leave from that change what happens to it: the UK, the EU, the US
+    and China. They differ in four ways that matter — how long it takes, whether it crosses a
+    customs border, whether duty is owed on arrival, and where a return goes. This page is the
+    whole of that difference, written down before anybody buys.
+  </p>
+  <p>
+    Right now every product in the shop is UK stock. The other lanes are listed because
+    suppliers in them are real options we are working through, and because a shop that hides
+    them until the day it uses them is a shop that will surprise somebody at the door.
+  </p>
+
+  ${LANES.map((lane) => laneSection(lane.id)).join("\n  ")}
+
+  <h2 style="font-size:1.3rem;margin-top:2.5rem">Why £135 is the number that matters</h2>
+  <p>
+    £${(IMPORT_THRESHOLD_MINOR / 100).toFixed(0)} is the consignment value at which a parcel
+    arriving from outside the UK stops being a simple sale and becomes an import. Below it, the
+    marketplace or the seller has to charge UK VAT at the point of sale and there is no duty, so
+    the price on the page is the price. At or above it, import VAT of 20% and duty at the
+    commodity rate (0–12%) become payable, and the carrier adds a handling fee of roughly
+    £8–£12 — collected before the parcel is released.
+  </p>
+  <p>
+    That is a bad surprise to give somebody, and it is why this shop prices the whole consignment
+    rather than each item: one £90 chair is under the threshold, two of them in one order are
+    over it. Where a line could cross a border, the product page says so before the basket, not
+    after.
+  </p>
+  <p>
+    It is also a moving number. The duty relief on consignments under £135 is being removed by
+    October 2028 (HMRC, 13 July 2026), which makes buying from further away slightly worse every
+    year and buying from a UK warehouse slightly better. This shop is built for the direction of
+    travel.
+  </p>
+
+  <h2 style="font-size:1.3rem;margin-top:2.5rem">The warehouses and agents, by lane</h2>
+  <p style="color:var(--ink-2)">
+    Only the entries marked <em>their own page</em> were read off the partner's own site for
+    this build, with the URL beside them. Everything marked <em>not re-checked</em> came from
+    our supplier notes and has not been re-confirmed — and it says so, because a list that
+    cannot tell the difference between checked and remembered is wrong within a month.
+  </p>
+  ${LANES.map(
+    (lane) => `<h3 style="font-size:1.05rem;margin-top:1.6rem">${escapeHtml(lane.id.toUpperCase())}</h3>
+  ${partnerTable(lane.id)}`
+  ).join("\n  ")}
+
+  <h2 style="font-size:1.3rem;margin-top:2.5rem">What this shop will not do</h2>
+  <ul>
+    <li><strong>Sell a Chinese parcel as UK stock.</strong> If a line ships from China, the product page says China, the delivery window says ten to twenty working days, and the import charges are stated before payment.</li>
+    <li><strong>Buy retail to fill an order.</strong> Ordering from a marketplace after a customer buys is banned on eBay and Amazon, and it puts somebody else's invoice in the box. We buy trade, or we do not buy.</li>
+    <li><strong>Promise a date customs can overrule.</strong> The windows above are dispatch-to-door on a good week. A customs query adds days nobody controls, and pretending otherwise is how shops end up apologising for something they could have said on the product page.</li>
+    <li><strong>List a lane we have no partner in.</strong> A lane appears here when there is a supplier, a feed and a returns address — not when there is a plan.</li>
+  </ul>
+
+  <p class="notice">${escapeHtml(BRAND.notice)}</p>
+</div>`;
+
+  await writeFile(
+    path.join(OUT, "pages", "where-it-ships-from.html"),
+    renderPage({
+      depth: 1,
+      title: `Where it ships from — ${BRAND.name}`,
+      description:
+        "Every line in this shop ships from a named country. The UK, EU, US and Chinese lanes, what each means for delivery, duty and returns, and the warehouses behind them.",
+      canonical: `${BRAND.url}/pages/where-it-ships-from.html`,
+      body: whereItShipsBody,
+      nav: navFor(groups, "pages/where-it-ships-from.html"),
+      jsonLd: [
+        organisation(),
+        breadcrumbJsonLd([
+          { name: "Home", url: `${BRAND.url}/` },
+          { name: "Where it ships from", url: abs("pages/where-it-ships-from.html") },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: LANES.map((lane) => ({
+            "@type": "Question",
+            name: `Where does the ${lane.id.toUpperCase()} lane ship from, and how long does it take?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `${lane.shipsFrom}. ${deliveryPromise(lane.id)} once dispatched. ${lane.customs} ${lane.cannotPromise}`,
+            },
+          })),
+        },
+      ],
+      updated: UPDATED,
+    }),
+    "utf8"
+  );
+  pagesWritten.push({ url: abs("pages/where-it-ships-from.html"), priority: "0.5" });
+
   await writeFile(
     path.join(OUT, "pages", "about.html"),
     renderPage({
@@ -1858,6 +2017,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
           .join(", ")}`,
         `Product data: ${BRAND.url}/products.json · departments and products: ${BRAND.url}/shop.html`,
         `Buying questions, answered: ${BRAND.url}/guides/index.html — storing firewood, rented kitchens, gifts under £50, small gardens, hot bedrooms`,
+        `Where each line ships from, and what duty applies: ${BRAND.url}/pages/where-it-ships-from.html — UK 2–4 working days, EU 4–7, US 5–9, China 10–20; £${(IMPORT_THRESHOLD_MINOR / 100).toFixed(0)} is the consignment value at which duty starts`,
         "Search runs in the browser; every product page is static HTML with Product, Offer, ReturnPolicy and shipping markup",
         "All prices include UK VAT at 20%",
         "No account is needed to browse, and no payment provider is connected in this build",

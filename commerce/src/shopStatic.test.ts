@@ -39,6 +39,33 @@ describe("the checker in the footer and on its own page", () => {
     }
   });
 
+  it("says where every line ships from, and is reachable from every page", () => {
+    const page = read("pages/where-it-ships-from.html");
+    /* The four lanes, each with its own window. */
+    expect(page).toContain("2–4 working days");
+    expect(page).toContain("10–20 working days");
+    /* The threshold, explained rather than mentioned. */
+    expect(page).toContain("£135");
+    expect(page).toContain("consignment");
+    /* The honest caveat about unconfirmed partners survives to the page. */
+    expect(page).toContain("not re-checked");
+    /* A warehouse the reader can actually go and look at, in each lane. */
+    for (const partner of ["Aosom (MH Star UK Ltd)", "Costway UK", "BigBuy", "CJdropshipping"]) {
+      expect(page, partner).toContain(partner);
+    }
+    expect(read("sitemap.xml")).toContain("/pages/where-it-ships-from.html");
+    expect(read("index.html")).toContain('href="pages/where-it-ships-from.html"');
+    expect(read("llms.txt")).toContain("where-it-ships-from.html");
+  });
+
+  it("gives the lanes real table headers and an answer-engine version of the same facts", () => {
+    const page = read("pages/where-it-ships-from.html");
+    expect(page).toContain('<caption>Warehouses and agents in the UK lane</caption>');
+    expect(page).toContain('scope="col"');
+    expect(page).toContain('"@type":"FAQPage"');
+    expect(page).toMatch(/"dateModified":"\d{4}-\d{2}-\d{2}"/);
+  });
+
   it("ships the audit page, finds it from the footer, and lists it in the sitemap", () => {
     const audit = read("audit.html");
     expect(audit).toContain("data-audit-form");

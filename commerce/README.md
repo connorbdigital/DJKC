@@ -19,6 +19,7 @@ commerce/
 ├── src/referrer.ts   which assistant a visit came from, and the cookie-less counter
 ├── src/feedSource.ts feed URL checks, redaction, "what arrived in this file"
 ├── src/siteModel.ts  delivery promises, stock labels, key facts, related items, titles, FAQs
+├── src/lanes.ts      the four shipping lanes — UK, EU, US, China — with their windows, customs and partners
 ├── src/affiliate.ts  affiliate and marketplace rates as data: payout with caps, the route decision
 └── src/fixtures.ts   two example products: one complete, one deliberately thin
 
@@ -117,6 +118,7 @@ before a carrier has agreed one, no tracking number before there is one.
 | `department/<id>.html` × 12 | The full taxonomy — home, kitchen, garden, lighting, bedding, storage, pets, DIY, toys, electricals, beauty, office — including the four shelves that are honest about being empty |
 | `product/<slug>.html` × 32 | Price, delivery cost before the click, stock from the file, key facts, delivery/returns/care accordions, related products |
 | `pages/{delivery-returns,about,contact}.html` | The policies an affiliate network or a payments provider asks for, written to be read |
+| `pages/where-it-ships-from.html` | The four lanes: where a parcel leaves from, how long it takes, whether it is an import, who pays the duty, and which warehouses are behind each one — checked from their own pages or labelled unconfirmed |
 | `products.json`, `google-feed.csv`, `openai-feed.csv` | The catalogue as data: for the search box, for Merchant Center, and in the Agentic Commerce Protocol shape ChatGPT takes — same products, different spelling of price and availability |
 | `.well-known/ucp` | The UCP profile: version `2026-04-08`, catalog and cart capabilities, and a `status` block that says which half is live |
 | `llms.txt`, `llms-full.txt` | The shop's facts in the shape answer engines ask for, with a canonical URL per line |
