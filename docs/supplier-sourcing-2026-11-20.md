@@ -506,6 +506,55 @@ importer says so in its warnings rather than pretending the row is publishable.
 
 ---
 
+## 3d. "Can I undercut by 10% and still make the most money?"
+
+Two different tens hide in that sentence, and they point in opposite directions.
+
+**10% under the market** is a price. **10% net margin** is a target. The first is usually a good
+idea; the second is nearly always a mistake, because at 10% net one return eats ten orders'
+profit and the shop's floor is 20% for exactly that reason.
+
+The linen basket in the sample export, cost £5.30 landed, UK benchmark £26.00, run through the
+shop's own cost model:
+
+| Price | Margin | Profit an order | Orders needed to beat £25.99 |
+| --- | --- | --- | --- |
+| £25.99 — at the market | 49.7% | **£10.77** | 1.00× |
+| £23.99 — 5% under | 45.7% | £9.13 | 1.18× |
+| £22.99 — 10% under | 43.4% | £8.32 | **1.29×** |
+| £19.99 — 20% under | 35.2% | £5.86 | 1.84× |
+| £14.30 — priced for a 10% *margin* | 10.2% | £1.21 | 8.9× |
+
+So: **10% under keeps 77% of the profit per order and has to sell 29% more to come out ahead.**
+That is a real hurdle but not a silly one — a 12% cheaper price winning fewer than 29% more
+baskets is a shop with a traffic problem, not a pricing problem. Twenty percent under keeps 54%
+and needs 84% more; by then you are working harder for less.
+
+Pricing for a 10% *margin* is the trap. It makes 9× the sales look necessary to match a single
+order at the market price, and no homeware elasticities are that generous.
+
+### The percentage is the wrong dial anyway
+
+Look at the rungs the sweep prints for that basket: 0% → £25.99, 5% → £23.99, 7.5% → **£23.99**,
+10% → £22.99. Two different undercuts land on the same pound because prices end in .99. Which
+means 7.5% gives away exactly as much margin as 10% and buys *less* — and "undercut by 7.5%" is a
+sentence that will cost you money every month you keep believing it.
+
+The dial that matters is the **price rung**, one pound apart:
+
+- **£1 under the cheapest like-for-like UK listing** is what a shopper actually notices, and it
+  costs about a tenth of the profit rather than a third. On this basket that is £24.99 — better
+  than £23.99 for the same reason £23.99 is better than £22.99.
+- Go lower only with a reason: a new listing with no reviews, a category where the shopper sorts
+  by price, or a line you are deliberately using as the front door.
+
+`npm run import:aliexpress -- file.csv --sweep` prints the file at 0, 5, 7.5, 10, 12.5, 15 and
+20% under, with the profit if one of each sells, so the choice is made against numbers. The
+`upliftNeeded` line is the one to read: it says how many extra orders the deeper price has to win
+before the discount pays for itself.
+
+---
+
 ## 4. What the shop needs from any supplier, in one list
 
 Before you apply anywhere else, ask these five questions. A supplier who cannot answer

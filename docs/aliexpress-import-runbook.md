@@ -1,0 +1,118 @@
+# Getting an AliExpress product onto this shop
+
+A runbook, in the order you do it. It assumes the rule from §3c of the sourcing doc:
+**the UK market sets the price, the cost model decides whether the line may exist.**
+
+The whole thing is four commands. The work is in steps 1 and 2, and it is not typing — it is
+finding a UK price for a product that a Chinese seller describes in eleven words.
+
+---
+
+## 1. Get the rows out of AliExpress
+
+AliExpress is a marketplace, not a supplier portal, so there is no clean "download my
+catalogue" button that everyone has. Three routes, best first:
+
+**a. DSers (or AutoDS), which is built for exactly this.** Connect the store, push the product
+you are considering into the import list, then export the list as CSV. You get SKU, title, the
+seller's price, shipping and often the image URL in one file — which is five of the nine
+columns you need. If your account does not show an export button, do not fight it: route (c)
+takes ten minutes for twenty products.
+
+**b. The order history, for a product you have already bought.** Order details show what you
+*actually paid* — item, shipping, any tax — which is a better cost than the listing's headline
+price, because the headline price is the one that changes at checkout. Useful for the first
+parcel of anything before you list it.
+
+**c. Your own spreadsheet.** This is what most people end up doing, and it is fine, because the
+importer only wants nine columns and matches the headers loosely:
+
+| Column | What goes in it | If you do not have it |
+| --- | --- | --- |
+| `SKU` | the AliExpress item ID, so you can find it again | it will fall back to the row number, which is useless later — type the ID |
+| `Product Name` | the seller's title, roughly | required |
+| `Price` | the item price | required — this is the cost |
+| `Shipping` | what they charge to send it to the UK | leave blank only if it really is free |
+| `UK Price` | **the price the same product sells for on a UK site** | required — this is the whole exercise |
+| `Image` | the main image URL | required, or the row is refused (and it is their photo, see step 6) |
+| `Category` | Home, Kitchen, Garden… | falls back to `General` |
+| `Ships From` | `CN`, `UK`, `EU`, `US` — or the words `China`, `Shenzhen`, `Spain` | **blank means China**, so type `UK` when it is UK-warehoused |
+| `Orders` | the number sold on the listing | thin signal only; under 100 triggers a warning |
+
+Add a `Benchmark URL` column if you like. The importer ignores it, and in three weeks it is the
+only thing that tells you why you thought £26 was the market.
+
+## 2. Find the UK price properly — this is the actual skill
+
+The benchmark is the cheapest **like-for-like** UK listing: same material, same size, same pack
+count. Then write down where you got it. Three traps, all of which flatter the number:
+
+- **Multipacks.** A UK listing for four coasters is not the market for one coaster. The sample
+  export's marble coasters are a set of four, so the benchmark is a set of four.
+- **"Was" prices.** A struck-through £39.99 with £19.99 underneath is a marketing position, not
+  a price. Use what it actually sells for today.
+- **Marketplace listings of the same AliExpress item.** A £9.99 Amazon listing for this exact
+  product is not the UK market — it is a competitor doing your trick with more traffic. Use a
+  retailer who buys in bulk and sets a real shelf price: Argos, Dunelm, The Range, John Lewis,
+  Wayfair, Wayfair's own-brand ranges, Robert Dyas. Those prices are the ceiling a shopper
+  compares you to.
+
+If nobody in the UK sells it, that is not an opportunity, that is **no benchmark** — and the
+importer will refuse the row, correctly. "Nobody sells this here" usually means "nobody can sell
+this here profitably at a price anyone will pay".
+
+## 3. Price it
+
+```bash
+cd commerce
+npm run import:aliexpress -- examples/aliexpress-export-sample.csv --sweep
+```
+
+`--sweep` shows the whole file at seven undercut levels before writing anything, and then each
+listable product's price rungs. Drop the flag to just list at the configured 10%.
+
+```bash
+UNDERCUT_BPS=750 MIN_MARGIN_BPS=2000 npm run import:aliexpress -- my-export.csv
+```
+
+## 4. Build the pages and look at them
+
+```bash
+npm run art  my-export.csv     # art is committed, never rendered at build time
+npm run site my-export.csv     # writes catalogue/dist
+npm run serve:catalogue         # or open the file
+```
+
+The build *will* complain on the first run. It complains because the row has no description, no
+GTIN and no MPN, all of which the validator is right to want and none of which AliExpress gives
+you. That is the gate working, not a bug.
+
+## 5. Read the refusals, they are the most valuable output
+
+Every refused row prints the price it would have needed and the benchmark it was measured
+against. Two different failures, two different responses:
+
+- *"It needs £13.10 against a £14.99 benchmark"* — the product is fine, your undercut is too
+  deep, or your cost is too high. Sweep it, then talk to the seller about a bulk price.
+- *"It would need £28.00, which is above the market"* — the product cannot work here. Cast iron
+  is heavy; the shipping is the biggest line on the invoice and no commission fixes it. Drop it.
+
+## 6. Before it goes live — four things the script cannot do
+
+1. **A paragraph in `catalogue/editorial.ts` per SKU.** Living with it, what it is not for,
+   before you order. The build refuses a catalogue where a line has no original copy, because
+   the supplier's title is not a description.
+2. **A photograph you own or are licensed to use.** The seller's image is theirs. Ask in
+   writing, or shoot it — a £20 lightbox and a windowsill is enough for homeware.
+3. **The `Origin` column is the promise.** `CN` gives 10–20 working days and a customs note;
+   `UK` gives 2–4 days. Never type `UK` for a warehouse you have not seen a dispatch confirmation
+   from.
+4. **The pre-contract facts.** Who pays return postage, where the return goes, who is the
+   importer — the five duties in §3b of the sourcing doc. They are yours even when the parcel
+   is not.
+
+## 7. After the first sale
+
+Order it yourself, from the listing, at the retail price — the "order after the sale" model in
+§3b. Keep the tracking, put the window on the page, and watch the delivery date against the
+promise. One late line is a customer service email; a pattern is a promise you cannot keep.

@@ -12,10 +12,12 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { importAliExpress, DEFAULT_SETTINGS } from "../src/aliExpressImport";
+import { importAliExpress, DEFAULT_SETTINGS, sweepFile, sweepUndercut, upliftNeeded } from "../src/aliExpressImport";
 import { format, money } from "../src/money";
 
-const source = process.argv[2];
+const args = process.argv.slice(2);
+const wantsSweep = args.includes("--sweep") || process.env.SWEEP === "1";
+const source = args.find((arg) => !arg.startsWith("--"));
 if (!source) {
   console.error(
     "usage: npm run import:aliexpress -- <aliexpress-export.csv>\n\n" +
@@ -37,7 +39,46 @@ const settings = {
   minMarginBps: Number(process.env.MIN_MARGIN_BPS ?? DEFAULT_SETTINGS.minMarginBps),
 };
 
-const result = importAliExpress(readFileSync(source, "utf8"), settings);
+const pct = (bps: number) => `${(bps / 100).toFixed(1)}%`;
+const text = readFileSync(source, "utf8");
+const result = importAliExpress(text, settings);
+
+/* The sweep answers "what if I undercut by less" before a single line is written,
+   because the undercut is the only dial that changes the price and it is easier
+   to read seven rungs than to guess at one. */
+if (wantsSweep) {
+  const rows = sweepFile(text, { settings });
+  console.log("\nundercut   lines   profit (one of each)   avg margin");
+  for (const row of rows) {
+    const mark = row.undercutBps === settings.undercutBps ? " ←" : "";
+    console.log(
+      `${(row.undercutBps / 100).toFixed(1).padStart(6)}%   ${String(row.listed).padStart(5)}   ` +
+        `${format(money(row.profitMinor, "GBP")).padStart(19)}   ${pct(row.averageMarginBps).padStart(10)}${mark}`
+    );
+  }
+  for (const line of result.priced) {
+    const rungs = sweepUndercut({ benchmarkMinor: line.benchmarkMinor, tradeMinor: line.tradeMinor, settings });
+    const at = (bps: number) => rungs.find((rung) => rung.undercutBps === bps);
+    const five = at(settings.undercutBps / 2);
+    const ten = at(settings.undercutBps);
+    console.log(`\n  ${line.name}`);
+    console.log(
+      "    " +
+        rungs.map((rung) => `${(rung.undercutBps / 100).toFixed(1)}% ${format(money(rung.retailMinor, "GBP"))}${rung.ok ? "" : " ✗"}`).join("  ")
+    );
+    if (five && ten) {
+      const uplift = upliftNeeded(five.profitMinor, ten.profitMinor);
+      if (uplift !== null) {
+        console.log(
+          `    ${format(money(ten.retailMinor, "GBP"))} earns ${format(money(ten.profitMinor, "GBP"))} an order against ` +
+            `${format(money(five.profitMinor, "GBP"))} at ${format(money(five.retailMinor, "GBP"))}: the deeper price must sell ` +
+            `${pct(uplift)} more to be worth it (${format(money(five.profitMinor - ten.profitMinor, "GBP"))} given away).`
+        );
+      }
+    }
+  }
+  console.log("");
+}
 const out = path.resolve("catalogue/products-aliexpress.csv");
 
 if (!result.stats.listed) {
@@ -50,7 +91,6 @@ if (!result.stats.listed) {
 
 writeFileSync(out, result.csv, "utf8");
 
-const pct = (bps: number) => `${(bps / 100).toFixed(1)}%`;
 const sorted = [...result.priced].sort((a, b) => a.marginBps - b.marginBps);
 
 console.log(`\naliexpress   ${result.stats.rows} rows read from ${path.basename(source)}`);
