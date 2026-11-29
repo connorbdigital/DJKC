@@ -327,6 +327,102 @@ being problems instead of becoming excuses.
 
 ---
 
+## 3b. The "just order it after the sale" model, mechanically
+
+The question, in your words: *can I not just order from them when my site sells one, let
+them fulfil it, and put a commission on top?* On your own site — yes, and nobody can stop
+you, because there is no platform to have a rule. That is the difference from §3a: eBay and
+Amazon ban it, your own shop has no such rule, and the whole of the difficulty moves to
+consumer law, customs and the maths.
+
+Here is exactly what happens, in order.
+
+### The parcel, and what is on the label
+
+1. Your customer pays you. You keep the markup. Nothing has been bought yet.
+2. You (or an app: DSers, AutoDS) place a **retail order on AliExpress**, addressed to your
+   customer, and choose a shipping method. The cheap default is AliExpress Standard
+   Shipping — the seller hands to Cainiao/4PX, it flies, it clears UK customs, and Royal
+   Mail or Evri does the last mile. Typical door-to-door: **10–20 days**, and 25+ in
+   November–December, over Chinese New Year (the factories close for two to three weeks in
+   late January or February), or when a customs officer opens the box.
+3. **The sender is the Chinese seller, not you.** The customs declaration (CN22/CN23) is
+   completed by them, with *their* declared value and description — commonly a low figure
+   or "gift", because that is what their other customers want. You cannot control it, you
+   will not see it until the customer photographs the label, and if it is wrong the parcel
+   is delayed or your customer is billed.
+4. The tracking number is the seller's, on a carrier account that is not yours. For most of
+   the journey it will not track on the UK carrier's site.
+5. If it never arrives, you are inside AliExpress's **buyer protection window** — usually
+   60 days from dispatch — while your customer is inside the Consumer Rights Act and has
+   been waiting three weeks. You refund them either way; the dispute is your consolation
+   prize.
+
+**The one method that changes this:** AliExpress Choice / "Selection Standard" SKUs that
+ship from a **UK or EU warehouse**. Two to five days, sometimes a neutral parcel, and the
+customs question disappears. If you use AliExpress at all, that is the slice to use — it is
+a small and changing part of the catalogue, so the filter is "ships from United Kingdom",
+not a browse.
+
+### Five duties that are yours, not theirs
+
+| Duty | What it means in practice |
+| --- | --- |
+| **Be the seller** | The Consumer Rights Act 2015 runs between you and your customer. The AliExpress seller's terms are irrelevant to them: 30 days to deliver, 14 days to cancel under the Consumer Contracts Regulations, refunds from you |
+| **Say it before the sale** | Pre-contract information: your business name and address, the total price including delivery, the delivery window, the cancellation right **and who pays return postage**. The product page has to carry it, not the order email |
+| **Take the return** | A 14-day cancellation means a UK return address. Posting a £12 item back to China costs £15–£25 and takes a month, so in practice you refund and write off the goods — budget 5–10% of revenue for that, not 1% |
+| **Be the importer** | Above £135 consignment value you are the importer of record: import VAT, duty, the commodity code, and the conformity file. There is no one behind you to blame |
+| **Prove it conforms** | UKCA/CE for electricals, the Plugs and Sockets Regulations 1994 (a Chinese or US plug is illegal to supply here), toy safety for under-14s, REACH for anything a child might chew. A PDF certificate from an AliExpress listing is not a technical file |
+
+### The arithmetic, worked honestly
+
+The surprise is that the margin is usually **fine**. It is the promise that breaks.
+
+| Line | AliExpress, ordered after the sale | UK-warehoused supplier |
+| --- | --- | --- |
+| Retail price | £24.99 | £24.99 |
+| VAT owed (if VAT-registered) | −£4.17 | −£4.17 |
+| Card fee (1.5% + 20p) | −£0.57 | −£0.57 |
+| Goods and carriage | −£12.00 | −£16.00 |
+| **Gross** | **£8.25** | **£4.25** |
+| Refunds and lost parcels, 6% at £24.99 | −£1.50 | −£0.60 (stock comes back) |
+| **Net** | **£6.75 (27.0%)** | **£3.65 (14.6%)** |
+
+So the AliExpress route makes **more per order** — and that is exactly why so many people
+run it. What the table cannot show is the second-order cost: a 10–20 day window against a
+shop that advertises 2–4 days, a delivery estimate that a customs officer can overrule, a
+returns policy you cannot honour, a "ships from China" label under a page that says UK, and
+a chargeback rate that payment providers watch (Stripe starts asking questions around
+0.75%). Retail arbitrage buys margin with trust, and trust is the only thing this shop is
+actually building.
+
+If you are **not** VAT-registered — under the £90,000 threshold — the same sale nets about
+£10.92, which is a real difference and worth knowing before you decide the model is
+unviable.
+
+### The version of this that works
+
+Keep the click, move one layer: an agent such as **CJdropshipping** will buy the same
+AliExpress/1688 item, receive it, inspect it, re-label it with **your** invoice and post it
+from a **UK warehouse**. Same order-after-the-sale mechanics, same roughly unit economics,
+but:
+
+- 2–5 working days instead of 10–20;
+- your name and address on the parcel and the paperwork;
+- a UK returns address the Consumer Contracts Regulations are happy with;
+- a declared value you control, because the import is done in bulk by the agent;
+- and the ability to say "UK-warehoused" on the product page without it being a lie.
+
+Ask them, in writing: which UK warehouse, what the cut-off is, whether they will blind-ship
+under your invoice, and what a return costs. Those four answers decide it.
+
+**One last thing, because it is the part nobody mentions.** Chinese New Year, Golden Week
+and the November–December peak do not announce themselves on a product page. A shop whose
+whole catalogue is China-direct is a shop that is out of stock, late and apologising for
+six weeks a year, every year, on a schedule it could have put in a calendar.
+
+---
+
 ## 4. What the shop needs from any supplier, in one list
 
 Before you apply anywhere else, ask these five questions. A supplier who cannot answer
