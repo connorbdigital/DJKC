@@ -6,6 +6,7 @@ import { HouseEngine } from "./audio";
 import { TRACKS } from "./data";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
+import { AnswerSummary } from "./components/AnswerSummary";
 import { SocialProof } from "./components/SocialProof";
 import { Marquee } from "./components/Marquee";
 import { Experience } from "./components/Experience";
@@ -147,6 +148,7 @@ export default function App() {
 
       <main id="content" tabIndex={-1}>
         <Hero onListen={heroListen} playing={playing} trackTitle={`${track.title} — ${track.mix}`} bpm={track.bpm} />
+        <AnswerSummary />
         <SocialProof />
         <Marquee />
         <Experience />

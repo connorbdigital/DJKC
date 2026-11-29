@@ -10,9 +10,28 @@ import { Reveal } from "./Reveal";
  * prices them and links them, which is what turns a phrase into a page that can
  * rank for it.
  */
+/**
+ * Ordered by what KC is actually booked for. A house DJ's homepage should not
+ * open its list of rooms with weddings — the club and the festival come first,
+ * the private party second, the wedding third, and the rest after.
+ */
+const LEAD = ["club-night-dj", "festival-dj"];
+const WEDDING = {
+  id: "wedding-dj",
+  nav: "Weddings",
+  blurb: "Drinks reception to last dance, first dance handled, mic for speeches.",
+  price: "from £1,100",
+};
+
 const OCCASIONS = [
-  { id: "wedding-dj", nav: "Weddings", blurb: "Drinks reception to last dance, first dance handled, mic for speeches.", price: "from £1,100" },
-  ...EVENT_TYPES.map((entry) => ({
+  ...LEAD.map((id) => EVENT_TYPES.find((e) => e.id === id)!).filter(Boolean).map((entry) => ({
+    id: entry.id,
+    nav: entry.nav,
+    blurb: entry.answer.split(". ").slice(0, 1).join(".") + ".",
+    price: entry.fromLabel,
+  })),
+  WEDDING,
+  ...EVENT_TYPES.filter((e) => !LEAD.includes(e.id)).map((entry) => ({
     id: entry.id,
     nav: entry.nav,
     blurb: entry.answer.split(". ").slice(0, 1).join(".") + ".",

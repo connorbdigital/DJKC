@@ -159,3 +159,36 @@ it('describes the North West base in metadata for search and link previews', () 
   expect(html).toContain('content="https://kaysie.sitebuildup.co.uk/og.jpg"');
   expect(existsSync('public/og.jpg')).toBe(true);
 });
+
+it('leads with the house music, not with "weapons"', () => {
+  render(<App />);
+  const h1 = document.querySelector('h1')!;
+  expect(h1.textContent).toMatch(/House music/);
+  expect(h1.textContent).toMatch(/Live vocals/);
+
+  /* The word was a costume, and it read as a threat rather than a set. */
+  expect(document.body.textContent!.toLowerCase()).not.toContain('weapon');
+  expect(readFileSync('src/data.ts', 'utf8').toLowerCase()).not.toContain('weapon');
+});
+
+it('answers who, what, where, how much and how to book before the fold is over', () => {
+  render(<App />);
+  const block = document.getElementById('answer-summary')!;
+  expect(block).toBeTruthy();
+  const text = block.textContent!;
+  expect(text).toMatch(/house DJ, live vocalist and producer/i);
+  expect(text).toMatch(/vocal house/i);
+  expect(text).toContain('£650');
+  expect(text).toContain('£1,100');
+  expect(text).toMatch(/24 hours/);
+  expect(block.querySelectorAll('dt').length).toBeGreaterThanOrEqual(4);
+  expect(block.textContent).toContain('booking@djkcmusic.com');
+});
+
+it('orders the occasions the way KC is booked: club and festival first', () => {
+  render(<App />);
+  const names = [...document.querySelectorAll('#occasions h3')].map((n) => n.textContent);
+  expect(names[0]).toMatch(/Club nights/i);
+  expect(names[1]).toMatch(/Festivals/i);
+  expect(names.indexOf('Weddings')).toBeGreaterThan(1);
+});

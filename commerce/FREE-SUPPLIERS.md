@@ -121,6 +121,72 @@ returns address. They are all small enough to answer a person.
 
 ---
 
+## 5. Where the free CSVs actually are
+
+The question "where do I get free CSVs" has four different answers, and only the last
+one sells anything.
+
+**Sample files, to build the importer against.** Free, no account, no permission:
+
+| Source | What you get | Worth it for |
+| --- | --- | --- |
+| Shopify's product CSV export | the 40-ish columns a real shop needs, with two example products | the column names, which are close to ours |
+| WooCommerce sample products | a smaller import file with variations | testing variations before we have any |
+| [DummyJSON](https://dummyjson.com/products) | 100 products as JSON, images included | load-testing the importer, not the concept |
+| Kaggle e-commerce catalogues | 10k–100k row CSVs, free, variable quality | volume testing; never for a live listing |
+
+**Open product databases.** Real data, free, but almost none of it is *your* stock:
+
+| Source | What you get | The catch |
+| --- | --- | --- |
+| [Open Food Facts](https://world.openfoodfacts.org/data) | 3M+ products with GTINs, images, ingredients; CSV dumps | food and drink only; ODbL licence, attribution required |
+| Open Products / Beauty / Pet Food Facts | the same schema outside food | thinner coverage |
+| [Icecat](https://icecat.biz) open catalogue | brand-authorised specs, images, GTIN and MPN per model | free account; you are getting specifications, not a supplier |
+| [EPREL](https://eprel.ec.europa.eu) | EU energy-label registry: model IDs and energy class | appliances only; no prices, no stock |
+
+**Control files every feed needs.** Not products, but nothing imports cleanly without
+them: Google's [product taxonomy](https://www.google.com/basepages/producttype/taxonomy-with-ids.en-GB.txt)
+(the category IDs the Merchant feed expects), the Merchant Center feed specification,
+and ISO country/currency lists. All free, all static.
+
+**Suppliers' own exports — the only ones that matter.** This is the list in §2a:
+Costway's daily CSV after 2–5 days of certification, Aosom's feed on approval, Avasam's
+25 free products, AppScenic's and Syncee's free tiers, and Prodigi's API, which is
+already wired up. An emailed spreadsheet counts: `npm run import` reads delimited text,
+so ask for **CSV, not PDF and not a link to their website**.
+
+**What is never free:** barcodes. A GTIN is issued by GS1, and UK membership costs money
+before you get one — which is exactly why this repository leaves the EAN column empty
+and prints `0 feed warnings` rather than inventing thirteen digits. A wrong barcode
+attaches your listing to somebody else's product, and their recalls.
+
+## 6. What an SKU is, and why this file has none
+
+**SKU** is *stock keeping unit*: the smallest thing you count on its own, given a code
+you make up. Two sizes of the same mug are two SKUs. It is internal — your code, your
+rules, no registry, no standard, no fee — and it only has to be two things: **unique**
+and **stable for ever**.
+
+It is not the same as the other three codes people mix it up with:
+
+| Code | Who issues it | Where it lives | Can you invent it? |
+| --- | --- | --- | --- |
+| **SKU** | you | your stock system, your spreadsheet | yes — but never change it |
+| **GTIN / EAN / UPC** | GS1, on application, for money | printed on the pack as a barcode | **no, never** |
+| **MPN** | the manufacturer | their catalogue, on the box | no |
+| **Supplier's code** | the supplier | their price list and feed | no — you store it, you do not own it |
+
+In `catalogue/products.csv` the **`Product ID` column is the SKU** — `HG-1001`,
+`HG-1002` — and it does two jobs: it is the SKU, and it is the page URL. That is why it
+must never be edited once an order references it: a past order that points at a
+deleted SKU is an order nobody can refund. `EAN` and `MPN` are separate columns
+precisely because they are *not* SKUs, and `Compare At` is a price, not a code.
+
+The practical rule for this shop: a two-letter department prefix (`HG` home, `GD`
+garden, `KT` kitchen) and the next free number. When a supplier feed arrives, its rows
+get their own `supplier_sku` mapped to ours — that join is what keeps a price change or
+a stock-out attached to the right product instead of to whatever was in row 47.
+
 *Sources, all read 20 November 2026:* Launchèse, *7 best UK dropshipping suppliers
 for 2026* (22 Nov 2026) · Orbit Commerce, *11 best UK dropshipping suppliers with
 fast UK shipping* (15 Sept 2026) · Sup Dropshipping, *The 12 Best UK Dropshipping
