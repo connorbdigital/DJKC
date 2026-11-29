@@ -67,6 +67,12 @@ fill a table.
 | **eSources** | <https://www.esources.co.uk> | yes — a directory |
 | **The Wholesaler** | <https://www.thewholesaler.co.uk> | yes — a directory |
 | **Wholesale Deals** | <https://www.wholesaledeals.co.uk> | yes — a directory |
+| **Costway UK** ⭐ (home, garden, furniture, fitness; **two UK warehouses**) | <https://www.costway.co.uk/dropship-with-costway> | **yes** — free to join, free UK-mainland delivery, 2–4 business days, **daily CSV** with image links and stock after certification, 90-day guarantee, 10%→20% tiers |
+| **VonHaus** (own-brand home, garden, power tools) | <https://www.vonhaus.com/vonhaus-trade-enquiries> | **yes** — trade account, 1,000+ products, real-time stock, 1–3 working days to verify. Trade pricing, not a dropship feed |
+| **Furniture To Go** (trade-only furniture, Portsmouth) | <https://furniture-to-go.co.uk> | **partly** — domain and terms from their own LinkedIn/Facebook; the site itself would not open from here. No minimum order, next-day, dropship offered |
+| **Geko Products** (artificial plants, home furniture) | <https://gekoproducts.co.uk> | **no** — HTTP 500 twice today; do not quote it until it loads |
+| **Hardware & Gardenware** (ironmongery, garden fabric) | <https://hardwareandgardenware.co.uk> | **yes as a shop** — live, real prices, 40-day returns; **no dropship programme stated** |
+| **Baumhaus** (trade-only furniture, own delivery fleet) | *address not confirmed* | **no** |
 | **AW Dropship** (Sheffield giftware) | *address not confirmed — the source that lists it does not link it. Search the name; ask them to include delivery in the trade price.* | **no** |
 | **Go Dropship** (home, garden, toys) | *address not confirmed — same source. Royal Mail/Parcelforce fulfilment, free UK delivery.* | **no** |
 | **Something Different** (Swansea giftware) | *address not confirmed; the trade site answers but not from here.* | **no** |
@@ -74,7 +80,13 @@ fill a table.
 | **TBTrade** (homeware, pet, tools) | *address not confirmed* | **no** |
 | **Brand Distribution** (fragrance) | *address not confirmed* | **no** |
 
-For the six unconfirmed ones the honest next step is one search and one email:
+That table is the Aosom-shaped shortlist — bulky home and garden, UK-warehoused — and
+the reasoning behind the order is in
+[`../docs/supplier-sourcing-2026-11-20.md`](../docs/supplier-sourcing-2026-11-20.md),
+along with where these companies' stock actually comes from and why AliExpress is not
+on it.
+
+For the unconfirmed ones the honest next step is one search and one email:
 "[name] dropship trade account" and ask for the trade terms, the feed format and the
 returns address. They are all small enough to answer a person.
 
