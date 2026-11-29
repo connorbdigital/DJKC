@@ -154,6 +154,9 @@ afternoon when you want 20 more names, useless as a way to get a feed this week.
 
 ## 3. AliExpress: possible, legal, and the wrong tool for this shop
 
+*(If you want it anyway — and you do already have them as a supplier — §3a is the operational
+answer: the four routes, the platform rule text, and what to ask the seller.)*
+
 **Is it technically possible?** Yes. AliExpress has a Dropshipping Center and thousands
 of third-party apps (AutoDS and friends) that push listings into Shopify or a CSV. Our
 importer would take such a CSV the same way it takes any other.
@@ -218,6 +221,102 @@ Three things this repository is built around break immediately:
 - **Print on demand stays the cleanest China-free margin** — Prodigi is already wired
   in, and the catalogue script in `docs/prodigi-catalogue-2026-11-20.md` turns their
   product list into importable rows.
+
+---
+
+## 3a. If you still want AliExpress: the four ways people actually do it, ranked
+
+You said it plainly — AliExpress is already a supplier, and sellers on eBay and Amazon use
+it. Both true. What is also true is that **the way most of them use it is against the rules
+of both platforms**, and that the ones who stay are the ones who moved the stock to the UK
+before they sold it. Here is the whole picture, including the rule text, because "people do
+it" is not the same as "it survives".
+
+### What eBay and Amazon actually say
+
+| Platform | Allowed | Prohibited in terms |
+| --- | --- | --- |
+| **eBay** | Fulfilling orders "directly from a **wholesale supplier**", with you responsible for delivery inside your stated handling time | Listing an item "and then **purchasing the item from another retailer or marketplace** that ships directly to your customer" — eBay's own guidance names **AliExpress, Temu, Amazon and Walmart** as the retailers this covers |
+| **Amazon** | A third party shipping on your behalf *if* you are the **seller of record**: your name and only your name on packing slips, invoices and outer packaging, with third-party marks removed, and you accepting and processing returns | "You may **not purchase products from another retailer and have that retailer ship directly to customers**." Retailer pricing inserts, a supplier's invoice in the box, or their branding on the carton all break the same rule |
+
+Neither policy is a grey area, and both are enforced by things that leak: the parcel
+arrives in AliExpress or Temu packaging; the tracking number belongs to a carrier account
+that is not yours; the item location says China on a listing that promised Manchester; a
+customer complains that the invoice inside is for £3 less than they paid. On eBay that is
+listing removal, selling-limit cuts and eventually MC011; on Amazon it is account health
+and loss of seller-fulfilled privileges. And it is not only platforms: a counterfeit or
+non-compliant electrical item bought from an AliExpress storefront puts the market
+surveillance and the product-liability duty on **you**, because you sold it.
+
+**So how do people keep doing it?** Because a retail-sourced order usually *arrives*, and
+enforcement only happens when something else goes wrong first. The business model is not
+"compliant", it is "undetected". That is a fine way to make £200 and a poor way to build a
+shop that a customer is meant to trust with a wedding gift.
+
+### The four routes, and what each one really costs
+
+| # | Route | Compliant on eBay/Amazon? | Delivery to a UK customer | The catch |
+| --- | --- | --- | --- | --- |
+| 1 | **Retail drop** — customer buys, you order it on AliExpress to their address | **No** on both | 7–15 days, sometimes 25 | Banned outright; you are the importer of record above £135; returns are a dispute with a Chinese storefront |
+| 2 | **UK-warehoused AliExpress/agent SKU** — filter the catalogue to stock already in a UK warehouse | **Yes**, if you have a trade agreement and it ships blind under your name | 2–5 days | A small slice of the catalogue; still someone else's packaging unless you agree otherwise |
+| 3 | **Buying agent that re-packs** — CJdropshipping, Saleyee, HyperSKU buy from the AliExpress/1688 seller, inspect, re-label with your invoice, ship from their UK warehouse | **Yes** — this is the layer that makes you seller of record | 2–5 days from UK stock, slower if it has to come from China first | You pay an agent margin; their stock list, not the whole of AliExpress |
+| 4 | **Bulk buy + UK 3PL** — order 50–200 units from the same seller, import once, store with a UK fulfilment centre (or your spare room) | **Yes** — you own the stock, so the dropshipping rules do not apply at all | 1–3 days, your packaging, your invoice | Cash up front, and you own the unsold stock. This is what "being a shop" means |
+
+Routes 2–4 are the answer to your question. Route 1 is the one everybody talks about and
+the one that ends accounts.
+
+### How to turn an AliExpress seller into a supplier
+
+AliExpress is a **shopfront**, not a factory — most stores there are trading companies
+reselling from 1688 or a Zhejiang factory. That is fine, but you have to ask for the trade
+relationship explicitly. Message the seller and ask for, in this order:
+
+1. **Wholesale price list** at 50 / 100 / 500 units, and the MOQ.
+2. **Where the stock physically is** — China, or a UK/EU warehouse. If they have UK stock,
+   that single answer changes the whole proposition.
+3. **UK conformity**: UKCA/CE declaration and the test report for anything electrical,
+   a lighter or a child's item. No paperwork, no listing — that is the law, not a preference.
+4. **Blind packing**: no invoice, no price tag, no promotional insert, neutral carton.
+5. **An invoice in your company name**, with the HS commodity code, so the import is yours
+   and documented.
+6. **The returns address they will accept**, and who pays postage both ways.
+
+Then search the same product on **Alibaba.com** and **1688**: the factory behind the
+AliExpress listing is usually there with proper trade terms, certificates and a per-unit
+price a third lower. AliExpress is where you *find* the product; Alibaba is where you *buy*
+it.
+
+### The maths that decides it
+
+- **Under £135, bought at retail on AliExpress:** the platform collects UK VAT at checkout
+  and the parcel is the seller's problem until it lands. Cheap to start, and it is the
+  route the platforms ban.
+- **Bulk import:** you pay 20% import VAT (reclaimable if VAT-registered), duty at the
+  commodity rate (0–12%), plus a carrier handling fee of roughly £8–£12. Unit cost falls,
+  working capital rises, and the compliance file becomes yours.
+- **The £135 duty relief is being removed by October 2028** (HMRC, 13 July 2026). Every
+  year that passes makes China-direct retail slightly worse and UK-warehoused stock
+  slightly better. Build for the direction of travel.
+
+### What this shop would have to change before it sold a single AliExpress parcel
+
+Not a wish list — these are the promises already written into the site:
+
+1. **The delivery promise.** The shop says made-to-order and UK-warehoused timing. A
+   parcel from Shenzhen makes that a lie on the product page, and lying on a product page
+   is the one thing this repository refuses to do.
+2. **The returns address.** Consumer Contracts Regulations give 14 days to cancel whatever
+   the supplier agrees. A return address in China means the customer pays £18 to send back
+   a £12 item — which the law says is not good enough.
+3. **The importer's identity.** Above £135 you are the importer of record: your name, your
+   VAT, your conformity file, your liability if the item burns a kitchen.
+4. **The stock truth.** `feedSource.ts` dates and hashes a feed. A retail listing has no
+   feed, so the honest status is "made to order, 7–15 days", not "in stock".
+
+**Bottom line:** keep AliExpress as the place you *find* products and buy samples. Get the
+stock into the UK — a UK-warehoused SKU, an agent that re-packs, or a pallet of your own —
+before you sell it. Same factories, same prices roughly, and the four things above stop
+being problems instead of becoming excuses.
 
 ---
 
