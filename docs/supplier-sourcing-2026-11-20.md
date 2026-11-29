@@ -313,6 +313,13 @@ Not a wish list — these are the promises already written into the site:
 4. **The stock truth.** `feedSource.ts` dates and hashes a feed. A retail listing has no
    feed, so the honest status is "made to order, 7–15 days", not "in stock".
 
+**The shop now has a page for this.** `commerce/src/lanes.ts` and
+`/pages/where-it-ships-from.html` set out the four lanes — UK 2–4 working days, EU 4–7, US
+5–9, China 10–20 — each with its customs position, its returns address and the warehouses
+behind it, marked either as read off the partner's own page or not yet re-checked. The page
+exists so that the moment an international line is listed, the delivery window, the duty
+warning and the returns address are already written down somewhere a customer can find them.
+
 **Bottom line:** keep AliExpress as the place you *find* products and buy samples. Get the
 stock into the UK — a UK-warehoused SKU, an agent that re-packs, or a pallet of your own —
 before you sell it. Same factories, same prices roughly, and the four things above stop
