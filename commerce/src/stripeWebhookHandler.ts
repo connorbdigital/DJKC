@@ -29,6 +29,14 @@ export interface WebhookInput {
   catalogue: CatalogueEntry[];
   /** Which suppliers can be reached from here. Absent means "record it, fulfil by hand". */
   adapterFor?: (order: Order) => SupplierAdapter | null;
+  /**
+   * Sends the confirmation email and returns what happened. Absent means none is
+   * configured; the order is still recorded and the answer says so.
+   *
+   * It is injected rather than imported so the handler can be tested without a
+   * provider, and so a provider outage cannot reach the payment path.
+   */
+  sendConfirmation?: (order: Order) => Promise<{ status: "sent" | "failed" | "not-configured"; detail: string }>;
   now?: number;
 }
 
@@ -145,6 +153,27 @@ export async function handleStripeWebhook(input: WebhookInput): Promise<WebhookR
       await input.store.put(order);
     }
 
+    /* The receipt, last: the sale is safe whatever happens here, and a failure is
+       recorded on the order rather than returned as a status code. Stripe retrying
+       because our mail provider was down would be the worst of both worlds. */
+    let email: { status: string; detail: string } | null = null;
+    if (input.sendConfirmation) {
+      try {
+        const outcome = await input.sendConfirmation(order);
+        email = { status: outcome.status, detail: outcome.detail };
+        order = {
+          ...order,
+          confirmation: { at: now, status: outcome.status, detail: outcome.detail },
+        };
+        await input.store.put(order);
+      } catch (problem) {
+        const detail = problem instanceof Error ? problem.message : String(problem);
+        email = { status: "failed", detail };
+        order = { ...order, confirmation: { at: now, status: "failed", detail } };
+        await input.store.put(order);
+      }
+    }
+
     return {
       status: 200,
       body: {
@@ -153,6 +182,7 @@ export async function handleStripeWebhook(input: WebhookInput): Promise<WebhookR
         status: order.status,
         next: nextStep(order),
         ...(adapter ? {} : { note: "No supplier adapter is configured, so this order is waiting to be placed by hand." }),
+        ...(email ? { confirmation: email } : { confirmation: "not-configured" }),
       },
     };
   }

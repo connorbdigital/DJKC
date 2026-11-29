@@ -36,6 +36,8 @@ api/                      checkout, Stripe webhook, readiness, referrer counter 
 feeds/                    downloaded supplier files (git-ignored) + a redacted manifest
 scripts/fetch-feed.mts    npm run feed — fetch, date, hash and describe a supplier feed
 scripts/prodigi-catalogue.mts  npm run catalogue:prodigi — Prodigi's product list → importable rows
+src/orderEmail.ts          the confirmation email, composed as a pure function
+src/orderEmailSender.ts    posts it through Resend, or says why it did not
 scripts/prodigi-sandbox.mts    npm run smoke:prodigi — quote, order and re-read one sandbox order
 COMMISSION.md             margin, marketplace commission and affiliate rates, worked out
 SUPPLIERS.md              where the CSVs come from, with links
@@ -58,7 +60,7 @@ GEO-AEO-2026-11-20.md     what the 2026 research says actually earns citations, 
 NEXT-PROMPT.md            the handover prompt: state, the next five, and the rules
 ```
 
-TypeScript throughout, no runtime dependencies and no React: `npm test` runs **424 tests** in 34 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
+TypeScript throughout, no runtime dependencies and no React: `npm test` runs **442 tests** in 36 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
 
 **What is still missing** is [`GAPS.md`](GAPS.md): every row compared against what Amazon, Argos, Wayfair and a default Shopify theme do — payments, order records, returns, reviews, facets, tax, analytics — with the five things to build next and four things not to build at all.
 
@@ -92,6 +94,20 @@ supplier profile it recognises. Credentials come from `FEED_AUTH_HEADER`,
 `FEED_USER`/`FEED_PASS` or the environment — never from a committed file.
 
 The demo images are generated placeholders; the products are invented. The importer, the feed exporter and the pages are not.
+
+**The receipt.** A paid Stripe session is recorded as an order and a confirmation
+email is composed and sent from the webhook — after the order is stored, so a mail
+outage can never change what Stripe is told. It needs two variables and says so when
+they are absent:
+
+| Variable | What it does | Without it |
+| --- | --- | --- |
+| `RESEND_API_KEY` | the provider (the same one the DJ site's booking alerts use) | the order records `not-configured`; Stripe's own receipt is all the customer gets |
+| `ORDER_EMAIL_FROM` | a **verified** sender address, e.g. `Hearth & Grain <orders@yourdomain>` | same |
+| `ORDER_EMAIL_BCC`, `ORDER_SUPPORT_EMAIL`, `STORE_NAME`, `SHOP_URL`, `STORE_ADDRESS` | a copy to the desk, the reply-to, and the footer of the email | the email still sends, with a shorter footer and no reply-to |
+
+The letter states the 14-day cancellation right and invents nothing: no delivery date
+before a carrier has agreed one, no tracking number before there is one.
 
 **What `npm run site` produces** — one command, no framework, no build server:
 

@@ -108,6 +108,14 @@ export interface Order {
   referrer: string | null;
   /** Money already returned, so a partial refund cannot become a full one by accident. */
   refundedMinor: number;
+  /**
+   * The confirmation email, and what happened to it.
+   *
+   * Recorded on the order rather than in a log, because "did they get a receipt?"
+   * is the first question in every support conversation and a log line is not an
+   * answer. Absent on orders recorded before this existed.
+   */
+  confirmation?: { at: number; status: "sent" | "failed" | "not-configured"; detail: string } | null;
   history: OrderHistory[];
 }
 

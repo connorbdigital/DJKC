@@ -116,6 +116,91 @@ describe("the webhook endpoint", () => {
     expect(data.get("intent:pi_test_endpoint")).toBe("ord_cs_test_endpoint");
   });
 
+  it("sends one confirmation, records it on the order, and does not send it twice", async () => {
+    process.env.STRIPE_WEBHOOK_SECRET = SECRET;
+    process.env.KV_REST_API_URL = "https://kv.example";
+    process.env.KV_REST_API_TOKEN = "t";
+    process.env.RESEND_API_KEY = "re_test";
+    process.env.ORDER_EMAIL_FROM = "Hearth & Grain <orders@example.com>";
+    const data = kv();
+    const sent: string[] = [];
+    const realFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+      if (String(url).includes("api.resend.com")) {
+        sent.push(String(init.body));
+        return new Response(JSON.stringify({ id: "msg_1" }), { status: 200 });
+      }
+      return realFetch(url, init);
+    });
+
+    const body = payloadFor(session);
+    const first = response();
+    await handler(request(body, signFor(body)), first.res);
+    expect(first.out.status).toBe(200);
+    expect(JSON.parse(first.out.body).confirmation.status).toBe("sent");
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toContain("buyer@example.com");
+    expect(sent[0]).toContain("14 days");
+
+    const saved = JSON.parse(data.get("order:ord_cs_test_endpoint")!) as { confirmation: { status: string } };
+    expect(saved.confirmation.status).toBe("sent");
+
+    /* Stripe retrying the same fact must not send a second receipt. */
+    const second = response();
+    await handler(request(body, signFor(body)), second.res);
+    expect(JSON.parse(second.out.body).duplicate).toBe(true);
+    expect(sent).toHaveLength(1);
+
+    delete process.env.RESEND_API_KEY;
+    delete process.env.ORDER_EMAIL_FROM;
+  });
+
+  it("still records the order as paid when the email provider is down", async () => {
+    process.env.STRIPE_WEBHOOK_SECRET = SECRET;
+    process.env.KV_REST_API_URL = "https://kv.example";
+    process.env.KV_REST_API_TOKEN = "t";
+    process.env.RESEND_API_KEY = "re_test";
+    process.env.ORDER_EMAIL_FROM = "Hearth & Grain <orders@example.com>";
+    const data = kv();
+    const realFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+      if (String(url).includes("api.resend.com")) return new Response(JSON.stringify({ message: "boom" }), { status: 500 });
+      return realFetch(url, init);
+    });
+
+    const body = payloadFor(session);
+    const { res, out } = response();
+    await handler(request(body, signFor(body)), res);
+
+    /* 200, because the money is real and the order is safe. The failure is on the
+       order, where a human will see it. */
+    expect(out.status).toBe(200);
+    const parsed = JSON.parse(out.body) as { status: string; confirmation: { status: string; detail: string } };
+    expect(parsed.status).toBe("paid");
+    expect(parsed.confirmation.status).toBe("failed");
+    const saved = JSON.parse(data.get("order:ord_cs_test_endpoint")!) as { status: string; confirmation: { status: string } };
+    expect(saved.status).toBe("paid");
+    expect(saved.confirmation.status).toBe("failed");
+
+    delete process.env.RESEND_API_KEY;
+    delete process.env.ORDER_EMAIL_FROM;
+  });
+
+  it("says so when no email provider is configured, rather than pretending", async () => {
+    process.env.STRIPE_WEBHOOK_SECRET = SECRET;
+    process.env.KV_REST_API_URL = "https://kv.example";
+    process.env.KV_REST_API_TOKEN = "t";
+    kv();
+
+    const body = payloadFor(session);
+    const { res, out } = response();
+    await handler(request(body, signFor(body)), res);
+
+    const parsed = JSON.parse(out.body) as { confirmation: { status: string; detail: string } };
+    expect(parsed.confirmation.status).toBe("not-configured");
+    expect(parsed.confirmation.detail).toMatch(/no confirmation was sent/i);
+  });
+
   it("answers 400 to an unsigned post and writes nothing", async () => {
     process.env.STRIPE_WEBHOOK_SECRET = SECRET;
     process.env.KV_REST_API_URL = "https://kv.example";

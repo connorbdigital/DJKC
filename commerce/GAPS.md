@@ -23,8 +23,8 @@ month or more).
 | --- | --- | --- | --- | --- | --- |
 | Payment provider | Stripe, Adyen, PayPal, Klarna, Apple/Google Pay | `api/checkout.js` prices the basket on the server and opens a Stripe Checkout session; without `STRIPE_SECRET_KEY` it answers 503 and takes nothing | **Partial** | The path works end to end in test mode; Stripe is the only provider, and the 503 is the honest answer until a key exists | S, the key |
 | Wallet buttons | Apple Pay / Google Pay express at top of checkout | Stripe Checkout shows the wallets the browser and the account support, not at the top of our own page | **Partial** | Mobile express wallets are consistently the cheapest conversion win in checkout testing | S, once the key is live |
-| Order record | An order with lines, totals, tax, address, status | Cart prices but nothing is written | **Missing** | No order means no refund, no support, no accounts, no reporting | M |
-| Webhook + receipt | Stripe webhook → order confirmed → email | — | **Missing** | A payment that is not recorded is a payment you will argue about | S |
+| Order record | An order with lines, totals, tax, address, status | `src/orders.ts` (state machine, idempotent events, supplier contract) + `src/orderStore.ts` (memory and Upstash/KV over REST); the webhook writes one for every paid session | **Built, unexercised** | Never seen a real payment: no `STRIPE_SECRET_KEY`, no `STRIPE_WEBHOOK_SECRET`, no KV on the project | S, three keys |
+| Webhook + receipt | Stripe webhook → order confirmed → email | `api/stripe-webhook.ts` verifies the signature, records the order, hands it to a supplier, then sends the receipt (`src/orderEmail.ts` composes it, `src/orderEmailSender.ts` posts it through Resend). The outcome is stored on the order, and a mail failure never changes the response | **Built, unexercised** | Stripe's own receipt is the only one a customer would get today. Needs `RESEND_API_KEY` + a verified `ORDER_EMAIL_FROM` | S, two keys |
 | Fraud / bot protection | Risk scoring, 3-D Secure, rate limits | — | **Missing** | Card testing attacks hit small shops first | S–M |
 | Saved cards / subscriptions | Provider tokens | — | **Missing** | Needed only if you sell repeat purchases | M |
 
@@ -120,12 +120,13 @@ month or more).
 
 ## The five to build next, in order
 
-1. **Payment + order record + confirmation email.** Two thirds done: the webhook
-   (`api/stripe-webhook.ts`) and the order record (`src/orderStore.ts`) exist and
-   are tested; the confirmation email does not. `FULFILMENT.md` is the design and
-   `src/orders.ts` is the state machine and supplier contract. Nothing else matters until a
-   shopper can pay and you can prove what they bought. Stripe Checkout, a webhook,
-   an order hash in KV, and one email. The DJ site already has the pattern.
+1. **~~Payment + order record + confirmation email.~~ Built.** The webhook
+   (`api/stripe-webhook.ts`), the order (`src/orders.ts`, `src/orderStore.ts`) and
+   the receipt (`src/orderEmail.ts` → Resend, wired into the webhook so a mail
+   outage cannot touch the payment) are all in place and tested. What is left is
+   not code: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, KV, `RESEND_API_KEY` and
+   a verified `ORDER_EMAIL_FROM`. Until those exist the shop takes nothing and
+   sends nothing, and says so.
 2. **Delivery promise before payment.** Choose the carrier rule, show the date and
    the price above the pay button, and keep the stock check honest. Extra costs at
    the last step are the largest measured cause of abandonment.
