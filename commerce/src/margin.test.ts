@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { UK_COSTS, judgeProduct, marginFor, retailForTarget, tradeFromRrp } from "./margin";
+import { UK_COSTS, costLadder, judgeProduct, marginFor, retailForTarget, tradeFromRrp } from "./margin";
 
 describe("the £49.99 shelf", () => {
   const margin = marginFor({ retailMinor: 4_999, tradeMinor: 3_200 });
@@ -99,5 +99,25 @@ describe("trade from the supplier's RRP", () => {
     expect(tradeFromRrp(4_999, 6_000)).toBe(2_999);
     /* And says so, rather than pretending it knows the invoice. */
     expect(tradeFromRrp(0)).toBe(0);
+  });
+});
+
+describe("the same shelf price at several landed costs", () => {
+  const rungs = costLadder({ retailMinor: 2_299, tradesMinor: [530, 430, 330] });
+
+  it("turns each pound off the landed cost into a pound of profit", () => {
+    expect(rungs.map((rung) => rung.profitMinor)).toEqual([832, 932, 1_032]);
+    expect(rungs.map((rung) => rung.gainMinor)).toEqual([0, 100, 200]);
+  });
+
+  it("never moves the retail price, because the market set it and a supplier did not", () => {
+    expect(new Set(rungs.map((rung) => rung.tradeMinor)).size).toBe(3);
+    expect(rungs.every((rung) => rung.marginBps > 4_000)).toBe(true);
+  });
+
+  it("still says when a cost is too high to sell, rather than reporting a margin", () => {
+    const [dear] = costLadder({ retailMinor: 2_299, tradesMinor: [2_400] });
+    expect(dear!.profitMinor).toBeLessThan(0);
+    expect(dear!.gainMinor).toBe(0);
   });
 });
