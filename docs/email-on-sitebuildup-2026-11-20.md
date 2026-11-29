@@ -12,7 +12,36 @@ site.
 
 ---
 
-## 1. Decide which of the three you actually want
+## 0. Which addresses the site has now, and where each one was found
+
+You said three. It is five, on four domains — and the extra two are the ones that
+matter most, because they are placeholders nobody ever replaced.
+
+| # | Address | Where it appears | Where that was seen |
+| --- | --- | --- | --- |
+| 1 | `hello@sitebuildup.com` | `/contact` | Rendered on <https://www.sitebuildup.co.uk/contact>, fetched again today — still there |
+| 2 | `hello@digital-solutions.uk` | `/services` | Rendered on the services page (alongside `0203 627 4444`) |
+| 3 | `hello@digitalsolutions.co.uk` | `/about` | Rendered on the about page (alongside `+44 20 7946 0958`) |
+| 4 | `privacy@yourcompany.com` | `/privacy`, `/terms`, `/cookies` | In the body text, not a `mailto:` — a template field, unfilled |
+| 5 | `legal@yourcompany.com` | `/privacy`, `/terms`, `/cookies` | Same pages, same problem |
+
+The working record of that audit is `docs/sitebuildup-apex-audit-2026-11-20.md`,
+lines 57–60, which is where the table above comes from; the `/contact` row was
+re-checked live on 20 November 2026 and is unchanged.
+
+Three of these are real domains — `sitebuildup.com`, `digital-solutions.uk`,
+`digitalsolutions.co.uk` — and **none of them is the domain the business trades
+on**. The fourth domain, `yourcompany.com`, is the template's example and has never
+existed for you. Two of the three phone numbers are real; `+44 20 7946 0958` is
+inside Ofcom's reserved drama range, so it is guaranteed never to be answered.
+
+That is why this document exists: `hello@sitebuildup.co.uk` is the address the site
+should have everywhere, and it is the only one of the five that is both yours and
+spelled correctly.
+
+---
+
+## 1. Decide which of the three routes you actually want
 
 | Route | What you get | What it costs | The catch |
 | --- | --- | --- | --- |
@@ -120,13 +149,78 @@ That is free and it means the address printed on a legal page never bounces.
    with no "your message is not authenticated" line.
 4. Add the address to the site: `BRAND.email`-style config, the footer, `/contact`,
    `/privacy`, `/terms`, `/cookies` and `llms.txt` — **one** address everywhere. The
-   audit found `hello@sitebuildup.com`, `hello@digital-solutions.uk`,
-   `privacy@yourcompany.com` and three phone numbers across the current site. One
-   identity is the fix, and it is worth more than any of the SEO items above it.
+   audit found five addresses on four domains (§0) and three phone numbers, one of
+   them in Ofcom's fiction range. One identity is the fix, and it is worth more than
+   any of the SEO items above it.
 
 ---
 
-## 5. What this does not fix
+## 5. names.co.uk is the registrar; Cloudflare is where the records go
+
+This is the part that confuses almost everyone, and it costs an afternoon if you get
+it wrong.
+
+| Company | What they actually hold for you | What you do there |
+| --- | --- | --- |
+| **names.co.uk** | The **registration** — the name is yours, paid for, renewed | Renew it. Keep the contact details right. Nothing else |
+| **Cloudflare** | The **nameservers** — `cloe.ns.cloudflare.com`, `salvador.ns.cloudflare.com` | **Every MX, TXT, CNAME and A record below** |
+| **Zoho** | The **mailbox** | Where the mail lands and where you read it |
+
+A DNS zone is answered by whoever holds the nameservers. Yours are Cloudflare's, so
+Cloudflare is the only place that will answer a query for `sitebuildup.co.uk`. A
+record typed into names.co.uk's control panel sits in a zone nobody asks.
+
+So, concretely:
+
+1. **In Cloudflare** → *sitebuildup.co.uk* → **DNS → Records** → add the MX, SPF,
+   DKIM and DMARC records in §3. Leave them **DNS only**.
+2. **In names.co.uk**, find whatever mail service came with the domain (usually
+   *Email* or *Mailboxes* in the account menu) and **turn it off**. If it stays on,
+   names.co.uk keeps advertising its own MX hosts and the world gets two conflicting
+   answers — mail then takes turns failing in ways that look random.
+3. **Do not change the nameservers.** Moving them back to names.co.uk's own would
+   take the website down as well, since Cloudflare also serves the A records.
+4. If a names.co.uk screen offers "DNS management", "advanced DNS" or "point your
+   domain", it is writing to the same zone — but only if the nameservers moved back
+   there. While Cloudflare holds them, those screens change nothing. Check the
+   nameservers before believing either dashboard: `dig NS sitebuildup.co.uk
+   +short` should still print the two Cloudflare hosts afterwards.
+
+The check in §7 reads the answer a stranger's mail server gets, so it also tells you
+which of the two companies is currently winning.
+
+---
+
+## 6. The webmail tab in the Studio
+
+There is now a **Webmail** tab in the Studio (the `✉` in the *Look around* group, or
+`#tab=webmail`). It is worth being blunt about what it is, because the request was
+for a webmail *in* the Studio and that is not something a static site can be:
+
+- **It is not an inbox.** The Studio is a bundle of files served by a serverless
+  proxy. There is no process to hold an IMAP connection, so no mail can be displayed
+  there. The tab says that in its first paragraph rather than implying otherwise.
+- **It is the checklist and the reader.** The exact six records, in the order to add
+  them, with a copy button on each; where they go (Cloudflare) and where they must
+  not (names.co.uk); the five mistakes that cost a day; and a **Check the records**
+  button that reads MX, the domain's TXT, the DKIM selector and DMARC from public DNS
+  through a small endpoint with a fixed upstream (`api/dns.ts`) — not the page proxy,
+  which refuses a DNS-over-HTTPS content type and should not be loosened to read mail.
+- **It hands you the inbox that does exist** — `mail.zoho.eu` — in a new tab.
+
+The reader can tell you that the records are published and correct. It cannot tell
+you that a mailbox exists or that mail arrives, and it does not: if a lookup fails it
+reports *unknown*, never a tick and never a cross. Two things prove mail works, and
+the tab lists them: send from an outside address, then read the reply's headers for
+`spf=pass`, `dkim=pass`, `dmarc=pass`.
+
+The logic lives in `studio/src/mail.ts` (records, records-by-hand, the verdict rules)
+with 22 tests in `studio/src/mail.test.ts` and six more for the endpoint in
+`studio/src/dnsHandler.test.ts`; the tab itself is `studio/src/components/Webmail.tsx`.
+
+---
+
+## 7. What this does not fix
 
 - **Deliverability reputation.** A new domain has none. Send real replies to real
   people for a fortnight before you send anything bulk.
@@ -137,7 +231,11 @@ That is free and it means the address printed on a legal page never bounces.
 
 ---
 
-*Checked 20 November 2026. Prices and record formats come from: Email Ops, "Google
+*Checked 20 November 2026. The five addresses in §0 come from
+`docs/sitebuildup-apex-audit-2026-11-20.md` (lines 57–60) with `/contact`
+re-fetched live that day; the registrar/nameserver split from the Vercel domain
+configuration for sitebuildup.co.uk and the user's own account with names.co.uk.
+Prices and record formats come from: Email Ops, "Google
 Workspace vs Zoho Mail for UK Small Business" (10 August 2026) and AI Productivity,
 "Zoho Mail Pricing 2026" (31 October 2026) for the plan limits and the £5.90 figure;
 the nameservers from the Vercel domain configuration for sitebuildup.co.uk. The MX,

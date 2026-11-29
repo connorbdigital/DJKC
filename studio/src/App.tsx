@@ -14,6 +14,7 @@ import { Standards } from "./components/Standards";
 import { Pitch } from "./components/Pitch";
 import PageAudit from "./components/PageAudit";
 import Universal from "./components/Universal";
+import Webmail from "./components/Webmail";
 import { Anything } from "./components/Anything";
 import { Palette } from "./components/Palette";
 import type { Command } from "./palette";
@@ -32,6 +33,7 @@ type Tab =
   | "pitch"
   | "audit"
   | "universal"
+  | "webmail"
   | "resources"
   | "anything"
   | "atlas"
@@ -101,6 +103,14 @@ const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string
     group: "ask",
     glyph: "✧",
     blurb: "The projects you built on anything.com, read with this deployment's key — listed, never changed.",
+  },
+  {
+    id: "webmail",
+    label: "Webmail",
+    group: "look",
+    glyph: "✉",
+    blurb:
+      "Your mail lives at Zoho, not here — but the records that make it work, the order to add them in, and a read-back of what the domain actually publishes are all here, because that is the part that goes wrong.",
   },
   {
     id: "resources",
@@ -557,6 +567,7 @@ export function App() {
       {tab === "pitch" && <Pitch />}
       {tab === "audit" && <PageAudit />}
       {tab === "universal" && <Universal />}
+      {tab === "webmail" && <Webmail />}
       {tab === "anything" && <Anything />}
       {tab === "atlas" && (
         <Suspense fallback={<p className="atlas-boot">Loading the space…</p>}>

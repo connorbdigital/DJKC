@@ -1799,3 +1799,24 @@ button.menu-toggle { display: none; }
 .universal-missing li { display: flex; flex-direction: column; gap: .1rem; padding: .34rem 0; border-top: 1px solid var(--line); font-size: .84rem; }
 .universal-missing li > span:first-child { color: #ffb3ea; }
 .warn { color: #ffd166; }
+
+/* ── Webmail: a checklist, not an inbox ─────────────────────────────────── */
+.webmail { display: grid; gap: 1rem; padding-bottom: 3rem; }
+.webmail .panel { background: #0d0618f2; }
+.webmail .steps { margin: .4rem 0 0; padding-left: 1.2rem; display: grid; gap: .2rem; }
+.webmail .steps li { font-size: .9rem; line-height: 1.5; }
+.webmail code { font-size: .78rem; color: #e9defb; }
+.webmail-grid { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.webmail-grid th {
+  text-align: left;
+  font: 500 .68rem/1 ui-monospace, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: .5rem .6rem;
+  border-bottom: 1px solid var(--line);
+}
+.webmail-grid td { padding: .55rem .6rem; border-bottom: 1px solid #ffffff10; vertical-align: top; }
+.webmail-grid tr:last-child td { border-bottom: 0; }
+.webmail details summary { cursor: pointer; font-size: .88rem; }
+.webmail details ul { margin: .5rem 0 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .84rem; }
