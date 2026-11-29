@@ -226,8 +226,12 @@ const stockFrom = (row: Row, profile: ImportProfile): { stock: number; madeToOrd
   if (/(in stock|instock|available|yes|true|1)/.test(availability) || /(in stock|instock|available)/.test(raw.toLowerCase())) {
     return { stock: 1, madeToOrder: false };
   }
-  if (/(preorder|pre-order|backorder|back-order|out of stock|outofstock|no|false|0)/.test(availability)) {
-    return { stock: 0, madeToOrder: /backorder|back-order/.test(availability) };
+  /* Print-on-demand and made-to-order suppliers have no stock number to give: the
+     item is produced after it is bought. Saying "0 in stock" would read as sold out,
+     so those words mean "orderable, made when ordered" — which is schema.org's
+     BackOrder, and what the site prints. */
+  if (/(preorder|pre-order|backorder|back-order|made to order|made-to-order|print on demand|out of stock|outofstock|no|false|0)/.test(availability)) {
+    return { stock: 0, madeToOrder: /backorder|back-order|made to order|made-to-order|print on demand|preorder|pre-order/.test(availability) };
   }
   return { stock: 0, madeToOrder: false };
 };

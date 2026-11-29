@@ -8,6 +8,7 @@ It is a separate package with its own build and its own deploy. Nothing in it is
 studio/
 ├── api/draft.ts          serverless: talks to the model, holds the key, writes nothing
 ├── api/site.ts           serverless: fetches one public page for the site check
+├── api/dns.ts            serverless: four DNS answers from one fixed resolver, for the Webmail tab
 ├── src/github.ts         GitHub REST client: repos, activity, files, branches, pull requests
 ├── src/installer.ts      copies a capability's files into another repo and opens a PR
 ├── src/features.ts       the feature library, copied from code that already ships
@@ -70,7 +71,7 @@ different sentences rather than one status code.
 
 The Studio has **no database**. Three secrets can live on the deployment and nowhere else: the model key, `GITHUB_TOKEN`, and `ANYTHING_API_KEY`. When they are set, reads go through `/api/github` and `/api/anything`, so the browser never holds a credential just to look at something — and `/api/anything` will do exactly one write, `POST /v0/api/projects/{id}/generate`, so a brief can be sent to a project from the Anything tab without the key leaving the server. Writes — opening a branch, a file, a pull request — still ask for a token at the gate, where the person authorising it can see what they are authorising, and that token stays in `sessionStorage` and dies with the tab.
 
-## The eight tabs
+## The fourteen tabs
 
 **Projects** — every repository the token can see, newest first, with commits and pull requests merged into one history, and a **What is in it** panel that reads the repo itself: detected stack, file/route/page/component/test counts, which library features have evidence in the code and which of those are unrecorded in `studio/features.json`, the routes and pages it serves, the env vars it expects, and the notes worth knowing (no CI, no tests, no docs, truncated tree). "Copy a summary for a brief" turns it into a paragraph. This is the answer to "what's been on this project", without needing anything from Arena: Arena's work arrives here as branches and pull requests.
 
@@ -102,7 +103,7 @@ The document covers all 11 processes on the 6 shelves plus the eight steps the b
 
 ### On a phone, and on Anything
 
-Under 720 px the tab strip is replaced by a **Menu** drawer that groups the eight tabs — Build, Ask and read, Look around — with the glyph, the name and the sentence for each. The grouping is a field on the tab itself (`group`), so the drawer and the strip cannot disagree.
+Under 720 px the tab strip is replaced by a **Menu** drawer that groups the fourteen tabs — Build, Ask and read, Look around — with the glyph, the name and the sentence for each. The grouping is a field on the tab itself (`group`), so the drawer and the strip cannot disagree.
 
 The Anything tab lists **every** project the API returns (asked for 100, its documented ceiling) in one call, and reads a project's files and published URL only when you open it; a project the API refuses says so in its row. Before this it read the detail of the first 24 before drawing anything, which is both slower and a different claim.
 
@@ -165,6 +166,8 @@ Every node that is not a site or a post is a **sun**, not a sphere: a photospher
 The blog plan is real content, not demo data — `src/atlasBriefs.ts` holds 14 briefs (about 19,200 words) for `sitebuildup.co.uk`, each with its target query, audience, service, outline, facts with a source, and the capability it demonstrates. `npm run briefs` renders them to [BRIEFS.md](BRIEFS.md). See [../docs/atlas-round-2026-11-20.md](../docs/atlas-round-2026-11-20.md).
 
 **Anything** — your projects on [anything.com](https://www.anything.com), read with the deployment's key: name, organisation, slug, when it was last updated, credits left, filterable by name. Read-only by construction — `/api/anything` accepts `POST`, forwards a `GET`, and only to the two documented paths (`/v0/api/me`, `/v0/api/projects`), so nothing here can create, rename or delete a project. A missing key and a rejected key say different things, because the fix is different: one is a Vercel environment variable, the other is a key that is not an API key.
+
+**Webmail** — the one tab about something the Studio does not do. There is no mail server behind a static bundle, so it cannot show an inbox, and its first paragraph says so. What it holds is the part people get wrong: the six records for Zoho Mail on a `.co.uk` domain (three MX hosts, one SPF, the DKIM selector, DMARC), the order to add them in — mailbox first, MX second — where they go (Cloudflare, because Cloudflare holds the nameservers, not names.co.uk, which only holds the registration), and the five mistakes that cost a day. **Check the records** reads MX, the domain's TXT, `zmail._domainkey` and `_dmarc` from public DNS through `/api/dns` — a fixed upstream, because the page proxy refuses `application/dns-json` and widening a proxy that fetches arbitrary addresses to read mail records is a bad trade — and reports each as pass, warn, fail or **unknown** — a lookup that failed is never turned into a cross, because "you have not added it" and "we could not look" are different sentences. A button opens `mail.zoho.eu`, which is where the mail actually is. The rules live in `src/mail.ts` with 22 tests in `src/mail.test.ts`; the tab is `src/components/Webmail.tsx`; the endpoint is `api/dns.ts`, with six tests in `src/dnsHandler.test.ts` covering the answer passed through, the fallback resolver, the rate limit-free refusal paths, and the difference between "no resolver answered" (502) and "no record published".
 
 **Shelf** — the same thing again as a district of its own in the Atlas: what shipped at the middle, the tasks in three rings by state, and the 28 links on an outer ring in their groups. In this tab, what to do next and where everything lives, in one place, and it needs no token and no network: the same on a bad day. Three columns — **Now** (costs money or blocks everything else), **Next**, **Later** — each item carrying its reason, an effort estimate and which part of the project it touches, filterable by that. Below it: 28 links in five groups — where stock comes from (the `commerce/SUPPLIERS.md` list, with the same reasons), where you list it, reading worth doing, the accounts the work depends on, and this project's own documents — plus a table of every environment variable the two deployed projects read, what it unlocks, and what a visitor sees when it is missing. **Copy as Markdown** turns the whole shelf into text for a brief or an issue, and a test holds it to its promises: every link https with a reason, every task with an owner, and "Now" capped at five so it stays a plan rather than a backlog.
 

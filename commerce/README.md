@@ -35,6 +35,8 @@ catalogue/
 api/                      checkout, Stripe webhook, readiness, referrer counter — the only server-side code
 feeds/                    downloaded supplier files (git-ignored) + a redacted manifest
 scripts/fetch-feed.mts    npm run feed — fetch, date, hash and describe a supplier feed
+scripts/prodigi-catalogue.mts  npm run catalogue:prodigi — Prodigi's product list → importable rows
+scripts/prodigi-sandbox.mts    npm run smoke:prodigi — quote, order and re-read one sandbox order
 COMMISSION.md             margin, marketplace commission and affiliate rates, worked out
 SUPPLIERS.md              where the CSVs come from, with links
 FREE-SUPPLIERS.md         the ones with no monthly fee, what each costs, and why Aosom still comes first
@@ -56,7 +58,7 @@ GEO-AEO-2026-11-20.md     what the 2026 research says actually earns citations, 
 NEXT-PROMPT.md            the handover prompt: state, the next five, and the rules
 ```
 
-TypeScript throughout, no runtime dependencies and no React: `npm test` runs **409 tests** in 33 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
+TypeScript throughout, no runtime dependencies and no React: `npm test` runs **424 tests** in 34 files, `npm run typecheck` is clean, and the only build-time dependency outside Node is the SVG rasteriser `npm run art` uses to turn the placeholder art into the committed PNGs.
 
 **What is still missing** is [`GAPS.md`](GAPS.md): every row compared against what Amazon, Argos, Wayfair and a default Shopify theme do — payments, order records, returns, reviews, facets, tax, analytics — with the five things to build next and four things not to build at all.
 
@@ -68,6 +70,21 @@ npm run feed -- --url "<the URL from your supplier portal>" --name supplier
 npm run site -- feeds/supplier-2026-11-20.csv
 npm run serve:catalogue          # http://localhost:4300
 ```
+
+**Prodigi sells prints, not files.** Their API has no CSV, so the catalogue comes from
+`GET /v4.0/products` and is turned into rows here:
+
+```bash
+npm run catalogue:prodigi                                    # needs PRODIGI_API_KEY
+npm run catalogue:prodigi -- --from prodigi-products.json     # or from a saved response
+```
+
+It writes `catalogue/prodigi-catalogue.csv` with the same 20 columns as
+`catalogue/products.csv`, prices at 2.2× rounded up to `.99`, refuses variants under a
+£6.00 margin, and leaves EAN blank and stock at "Made to order" because Prodigi
+publishes no barcodes and prints after you sell. Every variant it declines is printed
+with its SKU and the arithmetic. The reasoning, and what the fixture in the docs is,
+are in [`../docs/prodigi-catalogue-2026-11-20.md`](../docs/prodigi-catalogue-2026-11-20.md).
 
 `npm run feed` refuses plain HTTP and an account hidden in the URL, dates the file,
 records a SHA-256 and a redacted URL in `feeds/manifest.json`, and tells you which

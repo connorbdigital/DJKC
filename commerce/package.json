@@ -11,6 +11,7 @@
     "feed": "tsx scripts/fetch-feed.mts",
     "site": "tsx catalogue/scripts/build-site.mts",
     "smoke:prodigi": "tsx scripts/prodigi-sandbox.mts",
+    "catalogue:prodigi": "tsx scripts/prodigi-catalogue.mts",
     "readiness": "tsx scripts/readiness.mts",
     "verify": "tsx scripts/verify-live.mts",
     "margins": "tsx scripts/margins.mts",

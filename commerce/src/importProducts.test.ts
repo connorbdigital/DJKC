@@ -121,6 +121,22 @@ describe("importing a feed", () => {
     expect(result.products[1]!.variants[0]!.compareAt).toBeUndefined();
   });
 
+  it("reads a made-to-order supplier as orderable, not as sold out", () => {
+    /* A print-on-demand feed has no stock number: the item exists after it is bought.
+       "0" would mean sold out, so the words mean BackOrder and the site says so. */
+    const csv = [
+      "id,title,price,stock,stock status",
+      "1,Printed canvas,40.99,,Made to order",
+      "2,Printed poster,20.99,,Print on demand",
+      "3,Really gone,10.99,0,Out of stock",
+    ].join("\n");
+    const result = importCsv(csv);
+    expect(result.products[0]!.variants[0]!.madeToOrder).toBe(true);
+    expect(result.products[1]!.variants[0]!.madeToOrder).toBe(true);
+    expect(result.products[2]!.variants[0]!.madeToOrder).toBeFalsy();
+    expect(result.products[2]!.variants[0]!.stock).toBe(0);
+  });
+
   it("carries the checks that apply to any supplier file", () => {
     expect(IMPORT_CHECKS.join(" ")).toMatch(/trade prices/);
     expect(IMPORT_CHECKS.join(" ")).toMatch(/stock/i);
