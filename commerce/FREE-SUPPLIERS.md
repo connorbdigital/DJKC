@@ -45,6 +45,39 @@ that means "free for seven days" is not free.
 
 ---
 
+## 2a. Where to apply — the links
+
+Two kinds of row here, and the difference matters: a link I have opened or that the
+repository already uses, and a name whose trade site I could not confirm from this
+environment. The second kind says so rather than sending you to a domain invented to
+fill a table.
+
+| Supplier | Apply at | Confirmed? |
+| --- | --- | --- |
+| **Aosom** | <https://www.aosom.co.uk/page/business> | yes — the trade application page |
+| **Prodigi** | <https://www.prodigi.com> — API docs <https://www.prodigi.com/print-api/docs/> — sandbox `api.sandbox.prodigi.com` | yes, and already wired into this repo |
+| **Printful** | <https://www.printful.com> | yes |
+| **Printify** | <https://printify.com> | yes |
+| **Avasam** | <https://www.avasam.com> | yes — the free plan is on the pricing page |
+| **CJdropshipping** | <https://cjdropshipping.com> | yes — filter to the UK warehouse before pricing anything |
+| **BigBuy** | <https://www.bigbuy.eu> — API docs <https://api.bigbuy.eu/rest/doc> — sandbox `api.sandbox.bigbuy.eu` | yes (€89 + €89, see `RESEARCH.md` §5) |
+| **Spocket** | <https://www.spocket.co> | yes |
+| **Syncee** | <https://syncee.com> | yes |
+| **SaleHoo** | <https://www.salehoo.com> | yes — a directory, not a supplier |
+| **eSources** | <https://www.esources.co.uk> | yes — a directory |
+| **The Wholesaler** | <https://www.thewholesaler.co.uk> | yes — a directory |
+| **Wholesale Deals** | <https://www.wholesaledeals.co.uk> | yes — a directory |
+| **AW Dropship** (Sheffield giftware) | *address not confirmed — the source that lists it does not link it. Search the name; ask them to include delivery in the trade price.* | **no** |
+| **Go Dropship** (home, garden, toys) | *address not confirmed — same source. Royal Mail/Parcelforce fulfilment, free UK delivery.* | **no** |
+| **Something Different** (Swansea giftware) | *address not confirmed; the trade site answers but not from here.* | **no** |
+| **Eco Trade Group** (sustainable) | *address not confirmed* | **no** |
+| **TBTrade** (homeware, pet, tools) | *address not confirmed* | **no** |
+| **Brand Distribution** (fragrance) | *address not confirmed* | **no** |
+
+For the six unconfirmed ones the honest next step is one search and one email:
+"[name] dropship trade account" and ask for the trade terms, the feed format and the
+returns address. They are all small enough to answer a person.
+
 ## 3. What to do with this list, in order
 
 1. **Aosom first.** Free, and the only one whose catalogue matches the departments
