@@ -15,6 +15,7 @@ import {
   type DnsRecord,
   type RecordType,
 } from "../mail";
+import { ZonePanel } from "./ZonePanel";
 
 /**
  * The webmail tab: a checklist, a record list, and a reader.
@@ -238,6 +239,11 @@ export default function Webmail() {
           </ol>
         </div>
       )}
+      <ZonePanel
+        zoneName={domain.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "") || DEFAULT_DOMAIN}
+        onApplied={() => void check()}
+      />
+
     </div>
   );
 }

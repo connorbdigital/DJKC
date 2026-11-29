@@ -217,6 +217,67 @@ the tab lists them: send from an outside address, then read the reply's headers 
 The logic lives in `studio/src/mail.ts` (records, records-by-hand, the verdict rules)
 with 22 tests in `studio/src/mail.test.ts` and six more for the endpoint in
 `studio/src/dnsHandler.test.ts`; the tab itself is `studio/src/components/Webmail.tsx`.
+The optional write half is `studio/api/zone.ts` with its rules in `studio/src/zone.ts`
+(20 + 13 tests), driven by `studio/src/components/ZonePanel.tsx` and off unless
+`CLOUDFLARE_API_TOKEN` is set.
+
+---
+
+## 6a. If you want the tab to add the records for you: the Cloudflare token
+
+You do not need this. Six records are five minutes in a dashboard, and the tab's
+checklist is complete without it. What a token buys is that the records are written by
+the API instead of by hand, with the exact payload shown first — no typo in a DKIM key,
+no MX recorded at priority 1 instead of 10.
+
+**Use an API Token. Never the Global API Key.** The Global API Key is the one paired
+with your login email: it can do anything to every zone on the account, so a leak is
+your whole Cloudflare account. The token below can only touch DNS on one zone.
+
+### Making the token (Cloudflare, 2 minutes)
+
+1. <https://dash.cloudflare.com/profile/api-tokens> → **Create Token**.
+2. **Create Custom Token** (not a template — a template is wider than this needs).
+3. **Permissions:** `Zone` → `DNS` → **Edit**. That is the only line.
+   Optional: add `Zone` → `Zone` → **Read** if you do not want to paste the zone id.
+4. **Zone Resources:** Include → **Specific zone** → `sitebuildup.co.uk`.
+   Not "All zones from an account".
+5. **TTL:** an expiry is a good habit — 90 days, then make another.
+6. **Continue → Create Token**. The value is shown **once**. Copy it then.
+
+What that token can do if it leaks: add, edit and delete DNS records on
+`sitebuildup.co.uk` — including an A record, which would let someone point your site
+somewhere else. That is why the endpoint only accepts MX, TXT and CNAME, why it is
+off unless you set it, and why rotating it every quarter costs nothing.
+
+### Putting it on the deployment (Vercel)
+
+1. Vercel → the **studio** project (not ecommerce, not the root) → **Settings** →
+   **Environment Variables**.
+2. Key `CLOUDFLARE_API_TOKEN`, value the token, environments **Production** (add
+   Preview only if you want to test on a branch), type **Sensitive**.
+3. Optional: `CLOUDFLARE_ZONE_ID` — the zone id from the Cloudflare dashboard's
+   overview page. It saves one lookup.
+4. **Redeploy.** A changed variable does not reach an existing deployment; this is the
+   single most common reason a key "does not work".
+5. Open the Studio → **Webmail** → **Read the zone**. You should see the zone name and
+   the token's status. If you see `503`, the variable is missing; if `401`, Cloudflare
+   refused the token (usually the permission is `Zone → Zone → Read` but not
+   `DNS → Edit`, or the zone resource was left as "all zones").
+
+### What it will and will not do
+
+| It will | It will not |
+| --- | --- |
+| add an MX, TXT or CNAME that is **not** in the zone | edit or replace an existing record |
+| show the exact JSON before sending, and send nothing until you press the second button | add a second record of the same name and type — a second MX is two providers, a second SPF is broken SPF |
+| report Cloudflare's own refusal, per record | touch A, AAAA, NS, SRV, CAA — refused by name, in code, with tests |
+| add six records in one session | proxy anything: mail records are DNS-only, always |
+
+Because it never edits, a **wrong** existing record is a dashboard job: delete the old
+one, then let the tab add the right one. That is a deliberate half-step — the failure
+mode of "edit in place" is that a wrong DKIM key is replaced by another wrong one
+without anyone reading it.
 
 ---
 
