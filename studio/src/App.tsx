@@ -12,6 +12,7 @@ import { Draft } from "./components/Draft";
 import { Resources } from "./components/Resources";
 import { Standards } from "./components/Standards";
 import { Pitch } from "./components/Pitch";
+import PageAudit from "./components/PageAudit";
 import Universal from "./components/Universal";
 import { Anything } from "./components/Anything";
 import { Palette } from "./components/Palette";
@@ -29,6 +30,7 @@ type Tab =
   | "draft"
   | "standards"
   | "pitch"
+  | "audit"
   | "universal"
   | "resources"
   | "anything"
@@ -76,6 +78,14 @@ const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string
     group: "ask",
     glyph: "◫",
     blurb: "A prospect's URL in, a one-page audit out: five faults, what each costs, what to do first, and the package that fits — kept in a list you can reopen, with the email to send and a link to the site.",
+  },
+  {
+    id: "audit",
+    label: "Page audit",
+    group: "ask",
+    glyph: "◎",
+    blurb:
+      "One address in: the page and the three files beside it, judged for a search engine, an answer engine and a generative engine — with the evidence and the fix.",
   },
   {
     id: "universal",
@@ -545,6 +555,7 @@ export function App() {
       {tab === "resources" && <Resources />}
       {tab === "standards" && <Standards />}
       {tab === "pitch" && <Pitch />}
+      {tab === "audit" && <PageAudit />}
       {tab === "universal" && <Universal />}
       {tab === "anything" && <Anything />}
       {tab === "atlas" && (

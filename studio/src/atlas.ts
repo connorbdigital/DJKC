@@ -1313,6 +1313,16 @@ export const STUDIO_COMPONENTS: {
      space is supposed to hold everything. Each one carries the tab it opens, so
      its ring is a way in rather than a description of a way in. */
   {
+    id: "page-audit",
+    label: "Page audit",
+    line: "One page against three readers: a search engine, an answer engine, a generative engine.",
+    detail:
+      "The same engine the shop gives away, imported rather than copied, so the verdict here and the verdict at /audit.html cannot drift apart. It reads the page and the three files beside it — robots.txt, sitemap.xml, llms.txt — and every check carries the evidence it found and the one fix that would change it. A check that needed a file it could not read is reported as unchecked, never as a pass.",
+    bullets: ["studio/src/components/PageAudit.tsx", "commerce/src/siteAudit.ts (imported, not copied)", "api/site ?raw= for the four reads"],
+    file: "studio/src/components/PageAudit.tsx",
+    tab: "audit",
+  },
+  {
     id: "universal",
     label: "Universal",
     line: "One site against the inventory: what it has, what it does not, and the page that proves it.",

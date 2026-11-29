@@ -7,14 +7,21 @@ const stamp = (iso: string, startsAt?: string) => {
 };
 const escape = (value: string) => value.replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
 
-/** Public diary feed: only published shows, never booking contact details. */
-export default function calendar(req: IncomingMessage, res: ServerResponse) {
+/**
+ * Public diary feed: only published shows, never booking contact details.
+ *
+ * The clock is a parameter, not a call to `new Date()` in the middle of the logic.
+ * A feed whose contents change at midnight is a test that fails at midnight — this
+ * one did, the first time a listed show became yesterday. Anything time-dependent
+ * takes its `now` from the caller.
+ */
+export default function calendar(req: IncomingMessage, res: ServerResponse, now: Date = new Date()) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
     res.statusCode = 405;
     return res.end('GET required');
   }
-  const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const today = now.toISOString().slice(0, 10).replace(/-/g, '');
   const events = SHOWS
     .filter((show) => show.iso >= today)
     .map((show) => [

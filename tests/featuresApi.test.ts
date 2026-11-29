@@ -163,7 +163,9 @@ it('offers a Stripe deposit when configured and records the payment on return', 
 
 it('publishes future live dates as a calendar feed without contact details', () => {
   const res = fakeRes();
-  calendar({ method: 'GET' } as never, res as never);
+  /* A date before every listed show, so the assertion is about the feed and not
+     about what day this test happens to run on. */
+  calendar({ method: 'GET' } as never, res as never, new Date('2026-11-01T00:00:00Z'));
   expect(res.statusCode).toBe(200);
   expect(res.headers['Content-Type']).toContain('text/calendar');
   expect(res.body).toContain('BEGIN:VCALENDAR');
@@ -171,6 +173,6 @@ it('publishes future live dates as a calendar feed without contact details', () 
   expect(res.body).toContain('Freight Island');
   expect(res.body).not.toContain('@example.org');
   const rejected = fakeRes();
-  calendar({ method: 'POST' } as never, rejected as never);
+  calendar({ method: 'POST' } as never, rejected as never, new Date('2026-11-01T00:00:00Z'));
   expect(rejected.statusCode).toBe(405);
 });
