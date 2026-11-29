@@ -228,7 +228,61 @@ export interface AliExpressImport {
   priced: PricedLine[];
   refused: Refusal[];
   warnings: string[];
+  /** Rows waiting on a UK price, and the same rows as a file to fill in. */
+  needsBenchmark: BenchmarkTodo[];
+  todoCsv: string;
   stats: { rows: number; listed: number; refused: number; byLane: Record<string, number> };
+}
+
+/**
+ * The benchmark file: the one piece of work that cannot be automated.
+ *
+ * A UK price is a judgement — is this the same material, the same size, the same
+ * pack count? — so the flow is built to let that judgement happen in a
+ * spreadsheet, in bulk, over a week, instead of blocking the import. Pull the
+ * listings, let the tool write a to-do of every row that needs a price, fill it
+ * in, run it again with `--benchmarks`.
+ */
+export interface Benchmark {
+  priceMinor: number;
+  /** Where the price came from, so the row can be defended later. */
+  source: string;
+}
+
+export interface BenchmarkTable {
+  get(sku: string): Benchmark | undefined;
+  size: number;
+}
+
+const BENCHMARK_COLUMNS = {
+  sku: ["sku", "product id", "item id", "id"],
+  price: ["uk price", "benchmark", "market price", "uk benchmark", "uk retail"],
+  source: ["benchmark url", "url", "source", "link", "where"],
+};
+
+/** Reads `SKU,UK Price,Benchmark URL` — the only three columns that matter here. */
+export function parseBenchmarks(text: string): BenchmarkTable {
+  const table = parseCsv(text);
+  const bySku = new Map<string, Benchmark>();
+  for (const row of table.rows) {
+    const sku = valueFor(row, BENCHMARK_COLUMNS.sku).trim();
+    const priceMinor = parseMinor(valueFor(row, BENCHMARK_COLUMNS.price));
+    if (!sku || priceMinor === null || priceMinor <= 0) continue;
+    bySku.set(sku.toLowerCase(), { priceMinor, source: valueFor(row, BENCHMARK_COLUMNS.source).trim() });
+  }
+  return { get: (sku: string) => bySku.get(sku.trim().toLowerCase()), size: bySku.size };
+}
+
+export interface ImportOptions {
+  /** Prices filled in elsewhere, keyed by the supplier's SKU. */
+  benchmarks?: BenchmarkTable;
+}
+
+/** A row the shop cannot price yet, because nobody has said what it sells for in the UK. */
+export interface BenchmarkTodo {
+  sku: string;
+  name: string;
+  url: string;
 }
 
 const COLUMNS = {
@@ -298,11 +352,16 @@ const HEADER = [
  * which is the correct outcome rather than a supplier's keyword soup in a
  * `<p>`.
  */
-export function importAliExpress(text: string, settings: Partial<AliExpressSettings> = {}): AliExpressImport {
+export function importAliExpress(
+  text: string,
+  settings: Partial<AliExpressSettings> = {},
+  options: ImportOptions = {}
+): AliExpressImport {
   const merged = { ...DEFAULT_SETTINGS, ...settings };
   const table = parseCsv(text);
   const priced: PricedLine[] = [];
   const refused: Refusal[] = [];
+  const needsBenchmark: BenchmarkTodo[] = [];
   const warnings: string[] = [];
   const rows: string[][] = [];
   const byLane: Record<string, number> = {};
@@ -318,13 +377,17 @@ export function importAliExpress(text: string, settings: Partial<AliExpressSetti
 
     const cost = parseMinor(valueFor(row, COLUMNS.cost));
     const shipping = parseMinor(valueFor(row, COLUMNS.shipping)) ?? 0;
-    const benchmark = parseMinor(valueFor(row, COLUMNS.benchmark));
+    /* The export's own UK price wins; the benchmark file fills in the rows where
+       the seller could not possibly have one. */
+    const supplied = options.benchmarks?.get(skuRaw);
+    const benchmark = parseMinor(valueFor(row, COLUMNS.benchmark)) ?? supplied?.priceMinor ?? null;
 
     if (cost === null) {
       refused.push({ sku: skuRaw, name, reason: "The listing price could not be read as a number." });
       return;
     }
     if (benchmark === null) {
+      needsBenchmark.push({ sku: skuRaw, name, url: valueFor(row, COLUMNS.url) });
       refused.push({
         sku: skuRaw,
         name,
@@ -408,11 +471,24 @@ export function importAliExpress(text: string, settings: Partial<AliExpressSetti
 
   const csv = [HEADER, ...rows].map((line) => line.map((cell) => csvCell(String(cell))).join(",")).join("\n") + "\n";
 
+  if (needsBenchmark.length) {
+    warnings.push(
+      `${needsBenchmark.length} rows have no UK price yet. Fill in aliexpress-todo.csv (SKU, UK Price, Benchmark URL) and re-run with --benchmarks.`
+    );
+  }
+
+  const todoCsv =
+    [["SKU", "Product Name", "UK Price", "Benchmark URL"], ...needsBenchmark.map((todo) => [todo.sku, todo.name, "", todo.url])]
+      .map((line) => line.map((cell) => csvCell(String(cell))).join(","))
+      .join("\n") + "\n";
+
   return {
     csv,
     priced,
     refused,
     warnings,
+    needsBenchmark,
+    todoCsv,
     stats: { rows: table.rows.length, listed: priced.length, refused: refused.length, byLane },
   };
 }
