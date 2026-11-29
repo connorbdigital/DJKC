@@ -135,3 +135,34 @@ describe("the audit's rate limit", () => {
     expect(other.out.status).toBe(200);
   });
 });
+
+describe("?raw= — the four reads a page audit needs", () => {
+  it("hands back a page as text, and a robots.txt as text", async () => {
+    vi.stubGlobal("fetch", async () => new Response("User-agent: *\nAllow: /\n", { status: 200, headers: { "content-type": "text/plain" } }));
+    const { res, out } = response();
+    await handler(request("/api/site?raw=https%3A%2F%2Fsitebuildup.co.uk%2Frobots.txt"), res);
+    expect(out.status).toBe(200);
+    expect(out.headers["content-type"]).toContain("text/plain");
+    expect(out.body).toContain("User-agent");
+    vi.unstubAllGlobals();
+  });
+
+  it("refuses a private host before fetching anything", async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    const { res, out } = response();
+    await handler(request("/api/site?raw=http%3A%2F%2F169.254.169.254%2F"), res);
+    expect(out.status).toBe(400);
+    expect(fetch).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+
+  it("refuses to proxy something that is not text", async () => {
+    vi.stubGlobal("fetch", async () => new Response("bytes", { status: 200, headers: { "content-type": "image/png" } }));
+    const { res, out } = response();
+    await handler(request("/api/site?raw=https%3A%2F%2Fsitebuildup.co.uk%2Flogo.png"), res);
+    expect(out.status).toBe(400);
+    expect(out.body).toContain("image/png");
+    vi.unstubAllGlobals();
+  });
+});

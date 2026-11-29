@@ -11,6 +11,7 @@ built it. Where a doc and code disagree, the tests are right and the doc is a bu
 | [studio-project-space-2026-11-20.md](studio-project-space-2026-11-20.md) | How to go into the City, where the stars are, and what is inside a project: every page, and the links read off them |
 | [checkout-and-pitch-2026-11-20.md](checkout-and-pitch-2026-11-20.md) | The shop's Stripe checkout end to end (and the honest 503 until a key exists), the Studio's one-page pitch sheet, and the two-key 401 that was hiding the right key |
 | [shop-round-2026-11-20.md](shop-round-2026-11-20.md) | This round's shop work: the name, the 12-department taxonomy, SEO/AEO/GEO, the four product-source routes, and how each piece was checked |
+| [sitebuildup-seo-aeo-geo-2026-11-20.md](sitebuildup-seo-aeo-geo-2026-11-20.md) | sitebuildup.co.uk read again through the page checker: what robots.txt now gets right, the six things a search engine still trips on, and what 2026's citation data (11% overlap between engines, 11-day decay, 79.3% third-party) means for the six services |
 | [sitebuildup-clients-2026-11-20.md](sitebuildup-clients-2026-11-20.md) | What UK websites actually sell for in 2026, what wins the work, four fixed prices, and the site's own gaps |
 | [not-yet-done-2026-11-20.md](not-yet-done-2026-11-20.md) | The honest inventory: thirty things raised in this project that are still not true |
 | [studio-city-standards-2026-11-20.md](studio-city-standards-2026-11-20.md) | The city look, the Standards board, no more token bounce, and a bridge that explains itself |

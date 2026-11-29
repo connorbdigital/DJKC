@@ -31,6 +31,8 @@ import { clientKey, createLimiter, retryAfterSeconds } from "../src/rateLimit.js
  */
 const auditsPerVisitor = createLimiter({ limit: 20, windowMs: 60_000 });
 const thumbsPerVisitor = createLimiter({ limit: 60, windowMs: 60_000 });
+/** A page audit reads the page and three files beside it, so this bucket is the widest. */
+const rawsPerVisitor = createLimiter({ limit: 48, windowMs: 60_000 });
 
 const TIMEOUT_MS = 8_000;
 const MAX_BYTES = 1_500_000;
@@ -93,6 +95,37 @@ async function readPage(target: URL, signal: AbortSignal): Promise<PageResult> {
 
   const html = new TextDecoder("utf-8", { fatal: false }).decode(Buffer.concat(parts.map((part) => Buffer.from(part))));
   return { ok: true, html, truncated };
+}
+
+/**
+ * One text file — a page's HTML, or one of the three files beside it.
+ *
+ * `?audit=` in this endpoint hands the page back to the browser so the audit can be
+ * run where the code already is, rather than growing a second copy of the rules on
+ * the server. Text and XML only: a proxy that will hand back any content type is a
+ * proxy for images, fonts and video too, and this one is for reading pages.
+ */
+async function readText(target: URL, signal: AbortSignal): Promise<PageResult> {
+  const response = await fetch(target.toString(), {
+    redirect: "manual",
+    signal,
+    headers: {
+      "User-Agent": "KC-Studio page audit (+https://github.com/connorbdigital/DJKC)",
+      Accept: "text/html,application/xhtml+xml,text/plain,application/xml,text/xml;q=0.9",
+    },
+  });
+  if (response.status >= 300 && response.status < 400) {
+    return { ok: false, status: 400, error: "That address redirects; enter the final address." };
+  }
+  if (!response.ok) return { ok: false, status: response.status, error: `That address answered ${response.status}.` };
+  const type = (response.headers.get("content-type") ?? "").split(";")[0]!.trim().toLowerCase();
+  const readable = /html|xml|text\/plain|text\/html|text\/xml/.test(type);
+  if (type && !readable) return { ok: false, status: 400, error: `That address is ${type}, not text.` };
+  try {
+    return { ok: true, html: (await response.text()).slice(0, MAX_BYTES), truncated: false };
+  } catch {
+    return { ok: false, status: 502, error: "That page could not be read." };
+  }
 }
 
 type ImageResult = { ok: true; body: Buffer; type: string } | { ok: false; status: number; error: string };
@@ -233,6 +266,48 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       } catch (problem) {
         const aborted = problem instanceof Error && problem.name === "AbortError";
         json(res, aborted ? 504 : 502, { ok: false, error: aborted ? "That page took too long to answer." : "That page could not be read." });
+      } finally {
+        clearTimeout(timer);
+      }
+      return;
+    }
+
+    /* ?raw=<url>: the bytes of a page, or of robots.txt / sitemap.xml / llms.txt,
+       so the browser can run the page audit against them. Same guard as everything
+       else here — https, public hosts, no credentials, default port — plus its own
+       budget, because one audit is four reads. */
+    const rawAsked = params.get("raw") ?? "";
+    if (rawAsked) {
+      const reads = rawsPerVisitor.check(clientKey(req.headers));
+      if (!reads.allowed) {
+        res.setHeader("Retry-After", retryAfterSeconds(reads));
+        json(res, 429, {
+          ok: false,
+          error: `That is ${reads.count} page reads in a minute from one address. Wait ${Math.ceil(reads.retryAfterMs / 1000)} seconds.`,
+        });
+        return;
+      }
+      const verdict = checkUrl(rawAsked);
+      if (!verdict.ok || !verdict.url) {
+        json(res, 400, { ok: false, error: verdict.reason ?? "That address cannot be read." });
+        return;
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+      try {
+        const page = await readText(verdict.url, controller.signal);
+        if (!page.ok) {
+          json(res, page.status, { ok: false, error: page.error });
+          return;
+        }
+        res.statusCode = 200;
+        res.setHeader("Content-Type", "text/plain; charset=utf-8");
+        res.setHeader("Cache-Control", "public, max-age=300, s-maxage=900");
+        res.setHeader("X-Content-Type-Options", "nosniff");
+        res.end(page.html);
+      } catch (problem) {
+        const aborted = problem instanceof Error && problem.name === "AbortError";
+        json(res, aborted ? 504 : 502, { ok: false, error: aborted ? "That page took too long." : "That page could not be read." });
       } finally {
         clearTimeout(timer);
       }

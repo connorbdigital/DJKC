@@ -37,6 +37,7 @@ feeds/                    downloaded supplier files (git-ignored) + a redacted m
 scripts/fetch-feed.mts    npm run feed — fetch, date, hash and describe a supplier feed
 COMMISSION.md             margin, marketplace commission and affiliate rates, worked out
 SUPPLIERS.md              where the CSVs come from, with links
+FREE-SUPPLIERS.md         the ones with no monthly fee, what each costs, and why Aosom still comes first
 GAPS.md                   what a real store has that this does not
 FULFILMENT.md             a paid basket to a parcel: the state machine, the supplier contract, what to build
 SEO-AEO.md                what the build emits, the four gaps closed this pass, and what is honestly left
