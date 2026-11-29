@@ -13,9 +13,11 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { CATALOGUE } from "../lib/catalogue.js";
 import { handleStripeWebhook } from "../src/stripeWebhookHandler.js";
 import { storeFromEnv } from "../src/orderStore.js";
+import { composeOrderConfirmation } from "../src/orderEmail.js";
+import { emailConfig, sendOrderEmail } from "../src/orderEmailSender.js";
 import { bigbuyAdapter } from "../src/suppliers/bigbuy.js";
 import { prodigiAdapter, type ProdigiItem } from "../src/suppliers/prodigi.js";
-import type { SupplierAdapter } from "../src/orders.js";
+import type { Order, SupplierAdapter } from "../src/orders.js";
 
 const rawBody = async (req: IncomingMessage): Promise<string> => {
   const chunks: Buffer[] = [];
@@ -43,6 +45,33 @@ const prodigiItems = (): Record<string, ProdigiItem> => {
   } catch {
     return {};
   }
+};
+
+/**
+ * The confirmation email, if there is a provider to send it with.
+ *
+ * `ORDER_EMAIL_FROM` has to be an address the provider has verified — Resend will
+ * refuse a made-up one, which is the correct behaviour. Without both variables this
+ * returns `not-configured`, which is recorded on the order: the customer still has
+ * Stripe's receipt, and the desk can see the gap rather than guess at it.
+ */
+const confirmationFor = (env: NodeJS.ProcessEnv) => {
+  const config = emailConfig(env);
+  return async (order: Order) => {
+    const composed = composeOrderConfirmation(order, {
+      storeName: (env.STORE_NAME ?? "Hearth & Grain").trim(),
+      supportEmail: (env.ORDER_SUPPORT_EMAIL ?? "").trim() || undefined,
+      storeUrl: (env.SHOP_URL ?? "").trim() || undefined,
+      address: (env.STORE_ADDRESS ?? "").trim() || undefined,
+      now: Date.now(),
+    });
+    if (!composed.ok) return { status: "failed" as const, detail: composed.reason };
+    const sent = await sendOrderEmail(composed.message, config);
+    return {
+      status: sent.status,
+      detail: sent.status === "sent" ? `Sent by the email provider (${sent.id || "no id returned"}).` : sent.reason,
+    };
+  };
 };
 
 const adapterFor = (): SupplierAdapter | null => {
@@ -83,6 +112,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     store: storeFromEnv(process.env as Record<string, string | undefined>),
     catalogue: CATALOGUE,
     adapterFor,
+    sendConfirmation: confirmationFor(process.env),
   });
 
   res.statusCode = result.status;

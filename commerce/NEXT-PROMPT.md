@@ -14,7 +14,7 @@ It is written to be handed to an agent that has this repository and nothing else
 > an OpenAI Agentic Commerce feed, a UCP profile at `/.well-known/ucp`, `llms.txt`,
 > a Stripe Checkout integration behind `/api/checkout`, a webhook that turns a paid
 > session into an order in KV, an Awin redirect at `/api/go`, and a cookie-less AI
-> referrer counter. **344 tests, `tsc` clean, three CI jobs green.** Read
+> referrer counter. **442 tests, `tsc` clean, three CI jobs green.** Read
 > `commerce/AUDIT-2026-11-20.md` first — it is the current state, measured, and it
 > supersedes anything you remember.
 >
@@ -24,34 +24,41 @@ It is written to be handed to an agent that has this repository and nothing else
 > pretend otherwise in code, copy or metadata, and do not invent identifiers,
 > ratings or traffic figures.
 >
-> **What was done in the last session** (all five, in order, each with tests):
+> **What was done in the last session** (five pieces, each tested):
 >
-> 1. **Cited numbers in the five guides.** Each guide now names its source in the
->    sentence — Ready to Burn/Defra on 20% moisture, the Consumer Contracts
->    Regulations 2013 on the 14-day right, ONS on garden size, the Sleep Charity on
->    16–18°C, tenancy practice on fixing to a rented wall — and renders a `Sources`
->    list with links plus `Article.citation` in the schema.
-> 2. **Visible freshness.** A "Checked 20 November 2026" line on every guide, the
->    same date as `dateModified`, and a test that compares the two. Only the guides
->    carry `<lastmod>` in the sitemap; a date every page shares is the build clock,
->    and a crawler learns to ignore it.
-> 3. **The OpenAI feed.** `openaiFeed()` in `src/exportFeed.ts` →
->    `dist/openai-feed.csv`: `79.99 GBP`, `in_stock`, GTIN-or-MPN-with-brand, the
->    three policy URLs, and `is_eligible_checkout=false` because there is no ACP
->    checkout here to claim.
-> 4. **The AI referrer counter.** `src/referrer.ts` (hostname table, one canonical
->    list), `api/referrer.ts` (POST counts, GET reports the week), and a beacon in
->    the page JS that only fires when the referrer is an assistant. No cookie, no
->    path, no address. The source also rides through Stripe metadata onto
->    `order.referrer`, so "did ChatGPT send a sale" is a field, not a guess.
-> 5. **`/.well-known/ucp`.** Version `2026-04-08`, catalog and cart capabilities,
->    and a `status` block that says the cart half is waiting on the payment provider.
+> 1. **Prodigi's catalogue can now be sold.** `src/prodigiCatalog.ts` reads
+>    `GET /v4.0/products` (variants at product level or inside `printAreas`) and turns
+>    it into the same 20 columns `catalogue/products.csv` uses, at cost × 2.2 rounded
+>    up to `.99`, refusing anything under a £6 margin with the arithmetic printed.
+>    No GTINs are invented (Prodigi publishes none) and no stock is claimed (prints are
+>    made to order, which the importer now reads as schema.org `BackOrder` rather than
+>    sold out). `npm run catalogue:prodigi -- --from file.json` writes the CSV and
+>    re-reads it through the real importer before exiting.
+> 2. **A Webmail tab in the Studio**, which is a checklist rather than an inbox: the
+>    six Zoho records, the order to add them in, where they go (Cloudflare — it holds
+>    the nameservers; names.co.uk only holds the registration), and a read-back of
+>    MX/SPF/DKIM/DMARC through a new `/api/dns` with a fixed upstream. A lookup that
+>    fails is `unknown`, never a cross.
+> 3. **An optional Cloudflare token**, so the tab can *add* the records: dry run first,
+>    add-only (an existing record is never duplicated or edited), MX/TXT/CNAME only —
+>    A, AAAA and NS are refused by name. Off unless `CLOUDFLARE_API_TOKEN` is set.
+> 4. **A supplier shortlist with the evidence attached**, and a written answer on
+>    AliExpress: legal, and the wrong tool here (importer of record above £135, UKCA
+>    duty on the seller, the Consumer Rights Act, and a duty relief with a 2028 expiry).
+>    See `docs/supplier-sourcing-2026-11-20.md`.
+> 5. **The confirmation email.** `src/orderEmail.ts` composes it (lines, carriage, total,
+>    the 14-day right, no invented delivery date, no tracking before there is one),
+>    `src/orderEmailSender.ts` posts it through Resend, and the webhook sends it *after*
+>    the order is stored and records the outcome on the order — a mail outage cannot
+>    change the answer to Stripe.
 >
-> **What it needs now** is not code: Stripe key → webhook → KV → an Aosom trade
-> feed → a domain → Search Console and Merchant Center → an Awin programme.
-> `GETTING-SET-UP.md` has the clicks; `AUDIT-2026-11-20.md` §5 has the links.
-> After KV exists, `/api/referrer` starts keeping its counts instead of holding
-> them for the life of the instance — that is the only new env dependency.
+> **What it needs now** is not code: `STRIPE_SECRET_KEY` →
+> `STRIPE_WEBHOOK_SECRET` → KV → `RESEND_API_KEY` + a verified `ORDER_EMAIL_FROM` → a
+> supplier feed (Aosom applied for; Costway is free and hands over a daily CSV) → a
+> domain → Search Console and Merchant Center → an Awin programme. `GETTING-SET-UP.md`
+> has the clicks and `docs/waiting-on-you-2026-11-20.md` is the one-page version of
+> this list. After KV exists, `/api/referrer` starts keeping its counts instead of
+> holding them for the life of the instance.
 >
 > **How to work.** `cd commerce && npx tsc --noEmit && npx vitest run` before every
 > claim of success. `npm run site` to rebuild; the build prints its own numbers and
