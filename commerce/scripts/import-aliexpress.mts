@@ -12,11 +12,19 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { importAliExpress, DEFAULT_SETTINGS, sweepFile, sweepUndercut, upliftNeeded } from "../src/aliExpressImport";
+import {
+  importAliExpress,
+  DEFAULT_SETTINGS,
+  parseBenchmarks,
+  sweepFile,
+  sweepUndercut,
+  upliftNeeded,
+} from "../src/aliExpressImport";
 import { format, money } from "../src/money";
 
 const args = process.argv.slice(2);
 const wantsSweep = args.includes("--sweep") || process.env.SWEEP === "1";
+const benchmarkArg = args.find((arg) => arg.startsWith("--benchmarks="));
 const source = args.find((arg) => !arg.startsWith("--"));
 if (!source) {
   console.error(
@@ -41,7 +49,10 @@ const settings = {
 
 const pct = (bps: number) => `${(bps / 100).toFixed(1)}%`;
 const text = readFileSync(source, "utf8");
-const result = importAliExpress(text, settings);
+const benchmarks = benchmarkArg
+  ? parseBenchmarks(readFileSync(benchmarkArg.replace("--benchmarks=", ""), "utf8"))
+  : undefined;
+const result = importAliExpress(text, settings, { benchmarks });
 
 /* The sweep answers "what if I undercut by less" before a single line is written,
    because the undercut is the only dial that changes the price and it is easier
@@ -80,6 +91,15 @@ if (wantsSweep) {
   console.log("");
 }
 const out = path.resolve("catalogue/products-aliexpress.csv");
+
+/* The to-do is written even when nothing is listable, because "nothing is
+   listable" usually means "nobody has priced these yet". */
+if (result.needsBenchmark.length) {
+  const todoPath = path.resolve("catalogue/aliexpress-todo.csv");
+  writeFileSync(todoPath, result.todoCsv, "utf8");
+  console.log(`\n${result.needsBenchmark.length} rows need a UK price — wrote ${path.relative(process.cwd(), todoPath)}`);
+  console.log("  fill in UK Price (and ideally the URL) then: npm run import:aliexpress -- " + source + " --benchmarks=catalogue/aliexpress-todo.csv");
+}
 
 if (!result.stats.listed) {
   console.error(`\nNothing to write: ${result.stats.rows} rows read, 0 listable.\n`);

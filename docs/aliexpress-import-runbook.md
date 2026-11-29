@@ -42,6 +42,46 @@ importer only wants nine columns and matches the headers loosely:
 Add a `Benchmark URL` column if you like. The importer ignores it, and in three weeks it is the
 only thing that tells you why you thought £26 was the market.
 
+## 1a. "Can I import all of AliExpress?" — no, and here is what you can do instead
+
+There is no button that downloads the catalogue. AliExpress lists hundreds of millions of items
+across a hundred storefronts, and it has no interest in handing that to a competitor's shop. What
+exists is slower and better:
+
+| Route | What you get | The catch |
+| --- | --- | --- |
+| **AliExpress Open Platform / Affiliate API** (`aliexpress.affiliate.product.query`, hot-product endpoints) | Keyword and category searches, paged, with price, image, orders and a product URL — the exact nine columns, as JSON | Needs an approved app key and secret; daily request caps (in the hundreds to a few thousand, and they move); each page returns tens of items, not thousands, so a category takes a loop and a night |
+| **DSers / AutoDS bulk import** | Everything in your import list, exported as CSV | Only what you pushed there; volume limits on the cheaper plans |
+| **AliExpress Dropshipping Center** | Best-selling products per category, with order counts | Built for browsing, not exporting — you copy what you need |
+| **Scraping** | Anything | Against the terms, blocked within a day, and the numbers go stale in a week |
+
+The affiliate API is the nearest thing to a bulk import, and it is worth being precise about the
+ceiling: a few thousand calls a day at tens of products a call is a **category**, not a catalogue.
+That is the right size anyway — see §3 for why 200 shortlisted lines beat 200,000 rows.
+
+### The bulk shape this pipeline is built for
+
+Pull more than you can price, then price what you keep. The importer writes the work, not just
+the result:
+
+```bash
+# 1. a category export, 5,000 rows or whatever the API gave you
+npm run import:aliexpress -- category-2026-11-20.csv
+
+#    → "4,812 rows need a UK price — wrote catalogue/aliexpress-todo.csv"
+#      SKU,Product Name,UK Price,Benchmark URL
+
+# 2. fill the prices in over a week, in a spreadsheet, with the URLs
+# 3. run it again, and the to-do becomes a catalogue
+npm run import:aliexpress -- category-2026-11-20.csv --benchmarks=catalogue/aliexpress-todo.csv
+```
+
+Rows you have not priced are refused with a reason and written to the to-do; rows you have priced
+are listed, or refused with the price they would have needed. Nothing is guessed, and nothing is
+silently dropped. Five thousand rows take about two seconds to price, so the only thing that ever
+makes this slow is the human judgement about what "the same product in the UK" means — which is
+exactly the part that should not be automated.
+
 ## 2. Find the UK price properly — this is the actual skill
 
 The benchmark is the cheapest **like-for-like** UK listing: same material, same size, same pack

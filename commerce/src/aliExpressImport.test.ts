@@ -4,6 +4,7 @@ import {
   DEFAULT_SETTINGS,
   DEFAULT_SWEEP,
   importAliExpress,
+  parseBenchmarks,
   parseMinor,
   priceAgainstUkMarket,
   sweepFile,
@@ -256,5 +257,60 @@ describe("sweeping the whole file", () => {
   it("carries the marking for the setting in force, so the table shows where you are", () => {
     const rows = sweepFile(text, { settings: { undercutBps: 1_250 } });
     expect(rows.find((row) => row.undercutBps === 1_250)).toBeTruthy();
+  });
+});
+
+describe("pricing a bulk pull", () => {
+  const bulk = [
+    HEADER,
+    row({ SKU: "111", "UK Price": "18.00" }),
+    /* no UK price, because the seller could not have one */
+    [ "222", "Cane laundry basket", "4.60", "1.20", "", "https://ae.example/basket.jpg", "Home", "CN", "900" ].join(","),
+    [ "333", "Jute doormat", "3.10", "1.90", "", "https://ae.example/doormat.jpg", "Home", "UK", "5100" ].join(","),
+  ].join("\n");
+
+  it("writes a to-do of exactly the rows nobody has priced yet", () => {
+    const result = importAliExpress(bulk);
+    expect(result.needsBenchmark.map((todo) => todo.sku)).toEqual(["222", "333"]);
+    const lines = result.todoCsv.trim().split("\n");
+    expect(lines[0]).toBe("SKU,Product Name,UK Price,Benchmark URL");
+    expect(lines).toHaveLength(3);
+    expect(lines[1]).toContain("Cane laundry basket");
+  });
+
+  it("reads a benchmark file keyed by SKU, whatever case the SKU is in", () => {
+    const table = parseBenchmarks("SKU,UK Price,Benchmark URL\n222,24.00,https://www.dunelm.com/x\n333,,https://example.com/y\n");
+    expect(table.size).toBe(1); // the blank price is not a benchmark
+    expect(table.get("222")?.priceMinor).toBe(2_400);
+    expect(table.get(" 222 ")?.source).toContain("dunelm");
+    expect(table.get("333")).toBeUndefined();
+  });
+
+  it("prices the row from the to-do once it comes back filled in", () => {
+    const benchmarks = parseBenchmarks("SKU,UK Price,Benchmark URL\n222,24.00,https://www.dunelm.com/x\n333,19.00,https://www.therange.co.uk/y\n");
+    const result = importAliExpress(bulk, {}, { benchmarks });
+    expect(result.needsBenchmark).toEqual([]);
+    expect(result.priced.map((line) => line.name).sort()).toEqual(["Cane laundry basket", "Jute doormat", "Stoneware mug 350ml"]);
+  });
+
+  it("still refuses a row nobody can price, rather than guessing one", () => {
+    const result = importAliExpress(bulk, {}, { benchmarks: parseBenchmarks("SKU,UK Price\n222,24.00\n") });
+    expect(result.stats.listed).toBe(2);
+    expect(result.refused.map((refusal) => refusal.sku)).toContain("333");
+    expect(result.refused.find((refusal) => refusal.sku === "333")?.reason).toMatch(/No UK benchmark price/);
+  });
+});
+
+describe("a pull the size of a category, not a shortlist", () => {
+  it("handles five thousand rows without falling over", () => {
+    const lines = [HEADER];
+    for (let i = 0; i < 5_000; i += 1) {
+      lines.push([`${9_000_000 + i}`, `Wholesale line ${i}`, "4.00", "1.00", "22.00", `https://ae.example/${i}.jpg`, "Home", "CN", "900"].join(","));
+    }
+    const started = Date.now();
+    const result = importAliExpress(lines.join("\n"));
+    expect(result.stats.rows).toBe(5_000);
+    expect(result.stats.listed).toBeGreaterThan(4_000);
+    expect(Date.now() - started).toBeLessThan(5_000);
   });
 });
