@@ -1,5 +1,15 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SETTINGS, importAliExpress, parseMinor, priceAgainstUkMarket } from "./aliExpressImport";
+import {
+  DEFAULT_SETTINGS,
+  DEFAULT_SWEEP,
+  importAliExpress,
+  parseMinor,
+  priceAgainstUkMarket,
+  sweepFile,
+  sweepUndercut,
+  upliftNeeded,
+} from "./aliExpressImport";
 import { marginFor } from "./margin";
 import { importCsv } from "./importProducts";
 import { productFacts, deliveryLine } from "./siteModel";
@@ -11,6 +21,9 @@ import { listPrice } from "./catalog";
  * still works. Every test that matters here would fail on a shop that prices
  * as "cost × 2.2 and hope".
  */
+
+/** The worked example people actually run, so a test and the documented output cannot drift. */
+const FIXTURE = new URL("../examples/aliexpress-export-sample.csv", import.meta.url).pathname;
 
 const HEADER = "SKU,Product Name,Price,Shipping,UK Price,Image,Category,Ships From,Orders";
 
@@ -187,5 +200,61 @@ describe("importing a listing export", () => {
   it("defaults are a decision, and they are stated", () => {
     expect(DEFAULT_SETTINGS.undercutBps).toBe(1_000);
     expect(DEFAULT_SETTINGS.minMarginBps).toBe(2_000);
+  });
+});
+
+describe("the undercut sweep", () => {
+  it("prices each rung, and profit falls as the rung gets deeper", () => {
+    const rungs = sweepUndercut({ benchmarkMinor: 2600, tradeMinor: 530 });
+    expect(rungs.map((rung) => rung.undercutBps)).toEqual(DEFAULT_SWEEP);
+    const profits = rungs.map((rung) => rung.profitMinor);
+    for (let i = 1; i < profits.length; i += 1) expect(profits[i]).toBeLessThanOrEqual(profits[i - 1]!);
+    expect(rungs[0]!.retailMinor).toBe(2599); // at the market, not above it
+    expect(rungs.at(-1)!.retailMinor).toBe(1999);
+  });
+
+  it("marks the rungs that fail the floor instead of pretending they are listable", () => {
+    /* £9.99 against a £10.50 market cannot clear 20% at any depth. */
+    const rungs = sweepUndercut({ benchmarkMinor: 1050, tradeMinor: 620 });
+    expect(rungs.every((rung) => !rung.ok)).toBe(true);
+    expect(rungs.every((rung) => rung.profitMinor < 0 || rung.marginBps < 2_000)).toBe(true);
+  });
+
+  it("treats a zero undercut as the market price, never a penny above it", () => {
+    const rungs = sweepUndercut({ benchmarkMinor: 1_999, tradeMinor: 500 });
+    expect(rungs[0]!.retailMinor).toBeLessThanOrEqual(1_999);
+  });
+});
+
+describe("what a deeper price has to win", () => {
+  it("is the profit given up, as a share of what the deeper price still earns", () => {
+    /* £9.13 an order becomes £8.32: 0.81/8.32 = 9.7% more orders to break even. */
+    expect(upliftNeeded(913, 832)).toBe(974);
+  });
+
+  it("agrees that giving up half the profit needs twice the orders", () => {
+    expect(upliftNeeded(800, 400)).toBe(10_000);
+    expect(upliftNeeded(400, 400)).toBe(0);
+  });
+
+  it("refuses to put a number on a loss, because no uplift fixes one", () => {
+    expect(upliftNeeded(900, -50)).toBeNull();
+    expect(upliftNeeded(0, 300)).toBeNull();
+  });
+});
+
+describe("sweeping the whole file", () => {
+  const text = readFileSync(FIXTURE, "utf8");
+
+  it("lists fewer lines and earns less per line as the undercut deepens", () => {
+    const rows = sweepFile(text);
+    expect(rows[0]!.undercutBps).toBe(0);
+    expect(rows[0]!.listed).toBeGreaterThanOrEqual(rows.at(-1)!.listed);
+    expect(rows[0]!.profitMinor).toBeGreaterThan(rows.at(-1)!.profitMinor);
+  });
+
+  it("carries the marking for the setting in force, so the table shows where you are", () => {
+    const rows = sweepFile(text, { settings: { undercutBps: 1_250 } });
+    expect(rows.find((row) => row.undercutBps === 1_250)).toBeTruthy();
   });
 });

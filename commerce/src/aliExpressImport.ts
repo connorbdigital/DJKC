@@ -129,6 +129,81 @@ function nextPrice(candidate: number, ceiling: number): number {
   return Math.min(ceiling, Math.max(99, candidate - 100));
 }
 
+/**
+ * The discount sweep: what a deeper undercut does to the money.
+ *
+ * A 10% undercut is a *conversion* decision, not a profit decision. Profit per
+ * order peaks at the shallowest price the market will tolerate, and every extra
+ * percent of discount buys fewer pounds of profit. So the only honest question is
+ * "how many more orders does this discount have to win to pay for itself", and
+ * that is arithmetic, not opinion — `upliftNeeded` answers it exactly.
+ */
+export interface SweepPoint {
+  undercutBps: number;
+  retailMinor: number;
+  profitMinor: number;
+  marginBps: number;
+  /** Whether the line survives the minimum-margin floor at this price. */
+  ok: boolean;
+}
+
+/** Zero (at the market), then 5%, 7.5%, 10%, 12.5%, 15%, 20% under it. */
+export const DEFAULT_SWEEP = [0, 500, 750, 1_000, 1_250, 1_500, 2_000];
+
+export function sweepUndercut(input: {
+  benchmarkMinor: number;
+  tradeMinor: number;
+  undercutsBps?: number[];
+  settings?: Partial<AliExpressSettings>;
+}): SweepPoint[] {
+  const merged = { ...DEFAULT_SETTINGS, ...input.settings };
+  return (input.undercutsBps ?? DEFAULT_SWEEP).map((undercutBps) => {
+    const priced = priceAgainstUkMarket({
+      benchmarkMinor: input.benchmarkMinor,
+      tradeMinor: input.tradeMinor,
+      settings: { ...merged, undercutBps },
+    });
+    return {
+      undercutBps,
+      retailMinor: priced.retailMinor,
+      profitMinor: priced.margin.profitMinor,
+      marginBps: priced.margin.marginBps,
+      ok: priced.ok,
+    };
+  });
+}
+
+/**
+ * How many extra orders a deeper price has to win before it beats the shallower
+ * one, in basis points of order volume. £4 an order at 10% under vs £4.80 at 5%
+ * under needs 20% more orders to break even; anything less and the discount was a
+ * donation. Null when either price loses money — there is no uplift worth a loss.
+ */
+export function upliftNeeded(profitShallowMinor: number, profitDeepMinor: number): number | null {
+  if (profitShallowMinor <= 0 || profitDeepMinor <= 0) return null;
+  return Math.round(((profitShallowMinor - profitDeepMinor) / profitDeepMinor) * 10_000);
+}
+
+export interface SweepTotals {
+  undercutBps: number;
+  listed: number;
+  /** Profit if exactly one of every listable line sells, in pence. */
+  profitMinor: number;
+  averageMarginBps: number;
+}
+
+/** Run the whole file at each undercut, so the table answers the file, not a row. */
+export function sweepFile(text: string, input: { undercutsBps?: number[]; settings?: Partial<AliExpressSettings> } = {}): SweepTotals[] {
+  return (input.undercutsBps ?? DEFAULT_SWEEP).map((undercutBps) => {
+    const result = importAliExpress(text, { ...input.settings, undercutBps });
+    const profitMinor = result.priced.reduce((sum, line) => sum + line.profitMinor, 0);
+    const averageMarginBps = result.priced.length
+      ? Math.round(result.priced.reduce((sum, line) => sum + line.marginBps, 0) / result.priced.length)
+      : 0;
+    return { undercutBps, listed: result.priced.length, profitMinor, averageMarginBps };
+  });
+}
+
 export interface PricedLine {
   sku: string;
   name: string;
