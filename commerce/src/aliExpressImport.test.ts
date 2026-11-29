@@ -1,0 +1,191 @@
+import { describe, expect, it } from "vitest";
+import { DEFAULT_SETTINGS, importAliExpress, parseMinor, priceAgainstUkMarket } from "./aliExpressImport";
+import { marginFor } from "./margin";
+import { importCsv } from "./importProducts";
+import { productFacts, deliveryLine } from "./siteModel";
+import { listPrice } from "./catalog";
+
+/**
+ * The rules being tested are commercial, not technical: a line may only go on
+ * the shop if the UK market allows a price at which the shop's own cost model
+ * still works. Every test that matters here would fail on a shop that prices
+ * as "cost × 2.2 and hope".
+ */
+
+const HEADER = "SKU,Product Name,Price,Shipping,UK Price,Image,Category,Ships From,Orders";
+
+const row = (over: Partial<Record<string, string>> = {}) =>
+  [
+    over.SKU ?? "1005001",
+    over["Product Name"] ?? "Stoneware mug 350ml",
+    over.Price ?? "3.20",
+    over.Shipping ?? "1.80",
+    over["UK Price"] ?? "18.00",
+    over.Image ?? "https://ae.example/mug.jpg",
+    over.Category ?? "Home",
+    over["Ships From"] ?? "CN",
+    over.Orders ?? "4200",
+  ].join(",");
+
+describe("reading money out of a supplier file", () => {
+  it("accepts the shapes a seller actually writes", () => {
+    expect(parseMinor("£12.34")).toBe(1234);
+    expect(parseMinor("12,34")).toBe(1234);
+    expect(parseMinor("USD 9.99")).toBe(999);
+    expect(parseMinor(" 7 ")).toBe(700);
+  });
+
+  it("refuses what is not money rather than reading it as zero", () => {
+    expect(parseMinor("")).toBeNull();
+    expect(parseMinor("free")).toBeNull();
+    expect(parseMinor("-3")).toBeNull();
+  });
+});
+
+describe("pricing against the UK market", () => {
+  it("prices under the UK benchmark, not at a multiple of cost", () => {
+    const priced = priceAgainstUkMarket({ benchmarkMinor: 1_800, tradeMinor: 500 });
+    expect(priced.ok).toBe(true);
+    /* 10% under £18 is £16.20, ending .99 like a price rather than a sum. */
+    expect(priced.retailMinor).toBe(1_599);
+    expect(priced.retailMinor).toBeLessThan(1_800);
+  });
+
+  it("never prices above the benchmark it is trying to beat", () => {
+    for (const benchmark of [999, 1_000, 1_599, 2_499, 12_999]) {
+      const priced = priceAgainstUkMarket({ benchmarkMinor: benchmark, tradeMinor: 300 });
+      expect(priced.retailMinor, String(benchmark)).toBeLessThan(benchmark);
+    }
+  });
+
+  it("proves the margin on the market price with the shop's own cost model", () => {
+    const priced = priceAgainstUkMarket({ benchmarkMinor: 1_800, tradeMinor: 500 });
+    const expected = marginFor({ retailMinor: 1_599, tradeMinor: 500 });
+    expect(priced.margin.profitMinor).toBe(expected.profitMinor);
+    expect(priced.margin.marginBps).toBe(expected.marginBps);
+  });
+
+  it("refuses a line that cannot hold 20% at a competitive price, in numbers", () => {
+    /* A £14 UK benchmark with £9 of cost: the market will not pay what the model needs. */
+    const priced = priceAgainstUkMarket({ benchmarkMinor: 1_400, tradeMinor: 900 });
+    expect(priced.ok).toBe(false);
+    expect(priced.reason).toMatch(/£/);
+    expect(priced.reason).toMatch(/%/);
+    expect(priced.reason).toMatch(/Not listed/);
+  });
+
+  it("refuses a line that loses money at any price in the market", () => {
+    const priced = priceAgainstUkMarket({ benchmarkMinor: 1_000, tradeMinor: 2_000 });
+    expect(priced.ok).toBe(false);
+    expect(priced.margin.profitable).toBe(false);
+  });
+
+  it("refuses to price against nothing at all", () => {
+    const noBenchmark = priceAgainstUkMarket({ benchmarkMinor: 0, tradeMinor: 500 });
+    expect(noBenchmark.ok).toBe(false);
+    expect(noBenchmark.reason).toMatch(/No UK benchmark/);
+
+    const noCost = priceAgainstUkMarket({ benchmarkMinor: 1_800, tradeMinor: 0 });
+    expect(noCost.ok).toBe(false);
+    expect(noCost.reason).toMatch(/landed cost/);
+  });
+
+  it("honours a deeper undercut by pricing lower, and a tighter one by pricing higher", () => {
+    const deep = priceAgainstUkMarket({ benchmarkMinor: 3_000, tradeMinor: 500, settings: { undercutBps: 2_000 } });
+    const shallow = priceAgainstUkMarket({ benchmarkMinor: 3_000, tradeMinor: 500, settings: { undercutBps: 1_00 } });
+    expect(deep.retailMinor).toBeLessThan(shallow.retailMinor);
+  });
+});
+
+describe("importing a listing export", () => {
+  it("lists a line that works and writes the shop's own columns", () => {
+    const result = importAliExpress(HEADER + "\n" + row());
+    expect(result.stats).toMatchObject({ rows: 1, listed: 1, refused: 0 });
+    const header = result.csv.split("\n")[0];
+    expect(header).toContain("Product ID");
+    expect(header).toContain("Origin");
+    expect(result.csv).toContain("AE-STONEWARE-MUG-350ML");
+    expect(result.csv).toContain("CN");
+  });
+
+  it("refuses a row with no UK benchmark rather than guessing a price", () => {
+    const result = importAliExpress(HEADER + "\n" + row({ "UK Price": "" }));
+    expect(result.stats.listed).toBe(0);
+    expect(result.refused[0]!.reason).toMatch(/No UK benchmark/);
+  });
+
+  it("refuses a row with no image — no image, no listing", () => {
+    const result = importAliExpress(HEADER + "\n" + row({ Image: "" }));
+    expect(result.stats.refused).toBe(1);
+    expect(result.refused[0]!.reason).toMatch(/image/i);
+  });
+
+  it("takes the lane from the seller's warehouse, so a UK-warehoused row is not filed as Chinese", () => {
+    const result = importAliExpress(
+      HEADER + "\n" + row({ SKU: "a", "Ships From": "United Kingdom" }) + "\n" + row({ SKU: "b", "Ships From": "CN" })
+    );
+    expect(result.stats.byLane).toEqual({ uk: 1, cn: 1 });
+  });
+
+  it("warns when a landed cost crosses £135, because the customer pays at the door", () => {
+    const result = importAliExpress(HEADER + "\n" + row({ Price: "150.00", Shipping: "0", "UK Price": "320.00" }));
+    expect(result.stats.listed).toBe(1);
+    expect(result.priced[0]!.warnings.join(" ")).toMatch(/over £135/);
+  });
+
+  it("says out loud that a China-direct line is legal here and banned on eBay and Amazon", () => {
+    const result = importAliExpress(HEADER + "\n" + row());
+    expect(result.warnings.join(" ")).toMatch(/banned on eBay and Amazon/);
+  });
+
+  it("never invents a GTIN, an MPN or a stock count", () => {
+    const result = importAliExpress(HEADER + "\n" + row());
+    const cells = result.csv.split("\n")[1]!.split(",");
+    /* Product ID, Name, Description, RRP, Compare At, Stock, Status, Image, Brand, Category, EAN, MPN … */
+    expect(cells[5]).toBe("0"); // stock: theirs, not counted as ours
+    expect(cells[8]).toBe("AliExpress"); // brand: named, not hidden
+    expect(cells[10]).toBe(""); // EAN: nobody's guess
+    expect(cells[11]).toBe(""); // MPN
+  });
+
+  it("produces a CSV the shop's own importer can read", () => {
+    const result = importAliExpress(HEADER + "\n" + row());
+    const imported = importCsv(result.csv);
+    expect(imported.stats.rows).toBe(1);
+    expect(imported.stats.imported).toBe(1);
+    const product = imported.products[0]!;
+    expect(product.attributes?.origin).toBe("cn");
+    expect(listPrice(product)!.amount).toBe(1_599);
+  });
+
+  it("keeps the promise honest: a Chinese line says 10–20 days on its page", () => {
+    const result = importAliExpress(HEADER + "\n" + row());
+    const product = importCsv(result.csv).products[0]!;
+    expect(deliveryLine(product)).toContain("10–20 working days");
+    expect(deliveryLine(product)).toContain("China");
+    const facts = productFacts(product);
+    expect(facts.find((fact) => fact.label === "Ships from")).toBeTruthy();
+    expect(facts.find((fact) => fact.label === "Import charges")!.value).toMatch(/import|duty/i);
+  });
+
+  it("leaves a UK-warehoused line on the UK promise", () => {
+    const result = importAliExpress(HEADER + "\n" + row({ "Ships From": "UK warehouse" }));
+    const product = importCsv(result.csv).products[0]!;
+    expect(product.attributes?.origin).toBeUndefined();
+    /* £15.99 is under the free-delivery threshold, so the line is the ordinary
+       UK one — the point is that it is not a lane line. */
+    expect(deliveryLine(product)).toMatch(/delivery · free over/);
+    expect(deliveryLine(product)).not.toMatch(/dispatched from/);
+  });
+
+  it("reports a row with no name instead of dropping it silently", () => {
+    const result = importAliExpress(HEADER + '\n' + row({ "Product Name": "" }));
+    expect(result.stats.refused).toBe(1);
+    expect(result.refused[0]!.reason).toMatch(/no product name/i);
+  });
+
+  it("defaults are a decision, and they are stated", () => {
+    expect(DEFAULT_SETTINGS.undercutBps).toBe(1_000);
+    expect(DEFAULT_SETTINGS.minMarginBps).toBe(2_000);
+  });
+});

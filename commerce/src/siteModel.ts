@@ -1,5 +1,6 @@
 import { BRAND, CATEGORY_ALIASES, DEPARTMENTS, type Department } from "../catalogue/site";
 import { availability, listPrice, type Product, type Variant } from "./catalog";
+import { importChargesFor, laneById, originLabel, type LaneId } from "./lanes";
 import { format, money, type Money } from "./money";
 
 /**
@@ -71,9 +72,29 @@ export function deliveryFor(subtotal: Money, brand = BRAND): DeliveryQuote {
 }
 
 /** The one-line promise shown on a card: the cost, plus when it arrives. */
+/**
+ * Which lane a product ships in.
+ *
+ * Absent means UK — every row in `products.csv` today — so the default is the
+ * promise the shop already makes. A supplier file that says otherwise sets
+ * `attributes.origin`, and then the delivery line, the key facts and the import
+ * warning all follow from the same lane.
+ */
+export function originOf(product: Product): LaneId {
+  const value = product.attributes?.origin;
+  return value === "eu" || value === "us" || value === "cn" ? value : "uk";
+}
+
 export function deliveryLine(product: Product, brand = BRAND): string {
   const price = listPrice(product);
   if (!price) return "Delivery calculated at checkout";
+  const lane = originOf(product);
+  if (lane !== "uk") {
+    const foreign = laneById(lane);
+    const [min, max] = foreign.days;
+    const shipped = foreign.shipsFrom.replace(/^A warehouse in /, "");
+    return `${min}–${max} working days · dispatched from ${shipped}`;
+  }
   if (price.amount >= brand.delivery.freeOver) {
     const [min, max] = brand.delivery.standardDays;
     return `Free delivery · ${min}–${max} working days`;
@@ -122,6 +143,14 @@ export function productFacts(product: Product, brand = BRAND): Fact[] {
   if (variant) facts.push({ label: "SKU", value: variant.sku });
   facts.push({ label: "Department", value: departmentFor(product.category).label });
   facts.push({ label: "Delivery", value: deliveryLine(product, brand) });
+  const lane = originOf(product);
+  if (lane !== "uk") {
+    /* A border is a fact about the parcel, so it belongs in the table rather
+       than in a paragraph somebody may not read. */
+    facts.push({ label: "Ships from", value: originLabel(lane) });
+    const price = listPrice(product);
+    if (price) facts.push({ label: "Import charges", value: importChargesFor(lane, price.amount).headline });
+  }
   facts.push({ label: "Returns", value: `${product.returnPolicy.days} days, free` });
   return facts;
 }

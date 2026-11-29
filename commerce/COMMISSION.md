@@ -62,6 +62,45 @@ changes. Model both before choosing a price.
 
 ---
 
+## 1a. Where the retail price comes from: the UK market, not the cost
+
+There are two ways to set the price of a resold line, and only one of them is a decision.
+
+**Cost-plus** takes what you paid and adds a percentage. It is fast, it is what most
+dropshipping calculators do, and it cannot tell you whether anybody will pay it. A £4.10
+basket that lands at £5.30 becomes £10.60 at 100% mark-up and looks healthy — until the same
+basket is £7.99 on three UK sites and yours is the fourth.
+
+**Market-first** takes what the same product actually sells for in the UK, undercuts it a
+little, and then asks whether the cost leaves a margin at that price. If it does not, the
+line is refused rather than listed at a loss. The shop does this in code:
+
+```
+npm run import:aliexpress -- examples/aliexpress-export-sample.csv
+```
+
+Retail is the cheapest UK benchmark less 10%, rounded down to `.99` and never above the
+benchmark; the margin is then proved with the same `marginFor` cost model as every other
+product (VAT, Stripe, fulfilment, returns provision); anything under 20% net is refused with
+the price it would have needed. Both numbers are settings: `UNDERCUT_BPS` and
+`MIN_MARGIN_BPS`.
+
+Two things follow, and both are useful:
+
+- The **commission you can charge** is set by the market gap, not by your taste. Where the
+  gap is thin (a heavy cast-iron trivet that costs £13 to land and sells for £12.99 in the
+  UK), there is no commission to take at any price and the honest answer is "not this one".
+- The **warehouse you ship from is a column** — `Origin` = `UK`, `EU`, `US` or `CN`. It
+  changes the delivery promise on the page, and it changes the maths: China-direct means
+  10–20 days, a customs position to explain and 60-day buyer protection to sit inside;
+  UK-warehoused means the ordinary 2–4 day promise and a higher landed cost. Same product,
+  two businesses.
+
+The refusal list is the feature. A shop that lists everything it can import is a shop that
+finds out about its own losses one order at a time.
+
+---
+
 ## 2. Marketplaces: commission, and who owns the customer
 
 You keep your own stock (or your supplier's), list on someone else's shop, and

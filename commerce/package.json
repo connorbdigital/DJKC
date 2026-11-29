@@ -17,7 +17,8 @@
     "margins": "tsx scripts/margins.mts",
     "queue": "tsx scripts/queue.mts",
     "links": "tsx scripts/affiliate-links.mts",
-    "art": "tsx scripts/make-art.mts"
+    "art": "tsx scripts/make-art.mts",
+    "import:aliexpress": "tsx scripts/import-aliexpress.mts"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
