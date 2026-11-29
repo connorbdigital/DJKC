@@ -1,6 +1,7 @@
 import type { Currency } from "./money";
 import type { Product, Variant } from "./catalog";
 import { parseCsv, valueFor, type Row } from "./csv";
+import { laneFrom } from "./lanes";
 
 /**
  * Turning a supplier's spreadsheet into this framework's catalogue.
@@ -31,6 +32,7 @@ export const FIELDS = [
   "mpn",
   "slug",
   "returnDays",
+  "origin",
 ] as const;
 
 export type Field = (typeof FIELDS)[number];
@@ -64,6 +66,7 @@ const GENERIC: ImportProfile = {
     mpn: ["mpn", "manufacturer part number", "model"],
     slug: ["slug", "handle", "url key", "url"],
     returnDays: ["return days", "returns window", "return period"],
+    origin: ["origin", "ships from", "ships_from", "ship from", "warehouse", "warehouse country", "dispatch country"],
   },
 };
 
@@ -330,6 +333,14 @@ export function importCsv(text: string, options: ImportOptions = {}): ImportResu
     }
 
     const days = Number.isFinite(returnDays) && returnDays > 0 ? returnDays : (options.returnDays ?? 30);
+    /* Where the parcel actually leaves from. A supplier file that says "China"
+       must not become a page that says UK stock, so an unrecognised value is
+       reported rather than quietly defaulted. */
+    const originRaw = valueFor(row, profile.columns.origin);
+    const origin = originRaw ? laneFrom(originRaw) : null;
+    if (originRaw && !origin) {
+      issues.push({ row: rowNumber, sku, problem: `origin "${originRaw}" is not a country this shop ships from`, action: "repaired" });
+    }
 
     const specs: Record<string, string> = {};
     for (const column of SPEC_COLUMNS) {
@@ -353,6 +364,9 @@ export function importCsv(text: string, options: ImportOptions = {}): ImportResu
         freeReturns: true,
         summary: options.returnSummary ?? `Free returns within ${days} days.`,
       },
+      /* Absent means UK: the shop's default promise, and the one every existing
+         row makes. Only a file that says otherwise changes it. */
+      ...(origin && origin !== "uk" ? { attributes: { origin } } : {}),
     });
   });
 

@@ -262,6 +262,34 @@ export const PARTNERS: Partner[] = [
   },
 ];
 
+/**
+ * Turn whatever a supplier file calls a country into a lane.
+ *
+ * Supplier CSVs say "UK", "United Kingdom", "GB", "England", "Ships from: CN",
+ * "ES warehouse" — and a shop that only recognises one spelling will silently
+ * file a Chinese parcel as British stock, which is the single most expensive
+ * mistake this file exists to prevent.
+ */
+const LANE_WORDS: { id: LaneId; words: RegExp }[] = [
+  { id: "uk", words: /\b(uk|u\.k\.|gb|united kingdom|england|scotland|wales|britain|british)\b/i },
+  { id: "eu", words: /\b(eu|e\.u\.|europe|spain|es|germany|de|france|fr|italy|it|netherlands|nl|poland|pl|portugal|pt)\b/i },
+  { id: "us", words: /\b(us|u\.s\.|usa|united states|america|american)\b/i },
+  { id: "cn", words: /\b(cn|china|chinese|shenzhen|guangzhou|ningbo|zhejiang|hong kong)\b/i },
+];
+
+export function laneFrom(value: string): LaneId | null {
+  const text = String(value ?? "").trim();
+  if (!text) return null;
+  for (const lane of LANE_WORDS) if (lane.words.test(text)) return lane.id;
+  return null;
+}
+
+/** "Ships from a UK warehouse" — the phrase a product page can print. */
+export function originLabel(id: LaneId): string {
+  const lane = laneById(id);
+  return id === "uk" ? "A UK warehouse" : `A warehouse in ${lane.shipsFrom.replace(/^A warehouse in /, "")}`;
+}
+
 /** The lanes this shop actually stocks today. Everything else is a plan, not a page. */
 export const STOCKED_LANES: LaneId[] = ["uk"];
 

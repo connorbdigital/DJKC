@@ -1,0 +1,8 @@
+SKU,Product Name,Price,Shipping,UK Price,Image,Category,Ships From,Orders
+1005001,Bamboo drawer organiser,2.40,0.90,14.99,https://ae.example/organiser.jpg,Home,CN,3200
+1005002,Linen storage basket,4.10,1.20,26.00,https://ae.example/basket.jpg,Home,CN,840
+1005003,Cast iron trivet,9.50,3.50,12.99,https://ae.example/trivet.jpg,Kitchen,CN,210
+1005004,Silicone utensil set,1.10,0.60,9.99,https://ae.example/utensils.jpg,Kitchen,UK,5100
+1005005,Marble coasters set of four,3.00,1.00,22.00,https://ae.example/coasters.jpg,Home,CN,12000
+1005006,Teak serving board,28.00,6.00,64.00,https://ae.example/board.jpg,Kitchen,CN,90
+1005007,Wall hook rail,1.80,1.00,,

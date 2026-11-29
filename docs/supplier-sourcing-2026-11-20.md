@@ -423,6 +423,89 @@ six weeks a year, every year, on a schedule it could have put in a calendar.
 
 ---
 
+## 3c. What the shop now does with an AliExpress export, in one command
+
+The rule the importer follows is the one sentence a supplier conversation keeps coming back
+to: **the price comes from the UK market, and the margin is checked against the cost.** Not
+the other way round. A cost-plus price is a price nobody compared with anything; the same mug
+at £5.60 cost and £8.40 retail looks fine until the shelf opposite has it at £7.99.
+
+### Warehouse is a column, not a decision
+
+`Origin` on the catalogue file takes `UK`, `EU`, `US` or `CN` (and the words people actually
+write: `GB`, `England`, `Spain`, `Valencia`, `Shenzhen`, `Hong Kong`). It is optional, and
+**absent means UK** — so the existing thirty-two products keep the promise they already make.
+What it changes is the promise itself:
+
+| Origin | The line on the product page |
+| --- | --- |
+| UK / absent | `Free delivery · 2–4 working days`, the 2pm cut-off, next-day at £5.95 |
+| EU | `4–7 working days · dispatched from the EU`, the customs position named |
+| US | `5–9 working days · dispatched from the US` |
+| CN | `10–20 working days · dispatched from China` |
+
+and on a non-UK line the page loses the cut-off sentence entirely, because there is no 2pm
+cut-off on a parcel that has a customs entry in front of it. It gains two key facts instead:
+**Ships from** and **Import charges** — "Under £135, so no duty — and UK VAT is charged at
+checkout", which is the §3a rule, said where a buyer will actually read it.
+
+### The pricing rule, in arithmetic
+
+For each row, in this order:
+
+1. **Retail** = cheapest UK benchmark − 10% (the undercut), rounded *down* to `.99`, and never
+   above the benchmark. Undercutting by a penny is not undercutting.
+2. **Cost** = item price + shipping, both taken as gross and then net of VAT if the seller is
+   VAT-registered, then put through the shop's own `marginFor` — Stripe fee, fulfilment,
+   returns provision, the lot.
+3. **Proof** = the resulting net margin. Under **20%** → refused. Negative profit → refused,
+   with the price it would need.
+4. **No benchmark and no comparable cost** → refused. A price with nothing to compare it to
+   is a guess, and a guess is not a price.
+
+Worked, from the sample export in `commerce/examples/aliexpress-export-sample.csv`:
+
+| Product | Cost | UK benchmark | Retail (10% under) | Net | Listed? |
+| --- | --- | --- | --- | --- | --- |
+| Linen storage basket | £5.30 | £26.00 | £22.99 | 43.4% | yes |
+| Marble coasters, set of four | £4.00 | £22.00 | £19.99 | 40.1% | yes |
+| Bamboo drawer organiser | £3.30 | £14.99 | £12.99 | 19.7% | no — needs £13.10 |
+| Cast iron trivet | £13.00 | £12.99 | £10.99 | −9.2% | no — needs £28 against a £12.99 market |
+| Silicone utensil set (UK stock) | £1.70 | £9.99 | £8.99 | 6.1% | no — needs £10.60 |
+| Teak serving board | £34.00 | £64.00 | £56.99 | 15.7% | no — needs £60.20 |
+| Wall hook rail | £2.80 | — | — | — | no — no benchmark |
+
+Two of seven survive. That ratio is the finding, and it is why the refusal prints the number
+instead of quietly listing the row: the trivet is not a bad product, it is a product whose
+weight makes the shipping the largest line on the invoice, and no commission fixes that.
+The organiser is the opposite — a perfectly listable product that the *shop's* 20% floor
+rejects at a 10% undercut, which tells you to undercut by 8% there rather than 10%.
+
+### Running it
+
+```
+cd commerce
+npm run import:aliexpress -- examples/aliexpress-export-sample.csv
+```
+
+It writes `catalogue/products-aliexpress.csv` and never touches `products.csv` — a script
+that can overwrite the live catalogue is a script that can empty it. Then:
+
+```
+npm run art catalogue/products-aliexpress.csv   # art is committed, not rendered at build time
+npm run site catalogue/products-aliexpress.csv  # look at the pages before publishing
+```
+
+The build will complain, correctly, on the first run: no description (the supplier's is not
+copy), no GTIN or MPN (never invented — the validator wants an identity it can prove), and
+`0 of 2 products have original copy`. Every AliExpress line needs a paragraph in
+`catalogue/editorial.ts` first, and a photograph that is either yours or licensed. The
+importer says so in its warnings rather than pretending the row is publishable.
+
+`UNDERCUT_BPS` and `MIN_MARGIN_BPS` override the 10% and 20% defaults without a code change.
+
+---
+
 ## 4. What the shop needs from any supplier, in one list
 
 Before you apply anywhere else, ask these five questions. A supplier who cannot answer

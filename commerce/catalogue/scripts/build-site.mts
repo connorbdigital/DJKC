@@ -43,6 +43,7 @@ import {
   shopFaqs,
   stockLabel,
   titleFor,
+  originOf,
 } from "../../src/siteModel";
 import { BRAND, DEPARTMENTS, SEARCH_SYNONYMS } from "../site";
 import { AUDIT_JS } from "../audit-client";
@@ -921,9 +922,15 @@ ${breadcrumbs([
         <div class="accordion">
           <details open>
             <summary>Delivery</summary>
-            <div class="inner"><p>${escapeHtml(deliveryLine(product))}. Orders placed before ${BRAND.delivery.cutOff} are dispatched the same working day. Next-day delivery is ${format(
-              money(BRAND.delivery.express, "GBP")
-            )} where the carrier allows it.</p></div>
+            <div class="inner"><p>${escapeHtml(deliveryLine(product))}. ${escapeHtml(
+              originOf(product) === "uk"
+                ? `Orders placed before ${BRAND.delivery.cutOff} are dispatched the same working day. Next-day delivery is ${format(
+                    money(BRAND.delivery.express, "GBP")
+                  )} where the carrier allows it.`
+                : /* A border and an ocean do not have a 2pm cut-off. Saying so here is the
+                     difference between a slow delivery and a broken promise. */
+                  `This line is bought from a supplier abroad, so the window above starts when they dispatch it — not when you order. Next-day delivery is not available on it, and nothing here can hurry a customs entry.`
+            )}</p></div>
           </details>
           <details>
             <summary>Returns</summary>
