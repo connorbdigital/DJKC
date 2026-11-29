@@ -36,8 +36,8 @@ The four kinds of supplier you will meet, and how to tell them apart:
 
 | Kind | Who they are | Examples on our list | What it means for you |
 | --- | --- | --- | --- |
-| **Wholesaler with a dropship arm** | Holds real stock in a UK warehouse; dropship is a side door for small retailers | Aosom, Costway, Pound Wholesale, Something Different | Best delivery times and returns. Trade prices, application required |
-| **Brand direct** | Makes or owns the product, sells trade, ships it | VonHaus (Domu Brands), Prodigi, Printful | Own-brand means no price war — 40 other shops aren't selling the identical photo |
+| **Wholesaler with a dropship arm** | Holds real stock in a UK warehouse; dropship is a side door for small retailers | Pound Wholesale, Something Different | Best delivery times and returns. Trade prices, application required |
+| **Brand direct** | Makes or owns the product, sells trade, ships it | **Aosom**, **Costway**, VonHaus (Domu Brands), Prodigi, Printful | Own-brand means no *identical-photo* price war — but see §1a: your supplier is also your competitor |
 | **Aggregator / marketplace** | Holds no stock; connects you to hundreds of the above | Avasam, Syncee, Spocket, AppScenic | One login, 200k products, and a monthly fee. Two margins in the chain |
 | **Sourcing agent** | Buys from Chinese factories and ships for you | CJdropshipping, Saleyee, EPROLO | Cheapest unit cost, longest delivery, and *you* are the importer |
 
@@ -61,10 +61,67 @@ This repository's `npm run feed` → `npm run site` pipeline takes 2 and 4. It c
 
 ---
 
+## 1a. Aosom specifically: it is the brand, not a warehouse that resells
+
+Asked directly, so answered from Aosom's own pages rather than from the listicles.
+
+**It does not buy from a wholesaler. It is the importer.** The group is headquartered in
+**Ningbo, Zhejiang, China**, with subsidiaries in Hunan and Shenzhen and nine overseas
+subsidiaries (US, Canada, UK, Germany, France, Italy, Spain — plus Ireland, Portugal and
+Poland for selling). Its own B2B site describes the model as "independent site + overseas
+warehouse" built on "high-quality domestic manufacturing and supply chains" — *domestic*
+there meaning Chinese. In plain terms:
+
+```
+Chinese factories ──▶ Aosom's own brands ──▶ Aosom's own overseas warehouses ──▶ you ──▶ customer
+   (to their design        (HOMCOM, Outsunny,        (5 in the UK, 30+ worldwide,
+    and compliance)         PawHut, Vinsetto…)       700,000+ m², self-operated)
+```
+
+The brands are theirs, not licensed: **HOMCOM** (home and living), **Outsunny** (garden
+and outdoor), **PawHut** (pet), **Vinsetto** (home office), **Kleankin** (bathroom),
+**Durhand** (tools), **ZONEKIZ**, **Aiyaplay**, **Sportnow** — nine or ten depending on
+which country's site you read, which is itself a hint that the range is assembled, not
+manufactured, by Aosom.
+
+**And yes, the warehouses are its own.** Aosom's UK business page says *"we have 5
+warehouses in the UK with over 1 million sq ft warehouse space"*, and the group's B2B
+page claims *"more than 30 self-operated overseas warehouses, covering over 700,000
+square metres"*. That is why a 3–4 day delivery is possible on a garden bench, and why the
+stock number in their feed means something: the pallet is already in Northampton.
+
+| The UK legal entity | |
+| --- | --- |
+| Trading as | Aosom (aosom.co.uk) since 2012 |
+| Company | **MH Star UK Ltd**, Companies House **07361121**, incorporated 31 Aug 2010, status active |
+| VAT | GB 103973325 |
+| Registered office | 1 Northampton Cross Logistics Park, Northampton NN4 9FH (moved from Perivale, Greenford, in November 2025) |
+| Catalogue | 8,000+ express-delivery products, live product feed with stock and price, tiered trade discounts — "the more you spend, the higher the discount" |
+
+**What that means for this shop, in four sentences.** You are not the importer of record,
+so the £135 consignment problem, the import VAT and the UKCA/CE duty in §3 below belong
+to MH Star, not to you — which is the whole reason this is a better answer than
+AliExpress. You are selling *their* brand at *their* trade price, so the only margin lever
+is the volume tier, not your pricing. They sell the same SKUs themselves on Amazon, eBay,
+B&Q and The Range, so **your supplier is also your competitor on the identical product** —
+ask for their resale-price policy in the first email, and ask whether they enforce it.
+And because the stock is real and theirs, ask where a return goes and who pays the
+postage; that answer, not the discount, is what decides whether the arrangement works.
+
+**One thing to check yourself.** Two third-party aggregators give contradictory 2024
+figures for MH Star UK Ltd (one shows shareholders' funds of about £10m, another a
+negative net worth). Do not trust either summary: the filed accounts are free at
+<https://find-and-update.company-information.service.gov.uk/company/07361121>. A supplier
+holding your customers' orders should be a supplier whose accounts you have actually
+opened.
+
+---
+
 ## 2. More suppliers like Aosom — the shortlist
 
-Aosom's shape is specific: **bulky home, garden and pet goods, UK-warehoused, trade
-prices, a feed**. That combination is rare because bulky goods are expensive to store
+Aosom's shape is specific: **own-brand bulky home, garden and pet goods, held in its own
+UK warehouses, at trade prices, with a live feed** (§1a explains why that is a different
+kind of animal from a wholesaler). That combination is rare because bulky goods are expensive to store
 and post, so most of the market avoids them. These are the ones that match.
 
 | Supplier | What it is | What you get | Apply at | Confirmed today |
