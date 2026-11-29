@@ -92,6 +92,30 @@ it('targets the phrases buyers actually search for', () => {
   expect(footer).toContain('/dj-hire-manchester.html');
 });
 
+it('tells an answer engine the same facts it tells a person', () => {
+  const html = readFileSync('index.html', 'utf8');
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+  const nodes = schema['@graph'] as Record<string, unknown>[];
+
+  const page = nodes.find((n) => n['@type'] === 'WebPage') as Record<string, any>;
+  expect(page).toBeTruthy();
+  expect(page.inLanguage).toBe('en-GB');
+  expect(page.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  /* The sentences worth reading aloud are the ones on the page, not a separate script. */
+  expect(page.speakable.cssSelector).toContain('#answer-summary');
+  expect(readFileSync('src/components/AnswerSummary.tsx', 'utf8')).toContain('id="answer-summary"');
+
+  const artist = nodes.find((n) => n['@type'] === 'PerformingGroup') as Record<string, any>;
+  expect(artist.genre).toContain('House');
+  expect(artist.slogan).toMatch(/House music/);
+  expect(artist.knowsAbout.join(' ')).toMatch(/Vocal house/);
+
+  /* Title carries both intents: the artist and the search phrase. */
+  const title = html.match(/<title>([^<]*)<\/title>/)![1];
+  expect(title).toMatch(/House DJ/);
+  expect(title).toMatch(/DJ Hire Manchester/);
+});
+
 it('says who is taking the money and what happens to it, before anyone pays', () => {
   const script = read('scripts/build-static-pages.mts');
   const trading = read('src/trading.ts');

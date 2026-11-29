@@ -40,25 +40,25 @@ export function Hero({
             <p className="inline-flex items-center gap-2.5 rounded-full glass px-4 py-2 font-mono text-[10px] uppercase tracking-[0.28em] text-dim sm:text-[11px]">
               <span className="h-2 w-2 shrink-0 rounded-full bg-magenta" style={{ animation: "pulse-dot 2s infinite" }} />
               <span className="whitespace-nowrap">
-                DJ · Vocalist · Producer<span className="hidden sm:inline"> — North West, UK</span>
+                House · Vocal house · Tech house<span className="hidden sm:inline"> — booking 2026–27</span>
               </span>
             </p>
           </Reveal>
 
           <Reveal delay={110}>
             <h1 className="mt-7 font-display font-extrabold uppercase leading-[1.04] tracking-tight text-[clamp(2.5rem,7.5vw,4.7rem)]">
-              House that
+              House music<span className="text-magenta">.</span>
               <br />
-              <span className="text-grad">moves</span> rooms<span className="text-magenta">.</span>
+              <span className="text-grad">Live</span> vocals<span className="text-magenta">.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={220}>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-dim sm:text-lg">
-              DJ KC blends <strong className="font-semibold text-ink">live vocals</strong>, original productions and
-              razor-sharp club instinct into house sets that keep your floor locked — from first drink to last light.
-              Available for <strong className="font-semibold text-ink">club nights, weddings and parties</strong> across
-              Manchester, Liverpool and the UK.
+              KC is a <strong className="font-semibold text-ink">house DJ, vocalist and producer</strong> — booked in for
+              club nights, festival stages and private events, and known for singing live over her own records at peak
+              time. Vocal house, tech house, Afro house and the piano-led classics, played to the room in front of her:
+              Manchester and Liverpool first, then London, Cork, Dublin and Ibiza.
             </p>
           </Reveal>
 
@@ -68,7 +68,7 @@ export function Hero({
                 href="#book"
                 className="btn-primary group inline-flex items-center gap-2.5 rounded-full px-7 py-4 text-sm font-bold text-white sm:text-base"
               >
-                Book DJ KC
+                Enquire about a date
                 <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <button
@@ -86,7 +86,7 @@ export function Hero({
           <Reveal delay={440}>
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href="#pricing" className="glass rounded-2xl px-5 py-3 text-sm text-ink hover:text-magenta">Club sets from <strong>{TIERS[0].price}</strong> · Compare packages →</a>
-              <a href="#shows" className="text-sm font-semibold text-cyan underline underline-offset-4">See live dates</a>
+              <a href="#shows" className="text-sm font-semibold text-cyan underline underline-offset-4">See where she's booked in</a>
             </div>
           </Reveal>
         </div>
@@ -140,7 +140,7 @@ export function Hero({
                   )}
                 </div>
                 <span className="rounded-full bg-night/60 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-mint backdrop-blur">
-                  North West, UK
+                  Manchester · UK
                 </span>
               </div>
             </div>

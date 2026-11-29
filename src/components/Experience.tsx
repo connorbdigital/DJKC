@@ -25,14 +25,15 @@ export function Experience() {
               <h2 className="mt-4 font-display text-3xl font-extrabold uppercase leading-tight sm:text-5xl">
                 One artist.
                 <br />
-                Three <span className="text-grad">weapons</span>.
+                Three ways to <span className="text-grad">move a room</span>.
               </h2>
             </Reveal>
           </div>
           <Reveal delay={200} className="max-w-md">
             <p className="text-dim leading-relaxed">
-              Most bookings give you a DJ. KC gives your night a performer, a voice and a catalogue — three reasons for
-              the crowd to stay, sing and come back.
+              Most bookings give you a DJ. KC brings three things to the booth — a house set built for your room, a live
+              voice over her own productions, and records nobody else has on the night. Three reasons for the crowd to
+              stay, sing and come back.
             </p>
           </Reveal>
         </div>
