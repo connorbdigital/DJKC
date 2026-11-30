@@ -12,7 +12,7 @@ import { CAPABILITIES, CATEGORIES, categoryInfo } from "./features";
 import { PACKS, resolvePack } from "./packs";
 import { BRIEFS } from "./atlasBriefs";
 import type { AnythingApp } from "./anythingClient";
-import { LINKS, LINK_GROUP_LABEL, TODOS } from "./resources";
+import { LINKS, LINK_GROUP_LABEL, TODOS, type Effort, type StudioTodo, type TodoState, type TodoWhere } from "./resources";
 
 export type NodeKind =
   | "project"
@@ -50,17 +50,128 @@ export interface AtlasNode {
   bullets: string[];
   /** Named lists, for the nodes that have more than a paragraph to say. */
   sections?: { title: string; lines: string[] }[];
-  /** Pages you can open: a project's own site, tab by tab. */
-  pages?: { label: string; href: string }[];
+  /** Pages you can open: a project's own site, tab by tab. `group` sorts them. */
+  pages?: { label: string; href: string; group?: string }[];
   /** What is inside an app: the modules anything.com reports. No hrefs — they are parts, not pages. */
   modules?: string[];
   /** The steps a buyer takes, in order, as real pages. Their pictures hang under the site. */
   funnel?: { label: string; url: string }[];
+  /** The numbers worth quoting about it, each with the day it was measured. */
+  facts?: { label: string; value: string }[];
+  /** The day this node's files last changed. Absent means nobody knows. */
+  date?: string;
+  /** For a todo: its place in the lane, 0 = first thing to do. */
+  laneIndex?: number;
   position: [number, number, number];
   /** Node radius, so the renderer and the ray-picker agree. */
   size: number;
   /** Where clicking "open" should go, if anywhere. */
   href?: string;
+}
+
+/* --------------------------------------------------------------- the lane */
+
+/**
+ * The order todos stand in along the shelf's lane: what blocks everything first,
+ * then the cheapest thing to do about it, then by area so two related jobs sit
+ * together. A lane is a queue, and a queue with no order is a pile.
+ */
+const STATE_RANK: Record<TodoState, number> = { now: 0, next: 1, later: 2 };
+const EFFORT_RANK: Record<Effort, number> = { S: 0, M: 1, L: 2 };
+
+export function todoLane(todos: StudioTodo[] = TODOS): StudioTodo[] {
+  return [...todos].sort(
+    (a, b) =>
+      STATE_RANK[a.state] - STATE_RANK[b.state] ||
+      EFFORT_RANK[a.effort] - EFFORT_RANK[b.effort] ||
+      a.where.localeCompare(b.where) ||
+      a.title.localeCompare(b.title)
+  );
+}
+
+export interface TodoFilter {
+  state?: TodoState | "all";
+  where?: TodoWhere | "all";
+  effort?: Effort | "all";
+}
+
+/** The lane, narrowed. "all" is the default in every dimension. */
+export function filterTodos(filter: TodoFilter = {}, todos: StudioTodo[] = TODOS): StudioTodo[] {
+  return todoLane(todos).filter(
+    (todo) =>
+      (!filter.state || filter.state === "all" || todo.state === filter.state) &&
+      (!filter.where || filter.where === "all" || todo.where === filter.where) &&
+      (!filter.effort || filter.effort === "all" || todo.effort === filter.effort)
+  );
+}
+
+/* -------------------------------------------------------------- the route */
+
+/**
+ * The shortest chain of edges between two nodes, or null when there is none.
+ *
+ * Edges are walked in both directions: `contains` reads one way in the data, but
+ * "how do I get from this pack to that capability" reads either way in the asking.
+ * A route that does not exist is said to not exist — inventing a hop would make
+ * the space a diagram of what we wish were true.
+ */
+export function routeBetween(atlas: Atlas, fromId: string, toId: string): string[] | null {
+  const known = new Set(atlas.nodes.map((node) => node.id));
+  if (!known.has(fromId) || !known.has(toId)) return null;
+  if (fromId === toId) return [fromId];
+
+  const neighbours = new Map<string, string[]>();
+  const link = (a: string, b: string) => {
+    const list = neighbours.get(a) ?? [];
+    if (!list.includes(b)) list.push(b);
+    neighbours.set(a, list);
+  };
+  for (const edge of atlas.edges) {
+    link(edge.from, edge.to);
+    link(edge.to, edge.from);
+  }
+
+  const parent = new Map<string, string>();
+  const seen = new Set([fromId]);
+  let frontier = [fromId];
+  while (frontier.length) {
+    const next: string[] = [];
+    for (const id of frontier) {
+      for (const other of neighbours.get(id) ?? []) {
+        if (seen.has(other)) continue;
+        seen.add(other);
+        parent.set(other, id);
+        if (other === toId) {
+          const path = [toId];
+          let cursor = toId;
+          while (cursor !== fromId) {
+            const step = parent.get(cursor);
+            if (!step) return null;
+            path.unshift(step);
+            cursor = step;
+          }
+          return path;
+        }
+        next.push(other);
+      }
+    }
+    frontier = next;
+  }
+  return null;
+}
+
+/* --------------------------------------------------------------- the clock */
+
+/** Nodes whose files changed on or after a date (YYYY-MM-DD), newest first. */
+export function nodesSince(atlas: Atlas, since: string): AtlasNode[] {
+  return atlas.nodes
+    .filter((node): node is AtlasNode & { date: string } => Boolean(node.date) && node.date! >= since)
+    .sort((a, b) => (a.date === b.date ? a.label.localeCompare(b.label) : b.date.localeCompare(a.date)));
+}
+
+/** How many nodes carry a date at all — the honesty figure for the time panel. */
+export function datedCount(atlas: Atlas): number {
+  return atlas.nodes.filter((node) => Boolean(node.date)).length;
 }
 
 export interface AtlasEdge {
@@ -75,10 +186,48 @@ export interface Atlas {
   districts: { id: District; label: string; blurb: string; centre: [number, number, number] }[];
 }
 
+/**
+ * When each file last changed, from `npm run dates` (one `git log`, written to
+ * `src/generated/dates.json`).
+ *
+ * The Atlas asks git for the date rather than a person, for the same reason the
+ * shelf is typed data: a space that proves what is true cannot carry a number
+ * somebody meant to update. A file git has never seen is absent, and absent is
+ * **unknown** — never "today".
+ */
+const dateFiles = import.meta.glob("./generated/dates.json", { eager: true, import: "default" }) as Record<
+  string,
+  Record<string, string>
+>;
+const DATES: Record<string, string> = dateFiles["./generated/dates.json"] ?? {};
+
+/** The newest commit date among a list of paths, matched by exact path or by folder. */
+export function latestDate(paths: string[]): string | undefined {
+  let best: string | undefined;
+  for (const [file, date] of Object.entries(DATES)) {
+    for (const wanted of paths) {
+      const folder = wanted.endsWith("/") ? wanted : `${wanted}/`;
+      if (file === wanted || file.startsWith(folder)) {
+        if (!best || date > best) best = date;
+        break;
+      }
+    }
+  }
+  return best;
+}
+
 const STUDIO_ORIGIN = "https://studio-connorbdigital.vercel.app";
 const REPO_DOCS = "https://github.com/connorbdigital/DJKC/blob/main";
 
-/** The three projects this Studio has actually read. */
+/**
+ * The three projects this Studio has actually read.
+ *
+ * Each one carries `paths` — the folders and files it is made of — so the Atlas
+ * can ask git how old it is instead of a person remembering to type a date, and
+ * `facts` — the numbers worth quoting, each with the day it was measured. The
+ * pages are grouped, because a project is not a list of links: it is a front
+ * door, a price, an occasion, a booking, and a record of what was decided.
+ */
 export const PROJECTS = [
   {
     id: "project-djkc",
@@ -86,18 +235,26 @@ export const PROJECTS = [
     line: "The DJKC artist site on kaysie.sitebuildup.co.uk: a house DJ, live vocalist and producer in the North West. Prices, availability, a priced enquiry and a Stripe deposit.",
     detail:
       "The first project the Studio was built for: a single-page site with a priced enquiry form, a Stripe deposit, a booking desk and static pages generated for search. Its own site on its own subdomain — not the SiteBuildup agency site at the apex, which is a separate property with separate content.",
-    bullets: ["React + Vite + Tailwind", "api/ on Vercel", "93 tests, 21 static pages generated (measured 2026-11-20)", "Owner: connorbdigital"],
+    bullets: ["React + Vite + Tailwind", "api/ on Vercel", "Never merges itself", "Owner: connorbdigital"],
+    paths: ["src/", "api/", "scripts/", "tests/", "index.html"],
+    facts: [
+      { label: "Host", value: "kaysie.sitebuildup.co.uk" },
+      { label: "Stack", value: "React + Vite + Tailwind, api/ on Vercel" },
+      { label: "Tests", value: "93 (measured 2026-11-20)" },
+      { label: "Pages", value: "21 static pages generated" },
+      { label: "Money", value: "A priced enquiry, then a Stripe deposit" },
+    ],
     href: "https://kaysie.sitebuildup.co.uk/",
     pages: [
-      { label: "Home", href: "https://kaysie.sitebuildup.co.uk/" },
-      { label: "Prices", href: "https://kaysie.sitebuildup.co.uk/prices.html" },
-      { label: "What a DJ costs", href: "https://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html" },
-      { label: "Weddings", href: "https://kaysie.sitebuildup.co.uk/wedding-dj.html" },
-      { label: "DJ hire Manchester", href: "https://kaysie.sitebuildup.co.uk/dj-hire-manchester.html" },
-      { label: "Live dates", href: "https://kaysie.sitebuildup.co.uk/shows.html" },
-      { label: "Questions", href: "https://kaysie.sitebuildup.co.uk/faq.html" },
-      { label: "Where KC plays", href: "https://kaysie.sitebuildup.co.uk/coverage.html" },
-      { label: "About KC", href: "https://kaysie.sitebuildup.co.uk/about.html" },
+      { label: "Home", href: "https://kaysie.sitebuildup.co.uk/", group: "The front door" },
+      { label: "Prices", href: "https://kaysie.sitebuildup.co.uk/prices.html", group: "What it costs" },
+      { label: "What a DJ costs", href: "https://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html", group: "What it costs" },
+      { label: "Weddings", href: "https://kaysie.sitebuildup.co.uk/wedding-dj.html", group: "The occasions" },
+      { label: "DJ hire Manchester", href: "https://kaysie.sitebuildup.co.uk/dj-hire-manchester.html", group: "The occasions" },
+      { label: "Live dates", href: "https://kaysie.sitebuildup.co.uk/shows.html", group: "Getting booked" },
+      { label: "Questions", href: "https://kaysie.sitebuildup.co.uk/faq.html", group: "Getting booked" },
+      { label: "Where KC plays", href: "https://kaysie.sitebuildup.co.uk/coverage.html", group: "Getting booked" },
+      { label: "About KC", href: "https://kaysie.sitebuildup.co.uk/about.html", group: "Getting booked" },
     ],
   },
   {
@@ -105,18 +262,26 @@ export const PROJECTS = [
     label: "Studio — the builder",
     line: "Inventory, feature library, agent drafts, pull requests, merge gate.",
     detail:
-      "The app you are standing in. Reads GitHub, knows 13 processes on 7 shelves, drafts a change into a branch, opens a PR, runs the checks, and refuses to merge its own work.",
+      "The app you are standing in. Reads GitHub, knows the processes on their shelves, drafts a change into a branch, opens a PR, runs the checks, and refuses to merge its own work.",
     bullets: ["498 tests (measured 2026-11-20)", "PROCESSES.md and docs/TODO.md generated from typed data", "Never merges", "This Atlas is part of it"],
+    paths: ["studio/src/", "studio/scripts/", "studio/PROCESSES.md"],
+    facts: [
+      { label: "Host", value: "studio-connorbdigital.vercel.app" },
+      { label: "Processes", value: `${CAPABILITIES.length} on ${CATEGORIES.length} shelves` },
+      { label: "Tests", value: "498 (measured 2026-11-20)" },
+      { label: "Rule", value: "It drafts and opens a PR; a person merges" },
+      { label: "This space", value: "One node per project, process, brief, pack and todo" },
+    ],
     href: STUDIO_ORIGIN,
     pages: [
-      { label: "Projects", href: `${STUDIO_ORIGIN}/#tab=projects` },
-      { label: "Packs", href: `${STUDIO_ORIGIN}/#tab=packs` },
-      { label: "Feature library", href: `${STUDIO_ORIGIN}/#tab=features` },
-      { label: "Search", href: `${STUDIO_ORIGIN}/#tab=search` },
-      { label: "Agent", href: `${STUDIO_ORIGIN}/#tab=draft` },
-      { label: "Anything", href: `${STUDIO_ORIGIN}/#tab=anything` },
-      { label: "Shelf", href: `${STUDIO_ORIGIN}/#tab=resources` },
-      { label: "Atlas (3D)", href: `${STUDIO_ORIGIN}/#tab=atlas` },
+      { label: "Projects", href: `${STUDIO_ORIGIN}/#tab=projects`, group: "Build" },
+      { label: "Packs", href: `${STUDIO_ORIGIN}/#tab=packs`, group: "Build" },
+      { label: "Feature library", href: `${STUDIO_ORIGIN}/#tab=features`, group: "Build" },
+      { label: "Search", href: `${STUDIO_ORIGIN}/#tab=search`, group: "Ask and read" },
+      { label: "Agent", href: `${STUDIO_ORIGIN}/#tab=draft`, group: "Ask and read" },
+      { label: "Anything", href: `${STUDIO_ORIGIN}/#tab=anything`, group: "Ask and read" },
+      { label: "Shelf", href: `${STUDIO_ORIGIN}/#tab=resources`, group: "Look around" },
+      { label: "Atlas (3D)", href: `${STUDIO_ORIGIN}/#tab=atlas`, group: "Look around" },
     ],
   },
   {
@@ -124,15 +289,28 @@ export const PROJECTS = [
     label: "Commerce — the shop",
     line: "Hearth & Grain: 32 products, 12 departments, a static build and the commission maths.",
     detail:
-      "A storefront framework and a working shop: money as integers, a product validator, a search box that cannot dead-end, 50 generated pages, and the affiliate rates as typed data.",
+      "A storefront framework and a working shop: money as integers, a product validator, a search box that cannot dead-end, 64 generated pages, and the affiliate rates as typed data. It can also import a supplier file, price it off the UK market, refuse the lines that cannot work, and take a delivery promise from whichever warehouse the product ships from.",
     bullets: ["498 tests (measured 2026-11-20)", "npm run site → 64 pages", "Product + Offer + FAQPage schema", "No payment provider, and it says so"],
+    paths: ["commerce/src/", "commerce/catalogue/", "commerce/scripts/"],
+    facts: [
+      { label: "Host", value: "ecommerce-two-psi-13.vercel.app" },
+      { label: "Catalogue", value: "32 products, 12 departments, 64 pages" },
+      { label: "Tests", value: "498 (measured 2026-11-20)" },
+      { label: "Sourcing", value: "UK, EU, US and China lanes; price from the UK market" },
+      { label: "Not built", value: "No payment provider, and it says so" },
+    ],
     href: "https://ecommerce-two-psi-13.vercel.app/",
     pages: [
-      { label: "The shop", href: "https://ecommerce-two-psi-13.vercel.app/" },
-      { label: "The framework (README)", href: `${REPO_DOCS}/commerce/README.md` },
-      { label: "What's missing (GAPS.md)", href: `${REPO_DOCS}/commerce/GAPS.md` },
-      { label: "Commission maths", href: `${REPO_DOCS}/commerce/COMMISSION.md` },
-      { label: "Where stock comes from", href: `${REPO_DOCS}/commerce/SUPPLIERS.md` },
+      { label: "The shop", href: "https://ecommerce-two-psi-13.vercel.app/", group: "The shop" },
+      { label: "Where it ships from", href: "https://ecommerce-two-psi-13.vercel.app/where-it-ships-from.html", group: "The shop" },
+      { label: "The framework (README)", href: `${REPO_DOCS}/commerce/README.md`, group: "How it is built" },
+      { label: "What's missing (GAPS.md)", href: `${REPO_DOCS}/commerce/GAPS.md`, group: "How it is built" },
+      { label: "Commission maths", href: `${REPO_DOCS}/commerce/COMMISSION.md`, group: "What the money is" },
+      { label: "Where stock comes from", href: `${REPO_DOCS}/commerce/SUPPLIERS.md`, group: "What the money is" },
+      { label: "Importing from AliExpress", href: `${REPO_DOCS}/docs/aliexpress-import-runbook.md`, group: "What the money is" },
+      { label: "The long-run plan", href: `${REPO_DOCS}/docs/aliexpress-to-stock-plan.md`, group: "What the money is" },
+      { label: "Supplier research", href: `${REPO_DOCS}/docs/supplier-sourcing-2026-11-20.md`, group: "What the money is" },
+      { label: "The todo", href: `${REPO_DOCS}/docs/TODO.md`, group: "The record" },
     ],
   },
 ] as const;
@@ -560,6 +738,7 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       ],
       position: spherePoint(index, CAPABILITIES.length, 34),
       size: SIZE.small,
+      date: latestDate(capability.files.map((file) => file.path)),
       /* The process has a page of its own, written at build time from the same
          library entry, so a star is also a thing you can read and link to. */
       href: `/process/${capability.id}.html`,
@@ -585,6 +764,8 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       size: SIZE.anchor,
       href: project.href,
       pages: [...project.pages],
+      facts: [...project.facts],
+      date: latestDate([...project.paths]),
     });
   });
 
@@ -712,16 +893,17 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     });
   });
 
-  const TODO_RINGS: Record<string, { radius: number; keys: string }> = {
-    now: { radius: 23, keys: "now" },
-    next: { radius: 30, keys: "next" },
-    later: { radius: 37, keys: "later" },
-  };
-  (["now", "next", "later"] as const).forEach((state) => {
-    const ring = TODO_RINGS[state]!;
-    const items = TODOS.filter((todo) => todo.state === state);
+  /* The lane: three straight rows rather than three rings, ordered by
+     `todoLane()` — what blocks everything first, then the cheapest of those, then
+     by area. A queue you can read from the door inwards, because a pile of tasks
+     arranged in a circle is a pile with better lighting. */
+  const lane = todoLane();
+  (["now", "next", "later"] as const).forEach((state, row) => {
+    const items = lane.filter((todo) => todo.state === state);
     items.forEach((todo, index) => {
-      const position = ringPoint(index, items.length, ring.radius, 0, 0.2);
+      /* Rows run across the shelf's arm, spaced so a label has room, offset each
+         row so four items do not stack into a column. */
+      const position: [number, number, number] = [(index - (items.length - 1) / 2) * 8.5, 9 + row * 5.5, -6 + row * 9];
       nodes.push({
         id: `todo-${todo.id}`,
         kind: "todo",
@@ -730,8 +912,10 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
         line: todo.why,
         detail: `${todo.why}\n\nEffort: ${todo.effort === "S" ? "a day" : todo.effort === "M" ? "about a week" : "a month or more"}. Part of the project: ${todo.where}. It sits under ${state === "now" ? "Now: it costs money or blocks everything else" : state === "next" ? "Next: worth doing once the blocking work is clear" : "Later: real, not yet urgent"}.`,
         bullets: [`${state.toUpperCase()} · effort ${todo.effort}`, `Area: ${todo.where}`, todo.why],
-        position: [round(shelfArm.centre[0] + position[0]), round(shelfArm.centre[1] + 2 + position[1]), round(shelfArm.centre[2] + position[2])],
+        position: [round(shelfArm.centre[0] + position[0]), round(shelfArm.centre[1] + position[1]), round(shelfArm.centre[2] + position[2])],
         size: SIZE.small,
+        /* Where it sits in the queue, so the panel and the space agree. */
+        laneIndex: lane.indexOf(todo),
       });
     });
   });
@@ -818,6 +1002,7 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       ],
       position: [round(position[0]), round(position[1]), round(position[2])],
       size: SIZE.medium,
+      date: latestDate(brief.proof),
     });
     edges.push({ from: `brief-${brief.slug}`, to: `cap-${brief.capability}`, kind: "proves" });
   });

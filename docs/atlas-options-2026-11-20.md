@@ -4,6 +4,12 @@ Read of the code as it stands (2026-11-20): `studio/src/atlas.ts` (layout and wo
 lines), `atlasEngine.ts` (the three.js engine, 2,667), `components/Atlas.tsx` (1,926),
 `atlasSpace.ts` (a project's own pages as stars), `atlasBriefs.ts`.
 
+**Status, end of 2026-11-20:** options **2 (the todo lane), 3 (routes) and 4 (time)** have shipped —
+the Work panel, `routeBetween()`, and every node dated from git. Option **1** is half done (dates are
+generated, the facts beside them are still typed) and **5** and **6** are in `docs/TODO.md` as
+`atlas-json` and `atlas-instancing`. What follows is the reasoning as it was written, kept because
+the reasons are the part worth checking the work against.
+
 ## What it is now, fairly
 
 A deterministic 3D space — same inputs, same places, because a space you cannot learn is a space
