@@ -86,7 +86,7 @@ export const PROJECTS = [
     line: "The DJKC artist site on kaysie.sitebuildup.co.uk: a house DJ, live vocalist and producer in the North West. Prices, availability, a priced enquiry and a Stripe deposit.",
     detail:
       "The first project the Studio was built for: a single-page site with a priced enquiry form, a Stripe deposit, a booking desk and static pages generated for search. Its own site on its own subdomain — not the SiteBuildup agency site at the apex, which is a separate property with separate content.",
-    bullets: ["React + Vite + Tailwind", "api/ on Vercel", "386 tests, 18 static pages generated", "Owner: connorbdigital"],
+    bullets: ["React + Vite + Tailwind", "api/ on Vercel", "93 tests, 21 static pages generated (measured 2026-11-20)", "Owner: connorbdigital"],
     href: "https://kaysie.sitebuildup.co.uk/",
     pages: [
       { label: "Home", href: "https://kaysie.sitebuildup.co.uk/" },
@@ -106,7 +106,7 @@ export const PROJECTS = [
     line: "Inventory, feature library, agent drafts, pull requests, merge gate.",
     detail:
       "The app you are standing in. Reads GitHub, knows 13 processes on 7 shelves, drafts a change into a branch, opens a PR, runs the checks, and refuses to merge its own work.",
-    bullets: ["150 tests", "PROCESSES.md generated from features.ts", "Never merges", "This Atlas is part of it"],
+    bullets: ["498 tests (measured 2026-11-20)", "PROCESSES.md and docs/TODO.md generated from typed data", "Never merges", "This Atlas is part of it"],
     href: STUDIO_ORIGIN,
     pages: [
       { label: "Projects", href: `${STUDIO_ORIGIN}/#tab=projects` },
@@ -125,7 +125,7 @@ export const PROJECTS = [
     line: "Hearth & Grain: 32 products, 12 departments, a static build and the commission maths.",
     detail:
       "A storefront framework and a working shop: money as integers, a product validator, a search box that cannot dead-end, 50 generated pages, and the affiliate rates as typed data.",
-    bullets: ["119 tests", "npm run site → 50 pages", "Product + Offer + FAQPage schema", "No payment provider, and it says so"],
+    bullets: ["498 tests (measured 2026-11-20)", "npm run site → 64 pages", "Product + Offer + FAQPage schema", "No payment provider, and it says so"],
     href: "https://ecommerce-two-psi-13.vercel.app/",
     pages: [
       { label: "The shop", href: "https://ecommerce-two-psi-13.vercel.app/" },

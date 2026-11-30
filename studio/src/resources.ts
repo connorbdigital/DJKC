@@ -396,6 +396,95 @@ export const TODOS: StudioTodo[] = [
     where: "commerce",
     state: "later",
   },
+  {
+    id: "aliexpress-benchmarks",
+    title: "Open AliExpress and price the first ten candidates",
+    why: "The importer, the sweep and the benchmark to-do are built and tested, and there is nothing in them. One account, one category export and ten UK prices with a URL each is a day's work — and it is the step that decides whether the idea survives, since two of seven survived the sample.",
+    effort: "M",
+    where: "ops",
+    state: "now",
+  },
+  {
+    id: "deploy-production",
+    title: "Get production promoted past the Vercel cap",
+    why: "The shop, the lanes page and every AliExpress document are merged and nothing is live: production still serves the build from PR 78, and create_deployment answers 402 api-deployments-free-per-day. Nothing can be done until the daily cap resets, which is why this is not in 'now'.",
+    effort: "S",
+    where: "ops",
+    state: "next",
+  },
+  {
+    id: "aliexpress-sample-order",
+    title: "Order one at retail and time it",
+    why: "The cheapest research in the whole plan: the real lead time, the real packaging, the real quality and something to photograph. Everything before it is a listing's promise, and everything after it is a fact.",
+    effort: "S",
+    where: "ops",
+    state: "next",
+  },
+  {
+    id: "import-legal-page",
+    title: "The import page: returns address, importer, who pays the postage",
+    why: "Section 3b's five duties are the shop's, not the seller's. A China-direct line cannot lawfully sell until the pre-contract facts exist somewhere a customer reads before paying, and the £135 consignment rule is explained in the same place.",
+    effort: "M",
+    where: "site",
+    state: "next",
+  },
+  {
+    id: "parcel-customs-check",
+    title: "Treat the basket as a parcel, not a list of items",
+    why: "The £135 threshold is per consignment, not per product: two £90 lines are one parcel over the line and the customer pays at the door. No code knows that yet, and the delivery promise on the page quietly implies it does not matter.",
+    effort: "M",
+    where: "commerce",
+    state: "next",
+  },
+  {
+    id: "aliexpress-copy",
+    title: "Write the copy and shoot the photos for the first lines",
+    why: "The build refuses a catalogue where a line has no original paragraph, and correctly so. The seller's description is keyword soup and the seller's photograph is the seller's — the paragraph and a windowsill shot are what make the page ours.",
+    effort: "M",
+    where: "site",
+    state: "next",
+  },
+  {
+    id: "atlas-todo-lane",
+    title: "Give the Atlas a todo lane you can work in",
+    why: "Every todo is already a node in the shelf district, but the space cannot filter them by state, tick one off, or start a change from one. A node you cannot act on is a decoration; the Studio already knows how to draft a branch and open a PR.",
+    effort: "M",
+    where: "studio",
+    state: "next",
+  },
+  {
+    id: "atlas-live-facts",
+    title: "Stop typing the project facts into the Atlas",
+    why: "The Atlas says the shop has 119 tests and the shop now has 498. A space whose job is to prove what is true is the worst place to keep a number that only a person remembers to update.",
+    effort: "S",
+    where: "studio",
+    state: "next",
+  },
+  {
+    id: "aliexpress-api-pull",
+    title: "Pull a category from AliExpress\u2019s product API",
+    why: "The only route to bulk discovery: an approved app key, a paged loop, and the nine columns written straight into the shape the importer already reads. The benchmark to-do is already waiting for rows it did not have to invent.",
+    effort: "M",
+    where: "studio",
+    state: "later",
+  },
+  {
+    id: "stock-conversion",
+    title: "Move the first proven line to an agent or a 3PL",
+    why: "The only lever that adds profit without adding an order: the same shelf price at a lower landed cost. It needs one line selling twenty times a month first, which is why it sits here rather than at the top.",
+    effort: "L",
+    where: "ops",
+    state: "later",
+  },
+  {
+    id: "atlas-json",
+    title: "Publish the Atlas as JSON and llms.txt",
+    why: "The space already knows every project, process and todo as data. An agent asking what this repo can do should be able to read that, rather than parse a canvas written for a person.",
+    effort: "S",
+    where: "studio",
+    state: "later",
+  },
+
 ];
 
 export interface EnvKey {
@@ -444,8 +533,118 @@ export const STATE_NOTE: Record<TodoState, string> = {
   later: "Worth doing, but nothing depends on it yet.",
 };
 
+/**
+ * What has already landed, so it is not re-litigated in a later conversation.
+ *
+ * The rule for this whole file: anything done or suggested in a working session
+ * lands here in the same session, and anything that is still to do lands in
+ * TODOS above. `npm run todos` writes `docs/TODO.md` from both, which is the
+ * only place a person should read them.
+ */
+export interface LandedItem {
+  /** The pull request that did it, or the commit when there was no PR. */
+  ref: string;
+  title: string;
+  /** What it changed, in one line. */
+  what: string;
+  date: string;
+}
+
+export const LANDED: LandedItem[] = [
+  {
+    ref: "#98",
+    title: "A bulk pull comes back as work, not failures",
+    what: "A benchmark file keyed by SKU, a to-do of every unpriced row, and 5,000 rows priced in two seconds.",
+    date: "2026-11-20",
+  },
+  {
+    ref: "#97",
+    title: "Profit is bought at the source, not on the page",
+    what: "costLadder(), the four levers ranked, and seven stages each with the number that lets you leave it.",
+    date: "2026-11-20",
+  },
+  {
+    ref: "#96",
+    title: "The undercut is priced off a sweep",
+    what: "sweepUndercut/sweepFile/upliftNeeded, --sweep, and the finding that 5% and 7.5% land on the same rung.",
+    date: "2026-11-20",
+  },
+  {
+    ref: "#95",
+    title: "Warehouse per product, AliExpress priced from the UK market",
+    what: "Origin column → lane-aware delivery promise; retail = UK benchmark - undercut, proved with marginFor, refused with the numbers.",
+    date: "2026-11-20",
+  },
+  {
+    ref: "#94",
+    title: "What actually happens when you order from AliExpress after the sale",
+    what: "Section 3b: the parcel, the five duties that stay yours, and the arithmetic on a 24.99 order.",
+    date: "2026-11-20",
+  },
+  {
+    ref: "#93",
+    title: "Where it ships from",
+    what: "The lanes page: four shipping lanes, their windows, customs position and the warehouses behind each.",
+    date: "2026-11-20",
+  },
+];
+
 export function todosByState(state: TodoState): StudioTodo[] {
   return TODOS.filter((todo) => todo.state === state);
+}
+
+/**
+ * `docs/TODO.md`, generated from this file so the page and the Studio cannot drift.
+ *
+ * `npm run todos` writes it and a test asserts it is current, for the same reason
+ * `PROCESSES.md` is generated: a second list of the same work is wrong within a week.
+ */
+export function todoMarkdown(): string {
+  const states: TodoState[] = ["now", "next", "later"];
+  const note = (state: TodoState) => {
+    const text = STATE_NOTE[state];
+    return `${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+  };
+  const todoBlock = states
+    .map((state) => {
+      const rows = todosByState(state)
+        .map((todo) => `- [ ] **${todo.title}** · ${todo.effort} · ${todo.where}\n      ${todo.why}`)
+        .join("\n");
+      return `## ${STATE_LABEL[state]} — ${note(state)}\n\n${rows}`;
+    })
+    .join("\n\n");
+
+  const landedBlock = [...LANDED]
+    .sort((a, b) => (a.date === b.date ? b.ref.localeCompare(a.ref, "en", { numeric: true }) : b.date.localeCompare(a.date)))
+    .map((item) => `- **${item.title}** — ${item.ref}, ${item.date}\n      ${item.what}`)
+    .join("\n");
+
+  return `# The todo
+
+Generated from \`studio/src/resources.ts\` — the same data the Studio's Shelf tab and the
+Atlas's shelf district read. **Do not edit this file by hand**: \`cd studio && npm run todos\`.
+
+> **The rule.** Anything done or suggested in a working session lands on this page in the same
+> session: done ones under *Landed*, everything else in *Now*, *Next* or *Later*. If a
+> conversation produced work — or an idea worth keeping — that is not here, this page is wrong
+> and the next session will not know about it.
+
+${TODOS.length} open, ${LANDED.length} landed.
+
+---
+
+## Landed
+
+${landedBlock}
+
+${todoBlock}
+
+## Options, waiting on a decision
+
+- **The Atlas**, six of them: [\`docs/atlas-options-2026-11-20.md\`](./atlas-options-2026-11-20.md).
+- **The shop's first line**: [\`docs/aliexpress-to-stock-plan.md\`](./aliexpress-to-stock-plan.md) §4,
+  six steps for this week.
+`;
 }
 
 export function linksByGroup(group: LinkGroup): StudioLink[] {

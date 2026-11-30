@@ -13,7 +13,8 @@
     "processes": "tsx scripts/write-processes.mts",
     "publish:anything": "tsx scripts/publish-anything.ts",
     "scan:anything": "tsx scripts/scan-anything.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "todos": "tsx scripts/write-todos.mts"
   },
   "dependencies": {
     "react": "19.2.6",
