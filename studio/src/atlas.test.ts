@@ -6,22 +6,27 @@ import {
   BUILT,
   PROJECTS,
   SITES,
+  STUDIO_COMPONENTS,
   TOUR,
   auditAtlas,
-  customProjectId,
-  hashForNode,
-  parseCustomProjects,
-  nodeFromHash,
-  responsiveFov,
   bestMatch,
   buildAtlas,
   compass,
+  customProjectId,
+  datedCount,
   distance,
+  filterTodos,
+  hashForNode,
   kindColour,
   nearestDistrict,
   nearestNode,
+  nodeFromHash,
+  nodesSince,
+  parseCustomProjects,
+  responsiveFov,
+  routeBetween,
   searchAtlas,
-  STUDIO_COMPONENTS,
+  todoLane,
 } from "./atlas";
 import { CAPABILITIES } from "./features";
 import { LINKS, TODOS } from "./resources";
@@ -608,5 +613,84 @@ describe("a site opened in the space", () => {
       const hrefs = (site.pages ?? []).map((page) => page.href);
       expect(new Set(hrefs).size).toBe(hrefs.length);
     }
+  });
+});
+
+describe("the lane", () => {
+  it("puts what blocks everything first, then the cheapest of those", () => {
+    const order = todoLane();
+    const rank = { now: 0, next: 1, later: 2 } as const;
+    const effort = { S: 0, M: 1, L: 2 } as const;
+    for (let i = 1; i < order.length; i += 1) {
+      const a = order[i - 1]!;
+      const b = order[i]!;
+      const byState = rank[a.state] - rank[b.state];
+      expect(byState <= 0).toBe(true);
+      if (byState === 0) expect(effort[a.effort] - effort[b.effort] <= 0).toBe(true);
+    }
+  });
+
+  it("is a reordering, never a subset: nothing falls out of the queue", () => {
+    expect(new Set(todoLane().map((todo) => todo.id))).toEqual(new Set(TODOS.map((todo) => todo.id)));
+    expect(todoLane()).toHaveLength(TODOS.length);
+  });
+
+  it("narrows without inventing what it leaves out", () => {
+    const shop = filterTodos({ state: "now", where: "commerce" });
+    expect(shop.every((todo) => todo.state === "now" && todo.where === "commerce")).toBe(true);
+    expect(filterTodos({}).length).toBe(TODOS.length);
+    expect(filterTodos({ state: "all", where: "all", effort: "all" }).length).toBe(TODOS.length);
+  });
+
+  it("stands every todo in a lane with a place in the queue", () => {
+    const todos = atlas.nodes.filter((node) => node.kind === "todo");
+    expect(todos).toHaveLength(TODOS.length);
+    expect(todos.every((node) => typeof node.laneIndex === "number")).toBe(true);
+    const places = todos.map((node) => node.laneIndex!).sort((a, b) => a - b);
+    expect(places[0]).toBe(0);
+    expect(places.at(-1)).toBe(TODOS.length - 1);
+  });
+});
+
+describe("the routes", () => {
+  it("walks the shortest chain of edges, in both directions", () => {
+    const brief = atlas.nodes.find((node) => node.kind === "brief")!;
+    /* The edge is the authority on what a brief proves, not the id's spelling. */
+    const capability = atlas.edges.find((edge) => edge.from === brief.id && edge.to.startsWith("cap-"))!.to;
+    const route = routeBetween(atlas, brief.id, capability);
+    expect(route).toEqual([brief.id, capability]);
+    /* and the other way round, because "how do I get from this process to that
+       post" is the same question asked backwards */
+    expect(routeBetween(atlas, capability, brief.id)).toEqual([capability, brief.id]);
+  });
+
+  it("says so when there is no way through, rather than inventing a hop", () => {
+    const lonely = {
+      nodes: [
+        { id: "a", kind: "link", district: "shelf", label: "A", line: "", detail: "", bullets: [], position: [0, 0, 0], size: 1 },
+        { id: "b", kind: "link", district: "shelf", label: "B", line: "", detail: "", bullets: [], position: [1, 0, 0], size: 1 },
+      ],
+      edges: [],
+      districts: [],
+    } as unknown as Parameters<typeof routeBetween>[0];
+    expect(routeBetween(lonely, "a", "b")).toBeNull();
+    expect(routeBetween(lonely, "a", "nowhere")).toBeNull();
+    expect(routeBetween(lonely, "a", "a")).toEqual(["a"]);
+  });
+});
+
+describe("the clock", () => {
+  it("dates the nodes it can point at a file for", () => {
+    expect(datedCount(atlas)).toBeGreaterThan(20);
+    const processes = atlas.nodes.filter((node) => node.kind === "capability");
+    expect(processes.every((node) => /^\d{4}-\d{2}-\d{2}$/.test(node.date ?? ""))).toBe(true);
+  });
+
+  it("returns what changed since a date, newest first, and nothing it cannot date", () => {
+    const recent = nodesSince(atlas, "2026-01-01");
+    expect(recent.length).toBe(datedCount(atlas));
+    expect(recent.every((node) => node.date)).toBe(true);
+    for (let i = 1; i < recent.length; i += 1) expect(recent[i - 1]!.date! >= recent[i]!.date!).toBe(true);
+    expect(nodesSince(atlas, "2999-01-01")).toEqual([]);
   });
 });

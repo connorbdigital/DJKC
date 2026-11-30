@@ -14,7 +14,8 @@
     "publish:anything": "tsx scripts/publish-anything.ts",
     "scan:anything": "tsx scripts/scan-anything.ts",
     "test": "vitest run",
-    "todos": "tsx scripts/write-todos.mts"
+    "todos": "tsx scripts/write-todos.mts",
+    "dates": "tsx scripts/write-dates.mts"
   },
   "dependencies": {
     "react": "19.2.6",

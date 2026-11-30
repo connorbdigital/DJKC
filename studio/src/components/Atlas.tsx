@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AtlasEngine, THEMES, type AtlasTheme } from "../atlasEngine";
+import { AtlasWork } from "./AtlasWork";
 import { checkUrl, type SiteReport } from "../sitecheck";
 import { loadAnythingApps, loadAnythingList, type AnythingApp } from "../anythingClient";
 import { scanLine, scannedApps } from "../anythingScan";
@@ -265,6 +266,7 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   const [boosting, setBoosting] = useState(false);
   const [copied, setCopied] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  const [workOpen, setWorkOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [nodeNotes, setNodeNotes] = useState<NodeNotes>(() => {
     try {
@@ -981,6 +983,15 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
             Notes{notes.trim() || noteCount(nodeNotes) ? " ·" : ""}
           </button>
           <button
+            className="btn ghost work-open"
+            type="button"
+            onClick={() => setWorkOpen((open) => !open)}
+            aria-expanded={workOpen}
+            title="The lane, a route between two nodes, and what changed since you were last here"
+          >
+            Work
+          </button>
+          <button
             className="btn ghost"
             type="button"
             onClick={() => void toggleFullscreen()}
@@ -1459,18 +1470,43 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
             )}
           </div>
 
+          {selected.facts && selected.facts.length > 0 && (
+            <div className="atlas-section">
+              <h3>The facts</h3>
+              <dl className="atlas-facts">
+                {selected.facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {selected.date && <p className="muted small">Files last changed {selected.date}.</p>}
+            </div>
+          )}
+
           {selected.pages && selected.pages.length > 0 && (
             <div className="atlas-section">
-              <h3>Pages</h3>
-              <ul className="atlas-pages">
-                {selected.pages.map((page) => (
-                  <li key={page.href}>
-                    <a href={page.href} target="_blank" rel="noopener noreferrer">
-                      {page.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <h3>Pages · {selected.pages.length}</h3>
+              {/* Grouped, because a project is not a list of links: it is a front
+                  door, a price, an occasion, a booking and a record. Ungrouped
+                  pages stay at the end under their own heading. */}
+              {[...new Set(selected.pages.map((page) => page.group ?? "More"))].map((group) => (
+                <div className="atlas-page-group" key={group}>
+                  <h4>{group}</h4>
+                  <ul className="atlas-pages">
+                    {selected.pages!
+                      .filter((page) => (page.group ?? "More") === group)
+                      .map((page) => (
+                        <li key={page.href}>
+                          <a href={page.href} target="_blank" rel="noopener noreferrer">
+                            {page.label}
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           )}
 
@@ -1550,6 +1586,15 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
           </div>
         </aside>
       )}
+
+      <AtlasWork
+        open={workOpen}
+        onClose={() => setWorkOpen(false)}
+        atlas={atlas}
+        selectedId={selected?.id ?? null}
+        onFly={(id) => flyTo(id)}
+        onHighlight={(ids) => engine.current?.highlightNodes(ids)}
+      />
 
       {notesOpen && (
         <section className="atlas-hud atlas-notes" aria-label="Notes">

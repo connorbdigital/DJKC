@@ -455,7 +455,7 @@ export const TODOS: StudioTodo[] = [
   {
     id: "atlas-live-facts",
     title: "Stop typing the project facts into the Atlas",
-    why: "The Atlas says the shop has 119 tests and the shop now has 498. A space whose job is to prove what is true is the worst place to keep a number that only a person remembers to update.",
+    why: "Dates are now read from git (npm run dates) rather than typed, but the facts beside them — 498 tests, 64 pages, 32 products — are still hand-written with the day they were measured on them. Same generator, one more field, and the measurement stops being a person's memory.",
     effort: "S",
     where: "studio",
     state: "next",
@@ -474,6 +474,14 @@ export const TODOS: StudioTodo[] = [
     why: "The only lever that adds profit without adding an order: the same shelf price at a lower landed cost. It needs one line selling twenty times a month first, which is why it sits here rather than at the top.",
     effort: "L",
     where: "ops",
+    state: "later",
+  },
+  {
+    id: "atlas-instancing",
+    title: "Merge the geometry into instanced meshes",
+    why: "Every node is drawn on its own, which is invisible at 300 and a slideshow at 5,000 — the size the space reaches if the shop's catalogue becomes product nodes. A day's work now, a week's work late, and pointless until the space is big.",
+    effort: "L",
+    where: "studio",
     state: "later",
   },
   {
@@ -551,6 +559,18 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#100",
+    title: "The lane, a route between two nodes, and the clock",
+    what: "Todos stand in a lane ordered by what blocks first; routeBetween() finds the shortest chain of edges; every process, brief and project is dated from git, so 'what changed' has an answer.",
+    date: "2026-11-20",
+  },
+  {
+    ref: "#100",
+    title: "Projects carry facts and grouped parts",
+    what: "Each project lists the numbers worth quoting with the day they were measured, and its pages are sorted into groups instead of one flat list.",
+    date: "2026-11-20",
+  },
   {
     ref: "#98",
     title: "A bulk pull comes back as work, not failures",
