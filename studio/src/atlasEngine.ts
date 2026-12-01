@@ -595,6 +595,33 @@ function hologramTexture(entry: { title: string; sub?: string; tag?: string }, a
   return texture;
 }
 
+/** The plate before the screenshot arrives: the address, a frame, and "waiting". */
+function blankPlate(url: string) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 800;
+  const context = canvas.getContext("2d");
+  if (context) {
+    context.fillStyle = "#0d0a14";
+    context.fillRect(0, 0, 1200, 800);
+    context.strokeStyle = "#ffffff22";
+    context.lineWidth = 6;
+    context.strokeRect(3, 3, 1194, 794);
+    context.fillStyle = "#7dd3fc";
+    context.font = "600 40px 'IBM Plex Mono', monospace";
+    context.fillText("WAITING FOR A RENDER", 60, 360);
+    context.fillStyle = "#cfc2e0";
+    context.font = "500 30px Manrope, system-ui, sans-serif";
+    context.fillText(url.replace(/^https?:\/\//, "").slice(0, 52), 60, 430);
+    context.fillStyle = "#8d81a4";
+    context.font = "400 24px Manrope, system-ui, sans-serif";
+    context.fillText("a third-party screenshot — it may be a day old, or never arrive", 60, 490);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
 export interface HologramEntry {
   title: string;
   sub?: string;
@@ -624,6 +651,7 @@ export class AtlasEngine {
   private readonly pointers = new Map<number, { x: number; y: number }>();
   private pinchDistance = 0;
   private holograms: { sprite: THREE.Sprite; base: THREE.Vector3; phase: number }[] = [];
+  private shots: THREE.Mesh[] = [];
   private highlight = new Set<string>();
   private highlightUntil = 0;
   private readonly panels = new Map<string, HTMLElement>();
@@ -1934,6 +1962,72 @@ export class AtlasEngine {
     this.holograms = [];
   }
 
+  /**
+   * Hang a picture of each homepage in front of the visitor.
+   *
+   * A screenshot is a *render* from a service that keeps a headless browser, so it
+   * arrives late, it may never arrive, and it is a day old at best. The plate is
+   * therefore built with its address already on it: a picture with no address is
+   * a picture you cannot check, and a blank plate that says which page it is
+   * waiting for is more honest than a broken texture.
+   */
+  setShots(entries: { label: string; shot: string; url: string }[]) {
+    this.clearShots();
+    if (!entries.length) return;
+    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
+    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(this.rig.quaternion);
+    const shown = entries.slice(0, 6);
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin("anonymous");
+    shown.forEach((entry, index) => {
+      const column = index % 3;
+      const row = Math.floor(index / 3);
+      const width = 7.4;
+      const height = width * (800 / 1200);
+      const material = new THREE.MeshBasicMaterial({ map: blankPlate(entry.url), transparent: true, opacity: 0.96 });
+      const plate = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+      plate.position.copy(this.rig.position)
+        .addScaledVector(forward, 12 + row * 0.6)
+        .addScaledVector(right, (column - 1) * (width + 0.8))
+        .add(new THREE.Vector3(0, 1.9 - row * (height + 0.9), 0));
+      plate.quaternion.copy(this.rig.quaternion);
+      this.scene.add(plate);
+      this.shots.push(plate);
+
+      loader.load(
+        entry.shot,
+        (texture) => {
+          texture.colorSpace = THREE.SRGBColorSpace;
+          if (!this.shots.includes(plate)) {
+            texture.dispose();
+            return;
+          }
+          material.map = texture;
+          material.needsUpdate = true;
+        },
+        undefined,
+        /* A renderer that refuses is not an error the visitor should hear about
+           twice: the plate already says which page it is and that it is waiting. */
+        () => undefined
+      );
+    });
+  }
+
+  clearShots() {
+    for (const plate of this.shots) {
+      this.scene.remove(plate);
+      plate.geometry.dispose();
+      const material = plate.material as THREE.MeshBasicMaterial;
+      material.map?.dispose();
+      material.dispose();
+    }
+    this.shots = [];
+  }
+
+  shotCount(): number {
+    return this.shots.length;
+  }
+
   /** The number of holograms currently hanging, so the HUD can say something true. */
   hologramCount(): number {
     return this.holograms.length;
@@ -2821,6 +2915,7 @@ export class AtlasEngine {
     this.disposed = true;
     this.renderer.setAnimationLoop(null);
     this.clearHolograms();
+    this.clearShots();
     this.stage.removeEventListener("pointerdown", this.onPointerDown);
     this.stage.removeEventListener("pointermove", this.onPointerMove);
     this.stage.removeEventListener("wheel", this.onWheel);

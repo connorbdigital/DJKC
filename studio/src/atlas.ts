@@ -569,6 +569,40 @@ export const SITES: SiteRecord[] = [
   },
 ];
 
+/* ---------------------------------------------------------- the screenshots */
+
+/**
+ * A homepage as a picture, from a third-party renderer.
+ *
+ * There is no way to screenshot another site from a browser — the same reason the
+ * Studio has `/api/site` at all — so this asks a service that keeps a headless
+ * browser. It is a **render**, not a live view: if the service is down, or the
+ * page refuses to be drawn, the plate shows the address and says so rather than
+ * pretending to a picture it does not have.
+ */
+export function screenshotUrl(url: string): string {
+  return `https://image.thum.io/get/width/1200/crop/800/noanimate/${url}`;
+}
+
+export interface SiteShot {
+  id: string;
+  label: string;
+  url: string;
+  shot: string;
+}
+
+/** Every homepage in the space: the seven gallery sites and the three projects. */
+export const SITE_SHOTS: SiteShot[] = [
+  ...PROJECTS.filter((project) => project.href.startsWith("http")).map((project) => ({
+    id: project.id,
+    label: project.label,
+    url: project.href,
+    shot: screenshotUrl(project.href),
+  })),
+  ...SITES.map((site) => ({ id: site.id, label: site.label, url: site.url, shot: screenshotUrl(site.url) })),
+];
+
+
 /**
  * What has already shipped, so the space can answer "what is built" as well as
  * "what is next". Each entry is a round that landed: what changed, why, and the
@@ -798,8 +832,9 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
   });
 
   /* ----------------------------------------------------------- templates */
-  /* A business template stands beside the packs, because it is the same bargain:
-     a starting point you can install and then change. Its sections carry the
+  /* A business template stands with the projects, because that is what it is: a
+     whole site for a trade, the same shape as the three below it. Its edge to a
+     pack says which one it installs from. Its sections carry the
      pages, the schema, the plumbing and — the part nobody ships — what else the
      business needs before it can trade. */
   SITE_TEMPLATES.forEach((template, index) => {
@@ -809,7 +844,7 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     nodes.push({
       id: `template-${template.id}`,
       kind: "template",
-      district: "packs",
+      district: "projects",
       label: template.name,
       line: template.line,
       detail: `${template.forWho}.\n\nStarts from the "${template.pack}" pack, ships ${template.pages.length} pages, and needs ${template.needs.length} things before it can trade.\n\nBuild: ${template.build}.`,
@@ -913,7 +948,9 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       ],
       position: [round(anythingArm.centre[0] + position[0]), round(anythingArm.centre[1] + position[1]), round(anythingArm.centre[2] + position[2])],
       size: SIZE.large,
-      ...(app.modules.length ? { modules: app.modules } : {}),
+      ...(app.modules.length
+        ? { modules: app.modules, parts: app.modules.map((module) => ({ group: "Inside it", label: module })) }
+        : {}),
       ...(app.url ? { href: app.url } : {}),
     });
   });

@@ -47,7 +47,13 @@ export interface SiteTemplate {
   needs: string[];
   /** The keywords the pages are written for. */
   keywords: string[];
-  /** A realistic starting price for the build, before it does anything clever. */
+  /**
+   * What a build like this starts at, as a price a person would quote — not a
+   * valuation of the template and not a quote for this business. It is the number
+   * a freelancer says out loud before seeing the site: pages, copy structure,
+   * schema, one integration. Everything in `needs` and `integrations` is extra,
+   * and saying so is the point of having the number at all.
+   */
   build: string;
 }
 
