@@ -477,6 +477,22 @@ export const TODOS: StudioTodo[] = [
     state: "later",
   },
   {
+    id: "own-screenshot-renderer",
+    title: "Render our own homepage screenshots",
+    why: "The Atlas asks a third-party service for a picture of each homepage, which means a plate that may never arrive, may be a day old, and cannot be checked. A Playwright job in CI would put a real screenshot of every site in the repo, dated, alongside the dates the space already reads from git.",
+    effort: "M",
+    where: "studio",
+    state: "later",
+  },
+  {
+    id: "atlas-parts-3d",
+    title: "Draw the parts as things, not plaques",
+    why: "Every part is a hologram plate with words on it. A shop's parts could be a stack of coins and a wire, the diary could be a calendar, a template's pages could be a row of blades — a shape you learn once and then read at a glance, which is the only reason to be in three dimensions at all.",
+    effort: "L",
+    where: "studio",
+    state: "later",
+  },
+  {
     id: "atlas-instancing",
     title: "Merge the geometry into instanced meshes",
     why: "Every node is drawn on its own, which is invisible at 300 and a slideshow at 5,000 — the size the space reaches if the shop's catalogue becomes product nodes. A day's work now, a week's work late, and pointless until the space is big.",
@@ -567,6 +583,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#102",
+    title: "Homepage screenshots, templates beside the projects, Anything parts",
+    what: "SITE_SHOTS and a plate per homepage in the space; templates moved into the projects district; an Anything app's modules arrive as parts like a project's do.",
+    date: "2026-11-20",
+  },
   {
     ref: "#101",
     title: "Project parts, seven business templates, and holograms",

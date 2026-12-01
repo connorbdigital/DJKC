@@ -42,6 +42,7 @@ import {
   type CustomProject,
   type District,
   type NodeKind,
+  SITE_SHOTS,
 } from "../atlas";
 
 const KIND_DISTRICT: Record<NodeKind, District> = {
@@ -269,6 +270,7 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   const [fullscreen, setFullscreen] = useState(false);
   const [workOpen, setWorkOpen] = useState(false);
   const [holo, setHolo] = useState(false);
+  const [shotsOn, setShotsOn] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [nodeNotes, setNodeNotes] = useState<NodeNotes>(() => {
     try {
@@ -1019,6 +1021,25 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
             title="Project the selected node's parts as holograms in front of you"
           >
             {holo ? "Holograms on" : "Holograms"}
+          </button>
+          <button
+            className="btn ghost shots-on"
+            type="button"
+            aria-pressed={shotsOn}
+            onClick={() => {
+              const next = !shotsOn;
+              setShotsOn(next);
+              if (next) {
+                engine.current?.setShots(SITE_SHOTS.map((entry) => ({ label: entry.label, shot: entry.shot, url: entry.url })));
+                setStatus(`${Math.min(SITE_SHOTS.length, 6)} homepages as plates — third-party renders, and each one says which page it is.`);
+              } else {
+                engine.current?.clearShots();
+                setStatus("Screenshots put away.");
+              }
+            }}
+            title="A picture of every homepage in the space, on plates in front of you"
+          >
+            {shotsOn ? "Screenshots on" : "Screenshots"}
           </button>
           <button
             className="btn ghost"
