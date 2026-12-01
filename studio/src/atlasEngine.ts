@@ -495,6 +495,113 @@ function cardSprite(node: AtlasNode) {
   return sprite;
 }
 
+/**
+ * A hologram: a plate of light with a scanline, a rim and a label.
+ *
+ * Additive blending is what makes it read as light rather than paper — the glass
+ * adds to whatever is behind it, so a hologram over a star is a bright star, and
+ * a hologram into empty space is a plate hanging in the dark. Nothing here is
+ * depth-written, so two of them never punch holes in each other.
+ */
+function hologramTexture(entry: { title: string; sub?: string; tag?: string }, accent: string) {
+  const width = 560;
+  const height = 300;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (context) {
+    context.clearRect(0, 0, width, height);
+
+    /* The plate: barely-there glass, brighter at the bottom edge. */
+    const glass = context.createLinearGradient(0, 0, 0, height);
+    glass.addColorStop(0, "rgba(120,230,255,0.10)");
+    glass.addColorStop(0.72, "rgba(80,170,255,0.16)");
+    glass.addColorStop(1, "rgba(120,230,255,0.30)");
+    context.fillStyle = glass;
+    context.fillRect(0, 0, width, height);
+
+    /* Scanlines: the one cue that says "projection" and nothing else does. */
+    context.strokeStyle = "rgba(180,245,255,0.10)";
+    context.lineWidth = 1;
+    for (let y = 0; y < height; y += 4) {
+      context.beginPath();
+      context.moveTo(0, y + 0.5);
+      context.lineTo(width, y + 0.5);
+      context.stroke();
+    }
+
+    /* A bright line sweeping the plate, so a still hologram still moves. */
+    const sweep = context.createLinearGradient(0, height * 0.35, 0, height * 0.62);
+    sweep.addColorStop(0, "rgba(190,250,255,0)");
+    sweep.addColorStop(0.5, "rgba(200,250,255,0.18)");
+    sweep.addColorStop(1, "rgba(190,250,255,0)");
+    context.fillStyle = sweep;
+    context.fillRect(0, height * 0.35, width, height * 0.27);
+
+    context.shadowColor = accent;
+    context.shadowBlur = 24;
+    context.strokeStyle = `${accent}dd`;
+    context.lineWidth = 2;
+    context.strokeRect(1, 1, width - 2, height - 2);
+    context.shadowBlur = 0;
+
+    /* Corner brackets: four of them, which is what a HUD has instead of a frame. */
+    context.strokeStyle = "#c8f6ffff";
+    context.lineWidth = 3;
+    const corner = 26;
+    for (const [x, y, dx, dy] of [
+      [0, 0, 1, 1],
+      [width, 0, -1, 1],
+      [0, height, 1, -1],
+      [width, height, -1, -1],
+    ] as const) {
+      context.beginPath();
+      context.moveTo(x + dx * corner, y);
+      context.lineTo(x, y);
+      context.lineTo(x, y + dy * corner);
+      context.stroke();
+    }
+
+    if (entry.tag) {
+      context.fillStyle = accent;
+      context.font = "600 17px 'IBM Plex Mono', monospace";
+      context.fillText(entry.tag.toUpperCase().slice(0, 34), 30, 44);
+    }
+
+    context.fillStyle = "#f2feff";
+    context.font = "700 32px Manrope, system-ui, sans-serif";
+    const words = entry.title.split(" ");
+    const lines: string[] = [];
+    let line = "";
+    for (const word of words) {
+      if ((`${line} ${word}`).trim().length > 22 && line) {
+        lines.push(line.trim());
+        line = word;
+      } else line = `${line} ${word}`.trim();
+    }
+    if (line) lines.push(line);
+    lines.slice(0, 3).forEach((text, index) => context.fillText(text, 30, 96 + index * 38));
+
+    if (entry.sub) {
+      context.fillStyle = "rgba(214,244,255,0.78)";
+      context.font = "500 18px Manrope, system-ui, sans-serif";
+      context.fillText(entry.sub.split(" ").slice(0, 12).join(" "), 30, height - 34);
+    }
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.minFilter = THREE.LinearFilter;
+  return texture;
+}
+
+export interface HologramEntry {
+  title: string;
+  sub?: string;
+  tag?: string;
+  accent?: string;
+}
+
 export class AtlasEngine {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly cssRenderer: CSS3DRenderer;
@@ -516,6 +623,7 @@ export class AtlasEngine {
   private look = { x: 0, y: 0 };
   private readonly pointers = new Map<number, { x: number; y: number }>();
   private pinchDistance = 0;
+  private holograms: { sprite: THREE.Sprite; base: THREE.Vector3; phase: number }[] = [];
   private highlight = new Set<string>();
   private highlightUntil = 0;
   private readonly panels = new Map<string, HTMLElement>();
@@ -1779,6 +1887,58 @@ export class AtlasEngine {
     }
   }
 
+  /**
+   * Hang a set of holograms in an arc in front of wherever the visitor is looking.
+   *
+   * They are placed relative to the *camera*, not the world, because the point of
+   * a hologram is that it is in front of you: a plate you have to go looking for
+   * is a signpost, and the space already has those.
+   */
+  setHolograms(entries: HologramEntry[]) {
+    this.clearHolograms();
+    if (!entries.length) return;
+    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
+    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(this.rig.quaternion);
+    const shown = entries.slice(0, 9);
+    const spread = 5.4;
+    shown.forEach((entry, index) => {
+      const column = index % 3;
+      const row = Math.floor(index / 3);
+      const base = this.rig.position.clone()
+        .addScaledVector(forward, 9.5 + row * 0.4)
+        .addScaledVector(right, (column - 1) * spread)
+        .add(new THREE.Vector3(0, 1.1 - row * 1.55, 0));
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: hologramTexture(entry, entry.accent ?? "#7dd3fc"),
+          transparent: true,
+          opacity: 0.92,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          depthTest: true,
+        })
+      );
+      sprite.position.copy(base);
+      sprite.scale.set(5.4, 2.9, 1);
+      this.scene.add(sprite);
+      this.holograms.push({ sprite, base, phase: index * 0.7 });
+    });
+  }
+
+  clearHolograms() {
+    for (const entry of this.holograms) {
+      this.scene.remove(entry.sprite);
+      (entry.sprite.material as THREE.SpriteMaterial).map?.dispose();
+      (entry.sprite.material as THREE.SpriteMaterial).dispose();
+    }
+    this.holograms = [];
+  }
+
+  /** The number of holograms currently hanging, so the HUD can say something true. */
+  hologramCount(): number {
+    return this.holograms.length;
+  }
+
   /** Pulse a set of nodes — used when a search result should be findable in the dark. */
   highlightNodes(ids: string[]) {
     this.highlight = new Set(ids);
@@ -1833,6 +1993,21 @@ export class AtlasEngine {
     });
 
     const origin = new THREE.Vector3(...node.position);
+    /* The parts, as holograms: what a project is made of stands in the room with
+       it, rather than only in the panel. Everything else inside is a page; these
+       are the pieces of the thing the pages are built from. */
+    const parts: { group: string; label: string; note?: string }[] =
+      node.parts ?? (node.modules ?? []).map((module) => ({ group: "Inside it", label: module }));
+    if (parts.length) {
+      this.setHolograms(
+        parts.slice(0, 9).map((part) => ({
+          title: part.label,
+          sub: part.note,
+          tag: part.group,
+          accent: kindColour[node.kind],
+        }))
+      );
+    }
     const group = new THREE.Group();
     const targets: { mesh: THREE.Mesh; href: string }[] = [];
     const curves: THREE.QuadraticBezierCurve3[] = [];
@@ -2117,6 +2292,7 @@ export class AtlasEngine {
 
   closeInside(notify = true) {
     if (!this.inside) return;
+    this.clearHolograms();
     this.scene.remove(this.inside.group);
     this.inside.group.traverse((object) => {
       const mesh = object as THREE.Mesh;
@@ -2421,6 +2597,16 @@ export class AtlasEngine {
     const delta = Math.min(this.clock.getDelta(), 0.05);
     this.frame++;
 
+    /* Holograms drift: a still projection is a poster. They are anchored to the
+       room, so moving your head moves the parallax, not the plate. */
+    if (this.holograms.length) {
+      const seconds = this.clock.elapsedTime;
+      for (const entry of this.holograms) {
+        entry.sprite.position.y = entry.base.y + Math.sin(seconds * 0.9 + entry.phase) * 0.12;
+        (entry.sprite.material as THREE.SpriteMaterial).opacity = 0.78 + Math.sin(seconds * 1.6 + entry.phase) * 0.12;
+      }
+    }
+
     if (this.flight) {
       this.flight.t = Math.min(1, this.flight.t + delta / 1.15);
       const eased = easeInOut(this.flight.t);
@@ -2634,6 +2820,7 @@ export class AtlasEngine {
     this.closeInside(false);
     this.disposed = true;
     this.renderer.setAnimationLoop(null);
+    this.clearHolograms();
     this.stage.removeEventListener("pointerdown", this.onPointerDown);
     this.stage.removeEventListener("pointermove", this.onPointerMove);
     this.stage.removeEventListener("wheel", this.onWheel);
