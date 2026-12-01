@@ -532,6 +532,10 @@ button.btn, a.btn {
 .atlas-facts > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .5rem; align-items: baseline; }
 .atlas-facts dt { font-family: "IBM Plex Mono", monospace; font-size: .58rem; color: #8d81a4; text-transform: uppercase; letter-spacing: .05em; }
 .atlas-facts dd { margin: 0; font-size: .78rem; color: #cfc2e0; }
+.atlas-parts-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.atlas-parts-list li { font-size: .78rem; color: #cfc2e0; line-height: 1.45; }
+.atlas-parts-list strong { color: #fff; font-weight: 600; }
+.atlas-parts-list .muted { color: #9d8db6; }
 .atlas-page-group h4 {
   font-family: "IBM Plex Mono", monospace; font-size: .58rem; letter-spacing: .06em; text-transform: uppercase;
   color: #8d81a4; margin: .7rem 0 .25rem;

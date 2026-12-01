@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { BRIEFS, briefsByService, briefsMarkdown } from "./atlasBriefs";
+import { SITE_TEMPLATES } from "./siteTemplates";
 import {
   BUILT,
   PROJECTS,
@@ -50,6 +51,7 @@ describe("the space", () => {
     expect(atlas.nodes.filter((node) => node.kind === "link")).toHaveLength(LINKS.length);
     expect(atlas.nodes.filter((node) => node.kind === "built")).toHaveLength(BUILT.length);
     expect(atlas.nodes.filter((node) => node.kind === "component")).toHaveLength(STUDIO_COMPONENTS.length);
+    expect(atlas.nodes.filter((node) => node.kind === "template")).toHaveLength(SITE_TEMPLATES.length);
     expect(atlas.nodes.length).toBe(
       CAPABILITIES.length +
         PACKS.length +
@@ -60,7 +62,8 @@ describe("the space", () => {
         TODOS.length +
         LINKS.length +
         BUILT.length +
-        STUDIO_COMPONENTS.length
+        STUDIO_COMPONENTS.length +
+        SITE_TEMPLATES.length
     );
   });
 
@@ -115,6 +118,7 @@ describe("the space", () => {
       "project",
       "site",
       "step",
+      "template",
       "todo",
     ]);
     /* Ten kinds, ten colours: no two districts wear the same one. */

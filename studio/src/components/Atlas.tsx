@@ -47,6 +47,7 @@ import {
 const KIND_DISTRICT: Record<NodeKind, District> = {
   capability: "library",
   pack: "packs",
+  template: "packs",
   step: "builder",
   project: "projects",
   brief: "content",
@@ -267,6 +268,7 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   const [copied, setCopied] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [workOpen, setWorkOpen] = useState(false);
+  const [holo, setHolo] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [nodeNotes, setNodeNotes] = useState<NodeNotes>(() => {
     try {
@@ -992,6 +994,33 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
             Work
           </button>
           <button
+            className="btn ghost holo-on"
+            type="button"
+            aria-pressed={holo}
+            onClick={() => {
+              const parts: { group: string; label: string; note?: string }[] =
+                selected?.parts ?? (selected?.modules ?? []).map((module) => ({ group: "Inside it", label: module }));
+              if (!parts.length) {
+                setStatus("Nothing to project: pick a project, or a node with parts inside it.");
+                return;
+              }
+              const next = !holo;
+              setHolo(next);
+              if (next) {
+                engine.current?.setHolograms(
+                  parts.slice(0, 9).map((part) => ({ title: part.label, sub: part.note, tag: part.group, accent: kindColour[selected!.kind] }))
+                );
+                setStatus(`${Math.min(parts.length, 9)} holograms of ${selected!.label} in front of you.`);
+              } else {
+                engine.current?.clearHolograms();
+                setStatus("Holograms off.");
+              }
+            }}
+            title="Project the selected node's parts as holograms in front of you"
+          >
+            {holo ? "Holograms on" : "Holograms"}
+          </button>
+          <button
             className="btn ghost"
             type="button"
             onClick={() => void toggleFullscreen()}
@@ -1469,6 +1498,27 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
               <p className="atlas-pin-foot muted">Saves as you type. Only this browser has it.</p>
             )}
           </div>
+
+          {selected.parts && selected.parts.length > 0 && (
+            <div className="atlas-section">
+              <h3>Parts · {selected.parts.length}</h3>
+              {[...new Set(selected.parts.map((part) => part.group))].map((group) => (
+                <div className="atlas-page-group" key={group}>
+                  <h4>{group}</h4>
+                  <ul className="atlas-parts-list">
+                    {selected.parts!
+                      .filter((part) => part.group === group)
+                      .map((part) => (
+                        <li key={part.label}>
+                          <strong>{part.label}</strong>
+                          {part.note ? <span className="muted"> — {part.note}</span> : null}
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
 
           {selected.facts && selected.facts.length > 0 && (
             <div className="atlas-section">

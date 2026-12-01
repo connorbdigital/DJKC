@@ -485,6 +485,14 @@ export const TODOS: StudioTodo[] = [
     state: "later",
   },
   {
+    id: "template-demo",
+    title: "Build one business template all the way to a live page",
+    why: "Seven templates are data with pages, schema, plumbing and the list of what a business needs. One of them built end to end — a plumber's site from the template, with its real legal pages — is what proves the other six are worth having.",
+    effort: "M",
+    where: "site",
+    state: "next",
+  },
+  {
     id: "atlas-json",
     title: "Publish the Atlas as JSON and llms.txt",
     why: "The space already knows every project, process and todo as data. An agent asking what this repo can do should be able to read that, rather than parse a canvas written for a person.",
@@ -559,6 +567,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#101",
+    title: "Project parts, seven business templates, and holograms",
+    what: "Every project's parts grouped in the panel and hung as holograms inside it; SITE_TEMPLATES with pages, schema, plumbing and what else the business needs; a hologram layer in the engine.",
+    date: "2026-11-20",
+  },
   {
     ref: "#100",
     title: "The lane, a route between two nodes, and the clock",

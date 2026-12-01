@@ -11,6 +11,7 @@ import { BUILDER_STEPS } from "./processDoc";
 import { CAPABILITIES, CATEGORIES, categoryInfo } from "./features";
 import { PACKS, resolvePack } from "./packs";
 import { BRIEFS } from "./atlasBriefs";
+import { SITE_TEMPLATES, templateSections } from "./siteTemplates";
 import type { AnythingApp } from "./anythingClient";
 import { LINKS, LINK_GROUP_LABEL, TODOS, type Effort, type StudioTodo, type TodoState, type TodoWhere } from "./resources";
 
@@ -25,7 +26,8 @@ export type NodeKind =
   | "todo"
   | "link"
   | "built"
-  | "component";
+  | "component"
+  | "template";
 export type District =
   | "library"
   | "projects"
@@ -56,6 +58,8 @@ export interface AtlasNode {
   modules?: string[];
   /** The steps a buyer takes, in order, as real pages. Their pictures hang under the site. */
   funnel?: { label: string; url: string }[];
+  /** What a project is made of, grouped: the parts inside it, not just its pages. */
+  parts?: { group: string; label: string; note?: string }[];
   /** The numbers worth quoting about it, each with the day it was measured. */
   facts?: { label: string; value: string }[];
   /** The day this node's files last changed. Absent means nobody knows. */
@@ -237,6 +241,18 @@ export const PROJECTS = [
       "The first project the Studio was built for: a single-page site with a priced enquiry form, a Stripe deposit, a booking desk and static pages generated for search. Its own site on its own subdomain — not the SiteBuildup agency site at the apex, which is a separate property with separate content.",
     bullets: ["React + Vite + Tailwind", "api/ on Vercel", "Never merges itself", "Owner: connorbdigital"],
     paths: ["src/", "api/", "scripts/", "tests/", "index.html"],
+    parts: [
+      { group: "The site", label: "index.html + App", note: "One page that has to book a DJ, not describe one" },
+      { group: "The site", label: "build-static-pages.mts", note: "21 pages generated for search, from the same facts" },
+      { group: "The site", label: "prices.html", note: "What a night costs, before the enquiry" },
+      { group: "The diary", label: "availability.ts", note: "Which dates are already taken" },
+      { group: "The diary", label: "bookings.ts", note: "The desk: an enquiry, priced, with a reply route" },
+      { group: "The diary", label: "calendar.ts", note: "The ICS feed, with the clock taken from the caller" },
+      { group: "The diary", label: "blocked.ts", note: "Dates deliberately closed, and why" },
+      { group: "Money and answers", label: "deposit.ts", note: "Stripe, for holding a date" },
+      { group: "Money and answers", label: "chat.ts", note: "The assistant, rate-limited" },
+    ],
+
     facts: [
       { label: "Host", value: "kaysie.sitebuildup.co.uk" },
       { label: "Stack", value: "React + Vite + Tailwind, api/ on Vercel" },
@@ -265,6 +281,22 @@ export const PROJECTS = [
       "The app you are standing in. Reads GitHub, knows the processes on their shelves, drafts a change into a branch, opens a PR, runs the checks, and refuses to merge its own work.",
     bullets: ["498 tests (measured 2026-11-20)", "PROCESSES.md and docs/TODO.md generated from typed data", "Never merges", "This Atlas is part of it"],
     paths: ["studio/src/", "studio/scripts/", "studio/PROCESSES.md"],
+    parts: [
+      { group: "The library", label: "features.ts", note: "Every process, its files and what it needs" },
+      { group: "The library", label: "packs.ts", note: "Four pathways resolved in dependency order" },
+      { group: "The library", label: "installer.ts", note: "What goes where, and what it refuses" },
+      { group: "The library", label: "processDoc.ts", note: "PROCESSES.md, generated so it cannot drift" },
+      { group: "The agent", label: "agent.ts", note: "Drafts files into a branch, and never merges" },
+      { group: "The agent", label: "githubProxy.ts", note: "The guarded path to the API, with budgets" },
+      { group: "The agent", label: "codeSearch.ts", note: "Text search across every repository" },
+      { group: "The space", label: "atlas.ts", note: "Nodes, edges, the lane, routes and dates" },
+      { group: "The space", label: "atlasEngine.ts", note: "The room: suns, wires, cards, holograms" },
+      { group: "The space", label: "atlasSpace.ts", note: "One project's pages as stars and streams" },
+      { group: "The space", label: "city.ts", note: "The same space as a city, for the entrance" },
+      { group: "The shelf", label: "resources.ts", note: "Todos, links and keys as typed data" },
+      { group: "The shelf", label: "docs/TODO.md", note: "Generated from the shelf, checked by a test" },
+    ],
+
     facts: [
       { label: "Host", value: "studio-connorbdigital.vercel.app" },
       { label: "Processes", value: `${CAPABILITIES.length} on ${CATEGORIES.length} shelves` },
@@ -292,6 +324,22 @@ export const PROJECTS = [
       "A storefront framework and a working shop: money as integers, a product validator, a search box that cannot dead-end, 64 generated pages, and the affiliate rates as typed data. It can also import a supplier file, price it off the UK market, refuse the lines that cannot work, and take a delivery promise from whichever warehouse the product ships from.",
     bullets: ["498 tests (measured 2026-11-20)", "npm run site → 64 pages", "Product + Offer + FAQPage schema", "No payment provider, and it says so"],
     paths: ["commerce/src/", "commerce/catalogue/", "commerce/scripts/"],
+    parts: [
+      { group: "Money", label: "money.ts", note: "Integer pence, VAT inside the price, one formatter" },
+      { group: "Money", label: "margin.ts", note: "VAT, card fee, carriage, returns — and the profit that survives" },
+      { group: "Money", label: "cart.ts", note: "Discounts and delivery, worked out in one place" },
+      { group: "Money", label: "checkout.ts", note: "The basket priced on the server, guest-first" },
+      { group: "Catalogue", label: "catalog.ts", note: "Product and variant model, plus the validator" },
+      { group: "Catalogue", label: "importProducts.ts", note: "Supplier column maps and per-row repairs" },
+      { group: "Catalogue", label: "aliExpressImport.ts", note: "Prices a supplier file off the UK market, or refuses it" },
+      { group: "Catalogue", label: "search.ts", note: "Typo-tolerant, and it cannot dead-end" },
+      { group: "Pages", label: "build-site.mts", note: "CSV → 64 static pages with schema, feed, sitemap" },
+      { group: "Pages", label: "siteModel.ts", note: "The delivery promise, key facts and page titles" },
+      { group: "Pages", label: "editorial.ts", note: "Original copy per SKU — the build refuses a line without it" },
+      { group: "Sourcing", label: "lanes.ts", note: "UK, EU, US, China: windows, customs, returns addresses" },
+      { group: "Sourcing", label: "SUPPLIERS.md + COMMISSION.md", note: "Where stock comes from, and what the money is" },
+    ],
+
     facts: [
       { label: "Host", value: "ecommerce-two-psi-13.vercel.app" },
       { label: "Catalogue", value: "32 products, 12 departments, 64 pages" },
@@ -749,6 +797,39 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     });
   });
 
+  /* ----------------------------------------------------------- templates */
+  /* A business template stands beside the packs, because it is the same bargain:
+     a starting point you can install and then change. Its sections carry the
+     pages, the schema, the plumbing and — the part nobody ships — what else the
+     business needs before it can trade. */
+  SITE_TEMPLATES.forEach((template, index) => {
+    const column = index % 4;
+    const row = Math.floor(index / 4);
+    const position: [number, number, number] = [(column - 1.5) * 12, 20 + row * 10, -ARM_RADIUS - 26 - row * 6];
+    nodes.push({
+      id: `template-${template.id}`,
+      kind: "template",
+      district: "packs",
+      label: template.name,
+      line: template.line,
+      detail: `${template.forWho}.\n\nStarts from the "${template.pack}" pack, ships ${template.pages.length} pages, and needs ${template.needs.length} things before it can trade.\n\nBuild: ${template.build}.`,
+      bullets: [
+        `${template.pages.length} pages · ${template.schema.length} with schema`,
+        `Starts from: ${template.pack}`,
+        `Build: ${template.build}`,
+        `Written for: ${template.keywords[0]}`,
+      ],
+      sections: templateSections(template),
+      parts: template.pages.map((page) => ({ group: "Pages", label: page.title, note: page.job })),
+      position: [round(position[0]), round(position[1]), round(position[2])],
+      size: SIZE.medium,
+      date: latestDate(["studio/src/siteTemplates.ts"]),
+    });
+    if (PACKS.some((pack) => pack.id === template.pack)) {
+      edges.push({ from: `template-${template.id}`, to: `pack-${template.pack}`, kind: "contains" });
+    }
+  });
+
   /* ------------------------------------------------------------ projects */
   PROJECTS.forEach((project, index) => {
     const position = ringPoint(index, PROJECTS.length, 15, 8, 0);
@@ -765,6 +846,7 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       href: project.href,
       pages: [...project.pages],
       facts: [...project.facts],
+      parts: [...project.parts],
       date: latestDate([...project.paths]),
     });
   });
@@ -1130,6 +1212,7 @@ export const kindColour: Record<NodeKind, string> = {
   pack: "#ffd166",
   brief: "#7dd3fc",
   site: "#fb923c",
+  template: "#22d3ee",
 };
 
 export const shelfOf = (capabilityId: string) => {
