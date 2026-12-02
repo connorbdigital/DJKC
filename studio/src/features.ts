@@ -20,6 +20,7 @@ export const CAPABILITIES: Capability[] = [
     source: "connorbdigital/DJKC",
     files: [
       { path: "api/bookings.ts", role: "Stores the request, validates fields, mints the payment link", adapt: true },
+      { path: "src/envKeys.ts", role: "Names the key a refusal is missing instead of saying \"unavailable\"" },
       { path: "api/deposit.ts", role: "Creates and verifies Stripe Checkout sessions" },
       { path: "src/components/Booking.tsx", role: "The form, pricing panel and confirmation cards", adapt: true },
       { path: "src/components/Reveal.tsx", role: "The scroll-in wrapper the form's sections use" },
@@ -95,6 +96,7 @@ export const CAPABILITIES: Capability[] = [
     files: [
       { path: "api/subscribe.ts", role: "POST a sign-up, rate limited" },
       { path: "api/subscribers.ts", role: "GET/CSV/DELETE for GDPR removals" },
+      { path: "src/envKeys.ts", role: "Names the key a refusal is missing instead of saying \"unavailable\"" },
       { path: "src/components/UpdatesSignup.tsx", role: "Delayed, dismissible sign-up card", adapt: true },
       { path: "src/components/Icons.tsx", role: "The close and mail icons the card uses" },
     ],
@@ -120,6 +122,7 @@ export const CAPABILITIES: Capability[] = [
     source: "connorbdigital/DJKC",
     files: [
       { path: "api/chat.ts", role: "Serverless reply endpoint" },
+      { path: "src/envKeys.ts", role: "Names the key a refusal is missing instead of saying \"unavailable\"" },
       { path: "src/rateLimit.ts", role: "The per-visitor limit the endpoint spends against" },
       { path: "src/components/BookingChat.tsx", role: "The panel, launcher and invitation card", adapt: true },
       { path: "src/bookingGuide.ts", role: "The answer set — rewrite these for this business", adapt: true },
@@ -144,6 +147,7 @@ export const CAPABILITIES: Capability[] = [
     source: "connorbdigital/DJKC",
     files: [
       { path: "api/blocked.ts", role: "GET/POST/DELETE for blocked dates" },
+      { path: "src/envKeys.ts", role: "Names the key a refusal is missing instead of saying \"unavailable\"" },
       { path: "api/availability.ts", role: "Reports blocked before aggregating enquiries", adapt: true },
     ],
     expects: [],

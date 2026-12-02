@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { AREA_GROUPS, FAQS, TIERS } from '../src/data.js';
 import { clientKey, createLimiter, retryAfterSeconds } from '../src/rateLimit.js';
+import { refusal } from '../src/envKeys.js';
 
 /**
  * The only endpoint here that spends money on an anonymous request, so it is the
@@ -37,7 +38,11 @@ export default async function chat(req: IncomingMessage & { body?: unknown }, re
     return send(400, {error:'Invalid messages'});
   }
   const key = openAiKey();
-  if (!key) return send(503, {error:'AI unavailable'});
+  if (!key) {
+    /* Which key, on which project, and what to do — for whoever can fix it. */
+    const { status, body } = refusal('api/chat.ts', 'AI unavailable');
+    return send(status, body);
+  }
   const visitor = perVisitor.check(clientKey(req.headers));
   const everyone = overall.check('everyone');
   if (!visitor.allowed || !everyone.allowed) {

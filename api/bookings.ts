@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { AREA_GROUPS, MAX_OFFER, MIN_OFFER, TIERS, priceValue } from '../src/data.js';
 import { command, pairsFromHash, sameToken, store } from './store.js';
+import { refusal } from '../src/envKeys.js';
 import { chargeFor, createCheckout, type PayMode } from './deposit.js';
 import { notifyDesk } from './notify.js';
 
@@ -95,7 +96,10 @@ export default async function bookings(req: IncomingMessage & { body?: unknown }
     const tier = TIERS.find((t) => t.name === pkg);
     const quote = offer || (tier ? priceValue(tier.price) : null) || null;
     if (pay !== 'none' && !quote) return send(400, { error: 'Add a budget so we can work out the payment' });
-    if (!client) return send(503, { error: 'Bookings unavailable' });
+    if (!client) {
+      const { status, body } = refusal('api/bookings.ts', 'Bookings unavailable');
+      return send(status, body);
+    }
 
     const booking: Booking = {
       id: `BK-${randomUUID().slice(0, 6).toUpperCase()}`,
