@@ -103,3 +103,72 @@ export function clientKey(headers?: Record<string, string | string[] | undefined
 export function retryAfterSeconds(decision: LimitDecision): string {
   return String(Math.max(1, Math.ceil(decision.retryAfterMs / 1000)));
 }
+
+/**
+ * The same limit, counted somewhere every instance can see.
+ *
+ * The in-memory limiter above is a per-instance counter: two warm instances are
+ * two allowances, and a cold start is a fresh one. That is a speed bump, not a
+ * limit, on the one endpoint that spends money per request. Where a store exists
+ * (Vercel KV or Upstash, through the same REST API the bookings use), the count
+ * lives there instead.
+ *
+ * A fixed window, deliberately: INCR and PEXPIRE are two commands every Redis
+ * speaks, and a window that is a second too generous under a clock skew is a
+ * better failure than a limiter that needs a script to be correct. The window is
+ * short, so the burst a fixed window permits is small.
+ */
+export interface CommandStore {
+  command(args: (string | number)[]): Promise<unknown>;
+}
+
+export interface SharedLimiterOptions {
+  /** The window, in milliseconds. */
+  windowMs: number;
+  /** Requests allowed per key per window. */
+  limit: number;
+  /** Namespace, so the chat and the site check cannot spend each other's budget. */
+  prefix: string;
+}
+
+export interface SharedDecision extends LimitDecision {
+  /** True when the store could not answer and the request was let through. */
+  degraded?: boolean;
+}
+
+export interface SharedLimiter {
+  check(key: string): Promise<SharedDecision>;
+}
+
+const numberOf = (value: unknown): number => {
+  if (typeof value === "number") return value;
+  if (typeof value === "string") return Number.parseInt(value, 10) || 0;
+  if (value && typeof value === "object" && "result" in value) return numberOf((value as { result: unknown }).result);
+  return 0;
+};
+
+export function createSharedLimiter(options: SharedLimiterOptions, store: CommandStore, now: () => number = Date.now): SharedLimiter {
+  const limit = Math.max(1, Math.floor(options.limit));
+  const windowMs = Math.max(1, Math.floor(options.windowMs));
+  return {
+    async check(key: string): Promise<SharedDecision> {
+      const bucket = Math.floor(now() / windowMs);
+      const redisKey = `${options.prefix}:${key}:${bucket}`;
+      try {
+        const count = numberOf(await store.command(["INCR", redisKey]));
+        if (count === 1) await store.command(["PEXPIRE", redisKey, windowMs * 2]);
+        const ttl = numberOf(await store.command(["PTTL", redisKey]));
+        const left = ttl > 0 ? ttl : windowMs;
+        if (count > limit) {
+          return { allowed: false, remaining: 0, retryAfterMs: Math.max(1, left), count };
+        }
+        return { allowed: true, remaining: limit - count, retryAfterMs: 0, count };
+      } catch {
+        /* A limiter that fails closed turns a store outage into an outage of the
+           assistant. Fail open, and say so in the answer rather than in a log
+           nobody reads. */
+        return { allowed: true, remaining: -1, retryAfterMs: 0, count: 0, degraded: true };
+      }
+    },
+  };
+}

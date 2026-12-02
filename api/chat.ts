@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { AREA_GROUPS, FAQS, TIERS } from '../src/data.js';
-import { clientKey, createLimiter, retryAfterSeconds } from '../src/rateLimit.js';
+import { clientKey, createLimiter, createSharedLimiter, retryAfterSeconds } from '../src/rateLimit.js';
+import { command, store } from './store.js';
 import { refusal } from '../src/envKeys.js';
 
 /**
@@ -43,8 +44,22 @@ export default async function chat(req: IncomingMessage & { body?: unknown }, re
     const { status, body } = refusal('api/chat.ts', 'AI unavailable');
     return send(status, body);
   }
-  const visitor = perVisitor.check(clientKey(req.headers));
-  const everyone = overall.check('everyone');
+  /* The memory limiter is the floor, not the limit: it forgets on a cold start
+     and counts per warm instance. When a store is configured the count lives
+     there, so twenty a minute means twenty a minute across the deployment. */
+  const client = store();
+  const shared = client
+    ? {
+        visitor: createSharedLimiter({ limit: 20, windowMs: 60_000, prefix: 'chat:v' }, { command: (args) => command(client, args) }),
+        everyone: createSharedLimiter({ limit: 240, windowMs: 60_000, prefix: 'chat:all' }, { command: (args) => command(client, args) }),
+      }
+    : null;
+  const visitorKey = clientKey(req.headers);
+  const counted = shared
+    ? (await Promise.all([shared.visitor.check(visitorKey), shared.everyone.check('everyone')]))
+    : [perVisitor.check(visitorKey), overall.check('everyone')];
+  const visitor = counted[0]!;
+  const everyone = counted[1]!;
   if (!visitor.allowed || !everyone.allowed) {
     const blocked = visitor.allowed ? everyone : visitor;
     res.setHeader('Retry-After', retryAfterSeconds(blocked));
@@ -53,6 +68,9 @@ export default async function chat(req: IncomingMessage & { body?: unknown }, re
     return send(429, {error:'Try again shortly'});
   }
   res.setHeader('X-RateLimit-Remaining', String(visitor.remaining));
+  /* Whether the number is shared or this instance's: a header that says which is
+     worth more than one that quietly means "somewhere between 0 and 20". */
+  res.setHeader('X-RateLimit-Scope', client ? 'shared' : 'instance');
   try {
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST', signal: AbortSignal.timeout(12000),
