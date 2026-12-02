@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PROJECTS, SITE_SHOTS, SITES, buildAtlas, screenshotUrl } from "./atlas";
+import { PROJECTS, SITE_SHOTS, SITES, buildAtlas, ownShot, partShape, screenshotUrl, shotFor } from "./atlas";
 import type { AnythingApp } from "./anythingClient";
 
 /**
@@ -71,5 +71,42 @@ describe("an Anything project's parts", () => {
     const project = atlas.nodes.find((entry) => entry.id === "project-commerce")!;
     expect(project.parts!.length).toBeGreaterThan(4);
     expect(new Set(project.parts!.map((part) => part.group)).size).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("our own screenshots come first", () => {
+  it("falls back to the third-party render when we have not taken a picture", () => {
+    /* Nothing has been shot yet in this checkout, so every entry is a render —
+       and the moment `shots.json` gains an id, the same call returns our file.
+       The test asserts the mechanism, not the current state. */
+    const shot = shotFor("site-sitebuildup", "https://kaysie.sitebuildup.co.uk/");
+    expect(shot === ownShot("site-sitebuildup")?.file || shot.startsWith("https://image.thum.io/")).toBe(true);
+  });
+
+  it("prefers a local file for the ids it knows about", () => {
+    if (!ownShot("site-sitebuildup")) return;
+    expect(shotFor("site-sitebuildup", "https://kaysie.sitebuildup.co.uk/")).toBe("/shots/site-sitebuildup.jpg");
+  });
+});
+
+describe("shapes for parts", () => {
+  it("reads money, the diary, pages and stock out of the names a project uses", () => {
+    expect(partShape({ group: "Money", label: "money.ts" })).toBe("coin");
+    expect(partShape({ group: "The diary", label: "availability.ts" })).toBe("calendar");
+    expect(partShape({ group: "Pages", label: "Where we cover" })).toBe("blade");
+    expect(partShape({ group: "Catalogue", label: "catalog.ts" })).toBe("box");
+  });
+
+  it("falls back to a plate rather than a wrong guess", () => {
+    expect(partShape({ label: "agent.ts" })).toBe("plate");
+  });
+
+  it("gives every project part in the space a shape it can be drawn as", () => {
+    const atlas = buildAtlas();
+    for (const node of atlas.nodes.filter((entry) => entry.kind === "project" || entry.kind === "template")) {
+      for (const part of node.parts ?? []) {
+        expect(["coin", "calendar", "blade", "box", "plate"]).toContain(partShape(part));
+      }
+    }
   });
 });

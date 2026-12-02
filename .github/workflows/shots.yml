@@ -1,0 +1,65 @@
+name: Homepage screenshots
+
+# The Atlas hangs a picture of every homepage over its own star. Those pictures
+# should be ours: taken by a real browser, dated, and stored in the repo so a
+# change is something you can look at. This workflow is the only thing that needs
+# Playwright, which is why Playwright is not a dependency of the Studio itself.
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Base URL for the generated template demos"
+        required: false
+        default: "https://studio-connorbdigital.vercel.app"
+  schedule:
+    # Mondays, 06:12 UTC — before anyone looks at the week's work.
+    - cron: "12 6 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  shoot:
+    name: Shoot
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - name: Install Playwright, and a browser for it
+        run: |
+          npm i --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Take the shots
+        run: npx tsx scripts/shoot-homepages.mts --base "${{ inputs.base || 'https://studio-connorbdigital.vercel.app' }}"
+      - name: Say what changed
+        id: diff
+        run: |
+          git add -A public/shots src/generated/shots.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --cached --stat
+          fi
+      - name: Open a pull request when there is a new picture
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="shots/$(date +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -m "Screenshots: $(date +%Y-%m-%d)"
+          git push -u origin "$branch"
+          gh pr create --title "Screenshots for $(date +%Y-%m-%d)" --body "Taken by a real browser in CI, one per homepage, in \`public/shots/\` — dated by the manifest in \`src/generated/shots.json\`. The Atlas prefers these over the third-party renderer." --base main --head "$branch"
