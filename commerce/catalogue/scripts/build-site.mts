@@ -46,6 +46,7 @@ import {
   originOf,
 } from "../../src/siteModel";
 import { BRAND, DEPARTMENTS, SEARCH_SYNONYMS } from "../site";
+import { SELLER, sellerGaps, sellerLines, sellingGuard } from "../../src/seller";
 import { AUDIT_JS } from "../audit-client";
 import { iconSvg } from "../artwork";
 import { EDITORIAL } from "../editorial";
@@ -636,6 +637,55 @@ const run = async () => {
   const fresh = products.slice(0, 4);
   const faqs = shopFaqs();
   const validation = products.flatMap((product) => validateProduct(product).map((issue) => `${product.slug}: ${issue.field}`));
+
+  /**
+   * The two promises a shop makes before anybody buys anything, both computed
+   * from what is actually in the catalogue rather than written by hand: which
+   * parcels a basket becomes, and who the customer is buying from.
+   */
+  const parcelSection = (catalogue: Product[]): string[] => {
+    const counts = new Map<LaneId, number>();
+    for (const product of catalogue) {
+      const lane = originOf(product);
+      counts.set(lane, (counts.get(lane) ?? 0) + 1);
+    }
+    const foreign = [...counts.entries()].filter(([lane]) => lane !== "uk");
+    const threshold = format(money(IMPORT_THRESHOLD_MINOR, "GBP"));
+    const today = foreign.length
+      ? `${foreign
+          .map(([lane, count]) => `${count} line${count === 1 ? "" : "s"} ship from ${laneById(lane).shipsFrom.toLowerCase()}`)
+          .join(", ")}; those are the ones a basket can turn into an import.`
+      : `All ${catalogue.length} lines in this shop ship from UK warehouses today, so nothing in a basket can cross the threshold. That is a fact about this catalogue, not a promise about the next one — the rule below is what happens when a line arrives from elsewhere.`;
+    return [
+      `HMRC's ${threshold} limit applies to the whole consignment, not to each item in it. Two £90 things from the same warehouse are one £180 parcel, and a parcel over ${threshold} that crosses a border is an import: VAT, duty and a carrier's handling fee are collected before delivery unless they are paid in advance.`,
+      today,
+      "The basket is grouped by warehouse before you pay, and the checkout answers for each parcel separately. If a consignment from abroad reaches the threshold, this shop refuses the card and quotes the charge rather than letting a carrier ask you for money at the door — and says what would bring it under: remove a line, or ask for the duty to be paid up front and shown as a line at checkout.",
+      "Splitting an order into two parcels is possible and is not free: it is two customs entries and two handling fees. The shop says so rather than selling it as a trick.",
+    ];
+  };
+
+  const sellerSection = (): string[] => {
+    const gaps = sellerGaps(SELLER);
+    const lines = sellerLines(SELLER).map((line) => `${line.label}: ${line.value}.`);
+    if (!gaps.length) {
+      return [
+        ...lines,
+        "Nothing is missing from that list: who you are buying from, where a return goes and who answers the phone are all published on this page.",
+      ];
+    }
+    return [
+      ...lines,
+      `This build is a demonstration and cannot take an order. ${gaps.length} of the facts above are deliberately not set — ${gaps
+        .map((gap) => gap.label.toLowerCase())
+        .join(", ")} — because the brand is invented. The build refuses to switch selling on until every one of them is filled in, which is why no card can be charged here.`,
+    ];
+  };
+
+  /* "Renders" and "sells" are two different builds. Switching the second one on
+     with a gap in the seller details is the mistake this stops. */
+  const selling = (process.env.SELLING ?? "").trim().toLowerCase() === "on";
+  const guard = sellingGuard(SELLER, selling);
+  if (!guard.ok) throw new Error(`${guard.headline} ${guard.detail}`);
 
   const pagesWritten: { url: string; priority: string; lastmod?: string }[] = [];
 
@@ -1249,8 +1299,12 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: title }])}
       slug: "terms",
       title: "Terms of sale",
       description: `The terms that apply when you buy from ${BRAND.name}: price, delivery, cancellation, returns and liability.`,
-      lede: "Plain terms, in the order they matter: what you pay, when it arrives, what happens if you change your mind or something is wrong.",
+      lede: "Plain terms, in the order they matter: who you are buying from, what you pay, when it arrives, and what happens if you change your mind or something is wrong.",
       sections: [
+        {
+          heading: "Who you are buying from",
+          body: sellerSection(),
+        },
         {
           heading: "Price and payment",
           body: [
@@ -1600,6 +1654,10 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
             "The label is in the box. Refunds go back to the card you paid with, usually within three working days of the parcel reaching the warehouse.",
             "Faulty goods are collected and replaced at our cost. If something arrives damaged, send a photograph and the order number — no form-filling.",
           ],
+        },
+        {
+          heading: "A basket is a parcel, not a list of items",
+          body: parcelSection(imported.products),
         },
         {
           heading: "If the price looks wrong",

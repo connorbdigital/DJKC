@@ -350,6 +350,7 @@ export const CAPABILITIES: Capability[] = [
       { path: "commerce/catalogue/render.ts", role: "The CSS, the basket JavaScript and every page component the build assembles" },
       { path: "commerce/src/referrer.ts", role: "Which assistant a referrer came from, and the cookie-less counter that records it" },
       { path: "commerce/catalogue/scripts/build-site.mts", role: "CSV → the whole shop: home, departments, product pages, schema, feed, llms.txt, sitemap, robots", adapt: true },
+      { path: "commerce/src/seller.ts", role: "Who the customer is buying from, and the refusal to sell while a detail is missing" },
       { path: "commerce/src/lanes.ts", role: "The four shipping lanes — UK, EU, US, China — with their windows, customs, returns addresses and the warehouses behind each one" },
       { path: "commerce/src/margin.ts", role: "The cost model the pricer trusts: VAT, Stripe fee, fulfilment, returns provision, and the net margin at a given retail" },
       { path: "commerce/src/aliExpressImport.ts", role: "Prices an AliExpress export against the UK market, proves the margin, and refuses the lines that only work at a loss" },

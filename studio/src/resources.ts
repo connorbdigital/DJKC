@@ -238,10 +238,10 @@ export const TODOS: StudioTodo[] = [
   },
   {
     id: "shop-legal",
-    title: "Write the four legal pages",
-    why: "Privacy, terms of sale with the company details, cookies and an accessibility statement. Nothing in commerce/ generates them, and a shop without them cannot lawfully take an email.",
+    title: "Fill in who the customer is buying from",
+    why: "Checked on 2026-12-02: commerce/ already writes all four pages — privacy, terms of sale, cookies and an accessibility statement — and the terms page now opens with the seller's details. Five of them are deliberately blank: registered company name, company number, registered office, VAT number and returns address. The build refuses to switch selling on while they are empty, so this is the last fact between the shop and a card being taken, and it is not code.",
     effort: "S",
-    where: "site",
+    where: "ops",
     state: "next",
   },
   {
@@ -405,14 +405,6 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
-    id: "parcel-rule-on-the-page",
-    title: "Say the parcel rule where a customer reads it",
-    why: "The checkout now groups a basket into parcels and refuses a foreign consignment at or over £135, but the delivery promise on a product page still reads as if the basket were a list. The import page (returns address, importer, who pays the postage) is the right home for the sentence.",
-    effort: "S",
-    where: "site",
-    state: "next",
-  },
-  {
     id: "import-legal-page",
     title: "The import page: returns address, importer, who pays the postage",
     why: "Section 3b's five duties are the shop's, not the seller's. A China-direct line cannot lawfully sell until the pre-contract facts exist somewhere a customer reads before paying, and the £135 consignment rule is explained in the same place.",
@@ -560,6 +552,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#125",
+    title: "Who you are buying from, and what a basket weighs at the border",
+    what: "The delivery page now carries the parcel rule in the checkout's own words — HMRC's £135 is per consignment, the basket is grouped by warehouse, and a crossing parcel is refused rather than left for a carrier to collect — with today's lane mix counted from the catalogue (all 32 lines are UK stock, and the page says so rather than implying the rule cannot matter). The terms page opens with who the customer is buying from: new `src/seller.ts` holds the six facts a UK distance seller must publish, prints the ones that exist, says out loud which are deliberately not set, and refuses the build when selling is switched on with a gap.",
+    date: "2026-11-20",
+  },
   {
     ref: "#123",
     title: "Production is current again: the deploy cap reset and every merge is live",

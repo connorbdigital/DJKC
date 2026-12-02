@@ -195,6 +195,27 @@ describe("the legal pages", () => {
     expect(accessibility).toContain("WCAG 2.2 AA");
   });
 
+  it("says who the customer is buying from, and what is deliberately not set", () => {
+    const terms = read(path.join("pages", "terms.html"));
+    expect(terms).toContain("Who you are buying from");
+    expect(terms).toContain("Trading as");
+    /* A gap in the seller details is said out loud, never left as a blank. */
+    expect(terms).toContain("deliberately not set");
+    for (const placeholder of ["[company number]", "XX", "TBC", "to be confirmed"]) {
+      expect(terms.includes(placeholder), `terms.html still says "${placeholder}"`).toBe(false);
+    }
+  });
+
+  it("treats a basket as parcels, in the words the checkout uses", () => {
+    const delivery = read(path.join("pages", "delivery-returns.html"));
+    expect(delivery).toContain("A basket is a parcel");
+    expect(delivery).toContain("£135");
+    expect(delivery).toContain("consignment");
+    expect(delivery).toContain("Splitting an order into two parcels is possible and is not free");
+    /* The catalogue's own warehouse mix, counted — not a claim about "some items". */
+    expect(delivery).toMatch(/All \d+ lines in this shop ship from UK warehouses today/);
+  });
+
   it("contains no placeholder text at all", () => {
     for (const slug of legal) {
       const html = read(path.join("pages", `${slug}.html`));
