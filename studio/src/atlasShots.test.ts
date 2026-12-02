@@ -23,8 +23,11 @@ describe("homepage screenshots", () => {
       expect(ids, project.id).toContain(project.id);
     }
     for (const entry of SITE_SHOTS) {
-      expect(entry.shot.startsWith("https://")).toBe(true);
-      expect(entry.url.startsWith("https://")).toBe(true);
+      /* Either our own file (taken in CI, in the repo) or a render — and the
+         address itself is always a real https page, because that is what a
+         screenshot is of. */
+      expect(entry.shot.startsWith("https://") || entry.shot.startsWith("/shots/"), entry.id).toBe(true);
+      expect(entry.url.startsWith("https://"), entry.id).toBe(true);
     }
   });
 });
