@@ -472,10 +472,10 @@ export const TODOS: StudioTodo[] = [
   {
     id: "build-rate-limit",
     title: "A merged commit now waits for the Hobby build quota",
-    why: "Checked on 2026-12-02: production is current through PR #122, then three Vercel checks answered `upgradeToPro=build-rate-limit` and PR #123's deploy went with them. The code was fine; the plan ran out of builds. Either merge less often and batch, or the plan changes.",
+    why: "Checked on 2026-12-02: production is current through PR #122, then three Vercel checks answered `upgradeToPro=build-rate-limit` and PR #123's deploy went with them. The code was fine; the plan ran out of builds for the day. Either merge in batches and accept a lag, or the plan changes — nothing to code either way, which is why it is not in 'now'.",
     effort: "S",
     where: "ops",
-    state: "now",
+    state: "next",
   },
   {
     id: "vercel-protection",
