@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { BRIEFS, briefsByService, briefsMarkdown } from "./atlasBriefs";
 import { SITE_TEMPLATES } from "./siteTemplates";
 import { STUDIO_PAGES } from "./studioPages";
+import { SITE_PACKS } from "./sitePacks";
 import {
   BUILT,
   PROJECTS,
@@ -43,7 +44,7 @@ describe("the space", () => {
     const ids = atlas.nodes.map((node) => node.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(atlas.nodes.filter((node) => node.kind === "capability")).toHaveLength(CAPABILITIES.length);
-    expect(atlas.nodes.filter((node) => node.kind === "pack")).toHaveLength(PACKS.length);
+    expect(atlas.nodes.filter((node) => node.kind === "pack")).toHaveLength(PACKS.length + SITE_PACKS.length);
     expect(atlas.nodes.filter((node) => node.kind === "step")).toHaveLength(BUILDER_STEPS.length);
     expect(atlas.nodes.filter((node) => node.kind === "project")).toHaveLength(PROJECTS.length);
     expect(atlas.nodes.filter((node) => node.kind === "brief")).toHaveLength(BRIEFS.length);
@@ -57,6 +58,7 @@ describe("the space", () => {
     expect(atlas.nodes.length).toBe(
       CAPABILITIES.length +
         PACKS.length +
+        SITE_PACKS.length +
         BUILDER_STEPS.length +
         PROJECTS.length +
         BRIEFS.length +
@@ -146,9 +148,14 @@ describe("searching the space", () => {
     expect(typed?.kind === "brief" || typed?.kind === "capability").toBe(true);
   });
 
-  it("finds a site by its domain", () => {
-    expect(bestMatch(atlas, "sitebuildup.co.uk")?.id).toBe("site-sitebuildup");
+  it("finds a site by its domain — and the audit that sits beside it", () => {
+    /* The domain now names two things: the site in the gallery, and the pack that
+       audits it. Either is a fair answer to typing it, so both have to be in the
+       results rather than one hiding the other. */
     expect(bestMatch(atlas, "ikea")?.id).toBe("site-ikea");
+    const results = searchAtlas(atlas, "sitebuildup.co.uk").map((node) => node.id);
+    expect(results).toContain("site-sitebuildup");
+    expect(results).toContain("sitepack-sitebuildup");
   });
 
   it("finds a builder step and a pack", () => {
@@ -421,7 +428,7 @@ describe("apps built on anything.com", () => {
     for (const node of again.nodes.filter((entry) => entry.district === "anything")) {
       for (const value of node.position) expect(Math.abs(value)).toBeLessThan(200);
     }
-    expect(bestMatch(again, "sitebuildup")?.kind).toBe("app");
+    expect(searchAtlas(again, "sitebuildup").some((node) => node.kind === "app")).toBe(true);
   });
 
   it("stands on the diagonal, one arm's width east and north of the library", () => {

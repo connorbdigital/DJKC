@@ -13,6 +13,7 @@ import { PACKS, resolvePack } from "./packs";
 import { BRIEFS } from "./atlasBriefs";
 import { SITE_TEMPLATES, templateSections } from "./siteTemplates";
 import { STUDIO_PAGES, pageAddress } from "./studioPages";
+import { SITE_PACKS, SEVERITY_LABEL } from "./sitePacks";
 import type { AnythingApp } from "./anythingClient";
 import { LINKS, LINK_GROUP_LABEL, TODOS, type Effort, type StudioTodo, type TodoState, type TodoWhere } from "./resources";
 
@@ -946,6 +947,51 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     if (PACKS.some((pack) => pack.id === template.pack)) {
       edges.push({ from: `template-${template.id}`, to: `pack-${template.pack}`, kind: "contains" });
     }
+  });
+
+  /* ----------------------------------------------------------- site packs */
+  /* One per property that is already live, in the packs district beside the
+     pathways they are made of: the site's own audit, what has to be kept current,
+     and the one thing to do next. */
+  SITE_PACKS.forEach((pack, index) => {
+    const packsArm = DISTRICTS.find((district) => district.id === "packs")!;
+    nodes.push({
+      id: `sitepack-${pack.id}`,
+      kind: "pack",
+      district: "packs",
+      label: pack.label,
+      line: pack.line,
+      detail: `${pack.line}\n\n${pack.headline}\n\n${pack.needs.filter((need) => need.severity === "now").length} to fix now, ${pack.needs.length} in the audit, ${pack.cadence.length} things to keep current.`,
+      bullets: [
+        `${pack.needs.length} findings`,
+        `${pack.cadence.length} things to keep current`,
+        pack.url,
+      ],
+      sections: [
+        { title: "What it already has", lines: pack.has },
+        ...pack.cadence.map((entry) => ({
+          title: `Keep current · ${entry.title} (${entry.when})`,
+          lines: entry.lines,
+        })),
+        ...pack.needs.map((need) => ({
+          title: `${SEVERITY_LABEL[need.severity]} · ${need.title}`,
+          lines: [need.seen, `→ ${need.fix}`],
+        })),
+      ],
+      parts: pack.needs.map((need) => ({
+        group: SEVERITY_LABEL[need.severity],
+        label: need.title,
+        note: need.fix,
+      })),
+      href: pack.url,
+      position: [
+        round(packsArm.centre[0] + (index - (SITE_PACKS.length - 1) / 2) * 17),
+        round(packsArm.centre[1] - 12),
+        round(packsArm.centre[2] + 16),
+      ],
+      size: SIZE.large,
+      date: latestDate(["studio/src/sitePacks.ts"]),
+    });
   });
 
   /* --------------------------------------------------------------- pages */

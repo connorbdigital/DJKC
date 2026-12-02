@@ -11,7 +11,9 @@ import { buildTemplateSite } from "./templateSites";
  */
 describe("the pages district", () => {
   it("has one page per process, at the address the writer uses", () => {
-    const processPages = STUDIO_PAGES.filter((page) => page.url.startsWith("/process/"));
+    const processPages = STUDIO_PAGES.filter(
+      (page) => page.url.startsWith("/process/") && !page.url.includes("/index.")
+    );
     expect(processPages).toHaveLength(CAPABILITIES.length);
     for (const capability of CAPABILITIES) {
       expect(processPages.some((page) => page.url === `/process/${capability.id}.html`), capability.id).toBe(true);
@@ -38,6 +40,11 @@ describe("the pages district", () => {
       expect(page.label.length, page.id).toBeGreaterThan(3);
       expect(page.line.length, page.id).toBeGreaterThan(20);
     }
+  });
+
+  it("offers the library as a page and as plain text, because a tree is not a place", () => {
+    expect(STUDIO_PAGES.some((page) => page.url === "/process/index.html")).toBe(true);
+    expect(STUDIO_PAGES.some((page) => page.url === "/process/index.txt")).toBe(true);
   });
 
   it("groups them the way the panel prints them", () => {

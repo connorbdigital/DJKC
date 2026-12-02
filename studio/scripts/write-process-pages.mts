@@ -13,6 +13,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CAPABILITIES, CATEGORIES, categoryInfo } from "../src/features";
+import { libraryTree, libraryTreeText } from "../src/libraryTree";
 
 const OUT = path.resolve("dist", "process");
 
@@ -157,4 +158,60 @@ mkdirSync(OUT, { recursive: true });
 for (const [index, capability] of CAPABILITIES.entries()) {
   writeFileSync(path.join(OUT, `${capability.id}.html`), page(capability, index), "utf8");
 }
+/* The library as one page and as plain text: the same tree the panel draws, for
+   anybody who would rather read it than fly through it. */
+const tree = libraryTree();
+const treeHtml = `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The library as a tree | The Studio</title>
+<meta name="description" content="${tree.total} processes on ${tree.branches.length} shelves, with the page for every one.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#07040d;color:#f4efff;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:820px;margin:0 auto;padding:34px 20px 90px}
+a{color:#8ef0d0;text-decoration:none}
+a:hover{color:#fff}
+h1{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+p.lede{color:#a99cbd;margin:0 0 26px}
+h2{font-size:15px;margin:26px 0 2px;color:#fff}
+p.blurb{color:#8d81a4;font-size:13px;margin:0 0 8px 26px}
+ul{list-style:none;margin:0 0 4px 26px;padding:0}
+li{padding:1px 0;color:#cfc2e0;font-size:13.5px}
+li .rule{color:#6b5f7f}
+li a{color:#e7dcff}
+li code{color:#6b5f7f;font-size:12px;margin-left:8px}
+footer{margin-top:34px;color:#6b5f7f;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>The library — ${tree.total} processes on ${tree.branches.length} shelves</h1>
+<p class="lede">The same tree the Atlas draws, written down. Every process has a page; click one to read it.</p>
+${tree.branches
+  .map(
+    (branch, index) => `<h2>${index === tree.branches.length - 1 ? "└─" : "├─"} ${esc(branch.label)} — ${branch.leaves.length}</h2>
+<p class="blurb">${esc(branch.blurb)}</p>
+<ul>
+${branch.leaves
+  .map(
+    (leaf) =>
+      `<li><span class="rule">└─</span> <a href="./${leaf.url!.split("/").pop()}">${esc(leaf.label)}</a><code>${esc(
+        leaf.url!
+      )}</code></li>`
+  )
+  .join("\n")}
+</ul>`
+  )
+  .join("\n")}
+<footer>Written by <code>scripts/write-process-pages.mts</code> from the library data. Plain text: <a href="./index.txt">index.txt</a></footer>
+</div>
+</body>
+</html>
+`;
+writeFileSync(path.join(OUT, "index.html"), treeHtml, "utf8");
+writeFileSync(path.join(OUT, "index.txt"), libraryTreeText(tree), "utf8");
+
 console.log(`process pages written: ${CAPABILITIES.length} → dist/process/`);

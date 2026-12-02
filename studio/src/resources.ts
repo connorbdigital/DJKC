@@ -485,6 +485,22 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
+    id: "sitebuildup-homepage",
+    title: "Server-render the sitebuildup.co.uk homepage and settle the price ladder",
+    why: "The homepage answers a scripts-off fetch with an empty body and the title \"Homepage\", and /services/website-design quotes the same Starter website at £795, £995 and £1,995 in three blocks. Both are read on the live site today; both cost more than anything else on the list.",
+    effort: "M",
+    where: "site",
+    state: "next",
+  },
+  {
+    id: "sitebuildup-proof",
+    title: "Replace the invented case studies and publish llms.txt",
+    why: "The three case studies use stock photographs and invented client names, which the DMCC Act 2024 treats as a banned practice rather than a style; and robots.txt welcomes GPTBot and ClaudeBot to a site with no /llms.txt and a homepage that renders nothing without JavaScript.",
+    effort: "M",
+    where: "site",
+    state: "later",
+  },
+  {
     id: "vercel-protection",
     title: "Decide what Vercel preview protection is for",
     why: "The Studio deployment answers a stranger with a login screen, which is right for a preview and wrong for the one URL that gets shared: the screenshot job cannot photograph it, and neither can anyone you send it to. Either protection comes off the production alias, or the job gets a protection-bypass secret in the repository secrets.",
@@ -575,6 +591,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#113",
+    title: "A pack per live site, an audit of each, and the library as a tree",
+    what: "Four site packs with what each property has, what to keep current and what is wrong today — including six findings read off sitebuildup.co.uk; a Tree view of the library in the space; /process/index.html and index.txt.",
+    date: "2026-11-20",
+  },
   {
     ref: "#112",
     title: "The pages district: every page, readable",

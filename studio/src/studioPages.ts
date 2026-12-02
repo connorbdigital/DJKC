@@ -31,6 +31,23 @@ const PROCESS_PAGES: StudioPage[] = CAPABILITIES.map((capability) => ({
   group: "A page per process",
 }));
 
+const LIBRARY_PAGES: StudioPage[] = [
+  {
+    id: "page-library-tree",
+    label: "The library as a tree",
+    url: "/process/index.html",
+    line: "Every shelf and every process under it, indented — the whole library in one page you can read without the 3D renderer.",
+    group: "The library, written out",
+  },
+  {
+    id: "page-library-text",
+    label: "The library as plain text",
+    url: "/process/index.txt",
+    line: "The same tree with box-drawing characters: for a terminal, a paste, or a diff.",
+    group: "The library, written out",
+  },
+];
+
 const TEMPLATE_PAGES: StudioPage[] = [
   {
     id: "page-templates",
@@ -50,7 +67,7 @@ const TEMPLATE_PAGES: StudioPage[] = [
   })),
 ];
 
-export const STUDIO_PAGES: StudioPage[] = [...PROCESS_PAGES, ...TEMPLATE_PAGES];
+export const STUDIO_PAGES: StudioPage[] = [...PROCESS_PAGES, ...LIBRARY_PAGES, ...TEMPLATE_PAGES];
 
 /** Grouped for the panel, in the order the groups appear in the list. */
 export function pagesByGroup(): { group: string; pages: StudioPage[] }[] {

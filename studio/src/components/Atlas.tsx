@@ -10,6 +10,7 @@ import { isIdle, pickGamepad, readGamepad, type GamepadInput } from "../gamepad"
 import { NODE_NOTES_KEY, noteCount, parseNodeNotes, setNodeNote, type NodeNotes } from "../nodeNotes";
 import { GIST_STORE_KEY, buildBundle, describeBundle, isGistId, mergeBundle, pullNotes, pushNotes } from "../notesSync";
 import { getToken } from "../token";
+import { libraryTree } from "../libraryTree";
 import { plateLayout } from "../plate";
 import { loadPlate } from "../plateClient";
 import {
@@ -81,6 +82,7 @@ const FILTERS: { id: NodeKind | "all"; label: string }[] = [
   { id: "template", label: "Templates" },
 ];
 
+const LIBRARY_TREE = libraryTree();
 const POSE_KEY = "atlas:pose";
 const FEEL_KEY = "atlas:feel";
 
@@ -302,6 +304,9 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   /* The process pages are written *after* the build, so in `npm run dev` they do
      not exist yet. Saying so beats an empty frame that looks like a broken space. */
   const [readerMissing, setReaderMissing] = useState(false);
+  /* The space answers "where is it?". The tree answers "what is all of this?",
+     which is the question you ask when you arrive somewhere new. */
+  const [treeOpen, setTreeOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [nodeNotes, setNodeNotes] = useState<NodeNotes>(() => {
     try {
@@ -1074,6 +1079,15 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
             title="Project the selected node's parts as holograms in front of you"
           >
             {holo ? "Holograms on" : "Holograms"}
+          </button>
+          <button
+            className="btn ghost"
+            type="button"
+            aria-pressed={treeOpen}
+            onClick={() => setTreeOpen((open) => !open)}
+            title="The library as a tree — every shelf and every page under it"
+          >
+            Tree
           </button>
           <button
             className="btn ghost shots-on"
@@ -2019,6 +2033,66 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
       )}
 
       {space && <ProjectSpace3D project={space} onClose={() => setSpace(null)} />}
+
+      {treeOpen && (
+        <div className="atlas-tree" role="dialog" aria-modal="true" aria-label="The library as a tree">
+          <header className="atlas-reader-bar">
+            <div>
+              <strong>The library, as a tree</strong>
+              <code>
+                {LIBRARY_TREE.total} processes on {LIBRARY_TREE.branches.length} shelves · click one to read it
+              </code>
+            </div>
+            <div className="atlas-reader-actions">
+              <button className="btn ghost" type="button" onClick={() => setTreeOpen(false)}>
+                Close
+              </button>
+            </div>
+          </header>
+          <div className="atlas-tree-body">
+            {LIBRARY_TREE.branches.map((branch) => (
+              <section key={branch.label}>
+                <h3>
+                  {"├─ "} {branch.label} <span className="muted">— {branch.leaves.length}</span>
+                </h3>
+                <p className="atlas-tree-blurb">{branch.blurb}</p>
+                <ul>
+                  {branch.leaves.map((leaf) => (
+                    <li key={leaf.label}>
+                      <span className="atlas-tree-rule">└─</span>{" "}
+                      <button
+                        type="button"
+                        className="atlas-tree-leaf"
+                        onClick={() => {
+                          if (!leaf.url) return;
+                          setTreeOpen(false);
+                          setReader({ title: leaf.label, url: leaf.url });
+                        }}
+                      >
+                        {leaf.label}
+                      </button>
+                      <code>{leaf.url}</code>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+            <p className="atlas-tree-foot">
+              Plain text: <code>/process/index.txt</code> · a page:{" "}
+              <button
+                type="button"
+                className="atlas-tree-leaf"
+                onClick={() => {
+                  setTreeOpen(false);
+                  setReader({ title: "The library as a tree", url: "/process/index.html" });
+                }}
+              >
+                /process/index.html
+              </button>
+            </p>
+          </div>
+        </div>
+      )}
 
       {reader && (
         <div className="atlas-reader" role="dialog" aria-modal="true" aria-label={reader.title}>
