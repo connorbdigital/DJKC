@@ -28,15 +28,55 @@ interface Target {
   url: string;
 }
 
-const base = (() => {
+const argBase = (() => {
   const index = process.argv.indexOf("--base");
   return index === -1 ? null : process.argv[index + 1];
 })();
 
+/* `--local` serves `public/` from this process and shoots the template demos from
+   there. It is the only way to photograph a page that Vercel protects: the
+   deployed template demos answer a headless browser with a login screen, and a
+   screenshot of somebody's login screen is worse than no screenshot. */
+const LOCAL = process.argv.includes("--local");
+const LOCAL_PORT = 4199;
+
 const WIDTH = 1200;
 const HEIGHT = 800;
 
-async function loadTargets(): Promise<Target[]> {
+async function servePublic(): Promise<{ close: () => Promise<void>; base: string }> {
+  const { createServer } = await import("node:http");
+  const { readFile, stat } = await import("node:fs/promises");
+  const { extname } = await import("node:path");
+  const root = join(process.cwd(), "public");
+  const types: Record<string, string> = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".json": "application/json",
+    ".jpg": "image/jpeg",
+    ".png": "image/png",
+    ".svg": "image/svg+xml",
+  };
+  const server = createServer(async (request, response) => {
+    const path = decodeURIComponent((request.url ?? "/").split("?")[0]!);
+    let file = join(root, path.endsWith("/") ? `${path}index.html` : path);
+    try {
+      if ((await stat(file)).isDirectory()) file = join(file, "index.html");
+      const body = await readFile(file);
+      response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
+      response.end(body);
+    } catch {
+      response.writeHead(404, { "content-type": "text/plain" });
+      response.end("not found");
+    }
+  });
+  await new Promise<void>((resolve) => server.listen(LOCAL_PORT, "127.0.0.1", resolve));
+  return {
+    base: `http://127.0.0.1:${LOCAL_PORT}`,
+    close: () => new Promise<void>((resolve) => server.close(() => resolve())),
+  };
+}
+
+async function loadTargets(base: string | null): Promise<Target[]> {
   /* `atlas.ts` asks Vite for its globs conditionally, so a plain node process can
      import it — it simply knows no dates and no earlier shots. */
   const { SITE_SHOTS } = (await import("../src/atlas")) as { SITE_SHOTS: Target[] };
@@ -64,7 +104,9 @@ async function main() {
     process.exit(1);
   }
 
-  const targets = await loadTargets();
+  const local = LOCAL ? await servePublic() : null;
+  const base = local?.base ?? argBase;
+  const targets = await loadTargets(base);
   const folder = join(process.cwd(), "public", "shots");
   await mkdir(folder, { recursive: true });
 
@@ -80,6 +122,14 @@ async function main() {
          page is the picture this is for. */
       await page.goto(target.url, { waitUntil: "domcontentloaded", timeout: 30_000 });
       await page.waitForTimeout(1200);
+      /* A login wall is not the page. Vercel protects preview deployments, so a
+         headless browser asking for our own studio gets a sign-in form — the
+         picture would be of Vercel, filed under "Studio". Better to leave the
+         plate waiting than to file a lie. */
+      const landed = page.url();
+      if (/vercel\.com\/login|\/login\?|accounts\.google\.com|Sign in to/i.test(landed)) {
+        throw new Error(`a login wall (${landed})`);
+      }
       const file = `/shots/${target.id}.jpg`;
       await page.screenshot({ path: join(process.cwd(), "public", file), type: "jpeg", quality: 82 });
       manifest[target.id] = { file, takenAt: new Date().toISOString(), url: target.url };
@@ -91,6 +141,7 @@ async function main() {
   }
 
   await browser.close();
+  await local?.close();
   await writeFile(
     join(process.cwd(), "src", "generated", "shots.json"),
     `${JSON.stringify(manifest, null, 2)}\n`,

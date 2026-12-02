@@ -39,8 +39,22 @@ jobs:
         run: |
           npm i --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
+      - name: Build the template demos
+        run: npm run pages:templates
       - name: Take the shots
-        run: npx tsx scripts/shoot-homepages.mts --base "${{ inputs.base || 'https://studio-connorbdigital.vercel.app' }}"
+        # The template demos are shot from a server this job starts, because the
+        # deployed copies sit behind Vercel's preview protection and answer a
+        # headless browser with a login screen.
+        run: npx tsx scripts/shoot-homepages.mts --local --base "${{ inputs.base }}"
+      - name: Keep the pictures, whatever happened
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-shots
+          path: |
+            studio/public/shots
+            studio/src/generated/shots.json
+          if-no-files-found: warn
       - name: Say what changed
         id: diff
         run: |
@@ -62,4 +76,5 @@ jobs:
           git checkout -b "$branch"
           git commit -m "Screenshots: $(date +%Y-%m-%d)"
           git push -u origin "$branch"
-          gh pr create --title "Screenshots for $(date +%Y-%m-%d)" --body "Taken by a real browser in CI, one per homepage, in \`public/shots/\` — dated by the manifest in \`src/generated/shots.json\`. The Atlas prefers these over the third-party renderer." --base main --head "$branch"
+          gh pr create --title "Screenshots for $(date +%Y-%m-%d)" --body "Taken by a real browser in CI, one per homepage, in \`public/shots/\` — dated by the manifest in \`src/generated/shots.json\`. The Atlas prefers these over the third-party renderer. The template demos are shot from a local server; a page behind a login wall is skipped rather than photographed." --base main --head "$branch" \
+            || echo "::warning::The pictures are on $branch but this workflow is not allowed to open a pull request. Open it here: https://github.com/connorbdigital/DJKC/compare/main...$branch"
