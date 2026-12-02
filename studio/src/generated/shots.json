@@ -1,1 +1,82 @@
-{}
+{
+  "project-djkc": {
+    "file": "/shots/project-djkc.jpg",
+    "takenAt": "2026-12-02T02:27:09.023Z",
+    "url": "https://kaysie.sitebuildup.co.uk/"
+  },
+  "project-commerce": {
+    "file": "/shots/project-commerce.jpg",
+    "takenAt": "2026-12-02T02:27:12.686Z",
+    "url": "https://ecommerce-two-psi-13.vercel.app/"
+  },
+  "site-sitebuildup": {
+    "file": "/shots/site-sitebuildup.jpg",
+    "takenAt": "2026-12-02T02:27:14.081Z",
+    "url": "https://kaysie.sitebuildup.co.uk/"
+  },
+  "site-ecommerce": {
+    "file": "/shots/site-ecommerce.jpg",
+    "takenAt": "2026-12-02T02:27:15.385Z",
+    "url": "https://ecommerce-two-psi-13.vercel.app/"
+  },
+  "site-amazon": {
+    "file": "/shots/site-amazon.jpg",
+    "takenAt": "2026-12-02T02:27:19.057Z",
+    "url": "https://www.amazon.co.uk/"
+  },
+  "site-argos": {
+    "file": "/shots/site-argos.jpg",
+    "takenAt": "2026-12-02T02:27:20.614Z",
+    "url": "https://www.argos.co.uk/"
+  },
+  "site-wayfair": {
+    "file": "/shots/site-wayfair.jpg",
+    "takenAt": "2026-12-02T02:27:22.902Z",
+    "url": "https://www.wayfair.co.uk/"
+  },
+  "site-ikea": {
+    "file": "/shots/site-ikea.jpg",
+    "takenAt": "2026-12-02T02:27:25.543Z",
+    "url": "https://www.ikea.com/gb/en/"
+  },
+  "site-therange": {
+    "file": "/shots/site-therange.jpg",
+    "takenAt": "2026-12-02T02:27:27.222Z",
+    "url": "https://www.therange.co.uk/"
+  },
+  "template-emergency-plumber": {
+    "file": "/shots/template-emergency-plumber.jpg",
+    "takenAt": "2026-12-02T02:27:28.517Z",
+    "url": "http://127.0.0.1:4199/templates/emergency-plumber/"
+  },
+  "template-neighbourhood-cafe": {
+    "file": "/shots/template-neighbourhood-cafe.jpg",
+    "takenAt": "2026-12-02T02:27:29.750Z",
+    "url": "http://127.0.0.1:4199/templates/neighbourhood-cafe/"
+  },
+  "template-hair-and-beauty": {
+    "file": "/shots/template-hair-and-beauty.jpg",
+    "takenAt": "2026-12-02T02:27:30.983Z",
+    "url": "http://127.0.0.1:4199/templates/hair-and-beauty/"
+  },
+  "template-wedding-venue": {
+    "file": "/shots/template-wedding-venue.jpg",
+    "takenAt": "2026-12-02T02:27:32.216Z",
+    "url": "http://127.0.0.1:4199/templates/wedding-venue/"
+  },
+  "template-personal-trainer": {
+    "file": "/shots/template-personal-trainer.jpg",
+    "takenAt": "2026-12-02T02:27:33.453Z",
+    "url": "http://127.0.0.1:4199/templates/personal-trainer/"
+  },
+  "template-small-maker": {
+    "file": "/shots/template-small-maker.jpg",
+    "takenAt": "2026-12-02T02:27:34.695Z",
+    "url": "http://127.0.0.1:4199/templates/small-maker/"
+  },
+  "template-accountant": {
+    "file": "/shots/template-accountant.jpg",
+    "takenAt": "2026-12-02T02:27:35.976Z",
+    "url": "http://127.0.0.1:4199/templates/accountant/"
+  }
+}
