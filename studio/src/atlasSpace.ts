@@ -174,3 +174,98 @@ export function inbound(space: Space): { id: string; count: number }[] {
     .map(([id, count]) => ({ id, count }))
     .sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
 }
+
+/**
+ * A page whose links are drawn by a script.
+ *
+ * Half the web builds its navigation in JavaScript, and a crawler — or this
+ * Studio — sees an empty `<body>` with a `<div id="root">` in it. That is not a
+ * page with no links; it is a page whose links are somewhere else, and the
+ * somewhere else is usually its sitemap.
+ */
+export function looksScriptRendered(html: string): boolean {
+  const anchors = (html.match(/<a\b[^>]*href\s*=/gi) ?? []).length;
+  if (anchors >= 3) return false;
+  const appShell = /<div[^>]+id=["'](root|app|__next|__nuxt)["']/i.test(html) || /__NEXT_DATA__|__NUXT__|data-reactroot/i.test(html);
+  const scripts = (html.match(/<script\b/gi) ?? []).length;
+  return scripts > 0 && (appShell || anchors === 0);
+}
+
+/** The `<loc>` entries of a sitemap, folded to this site and capped. */
+export function linksFromSitemap(xml: string, base: string, limit = 40): { label: string; href: string }[] {
+  let origin: URL;
+  try {
+    origin = new URL(base);
+  } catch {
+    return [];
+  }
+  const found = new Map<string, string>();
+  for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)) {
+    const raw = (match[1] ?? "").trim();
+    let url: URL;
+    try {
+      url = new URL(raw, origin);
+    } catch {
+      continue;
+    }
+    if (url.host !== origin.host || !/^https?:$/.test(url.protocol)) continue;
+    url.hash = "";
+    const key = clean(url.toString());
+    if (key === clean(base)) continue;
+    if (!found.has(key)) found.set(key, labelFromPath(url));
+    if (found.size >= limit) break;
+  }
+  return [...found.entries()].map(([href, label]) => ({ href, label }));
+}
+
+/** A path turned into something readable: `/pages/terms.html` → `terms`. */
+function labelFromPath(url: URL): string {
+  const last = url.pathname.replace(/\/$/, "").split("/").filter(Boolean).pop() ?? "";
+  const bare = last.replace(/\.html?$/i, "");
+  const word = decodeURIComponent(bare || url.host).replace(/[-_]+/g, " ");
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
+export interface LinkSet {
+  links: { label: string; href: string }[];
+  source: "page" | "sitemap" | "none";
+  /** One sentence, for the panel: where these came from, and why. */
+  why: string;
+}
+
+/**
+ * The links a page has, and where they were found.
+ *
+ * The order is deliberate: what the document says first, the sitemap second, and
+ * an honest "none" third. A page with three anchors does not get its sitemap
+ * mixed in, because the document is the better answer when it exists.
+ */
+export function decideLinks(html: string, base: string, sitemapXml: string | null, limit = 40): LinkSet {
+  const fromPage = internalLinks(html, base, limit);
+  if (fromPage.length >= 3) {
+    return { links: fromPage, source: "page", why: `${fromPage.length} links are in the page's own HTML.` };
+  }
+  const scripted = looksScriptRendered(html);
+  if (!scripted) {
+    return {
+      links: fromPage,
+      source: fromPage.length ? "page" : "none",
+      why: fromPage.length ? `Only ${fromPage.length} links in the HTML, and none behind a script.` : "The page has no links and no script drawing them.",
+    };
+  }
+  if (sitemapXml) {
+    const fromSitemap = linksFromSitemap(sitemapXml, base, limit);
+    if (fromSitemap.length) {
+      return {
+        links: fromSitemap,
+        source: "sitemap",
+        why: `The page draws its navigation with a script, so these ${fromSitemap.length} addresses come from its sitemap.`,
+      };
+    }
+  }
+  return {
+    links: fromPage,
+    source: fromPage.length ? "page" : "none",
+    why: "The page draws its navigation with a script and its sitemap lists nothing this site can use.",
+  };
+}

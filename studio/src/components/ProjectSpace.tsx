@@ -56,7 +56,7 @@ export default function ProjectSpace({ project, onClose }: ProjectSpaceProps) {
       if (!target || !exists(target)) return;
       if (readings[id]?.state === "reading") return;
       setReadings((current) => ({ ...current, [id]: { id, state: "reading" } }));
-      let body: { ok?: boolean; links?: { label: string; href: string }[]; error?: string } = {};
+      let body: { ok?: boolean; links?: { label: string; href: string }[]; source?: string; why?: string; error?: string } = {};
       let status = 0;
       try {
         const response = await fetch("/api/site", {
@@ -87,7 +87,17 @@ export default function ProjectSpace({ project, onClose }: ProjectSpaceProps) {
       setSpace((current) => mergeLive(current, id, body.links!));
       setReadings((current) => ({
         ...current,
-        [id]: { id, state: "read", detail: body.links!.length ? undefined : "no links on this page yet" },
+        [id]: {
+          id,
+          state: "read",
+          /* Where the links were found is part of the answer: an app shell's
+             sitemap is not the same claim as three anchors in the HTML. */
+          detail: body.links!.length
+            ? body.source === "sitemap"
+              ? "nav is drawn by a script — these came from its sitemap"
+              : undefined
+            : "no links on this page and nothing in its sitemap",
+        },
       }));
     },
     [exists, readings, space.hub, space.nodes]
