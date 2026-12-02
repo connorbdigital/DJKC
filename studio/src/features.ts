@@ -123,7 +123,8 @@ export const CAPABILITIES: Capability[] = [
     files: [
       { path: "api/chat.ts", role: "Serverless reply endpoint" },
       { path: "src/envKeys.ts", role: "Names the key a refusal is missing instead of saying \"unavailable\"" },
-      { path: "src/rateLimit.ts", role: "The per-visitor limit the endpoint spends against" },
+      { path: "src/rateLimit.ts", role: "The per-visitor limit the endpoint spends against, shared across instances when a store is configured" },
+      { path: "api/store.ts", role: "The KV client the shared limit counts in" },
       { path: "src/components/BookingChat.tsx", role: "The panel, launcher and invitation card", adapt: true },
       { path: "src/bookingGuide.ts", role: "The answer set — rewrite these for this business", adapt: true },
       { path: "src/components/Logo.tsx", role: "The mark in the header — swap in your own", adapt: true },

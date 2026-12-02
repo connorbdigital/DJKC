@@ -277,14 +277,6 @@ export const TODOS: StudioTodo[] = [
     state: "later",
   },
   {
-    id: "rate-limit-chat",
-    title: "Rate-limit /api/chat",
-    why: "It is an unauthenticated endpoint that spends money on a public site. The only item here that can cost you overnight.",
-    effort: "S",
-    where: "site",
-    state: "now",
-  },
-  {
     id: "anthropic-key",
     title: "Give the Studio's Agent a key on preview too",
     why: "ANTHROPIC_API_KEY is set for Production only, so the Agent works on the live Studio and refuses on every preview deployment — which is where a change gets tried first.",
@@ -528,6 +520,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#127",
+    title: "Twenty a minute means twenty a minute, on every instance",
+    what: "The chat limit was a counter in one warm instance: two instances were two allowances and a cold start was a fresh one — a speed bump on the one endpoint that spends money per request, not a limit. `createSharedLimiter` now counts in KV or Upstash when a store is configured (INCR plus PEXPIRE, a fixed window a second too generous rather than a script that must be right), keeps the memory limiter as the floor when it is not, fails open and says it did if the store goes down, and the response says which kind of limit it was. Five tests with an in-memory Redis, including the window rolling over.",
+    date: "2026-11-20",
+  },
   {
     ref: "#126",
     title: "The links behind a script, and two to-dos that were already built",
