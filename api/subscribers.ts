@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { LIST_KEY } from './subscribe.js';
 import { command, pairsFromHash, sameToken, store } from './store.js';
+import { refusal } from '../src/envKeys.js';
 
 const csvCell = (value: string) => `"${value.replace(/"/g, '""')}"`;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -25,8 +26,10 @@ export default async function subscribers(req: IncomingMessage & { body?: unknow
 
   const client = store();
   if (!client) {
-    res.statusCode = 503;
-    return res.end('List storage is not configured');
+    const { status, body } = refusal('api/store.ts', 'List storage is not configured');
+    res.statusCode = status;
+    res.setHeader('Content-Type', 'application/json');
+    return res.end(JSON.stringify(body));
   }
 
   if (req.method === 'DELETE') {

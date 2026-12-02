@@ -29,7 +29,7 @@ _This is the shelf that makes money: the form, the deposit, the answers that sto
 **What breaks without it.** Enquiries arrive as unstructured texts and DMs, two people can hold the same Saturday, and the price gets negotiated twice. Nothing records what was quoted.
 
 - Version: 1.0.1 · source: `connorbdigital/DJKC`
-- Files: `api/bookings.ts` (needs editing), `api/deposit.ts`, `src/components/Booking.tsx` (needs editing), `src/components/Reveal.tsx`, `src/components/Icons.tsx`, `src/utils/dates.ts`, `src/data.ts` (needs editing)
+- Files: `api/bookings.ts` (needs editing), `src/envKeys.ts`, `api/deposit.ts`, `src/components/Booking.tsx` (needs editing), `src/components/Reveal.tsx`, `src/components/Icons.tsx`, `src/utils/dates.ts`, `src/data.ts` (needs editing)
 - Environment: `STRIPE_SECRET_KEY`, `STRIPE_DEPOSIT_PERCENT`, `SITE_URL`
 - Install after: storage-kv
 - By hand: Replace the tiers and prices in the copied data file with this project's own; Point the copy at your booking address and social links; Decide the deposit percentage, or leave it at 50
@@ -43,7 +43,7 @@ _This is the shelf that makes money: the form, the deposit, the answers that sto
 **What breaks without it.** The same questions arrive by hand every week, and anyone who will not fill in a form leaves without asking at all.
 
 - Version: 1.1.0 · source: `connorbdigital/DJKC`
-- Files: `api/chat.ts`, `src/rateLimit.ts`, `src/components/BookingChat.tsx` (needs editing), `src/bookingGuide.ts` (needs editing), `src/components/Logo.tsx` (needs editing), `src/components/Icons.tsx`
+- Files: `api/chat.ts`, `src/envKeys.ts`, `src/rateLimit.ts`, `src/components/BookingChat.tsx` (needs editing), `src/bookingGuide.ts` (needs editing), `src/components/Logo.tsx` (needs editing), `src/components/Icons.tsx`
 - Environment: `CHAT_TOKEN`, `OPENAI_API_KEY`
 - By hand: Rewrite the answer set for this project; Set the allowance to what one conversation costs you — twenty a minute is this project's guess
 
@@ -74,7 +74,7 @@ _A booking that is not run becomes a complaint. These are the processes that kee
 **What breaks without it.** The site invites enquiries for dates the owner cannot work. A wrong yes is worse than a slow one: it has to be taken back.
 
 - Version: 1.0.0 · source: `connorbdigital/DJKC`
-- Files: `api/blocked.ts`, `api/availability.ts` (needs editing)
+- Files: `api/blocked.ts`, `src/envKeys.ts`, `api/availability.ts` (needs editing)
 - Install after: storage-kv, booking-form-deposits
 - By hand: Add the Blocked dates tab to your desk
 
@@ -117,7 +117,7 @@ _Getting one booking is expensive; getting the second from the same person is ne
 **What breaks without it.** The site takes a booking and then loses the relationship. The only way back to that person is paid advertising, or hoping they remember the URL.
 
 - Version: 1.0.1 · source: `connorbdigital/DJKC`
-- Files: `api/subscribe.ts`, `api/subscribers.ts`, `src/components/UpdatesSignup.tsx` (needs editing), `src/components/Icons.tsx`
+- Files: `api/subscribe.ts`, `api/subscribers.ts`, `src/envKeys.ts`, `src/components/UpdatesSignup.tsx` (needs editing), `src/components/Icons.tsx`
 - Environment: `SUBSCRIBERS_TOKEN`
 - Install after: storage-kv
 - By hand: Choose where the list should live long-term — a provider with unsubscribe links is the honest answer; Update the copy in the sign-up card

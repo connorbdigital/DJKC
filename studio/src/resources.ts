@@ -317,14 +317,6 @@ export const TODOS: StudioTodo[] = [
     state: "now",
   },
   {
-    id: "env-check",
-    title: "Make a missing key fail loudly",
-    why: "Today a missing variable looks like a quiet 'unavailable'. A startup check per endpoint would say which key is missing.",
-    effort: "S",
-    where: "site",
-    state: "next",
-  },
-  {
     id: "sitemap",
     title: "sitemap.xml and robots.txt",
     why: "The pages are generated for search and then not listed. One file each.",
@@ -568,6 +560,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#122",
+    title: "A missing key now says its own name",
+    what: "New `src/envKeys.ts` declares the variable, the endpoint and what a visitor loses without it, and every refusal now answers with the names that are missing and the sentence that fixes them — never a value. A test reads api/*.ts and fails if an endpoint grows a variable nobody declared, so the table cannot go stale. Wired into chat, bookings, the blocked-date list and the subscriber export.",
+    date: "2026-11-20",
+  },
   {
     ref: "#121",
     title: "A basket is a parcel: the £135 rule, per consignment, at checkout",

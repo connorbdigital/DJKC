@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { command, pairsFromHash, sameToken, store } from './store.js';
+import { refusal } from '../src/envKeys.js';
 
 export const BLOCKED_KEY = 'kc:blocked-dates';
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -16,7 +17,10 @@ export default async function blocked(req: IncomingMessage & { body?: unknown },
   if (!bookToken && !admin) return send(503, { error: 'Set ADMIN_TOKEN to manage blocked dates' });
   if (!sameToken(req.headers.authorization, bookToken, admin)) return send(401, { error: 'Unauthorised' });
   const client = store();
-  if (!client) return send(503, { error: 'Storage unavailable' });
+  if (!client) {
+    const { status, body } = refusal('api/store.ts', 'Storage unavailable');
+    return send(status, body);
+  }
 
   try {
     if (req.method === 'GET') {
