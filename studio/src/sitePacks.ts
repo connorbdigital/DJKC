@@ -154,7 +154,8 @@ export const SITE_PACKS: SitePack[] = [
       "One page that sells, with prices, packages and FAQs",
       "A priced enquiry form with a Stripe deposit",
       "A booking desk and an ICS feed for the dates already taken",
-      "Static pages generated for search, and a chat widget",
+      "Nineteen static pages — prices, shows, coverage, FAQ, about, event types and one per occasion — all with lastmod dates in the sitemap",
+      "Static pages generated for search, plus an llms.txt",
     ],
     cadence: [
       {
@@ -170,24 +171,26 @@ export const SITE_PACKS: SitePack[] = [
         when: "Quarterly, and before every season announcement",
         lines: ["The deposit percentage and the package price must move together, or the deposit stops covering the date."],
       },
+      {
+        title: "The occasion pages",
+        when: "Once a season, and whenever a new kind of booking turns up",
+        lines: [
+          "Each page is a different buyer; a page for a kind of night nobody books is a page to retire.",
+          "The menu is generated from `src/pages.ts`, so adding a page adds a link — nothing to remember.",
+        ],
+      },
     ],
     needs: [
       {
         severity: "now",
-        title: "Nineteen pages, and no menu to reach any of them",
-        seen: "The sitemap has 19 pages with lastmod dates: /book, /prices, /how-much-does-a-dj-cost, /wedding-dj, /dj-hire-manchester, /shows, /faq, /coverage, /about, /terms, /privacy, /event-types and seven occasion pages. The header on every page is a logo and four social icons — no navigation at all. The occasion pages are only reachable by scrolling to a block halfway down the homepage.",
-        fix: "Put the pages in the header: Prices · Shows · Coverage · FAQ · About, and the occasion pages under a short menu. Every page that is worth writing is worth a link.",
-      },
-      {
-        severity: "now",
-        title: "The counters read as negative numbers",
-        seen: "Fetched with scripts off, the proof counters read “-1058+ Club shows played”, “-2203K Streams on originals”, “-864% Promoters rebook”, “-35 Residencies & takeovers”. The minus sign is the animation's start value leaking into the text.",
-        fix: "Same fix as the agency site: the number goes in the HTML, the animation moves a copy. A promoter reading “-864% rebook” is reading a broken page.",
+        title: "The counters start at zero in the HTML",
+        seen: "The live page shows 1058+ club shows, 2203K streams and 864% rebooked — but this repository's Counter component renders `0` first and animates up, so any render without the animation says “0+”. An earlier note of mine read the minus signs in a fetched list as negatives; that was a reading error, and the numbers themselves are fine.",
+        fix: "Print the value, animate a copy — done in `src/components/SocialProof.tsx`. The test that would keep it done: render the component and assert the number is in the text before any effect runs.",
       },
       {
         severity: "next",
         title: "The photographs are inside the HTML",
-        seen: "Every image on the homepage comes back as a base64 data URI — the hero, the deck, the crowd shot — so the HTML carries the pictures themselves.",
+        seen: "The homepage images come back as base64 data URIs — the hero, the deck, the crowd shot — so the document carries the pictures themselves and nothing is cached.",
         fix: "Serve them as files at three widths with lazy loading. Inlined images cannot be cached, cannot be indexed by image search, and cannot be resized for a phone.",
       },
       {
@@ -197,20 +200,23 @@ export const SITE_PACKS: SitePack[] = [
         fix: "Echo the price and the deposit on the confirmation, so the email and the page agree before anyone rings the venue.",
       },
     ],
+    resolved: [
+      "Nineteen pages with no menu: the header now carries a Pages menu — Book, Money, The act and all seven occasions — generated from `src/pages.ts`, the same list the static pages are written from, so a page cannot be published and unlinked. Verified by `tests/pages.test.ts`; live once this deploys.",
+    ],
     note: [
       "The writing here is better than most agency sites and the offer is clear in the first line: a house DJ who sings live, from £650, in the North West, with a reply in 24 hours. The photographs are strong, the prices are consistent, and the sitemap has dates on it — this is the most finished thing in the portfolio.",
-      "What it is missing is a way around it. Nineteen pages exist — prices, shows, coverage, FAQ, about, event types and one per occasion — and the header is a logo and four social links. A promoter who lands on the homepage and wants the wedding page has to scroll three screens and hope. The same nineteen pages are the site's best SEO asset and they are effectively unlinked.",
-      "Two smaller things: the images are base64 inside the document, so nothing is cached and no image is indexable; and the proof counters read as negative numbers without scripts, which turns the strongest sentence on the page into nonsense for anyone whose browser is slow.",
+      "What it was missing was a way around it: nineteen pages — prices, shows, coverage, FAQ, about, event types and one per occasion — and a header made of a logo and four social links. A promoter who wanted the wedding page had to scroll three screens and hope. The menu that fixes it is now generated from `src/pages.ts`, the same list the pages are written from, which means the fix cannot rot.",
+      "Two things are left, and neither is urgent: the photographs are inside the HTML as base64, so nothing is cached or indexable, and the booking confirmation does not repeat the price it quoted.",
     ],
     again: [
-      "A `pages.ts` registry that every page and every navigation item is generated from — the nav cannot forget a page that exists, because it is the same list.",
-      "A real header: Prices · Shows · Coverage · FAQ · About, with the seven occasion pages in a menu. On mobile, a sheet rather than a hamburger that hides the price.",
+      "A `pages.ts` registry that every page, every menu item and every footer link is generated from — done, and now the rule rather than the exception.",
+      "A real header: Prices · Shows · Coverage · Questions · About, with the seven occasion pages in a menu. On mobile, a sheet rather than a hamburger that hides the price.",
       "Photographs as files at three widths, lazy-loaded, with alt text that names the venue. Base64 is a decision that costs you every cache.",
       "Counters that print the final number and animate a copy of it, so the no-JS page is still true.",
       "One booking flow that quotes the price back on the confirmation and in the email, from the same pricing table the page uses.",
     ],
     headline:
-      "Give it a menu: nineteen pages with no way in is the cheapest fix on this list and the one that pays first.",
+      "The menu is in. What is left is the pictures out of the HTML and the price on the confirmation.",
   },
   {
     id: "hearth-and-grain",

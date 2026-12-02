@@ -501,13 +501,14 @@ export const TODOS: StudioTodo[] = [
     state: "later",
   },
   {
-    id: "djkc-menu",
-    title: "Give DJKC a menu, and get its pictures out of the HTML",
-    why: "Nineteen pages with lastmod dates — prices, shows, coverage, FAQ, about, event types and seven occasion pages — and the header is a logo and four social icons, so every one of them is reachable only by scrolling or by Google. The images are base64 inside the document, which cannot be cached, indexed or resized, and the proof counters read as negative numbers (\"-864% promoters rebook\") without scripts.",
+    id: "djkc-pictures",
+    title: "Get DJKC's photographs out of the HTML, and the price onto the confirmation",
+    why: "The menu is in — nineteen pages, generated from src/pages.ts, tested. What is left is mechanical: the images are base64 inside the document (no caching, no image search, no responsive sizing) and the booking confirmation does not repeat the price the form quoted.",
     effort: "M",
     where: "site",
     state: "next",
   },
+
   {
     id: "vercel-protection",
     title: "Decide what Vercel preview protection is for",
@@ -599,6 +600,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#116",
+    title: "A menu for nineteen pages, rooms as arithmetic, and the rules written down",
+    what: "DJKC gets a Pages menu generated from one registry that the static pages are also written from, with a test that fails if a second list reappears; counters print their number instead of counting to it; the Studio gets rooms as pure layouts with overlap tests; docs/RULES.md lists twelve enforced rules and five that should exist.",
+    date: "2026-11-20",
+  },
   {
     ref: "#115",
     title: "A note on every site, and what starting again would look like",

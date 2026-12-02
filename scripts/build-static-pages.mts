@@ -17,6 +17,7 @@ import {
   siblingsOf,
   type EventType,
 } from '../src/eventTypes.ts';
+import { MENU_PAGES } from '../src/pages.ts';
 import {
   AREA_GROUPS,
   BOOKING_EMAIL,
@@ -45,18 +46,9 @@ const esc = (value: string) =>
 
 const json = (value: unknown) => `<script type="application/ld+json">${JSON.stringify(value)}</script>`;
 
-const PAGES = [
-  { href: '/book.html', label: 'Book' },
-  { href: '/prices.html', label: 'Prices' },
-  { href: '/how-much-does-a-dj-cost.html', label: 'DJ costs' },
-  { href: '/wedding-dj.html', label: 'Weddings' },
-  { href: '/dj-hire-manchester.html', label: 'DJ hire' },
-  { href: '/shows.html', label: 'Live dates' },
-  { href: '/faq.html', label: 'Questions' },
-  { href: '/coverage.html', label: 'Coverage' },
-  { href: '/about.html', label: 'About' },
-  { href: '/event-types.html', label: 'Occasions' },
-];
+/* One list, from `src/pages.ts`: the navbar, the menu and this generator read the
+   same registry, so a page cannot be written and left unreachable. */
+const PAGES = MENU_PAGES.map((page) => ({ href: page.href, label: page.label }));
 
 const STYLES = `
 :root{color-scheme:dark}
