@@ -421,19 +421,19 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
+    id: "parcel-rule-on-the-page",
+    title: "Say the parcel rule where a customer reads it",
+    why: "The checkout now groups a basket into parcels and refuses a foreign consignment at or over £135, but the delivery promise on a product page still reads as if the basket were a list. The import page (returns address, importer, who pays the postage) is the right home for the sentence.",
+    effort: "S",
+    where: "site",
+    state: "next",
+  },
+  {
     id: "import-legal-page",
     title: "The import page: returns address, importer, who pays the postage",
     why: "Section 3b's five duties are the shop's, not the seller's. A China-direct line cannot lawfully sell until the pre-contract facts exist somewhere a customer reads before paying, and the £135 consignment rule is explained in the same place.",
     effort: "M",
     where: "site",
-    state: "next",
-  },
-  {
-    id: "parcel-customs-check",
-    title: "Treat the basket as a parcel, not a list of items",
-    why: "The £135 threshold is per consignment, not per product: two £90 lines are one parcel over the line and the customer pays at the door. No code knows that yet, and the delivery promise on the page quietly implies it does not matter.",
-    effort: "M",
-    where: "commerce",
     state: "next",
   },
   {
@@ -568,6 +568,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#121",
+    title: "A basket is a parcel: the £135 rule, per consignment, at checkout",
+    what: "New `lib/parcels.js` groups a priced basket by the warehouse each line ships from and applies HMRC's £135 limit to the consignment rather than the product — so two £90 lines from one warehouse are one £180 parcel that is an import. The checkout prices the basket, then asks what parcels it is: a crossing consignment is refused with the estimate, the reason and the way out, and every other answer carries the parcels beside the price. The generated catalogue now records each product's origin, because the rule needs it; eight tests cover the arithmetic, and the delivery promise's own wording is left as its own todo.",
+    date: "2026-11-20",
+  },
   {
     ref: "#120",
     title: "A lane you can work in: tick it, copy the changelog line, draft it",

@@ -13,6 +13,7 @@
 
 import { CATALOGUE } from "../lib/catalogue.js";
 import { DELIVERY, priceBasket, sessionBody, formatMoney } from "../lib/pricing.js";
+import { parcelsOf } from "../lib/parcels.js";
 
 const STRIPE = "https://api.stripe.com/v1/checkout/sessions";
 const TIMEOUT_MS = 12_000;
@@ -68,6 +69,9 @@ async function handle(req, res) {
       freeOver: formatMoney(DELIVERY.freeOver),
       delivery: formatMoney(DELIVERY.standard),
       currency: "GBP",
+      /* How many lines come from a warehouse that is not in the UK: those are the
+         ones the £135 consignment rule applies to. */
+      foreign: CATALOGUE.filter((product) => (product.origin ?? "uk") !== "uk").length,
     });
     return;
   }
@@ -90,6 +94,22 @@ async function handle(req, res) {
     return;
   }
 
+  /* A basket is a parcel. Two £90 lines from one warehouse are one £180
+     consignment, and a £180 consignment from abroad is an import whose charges
+     somebody collects at the door. The shop refuses to take the card rather than
+     hand over that surprise, and says what would fix it. */
+  const parcels = parcelsOf(priced.lines, CATALOGUE);
+  if (parcels.blocked) {
+    json(res, 409, {
+      ok: false,
+      priced: { subtotal: priced.subtotal, shipping: priced.shipping, total: priced.total },
+      parcels,
+      error: `${parcels.headline} ${parcels.detail} Nothing has been charged.`,
+      suggestion: "Remove a line to bring the foreign consignment under £135, or ask us to pay the duty in advance and we will quote it as a line at checkout.",
+    });
+    return;
+  }
+
   const key = keyOf();
   if (!key) {
     /* 503 with the whole truth: what is missing, where it goes, and what the
@@ -98,9 +118,10 @@ async function handle(req, res) {
       ok: false,
       configured: false,
       priced: { subtotal: priced.subtotal, shipping: priced.shipping, total: priced.total },
+      parcels,
       error:
         "Payments are not switched on yet. The basket is priced and the delivery is worked out " +
-        `(${formatMoney(priced.subtotal)} + ${formatMoney(priced.shipping)}), but no Stripe key is set on this ` +
+        `(${formatMoney(priced.subtotal)} + ${formatMoney(priced.shipping)}; ${parcels.parcels.length} parcel${parcels.parcels.length === 1 ? "" : "s"}), but no Stripe key is set on this ` +
         "deployment, so no card is taken. Set STRIPE_SECRET_KEY in the ecommerce project and it starts working.",
     });
     return;
@@ -149,6 +170,7 @@ async function handle(req, res) {
       url: session.url,
       id: session.id,
       priced: { subtotal: priced.subtotal, shipping: priced.shipping, total: priced.total },
+      parcels,
     });
   } catch (problem) {
     json(res, 502, {
