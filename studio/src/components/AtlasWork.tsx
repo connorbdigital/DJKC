@@ -9,6 +9,7 @@ import {
   type TodoFilter,
 } from "../atlas";
 import { TODOS, type Effort, type TodoState, type TodoWhere } from "../resources";
+import { DONE_KEY, SEED_KEY, laneOf, landedLine, laneText, parseDone, toggleDone } from "../todoLane";
 
 /**
  * The three things the space could not do: work the queue, ask for a route, and
@@ -47,8 +48,13 @@ export function AtlasWork({ open, onClose, atlas, selectedId, onFly, onHighlight
   const [target, setTarget] = useState("");
   const [since, setSince] = useState("2026-01-01");
   const [copied, setCopied] = useState("");
+  const [done, setDone] = useState<string[]>(() => parseDone(window.localStorage.getItem(DONE_KEY)));
 
-  const lane = useMemo(() => filterTodos(filter), [filter]);
+  const lane = useMemo(
+    () => filterTodos(filter).filter((todo) => !done.includes(todo.id)),
+    [filter, done]
+  );
+  const whole = useMemo(() => laneOf(TODOS, done), [done]);
   const selected = useMemo(() => atlas.nodes.find((node) => node.id === selectedId) ?? null, [atlas, selectedId]);
 
   /* The clock starts at the day you were last here, which is the only date that
@@ -85,7 +91,9 @@ export function AtlasWork({ open, onClose, atlas, selectedId, onFly, onHighlight
     <section className="atlas-hud atlas-panel-sheet atlas-work" aria-label="Lane, routes and time">
       <div className="atlas-sheet-head">
         <h2>Work</h2>
-        <span className="muted small">{lane.length} in the lane</span>
+        <span className="muted small">
+          {lane.length} in the lane · {whole.byState.now} now · {whole.done.length} ticked here
+        </span>
         <button className="btn ghost" type="button" onClick={onClose} aria-label="Close">
           ×
         </button>
@@ -145,15 +153,62 @@ export function AtlasWork({ open, onClose, atlas, selectedId, onFly, onHighlight
                 <button type="button" className="btn ghost" onClick={() => copy(todoBrief(todo), todo.id)}>
                   {copied === todo.id ? "Brief copied" : "Copy the brief"}
                 </button>
+                <button
+                  type="button"
+                  className="btn ghost"
+                  title="Send this to the Agent tab, brief and all"
+                  onClick={() => {
+                    window.localStorage.setItem(SEED_KEY, todoBrief(todo));
+                    window.location.hash = "draft";
+                  }}
+                >
+                  Draft this
+                </button>
+                <button
+                  type="button"
+                  className="btn ghost"
+                  title="Add the changelog line to the clipboard, then tick it out of this browser's lane"
+                  onClick={() => {
+                    copy(landedLine(todo), todo.id);
+                    setDone((current) => {
+                      const next = toggleDone(current, todo.id);
+                      window.localStorage.setItem(DONE_KEY, JSON.stringify(next));
+                      return next;
+                    });
+                  }}
+                >
+                  {copied === todo.id ? "Line copied · ticked" : "Tick it off"}
+                </button>
               </div>
             </li>
           ))}
           {!lane.length && <li className="muted small">Nothing matches those three. Try “any”.</li>}
         </ol>
         <p className="muted small">
-          Paste a brief into the <a href="#tab=draft">Agent tab</a> to draft the change. {TODOS.length} todos in total; the
-          page version is <a href="https://github.com/connorbdigital/DJKC/blob/main/docs/TODO.md">docs/TODO.md</a>.
+          A tick here is this browser remembering you dealt with it, not the todo being landed —{" "}
+          <strong>Tick it off</strong> copies the changelog line and hides the row; the change still has to be a pull
+          request, and <code>docs/TODO.md</code> is the record. <strong>Draft this</strong> hands the brief to the{" "}
+          <a href="#tab=draft">Agent tab</a>. {TODOS.length} todos in total; the page version is{" "}
+          <a href="https://github.com/connorbdigital/DJKC/blob/main/docs/TODO.md">docs/TODO.md</a>.
         </p>
+        {whole.done.length > 0 && (
+          <div className="atlas-work-actions">
+            <button type="button" className="btn ghost" onClick={() => copy(laneText(TODOS, done), "lane")}>
+              {copied === "lane" ? "Lane copied" : "Copy the lane as text"}
+            </button>
+            <button
+              type="button"
+              className="btn ghost"
+              title="Put every ticked row back in the lane"
+              onClick={() => {
+                window.localStorage.removeItem(DONE_KEY);
+                setDone([]);
+              }}
+            >
+              Put back {whole.done.length} ticked
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="atlas-work-route">

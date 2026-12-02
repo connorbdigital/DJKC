@@ -445,14 +445,6 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
-    id: "atlas-todo-lane",
-    title: "Give the Atlas a todo lane you can work in",
-    why: "Every todo is already a node in the shelf district, but the space cannot filter them by state, tick one off, or start a change from one. A node you cannot act on is a decoration; the Studio already knows how to draft a branch and open a PR.",
-    effort: "M",
-    where: "studio",
-    state: "next",
-  },
-  {
     id: "aliexpress-api-pull",
     title: "Pull a category from AliExpress\u2019s product API",
     why: "The only route to bulk discovery: an approved app key, a paged loop, and the nine columns written straight into the shape the importer already reads. The benchmark to-do is already waiting for rows it did not have to invent.",
@@ -576,6 +568,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#120",
+    title: "A lane you can work in: tick it, copy the changelog line, draft it",
+    what: "The Atlas's Work panel now orders the lane by what is due and then by size, holds the darkest thing at the top, lets you tick a row out of this browser's lane — copying the exact LANDED line as it goes — and hands any row's brief straight to the Agent tab. It says plainly that a tick is not a merge, and puts every ticked row back with one button.",
+    date: "2026-11-20",
+  },
   {
     ref: "#119",
     title: "The numbers in the Atlas are counted, or they are not printed",

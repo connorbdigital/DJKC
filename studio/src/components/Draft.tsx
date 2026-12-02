@@ -5,6 +5,7 @@ import { createBranch, defaultBranch, openPull, readFile, writeFile } from "../g
 import { branchName, targetPath } from "../installer";
 import { defaultRules, rulesBrief, serialiseRules } from "../project";
 import type { DraftPlan, Repo } from "../types";
+import { SEED_KEY } from "../todoLane";
 
 export function Draft({ token, repos }: { token: string; repos: Repo[] }) {
   const [brief, setBrief] = useState("");
@@ -19,6 +20,15 @@ export function Draft({ token, repos }: { token: string; repos: Repo[] }) {
   const [rules, setRules] = useState<{ text: string | null; checked: boolean }>({ text: null, checked: false });
   const [pathToAttach, setPathToAttach] = useState("");
   const [log, setLog] = useState<string[]>([]);
+
+  /* A brief sent from the Atlas's lane arrives here, once: read it, then clear it,
+     so coming back tomorrow does not re-draft yesterday's todo. */
+  useEffect(() => {
+    const seed = window.localStorage.getItem(SEED_KEY);
+    if (!seed) return;
+    window.localStorage.removeItem(SEED_KEY);
+    setBrief(seed);
+  }, []);
 
   /* Project rules live in studio.json at the repo root. */
   useEffect(() => {
