@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { checkSite, checkUrl, pagePreview } from "../src/sitecheck.js";
-import { internalLinks } from "../src/atlasSpace.js";
+import { decideLinks } from "../src/atlasSpace.js";
 import { pageFacts } from "../src/plate.js";
 import { PAGE_HEADERS, proxyPage } from "../src/pageProxy.js";
 import { clientKey, createLimiter, retryAfterSeconds } from "../src/rateLimit.js";
@@ -95,6 +95,33 @@ async function readPage(target: URL, signal: AbortSignal): Promise<PageResult> {
 
   const html = new TextDecoder("utf-8", { fatal: false }).decode(Buffer.concat(parts.map((part) => Buffer.from(part))));
   return { ok: true, html, truncated };
+}
+
+/**
+ * A site's own sitemap, for the pages that draw their navigation with a script.
+ *
+ * Best effort on purpose: a missing or broken sitemap is not an error the person
+ * asked for, it just means the panel says the links could not be found. Read with
+ * the same redirect and size rules as the page itself, so this cannot become a
+ * way to fetch anything the page fetch would refuse.
+ */
+async function readSitemap(target: URL, signal: AbortSignal): Promise<string | null> {
+  try {
+    const response = await fetch(new URL("/sitemap.xml", target).toString(), {
+      redirect: "follow",
+      signal,
+      headers: {
+        "User-Agent": "KC-Studio site check (+https://github.com/connorbdigital/DJKC)",
+        Accept: "application/xml,text/xml",
+      },
+    });
+    if (!response.ok) return null;
+    const text = await response.text();
+    if (text.length > MAX_BYTES) return null;
+    return text;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -392,7 +419,16 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     /* The City asks for `links` when it opens a project's space: the anchors on
        this page that stay on this site, which are the streams between stars. */
     if (payload.links === true) {
-      json(res, 200, { ok: true, links: internalLinks(html, target.toString(), 40), truncated: page.truncated });
+      /* A page with three anchors answers from the page. An app shell — which is
+         most of the modern web — answers from its sitemap, and the panel is told
+         which, so "no links" stops meaning "a site with one page". */
+      const pick = decideLinks(html, target.toString(), null, 40);
+      let found = pick;
+      if (pick.links.length < 3) {
+        const xml = await readSitemap(target, controller.signal);
+        if (xml) found = decideLinks(html, target.toString(), xml, 40);
+      }
+      json(res, 200, { ok: true, links: found.links, source: found.source, why: found.why, truncated: page.truncated });
       return;
     }
     const report = checkSite(html, target.toString());

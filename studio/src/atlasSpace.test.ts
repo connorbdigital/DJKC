@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildSpace, inbound, internalLinks, mergeLive, pageId } from "./atlasSpace";
+import { buildSpace, decideLinks, inbound, internalLinks, linksFromSitemap, looksScriptRendered, mergeLive, pageId } from "./atlasSpace";
 
 const WORK = pageId("https://kaysie.sitebuildup.co.uk/work");
 
@@ -142,5 +142,52 @@ describe("folding live links into the space", () => {
     expect(ranked.find((row) => row.id === pageId("https://kaysie.sitebuildup.co.uk/enquire"))!.count).toBeGreaterThan(
       ranked.find((row) => row.id === WORK)!.count
     );
+  });
+});
+
+describe("a page whose links are drawn by a script", () => {
+  const shell = `<!doctype html><html><head><title>Studio</title><script type="module" src="/assets/index.js"></script></head><body><div id="root"></div></body></html>`;
+  const sitemap = `<?xml version="1.0"?><urlset>
+    <url><loc>https://studio.example/</loc></url>
+    <url><loc>https://studio.example/pages/terms.html</loc></url>
+    <url><loc>https://studio.example/pages/atlas-json.html</loc></url>
+    <url><loc>https://elsewhere.example/nothing</loc></url>
+  </urlset>`;
+
+  it("tells an empty shell from a page that simply has few links", () => {
+    expect(looksScriptRendered(shell)).toBe(true);
+    expect(looksScriptRendered(`<html><body><p>No links here, and no script either.</p></body></html>`)).toBe(false);
+    expect(looksScriptRendered(`<a href="/a">a</a><a href="/b">b</a><a href="/c">c</a>`)).toBe(false);
+  });
+
+  it("reads the sitemap, keeps this site, and gives each address a name", () => {
+    const links = linksFromSitemap(sitemap, "https://studio.example/");
+    expect(links.map((link) => link.href)).toEqual([
+      "https://studio.example/pages/terms.html",
+      "https://studio.example/pages/atlas-json.html",
+    ]);
+    expect(links.map((link) => link.label)).toEqual(["Terms", "Atlas json"]);
+  });
+
+  it("prefers the document, falls back to the sitemap, and says which", () => {
+    const pageWithLinks = `<a href="/one">One</a><a href="/two">Two</a><a href="/three">Three</a>`;
+    const fromPage = decideLinks(pageWithLinks, "https://studio.example/", sitemap);
+    expect(fromPage.source).toBe("page");
+    expect(fromPage.why).toContain("own HTML");
+
+    const fromSitemap = decideLinks(shell, "https://studio.example/", sitemap);
+    expect(fromSitemap.source).toBe("sitemap");
+    expect(fromSitemap.links).toHaveLength(2);
+    expect(fromSitemap.why).toContain("sitemap");
+
+    const nothing = decideLinks(shell, "https://studio.example/", null);
+    expect(nothing.source).toBe("none");
+    expect(nothing.links).toEqual([]);
+    expect(nothing.why).toContain("sitemap lists nothing");
+  });
+
+  it("never invents a link from another site's sitemap", () => {
+    const other = `<urlset><url><loc>https://elsewhere.example/x</loc></url></urlset>`;
+    expect(linksFromSitemap(other, "https://studio.example/")).toEqual([]);
   });
 });

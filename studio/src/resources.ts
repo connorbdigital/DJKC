@@ -229,14 +229,6 @@ export const TODOS: StudioTodo[] = [
     state: "now",
   },
   {
-    id: "shop-order-email",
-    title: "Email the order, and write it down",
-    why: "Stripe sends its own receipt; the shop sends nothing and records nothing. A webhook that writes the order and mails it is what turns a payment into an order someone can refund or re-send.",
-    effort: "M",
-    where: "commerce",
-    state: "next",
-  },
-  {
     id: "shop-legal",
     title: "Fill in who the customer is buying from",
     why: "Checked on 2026-12-02: commerce/ already writes all four pages — privacy, terms of sale, cookies and an accessibility statement — and the terms page now opens with the seller's details. Five of them are deliberately blank: registered company name, company number, registered office, VAT number and returns address. The build refuses to switch selling on while they are empty, so this is the last fact between the shop and a card being taken, and it is not code.",
@@ -282,14 +274,6 @@ export const TODOS: StudioTodo[] = [
     why: "The bridge only reads today: /me and /projects. Anything's API also creates, duplicates, renames, publishes and deletes projects, and lists deployments, files, logs, secrets and databases. Read-only is a decision, not a limit of the API — write it down before an agent assumes either way.",
     effort: "M",
     where: "ops",
-    state: "later",
-  },
-  {
-    id: "anything-space-links",
-    title: "Read a page's links when the page is behind a script",
-    why: "A project's space draws the links it can read from the HTML. A page whose navigation is built by JavaScript shows only the streams the record already knew. Not a bug to fix quietly: say it on the page, which the space does, and decide whether a headless read is worth the deployment size.",
-    effort: "M",
-    where: "studio",
     state: "later",
   },
   {
@@ -378,14 +362,6 @@ export const TODOS: StudioTodo[] = [
     why: "WebXR is wired and has only ever answered 'No headset'. Untested is not the same as working.",
     effort: "S",
     where: "studio",
-    state: "later",
-  },
-  {
-    id: "order-record",
-    title: "Write an order down",
-    why: "No order record means no refund, no support and no reporting — and a payment you will argue about.",
-    effort: "M",
-    where: "commerce",
     state: "later",
   },
   {
@@ -552,6 +528,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#126",
+    title: "The links behind a script, and two to-dos that were already built",
+    what: "A project's space now reads a page whose navigation is drawn in JavaScript: `decideLinks` answers from the HTML when the HTML has links, from the page's own sitemap when it is an app shell, and says which on the panel — so an empty shell stops looking like a one-page site. Auditing the list itself: the order webhook already writes the order to KV, mails the confirmation and hands the lines to a supplier, with 39 tests — so 'Email the order' and 'Write an order down' were stale, and are recorded as landed rather than left to be done twice.",
+    date: "2026-11-20",
+  },
   {
     ref: "#125",
     title: "Who you are buying from, and what a basket weighs at the border",
