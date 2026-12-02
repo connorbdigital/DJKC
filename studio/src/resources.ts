@@ -576,6 +576,12 @@ export interface LandedItem {
 
 export const LANDED: LandedItem[] = [
   {
+    ref: "#112",
+    title: "The pages district: every page, readable",
+    what: "Twenty-two pages the build writes — one per process and the seven template sites — as stars in a district of their own; selecting one opens it over the space at the size of the window, with the address, a tab link and a note when the page is not built yet.",
+    date: "2026-11-20",
+  },
+  {
     ref: "#110",
     title: "Sixteen homepage screenshots, taken by a browser in CI",
     what: "Five public sites, the shop, the artist site and all seven template demos, shot at 1200×800 and committed — the job serves public/ itself for the demos, empties the folder first, and refuses to photograph a login wall.",

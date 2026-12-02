@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { BRIEFS, briefsByService, briefsMarkdown } from "./atlasBriefs";
 import { SITE_TEMPLATES } from "./siteTemplates";
+import { STUDIO_PAGES } from "./studioPages";
 import {
   BUILT,
   PROJECTS,
@@ -52,6 +53,7 @@ describe("the space", () => {
     expect(atlas.nodes.filter((node) => node.kind === "built")).toHaveLength(BUILT.length);
     expect(atlas.nodes.filter((node) => node.kind === "component")).toHaveLength(STUDIO_COMPONENTS.length);
     expect(atlas.nodes.filter((node) => node.kind === "template")).toHaveLength(SITE_TEMPLATES.length);
+    expect(atlas.nodes.filter((node) => node.kind === "page")).toHaveLength(STUDIO_PAGES.length);
     expect(atlas.nodes.length).toBe(
       CAPABILITIES.length +
         PACKS.length +
@@ -63,7 +65,8 @@ describe("the space", () => {
         LINKS.length +
         BUILT.length +
         STUDIO_COMPONENTS.length +
-        SITE_TEMPLATES.length
+        SITE_TEMPLATES.length +
+        STUDIO_PAGES.length
     );
   });
 
@@ -115,6 +118,7 @@ describe("the space", () => {
       "component",
       "link",
       "pack",
+      "page",
       "project",
       "site",
       "step",

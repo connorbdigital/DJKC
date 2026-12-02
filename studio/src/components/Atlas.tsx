@@ -61,6 +61,7 @@ const KIND_DISTRICT: Record<NodeKind, District> = {
   link: "shelf",
   built: "shelf",
   component: "studio",
+  page: "pages",
 };
 
 const FILTERS: { id: NodeKind | "all"; label: string }[] = [
@@ -76,6 +77,8 @@ const FILTERS: { id: NodeKind | "all"; label: string }[] = [
   { id: "todo", label: "To do" },
   { id: "link", label: "Links" },
   { id: "component", label: "Studio parts" },
+  { id: "page", label: "Pages" },
+  { id: "template", label: "Templates" },
 ];
 
 const POSE_KEY = "atlas:pose";
@@ -292,6 +295,13 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   const [workOpen, setWorkOpen] = useState(false);
   const [holo, setHolo] = useState(false);
   const [shotsOn, setShotsOn] = useState(false);
+  /* A page is not a place you fly to: it is something you read. Selecting one
+     opens it over the space, at the size of the window, because a page rendered
+     at star scale is a page you cannot read. */
+  const [reader, setReader] = useState<{ title: string; url: string } | null>(null);
+  /* The process pages are written *after* the build, so in `npm run dev` they do
+     not exist yet. Saying so beats an empty frame that looks like a broken space. */
+  const [readerMissing, setReaderMissing] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [nodeNotes, setNodeNotes] = useState<NodeNotes>(() => {
     try {
@@ -451,6 +461,7 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
             /* A project is a star with an inside: clicking one opens its own
                space instead of only describing it in the panel. */
             if (node?.kind === "project" || node?.kind === "app") setSpace(node);
+            if (node?.kind === "page" && node.href) setReader({ title: node.label, url: node.href });
             /* Anything else that has pages can still be opened inside the Atlas
                with the button in the actions row. */
             /* A site opens on its plate, not on an iframe: the picture of the
@@ -632,7 +643,28 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
     atlasNodesRef.current = atlas.nodes;
   }, [atlas]);
 
-  /* A node link clicked while the space is already open has to open that node. */
+  /* Escape closes the reader before it closes anything else: it is the top of
+     the stack, and it is the thing the hand reaches for. */
+  useEffect(() => {
+    if (!reader) return;
+    const controller = new AbortController();
+    setReaderMissing(false);
+    fetch(reader.url, { method: "HEAD", signal: controller.signal })
+      .then((response) => setReaderMissing(!response.ok))
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, [reader]);
+
+  useEffect(() => {
+    if (!reader) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setReader(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [reader]);
+
+  /* A page link clicked while the space is already open has to open that node. */
   useEffect(() => {
     const sync = () => {
       const node = nodeFromHash(window.location.hash, atlas);
@@ -1496,6 +1528,15 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
           </div>
           <h2>{selected.label}</h2>
           <p className="atlas-detail-line">{selected.line}</p>
+          {selected.kind === "page" && selected.href && (
+            <button
+              className="btn atlas-read-it"
+              type="button"
+              onClick={() => setReader({ title: selected.label, url: selected.href! })}
+            >
+              Read it — at the size of the window
+            </button>
+          )}
           {/* The description is on the board beside the node when there is a
               screen wide enough for one; the panel keeps the controls, your note
               and the links, and does not say the same thing twice. */}
@@ -1978,6 +2019,38 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
       )}
 
       {space && <ProjectSpace3D project={space} onClose={() => setSpace(null)} />}
+
+      {reader && (
+        <div className="atlas-reader" role="dialog" aria-modal="true" aria-label={reader.title}>
+          <header className="atlas-reader-bar">
+            <div>
+              <strong>{reader.title}</strong>
+              <code>{reader.url}</code>
+              {readerMissing && (
+                <em className="atlas-reader-missing">
+                  This page is written by the build, so it is not here in dev — run “npm run build”, or open the tab.
+                </em>
+              )}
+            </div>
+            <div className="atlas-reader-actions">
+              <a className="btn ghost" href={reader.url} target="_blank" rel="noreferrer">
+                Open in a tab
+              </a>
+              <button className="btn" type="button" onClick={() => setReader(null)} autoFocus>
+                Close
+              </button>
+            </div>
+          </header>
+          <iframe
+            className="atlas-reader-frame"
+            src={reader.url}
+            title={reader.title}
+            /* The page is written by the build, so it is the same file the site
+               serves: no sandbox attribute that would stop its own styles. */
+            onLoad={() => setStatus(`Reading ${reader.title}.`)}
+          />
+        </div>
+      )}
 
       {!ready && !failed && <div className="atlas-hud atlas-loading">Building the space…</div>}
     </div>
