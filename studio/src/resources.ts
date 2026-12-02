@@ -470,6 +470,14 @@ export const TODOS: StudioTodo[] = [
   },
 
   {
+    id: "build-rate-limit",
+    title: "A merged commit now waits for the Hobby build quota",
+    why: "Checked on 2026-12-02: production is current through PR #122, then three Vercel checks answered `upgradeToPro=build-rate-limit` and PR #123's deploy went with them. The code was fine; the plan ran out of builds for the day. Either merge in batches and accept a lag, or the plan changes — nothing to code either way, which is why it is not in 'now'.",
+    effort: "S",
+    where: "ops",
+    state: "next",
+  },
+  {
     id: "vercel-protection",
     title: "Decide what Vercel preview protection is for",
     why: "Checked on 2026-12-02: the djkc project carries ssoProtection `all_except_custom_domains`, so every preview answers a stranger with a login screen. That is right for a preview and wrong for the one URL that gets shared: the screenshot job cannot photograph it, and neither can anyone you send it to. Either protection comes off the production alias, or the job gets a protection-bypass secret in the repository secrets.",
@@ -555,7 +563,7 @@ export const LANDED: LandedItem[] = [
   {
     ref: "#123",
     title: "Production is current again: the deploy cap reset and every merge is live",
-    what: "The daily deployment cap that pinned production to the PR 78 build has reset. The shop is promoted through PR #121 and the DJ KC site through PR #122, both built from main with no manual step — so \"merged but not live\" is no longer a standing excuse, and the todo that said otherwise is gone. The preview-protection item now records the setting it was read from.",
+    what: "The daily deployment cap that pinned production to the PR 78 build has reset: the shop is promoted through PR #121 and the DJ KC site is live on PR #122, both built from main (read off the Vercel account, not assumed). The todo that said production was stuck is gone. What replaced it is smaller and real — the Hobby plan's build quota, which is now what a merged commit waits for.",
     date: "2026-11-20",
   },
   {
