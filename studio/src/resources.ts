@@ -453,14 +453,6 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
-    id: "atlas-live-facts",
-    title: "Stop typing the project facts into the Atlas",
-    why: "Dates are now read from git (npm run dates) rather than typed, but the facts beside them — 498 tests, 64 pages, 32 products — are still hand-written with the day they were measured on them. Same generator, one more field, and the measurement stops being a person's memory.",
-    effort: "S",
-    where: "studio",
-    state: "next",
-  },
-  {
     id: "aliexpress-api-pull",
     title: "Pull a category from AliExpress\u2019s product API",
     why: "The only route to bulk discovery: an approved app key, a paged loop, and the nine columns written straight into the shape the importer already reads. The benchmark to-do is already waiting for rows it did not have to invent.",
@@ -584,6 +576,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#119",
+    title: "The numbers in the Atlas are counted, or they are not printed",
+    what: "The hand-written figures — 498 tests, 93 tests, 32 products, 64 pages, 50 pages, 34 todos, a duplicated Studio URL — are gone. The panels now count what the registries hold, the Studio's own address lives in one place, and three tests read src/atlas.ts and fail if a count is typed into it again. Test totals are absent on purpose: CI is where a test count is true.",
+    date: "2026-11-20",
+  },
   {
     ref: "#118",
     title: "The estate, published: atlas.json, llms.txt, llms-full.txt, sitemap.xml",

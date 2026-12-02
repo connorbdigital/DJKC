@@ -13,7 +13,7 @@ import { PACKS, resolvePack } from "./packs";
 import { BRIEFS } from "./atlasBriefs";
 import { SITE_TEMPLATES, templateSections } from "./siteTemplates";
 import { STUDIO_PAGES, pageAddress } from "./studioPages";
-import { SITE_PACKS, SEVERITY_LABEL } from "./sitePacks";
+import { SITE_PACKS, SEVERITY_LABEL, STUDIO_ORIGIN } from "./sitePacks";
 import { wallLayout } from "./rooms";
 import type { AnythingApp } from "./anythingClient";
 import { LINKS, LINK_GROUP_LABEL, TODOS, type Effort, type StudioTodo, type TodoState, type TodoWhere } from "./resources";
@@ -234,7 +234,23 @@ export function latestDate(paths: string[]): string | undefined {
   return best;
 }
 
-const STUDIO_ORIGIN = "https://studio-connorbdigital.vercel.app";
+/**
+ * The numbers the Atlas quotes, counted from the data it is drawn from.
+ *
+ * Nothing here is typed: a page added to the registry changes the figure the
+ * panel prints, and a test fails if a count is written into this file as prose
+ * again. Test totals are deliberately absent — CI is where a test count is true.
+ */
+const MEASURED = {
+  pages: STUDIO_PAGES.length,
+  templates: SITE_TEMPLATES.length,
+  todos: TODOS.length,
+  packs: PACKS.length,
+  features: CAPABILITIES.length,
+  categories: CATEGORIES.length,
+  sites: SITE_PACKS.length,
+};
+
 const REPO_DOCS = "https://github.com/connorbdigital/DJKC/blob/main";
 
 /**
@@ -257,7 +273,7 @@ export const PROJECTS = [
     paths: ["src/", "api/", "scripts/", "tests/", "index.html"],
     parts: [
       { group: "The site", label: "index.html + App", note: "One page that has to book a DJ, not describe one" },
-      { group: "The site", label: "build-static-pages.mts", note: "21 pages generated for search, from the same facts" },
+      { group: "The site", label: "build-static-pages.mts", note: "The search pages, generated from the same facts" },
       { group: "The site", label: "prices.html", note: "What a night costs, before the enquiry" },
       { group: "The diary", label: "availability.ts", note: "Which dates are already taken" },
       { group: "The diary", label: "bookings.ts", note: "The desk: an enquiry, priced, with a reply route" },
@@ -270,8 +286,7 @@ export const PROJECTS = [
     facts: [
       { label: "Host", value: "kaysie.sitebuildup.co.uk" },
       { label: "Stack", value: "React + Vite + Tailwind, api/ on Vercel" },
-      { label: "Tests", value: "93 (measured 2026-11-20)" },
-      { label: "Pages", value: "21 static pages generated" },
+      { label: "Pages", value: "Generated from one page registry, for search" },
       { label: "Money", value: "A priced enquiry, then a Stripe deposit" },
     ],
     href: "https://kaysie.sitebuildup.co.uk/",
@@ -293,7 +308,12 @@ export const PROJECTS = [
     line: "Inventory, feature library, agent drafts, pull requests, merge gate.",
     detail:
       "The app you are standing in. Reads GitHub, knows the processes on their shelves, drafts a change into a branch, opens a PR, runs the checks, and refuses to merge its own work.",
-    bullets: ["498 tests (measured 2026-11-20)", "PROCESSES.md and docs/TODO.md generated from typed data", "Never merges", "This Atlas is part of it"],
+    bullets: [
+      `The estate: atlas.json, llms.txt, a sitemap and a robots file — ${MEASURED.sites} live sites, ${MEASURED.pages} pages`,
+      "PROCESSES.md and docs/TODO.md generated from typed data",
+      "Never merges",
+      "This Atlas is part of it",
+    ],
     paths: ["studio/src/", "studio/scripts/", "studio/PROCESSES.md"],
     parts: [
       { group: "The library", label: "features.ts", note: "Every process, its files and what it needs" },
@@ -312,9 +332,9 @@ export const PROJECTS = [
     ],
 
     facts: [
-      { label: "Host", value: "studio-connorbdigital.vercel.app" },
-      { label: "Processes", value: `${CAPABILITIES.length} on ${CATEGORIES.length} shelves` },
-      { label: "Tests", value: "498 (measured 2026-11-20)" },
+      { label: "Processes", value: `${MEASURED.features} on ${MEASURED.categories} shelves` },
+      { label: "Pages here", value: `${MEASURED.pages}, including ${MEASURED.templates} template sites` },
+      { label: "Own address", value: STUDIO_ORIGIN.replace("https://", "") },
       { label: "Rule", value: "It drafts and opens a PR; a person merges" },
       { label: "This space", value: "One node per project, process, brief, pack and todo" },
     ],
@@ -333,10 +353,14 @@ export const PROJECTS = [
   {
     id: "project-commerce",
     label: "Commerce — the shop",
-    line: "Hearth & Grain: 32 products, 12 departments, a static build and the commission maths.",
+    line: "Hearth & Grain: a full catalogue, a static build and the commission maths.",
     detail:
-      "A storefront framework and a working shop: money as integers, a product validator, a search box that cannot dead-end, 64 generated pages, and the affiliate rates as typed data. It can also import a supplier file, price it off the UK market, refuse the lines that cannot work, and take a delivery promise from whichever warehouse the product ships from.",
-    bullets: ["498 tests (measured 2026-11-20)", "npm run site → 64 pages", "Product + Offer + FAQPage schema", "No payment provider, and it says so"],
+      "A storefront framework and a working shop: money as integers, a product validator, a search box that cannot dead-end, a page per product and per department, and the affiliate rates as typed data. It can also import a supplier file, price it off the UK market, refuse the lines that cannot work, and take a delivery promise from whichever warehouse the product ships from.",
+    bullets: [
+      "A page per product and per department, built from a CSV",
+      "Product + Offer + FAQPage schema",
+      "No payment provider, and it says so",
+    ],
     paths: ["commerce/src/", "commerce/catalogue/", "commerce/scripts/"],
     parts: [
       { group: "Money", label: "money.ts", note: "Integer pence, VAT inside the price, one formatter" },
@@ -356,8 +380,7 @@ export const PROJECTS = [
 
     facts: [
       { label: "Host", value: "ecommerce-two-psi-13.vercel.app" },
-      { label: "Catalogue", value: "32 products, 12 departments, 64 pages" },
-      { label: "Tests", value: "498 (measured 2026-11-20)" },
+      { label: "Catalogue", value: "A page per product and per department" },
       { label: "Sourcing", value: "UK, EU, US and China lanes; price from the UK market" },
       { label: "Not built", value: "No payment provider, and it says so" },
     ],
@@ -444,11 +467,11 @@ export const SITES: SiteRecord[] = [
     label: "ecommerce-two-psi-13.vercel.app",
     url: "https://ecommerce-two-psi-13.vercel.app/",
     kind: "The demo shop",
-    what: "The shop this repository builds: 32 products, twelve departments, and a static catalogue that never needs a server.",
+    what: "The shop this repository builds: a catalogue, a department rail and a static site that never needs a server.",
     built: [
-      "32 products across 12 departments, with prices as integers",
+      "Products across departments, with prices as integers",
       "A search box that cannot dead-end, and a department rail on a phone",
-      "50 generated pages, 33 placeholder images, a Merchant feed and llms.txt",
+      "A generated page per product, placeholder art, a Merchant feed and llms.txt",
       "Product, Offer and FAQPage structured data on every product page",
       "No payment provider, and the checkout says so rather than pretending",
     ],
@@ -690,15 +713,15 @@ export const BUILT = [
     line: "Inventory, a feature library, agent drafts, pull requests and a merge gate that will not merge its own work.",
     detail:
       "The app this space lives in. It reads GitHub, knows every process on the shelves, drafts a change into a branch, opens a pull request and runs the checks — and then stops, because the point is review.",
-    bullets: ["73 tests when it shipped", "8 tabs, 13 processes", "Never merges, never deploys"],
+    bullets: ["73 tests when it shipped", "8 tabs, 13 processes recorded then", "Never merges, never deploys"],
   },
   {
     id: "built-storefront",
     label: "The storefront framework",
-    line: "32 products, 12 departments, prices as integers, and 50 static pages built without a server.",
+    line: "Prices as integers, a page per product, and a shop built without a server.",
     detail:
       "`commerce/` builds a shop from a catalogue file: validated products, a search that cannot dead-end, structured data on every page, a Merchant feed, llms.txt and a sitemap. No payment provider, and it says so.",
-    bullets: ["119 tests", "npm run site → 50 pages", "Product + Offer + FAQPage schema"],
+    bullets: ["A page per product and per department", "Product + Offer + FAQPage schema", "No payment provider, and it says so"],
   },
   {
     id: "built-bookings",
