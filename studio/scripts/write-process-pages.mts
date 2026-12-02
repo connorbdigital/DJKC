@@ -14,6 +14,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CAPABILITIES, CATEGORIES, categoryInfo } from "../src/features";
 import { libraryTree, libraryTreeText } from "../src/libraryTree";
+import { readFileSync } from "node:fs";
 
 const OUT = path.resolve("dist", "process");
 
@@ -213,5 +214,113 @@ ${branch.leaves
 `;
 writeFileSync(path.join(OUT, "index.html"), treeHtml, "utf8");
 writeFileSync(path.join(OUT, "index.txt"), libraryTreeText(tree), "utf8");
+
+/* The notes are markdown in docs/, published beside the process pages so they can
+   be read in the space, linked to, and handed to somebody who is not in the space. */
+const markdown = (() => {
+  try {
+    return readFileSync(path.resolve("..", "docs", "start-again-2026-11-20.md"), "utf8");
+  } catch {
+    return null;
+  }
+})();
+
+if (markdown) {
+  const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const inline = (value: string) =>
+    escapeHtml(value)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  const body: string[] = [];
+  let inCode = false;
+  let inTable = false;
+  for (const line of markdown.split("\n")) {
+    if (line.startsWith("```")) {
+      inCode = !inCode;
+      body.push(inCode ? "<pre><code>" : "</code></pre>");
+      continue;
+    }
+    if (inCode) {
+      body.push(`${escapeHtml(line)}\n`);
+      continue;
+    }
+    if (/^\|/.test(line)) {
+      if (/^\|[\s-:|]+\|?$/.test(line)) continue;
+      const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+      if (!inTable) {
+        body.push("<table>");
+        inTable = true;
+        body.push(`<tr>${cells.map((cell) => `<th>${inline(cell)}</th>`).join("")}</tr>`);
+      } else {
+        body.push(`<tr>${cells.map((cell) => `<td>${inline(cell)}</td>`).join("")}</tr>`);
+      }
+      continue;
+    }
+    if (inTable) {
+      body.push("</table>");
+      inTable = false;
+    }
+    const heading = /^(#{1,3})\s+(.*)$/.exec(line);
+    if (heading) {
+      const level = heading[1]!.length;
+      body.push(`<h${level}>${inline(heading[2]!)}</h${level}>`);
+      continue;
+    }
+    if (/^---+$/.test(line.trim())) {
+      body.push("<hr>");
+      continue;
+    }
+    if (/^[-*]\s+/.test(line)) {
+      body.push(`<li>${inline(line.replace(/^[-*]\s+/, ""))}</li>`);
+      continue;
+    }
+    if (/^\d+\.\s+/.test(line)) {
+      body.push(`<li>${inline(line.replace(/^\d+\.\s+/, ""))}</li>`);
+      continue;
+    }
+    if (line.trim() === "") {
+      body.push("");
+      continue;
+    }
+    body.push(`<p>${inline(line)}</p>`);
+  }
+  if (inTable) body.push("</table>");
+  if (inCode) body.push("</code></pre>");
+
+  const html = `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If it were started again | The Studio</title>
+<meta name="description" content="sitebuildup, DJKC and the Atlas, rebuilt on paper: one source per fact, rooms computed from a registry, one renderer.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#07040d;color:#f4efff;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:34px 20px 90px}
+a{color:#8ef0d0}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 18px}
+h2{font-size:21px;margin:34px 0 8px;border-top:1px solid #ffffff1f;padding-top:20px}
+h3{font-size:16px;margin:24px 0 6px;color:#cfc2e0}
+p{margin:0 0 12px}
+li{margin:3px 0 3px 18px}
+code{font-family:ui-monospace,monospace;font-size:.86em;color:#b9a5ff;background:#ffffff10;padding:1px 4px;border-radius:4px}
+pre{background:#0d0a14;border:1px solid #ffffff1a;border-radius:10px;padding:14px;overflow:auto}
+pre code{background:none;color:#cfc2e0}
+table{border-collapse:collapse;width:100%;margin:10px 0 18px;font-size:14px}
+th,td{border-bottom:1px solid #ffffff1a;text-align:left;padding:7px 8px}
+th{color:#9d8db6;font-weight:600}
+hr{border:0;border-top:1px solid #ffffff14;margin:26px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+${body.join("\n")}
+</div>
+</body>
+</html>
+`;
+  writeFileSync(path.join(OUT, "start-again.html"), html, "utf8");
+}
 
 console.log(`process pages written: ${CAPABILITIES.length} → dist/process/`);

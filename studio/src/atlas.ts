@@ -969,7 +969,9 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
         pack.url,
       ],
       sections: [
+        { title: "The note", lines: pack.note },
         { title: "What it already has", lines: pack.has },
+        { title: "If it were started again", lines: pack.again },
         ...(pack.resolved?.length ? [{ title: "Already sorted", lines: pack.resolved }] : []),
         ...pack.cadence.map((entry) => ({
           title: `Keep current · ${entry.title} (${entry.when})`,
