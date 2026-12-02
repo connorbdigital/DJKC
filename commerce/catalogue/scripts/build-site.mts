@@ -587,6 +587,10 @@ const run = async () => {
       priceMinor: price?.amount ?? 0,
       available: variant ? availability(variant) !== "OutOfStock" : false,
       image: `assets/${product.slug}.png`,
+      /* Which warehouse it ships from decides which parcel it joins, and the
+         £135 consignment rule is per parcel — so the checkout cannot price
+         delivery or the border without it. */
+      origin: product.attributes?.origin ?? "uk",
     };
   });
   await mkdir(path.join(LIB), { recursive: true });
