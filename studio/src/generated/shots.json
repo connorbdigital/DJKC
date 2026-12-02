@@ -1,1 +1,92 @@
-{}
+{
+  "project-djkc": {
+    "file": "/shots/project-djkc.jpg",
+    "takenAt": "2026-12-02T02:18:26.109Z",
+    "url": "https://kaysie.sitebuildup.co.uk/"
+  },
+  "project-studio": {
+    "file": "/shots/project-studio.jpg",
+    "takenAt": "2026-12-02T02:18:28.079Z",
+    "url": "https://studio-connorbdigital.vercel.app"
+  },
+  "project-commerce": {
+    "file": "/shots/project-commerce.jpg",
+    "takenAt": "2026-12-02T02:18:29.779Z",
+    "url": "https://ecommerce-two-psi-13.vercel.app/"
+  },
+  "site-sitebuildup": {
+    "file": "/shots/site-sitebuildup.jpg",
+    "takenAt": "2026-12-02T02:18:31.274Z",
+    "url": "https://kaysie.sitebuildup.co.uk/"
+  },
+  "site-ecommerce": {
+    "file": "/shots/site-ecommerce.jpg",
+    "takenAt": "2026-12-02T02:18:32.579Z",
+    "url": "https://ecommerce-two-psi-13.vercel.app/"
+  },
+  "site-studio": {
+    "file": "/shots/site-studio.jpg",
+    "takenAt": "2026-12-02T02:18:34.495Z",
+    "url": "https://studio-connorbdigital.vercel.app/"
+  },
+  "site-amazon": {
+    "file": "/shots/site-amazon.jpg",
+    "takenAt": "2026-12-02T02:18:35.994Z",
+    "url": "https://www.amazon.co.uk/"
+  },
+  "site-argos": {
+    "file": "/shots/site-argos.jpg",
+    "takenAt": "2026-12-02T02:18:37.428Z",
+    "url": "https://www.argos.co.uk/"
+  },
+  "site-wayfair": {
+    "file": "/shots/site-wayfair.jpg",
+    "takenAt": "2026-12-02T02:18:40.077Z",
+    "url": "https://www.wayfair.co.uk/"
+  },
+  "site-ikea": {
+    "file": "/shots/site-ikea.jpg",
+    "takenAt": "2026-12-02T02:18:43.073Z",
+    "url": "https://www.ikea.com/gb/en/"
+  },
+  "site-therange": {
+    "file": "/shots/site-therange.jpg",
+    "takenAt": "2026-12-02T02:18:44.810Z",
+    "url": "https://www.therange.co.uk/"
+  },
+  "template-emergency-plumber": {
+    "file": "/shots/template-emergency-plumber.jpg",
+    "takenAt": "2026-12-02T02:18:46.577Z",
+    "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/"
+  },
+  "template-neighbourhood-cafe": {
+    "file": "/shots/template-neighbourhood-cafe.jpg",
+    "takenAt": "2026-12-02T02:18:48.293Z",
+    "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/"
+  },
+  "template-hair-and-beauty": {
+    "file": "/shots/template-hair-and-beauty.jpg",
+    "takenAt": "2026-12-02T02:18:50.194Z",
+    "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/"
+  },
+  "template-wedding-venue": {
+    "file": "/shots/template-wedding-venue.jpg",
+    "takenAt": "2026-12-02T02:18:51.944Z",
+    "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/"
+  },
+  "template-personal-trainer": {
+    "file": "/shots/template-personal-trainer.jpg",
+    "takenAt": "2026-12-02T02:18:53.809Z",
+    "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/"
+  },
+  "template-small-maker": {
+    "file": "/shots/template-small-maker.jpg",
+    "takenAt": "2026-12-02T02:18:55.760Z",
+    "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/"
+  },
+  "template-accountant": {
+    "file": "/shots/template-accountant.jpg",
+    "takenAt": "2026-12-02T02:18:57.476Z",
+    "url": "https://studio-connorbdigital.vercel.app/templates/accountant/"
+  }
+}
