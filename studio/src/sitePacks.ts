@@ -42,6 +42,8 @@ export interface SitePack {
   cadence: SitePackCadence[];
   /** What is wrong now. */
   needs: SitePackNeed[];
+  /** What was wrong and is now fixed — proof the audit is being worked, not filed. */
+  resolved?: string[];
   /** The one thing to do next. */
   headline: string;
 }
@@ -88,49 +90,40 @@ export const SITE_PACKS: SitePack[] = [
     needs: [
       {
         severity: "now",
-        title: "The homepage has no title and no HTML",
-        seen: "Fetching https://www.sitebuildup.co.uk/ with scripts off returns an empty body and the title “Homepage”. Every other page fetched fine: /pricing, /about and /services/website-design all came back with real content and real titles.",
-        fix: "Server-render the homepage like the inner pages, and give it a title such as “Website design from £995 | SiteBuildUp”. This is the page that matters most and the only one that answers a crawler with nothing.",
+        title: "The homepage counters say “0+”",
+        seen: "The homepage now renders (it did not this morning), and its four counters read “0+ Projects Delivered”, “0% Client Satisfaction”, “0% Average ROI”, “0+ Businesses Served”. The numbers appear lower down as 750+, 98%, 500+ and £2M+, so the top of the page is the only place they are zero.",
+        fix: "Put the final number in the HTML and animate from it, never to it: a counter that starts at zero is a page that says zero whenever a script is slow, blocked or not run.",
       },
       {
         severity: "now",
-        title: "The same website is £795, £995, £1,995 and £2,495",
-        seen: "On /services/website-design alone: the package tabs say Starter £795 and Business £1,995; the “Website Design Pricing” table below says £795 / £2.5k / £6.0k; the calculator says “From £995”; /pricing says £995 / £2,495 / £5,995. The page title says “From £795”.",
-        fix: "Pick one ladder and put it in one file. A visitor who reads two blocks on one page sees two prices, and a price that changes when you look away is the fastest way to lose a £2,495 sale.",
+        title: "The services strip still quotes different prices from the pricing page",
+        seen: "The homepage services strip says Website Design “From £995”, Mobile Apps “From £3,995”, AI Automation “From £1,495”, E-Commerce “From £1,995”, SEO “From £499”, Business Automation “From £895”. /pricing lists websites from £995, apps from £6,995 and AI from £2,995. The hero says “Fixed prices from £795”, and /services/website-design's own table starts at £795.",
+        fix: "One ladder, one file, every block reading from it. Right now a visitor who clicks Services from the homepage sees £3,995 for an app and then £6,995 on the pricing page.",
       },
       {
         severity: "now",
-        title: "The counters disagree with each other",
-        seen: "/about says 200+ projects completed, 5+ years and 98% satisfaction. /services/website-design says 500+ websites built, 14 days average delivery, 340% average ROI. The founder's own bio says 15+ years.",
-        fix: "One set of numbers, three of them at most, used everywhere. 200 projects and 500 websites cannot both be true.",
+        title: "The claims still disagree with each other",
+        seen: "/about says “200+ Projects Completed” and “5+ Years Experience”. The homepage says “750+ UK projects”, “500+ happy clients”, “500+ UK businesses”, “Trusted by 500+ UK businesses”, “4.9/5” from Google (127 reviews), Trustpilot 4.8 (89 reviews) and Clutch 5 (43 reviews).",
+        fix: "Three numbers, one source, every page. 200 projects and 750 projects are the same claim told twice, and a client who reads both believes neither.",
       },
       {
         severity: "next",
-        title: "Case studies that read as invented",
-        seen: "Three case studies on /services/website-design — TechStart Solutions, Green Garden Centre, Elite Personal Training — with Unsplash stock photographs, named quotes and figures such as £2.3M additional revenue.",
-        fix: "Either use real clients with their permission, or label them plainly as illustrative examples. Under the DMCC Act 2024 a fake review or testimonial is a banned practice, not a marketing style, and an agency selling trust cannot afford one.",
+        title: "Review scores are printed, not loaded",
+        seen: "Google 4.9/127, Trustpilot 4.8/89 and Clutch 5/43 are rendered as plain text in the page, with no review widget or link behind them.",
+        fix: "Either embed the live widget or link each score to the profile it comes from. A rating a visitor cannot click through to is a rating they have to take on trust, which is the thing the rating was for.",
       },
       {
         severity: "next",
-        title: "AI crawlers are welcomed to a site they cannot read",
-        seen: "robots.txt names GPTBot, ClaudeBot, PerplexityBot, Google-Extended and Applebot-Extended and allows them all. There is no /llms.txt (it 404s), and the homepage renders nothing without JavaScript.",
-        fix: "Publish /llms.txt and /llms-full.txt from the same data as the sitemap, and serve the pages as HTML. Welcoming a crawler and then handing it an empty page is worse than not welcoming it: it spends the crawler's budget to learn nothing.",
-      },
-      {
-        severity: "next",
-        title: "The sitemap has no lastmod and points at the wrong host",
-        seen: "sitemap.xml lists URL, changefreq and priority only — no <lastmod> on any of the 25 pages or 32 posts. robots.txt advertises https://sitebuildup.co.uk/sitemap.xml while every page canonicalises to https://www.sitebuildup.co.uk.",
-        fix: "Emit <lastmod> from the same dates the Studio already reads out of git, and use the www host in robots.txt so the sitemap and the canonical agree.",
-      },
-      {
-        severity: "later",
-        title: "/about and /team are the same page twice",
-        seen: "Both are in the sitemap, and the team — James, Sarah, David, Emily — is already on /about.",
-        fix: "Keep one. Two pages for one team split the link equity and give a visitor two versions of the same claim to compare.",
+        title: "Still no /llms.txt, and the sitemap still has no lastmod",
+        seen: "Re-checked today: /llms.txt returns an error, and sitemap.xml lists URL, changefreq and priority for all 25 pages and 32 posts with no <lastmod> on any of them. robots.txt still advertises the non-www host.",
+        fix: "Generate both from the same data: llms.txt and llms-full.txt for the AI crawlers robots.txt already welcomes, and a real <lastmod> per URL so a crawler can tell a rewritten cost guide from a two-year-old one.",
       },
     ],
+    resolved: [
+      "The homepage used to answer a scripts-off fetch with an empty body and the title “Homepage”. Today it renders, and its title is “SiteBuildUp | Website Design, Mobile Apps & AI Automation for UK Businesses — From £795”.",
+    ],
     headline:
-      "Server-render the homepage and settle the price ladder: the rest of the audit is tidying around those two.",
+      "The homepage is sorted. The price ladder and the counters are what is left — and both are the same bug: a number in three places.",
   },
   {
     id: "kaysie",
@@ -160,19 +153,32 @@ export const SITE_PACKS: SitePack[] = [
     ],
     needs: [
       {
+        severity: "now",
+        title: "Nineteen pages, and no menu to reach any of them",
+        seen: "The sitemap has 19 pages with lastmod dates: /book, /prices, /how-much-does-a-dj-cost, /wedding-dj, /dj-hire-manchester, /shows, /faq, /coverage, /about, /terms, /privacy, /event-types and seven occasion pages. The header on every page is a logo and four social icons — no navigation at all. The occasion pages are only reachable by scrolling to a block halfway down the homepage.",
+        fix: "Put the pages in the header: Prices · Shows · Coverage · FAQ · About, and the occasion pages under a short menu. Every page that is worth writing is worth a link.",
+      },
+      {
+        severity: "now",
+        title: "The counters read as negative numbers",
+        seen: "Fetched with scripts off, the proof counters read “-1058+ Club shows played”, “-2203K Streams on originals”, “-864% Promoters rebook”, “-35 Residencies & takeovers”. The minus sign is the animation's start value leaking into the text.",
+        fix: "Same fix as the agency site: the number goes in the HTML, the animation moves a copy. A promoter reading “-864% rebook” is reading a broken page.",
+      },
+      {
         severity: "next",
-        title: "No picture of the room it plays to",
-        seen: "The site is selling a night out and shows the artist, not the night. There is no gallery of a set, and no room capacity or setup note.",
-        fix: "Six photographs from six real nights, with the venue named, would sell the booking better than another paragraph.",
+        title: "The photographs are inside the HTML",
+        seen: "Every image on the homepage comes back as a base64 data URI — the hero, the deck, the crowd shot — so the HTML carries the pictures themselves.",
+        fix: "Serve them as files at three widths with lazy loading. Inlined images cannot be cached, cannot be indexed by image search, and cannot be resized for a phone.",
       },
       {
         severity: "later",
-        title: "The chat widget answers before the page is read",
-        seen: "The chat opens with “Chat to book your date — from £650” over the hero, where the hero is already the offer.",
-        fix: "Hold the prompt until the visitor has scrolled past the price, or start it as a quiet button.",
+        title: "The booking form has no price in its answer",
+        seen: "The enquiry is priced from the answers it is given, but the confirmation the visitor sees does not repeat the figure.",
+        fix: "Echo the price and the deposit on the confirmation, so the email and the page agree before anyone rings the venue.",
       },
     ],
-    headline: "Keep the diary and the price in step, and add six photographs of real nights.",
+    headline:
+      "Give it a menu: nineteen pages with no way in is the cheapest fix on this list and the one that pays first.",
   },
   {
     id: "hearth-and-grain",

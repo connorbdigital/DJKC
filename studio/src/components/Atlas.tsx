@@ -11,6 +11,7 @@ import { NODE_NOTES_KEY, noteCount, parseNodeNotes, setNodeNote, type NodeNotes 
 import { GIST_STORE_KEY, buildBundle, describeBundle, isGistId, mergeBundle, pullNotes, pushNotes } from "../notesSync";
 import { getToken } from "../token";
 import { libraryTree } from "../libraryTree";
+import { STUDIO_PAGES, pagesByGroup } from "../studioPages";
 import { plateLayout } from "../plate";
 import { loadPlate } from "../plateClient";
 import {
@@ -307,6 +308,9 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   /* The space answers "where is it?". The tree answers "what is all of this?",
      which is the question you ask when you arrive somewhere new. */
   const [treeOpen, setTreeOpen] = useState(false);
+  /* Every page in one menu. The districts are for where things are; this is for
+     "show me everything I have written", which is a different question. */
+  const [pagesOpen, setPagesOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [nodeNotes, setNodeNotes] = useState<NodeNotes>(() => {
     try {
@@ -1079,6 +1083,15 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
             title="Project the selected node's parts as holograms in front of you"
           >
             {holo ? "Holograms on" : "Holograms"}
+          </button>
+          <button
+            className="btn ghost"
+            type="button"
+            aria-pressed={pagesOpen}
+            onClick={() => setPagesOpen((open) => !open)}
+            title="Every page in the Studio, in a menu"
+          >
+            Pages · {STUDIO_PAGES.length}
           </button>
           <button
             className="btn ghost"
@@ -2033,6 +2046,39 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
       )}
 
       {space && <ProjectSpace3D project={space} onClose={() => setSpace(null)} />}
+
+      {pagesOpen && (
+        <div className="atlas-hud atlas-pages-menu" aria-label="Every page">
+          <div className="atlas-pages-head">
+            <strong>Every page · {STUDIO_PAGES.length}</strong>
+            <button className="btn ghost" type="button" onClick={() => setPagesOpen(false)} aria-label="Close the page menu">
+              ×
+            </button>
+          </div>
+          <div className="atlas-pages-scroll">
+            {pagesByGroup().map((group) => (
+              <section key={group.group}>
+                <h4>{group.group}</h4>
+                <ul>
+                  {group.pages.map((page) => (
+                    <li key={page.id}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPagesOpen(false);
+                          setReader({ title: page.label, url: page.url });
+                        }}
+                      >
+                        {page.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      )}
 
       {treeOpen && (
         <div className="atlas-tree" role="dialog" aria-modal="true" aria-label="The library as a tree">
