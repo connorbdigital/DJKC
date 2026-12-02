@@ -1906,3 +1906,44 @@ button.menu-toggle { display: none; }
 }
 .atlas-reader-missing { display: block; font-size: .74rem; font-style: normal; color: #fbbf24; margin-top: .2rem; }
 .atlas-read-it { margin: .6rem 0 0; width: 100%; }
+
+/* The tree: the same library the space draws, as text. Indentation is the whole
+   design, so the rules are drawn with box-drawing characters rather than CSS. */
+.atlas-tree {
+  position: fixed;
+  inset: 4vh 6vw;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b0910;
+  border: 1px solid #ffffff26;
+  box-shadow: 0 40px 120px #000000cc;
+}
+.atlas-tree-body { padding: 1rem 1.4rem 2rem; overflow: auto; }
+.atlas-tree-body h3 {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .86rem;
+  color: #fff;
+  margin: 1.2rem 0 .2rem;
+  font-weight: 600;
+}
+.atlas-tree-body h3 .muted, .atlas-tree-blurb { color: #9d8db6; }
+.atlas-tree-blurb { font-size: .76rem; margin: 0 0 .45rem 1.4rem; }
+.atlas-tree-body ul { list-style: none; margin: 0 0 .2rem 1.4rem; padding: 0; }
+.atlas-tree-body li { display: flex; gap: .5rem; align-items: baseline; font-size: .8rem; padding: .12rem 0; }
+.atlas-tree-rule { color: #6b5f7f; font-family: ui-monospace, monospace; }
+.atlas-tree-leaf {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #cfc2e0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.atlas-tree-leaf:hover, .atlas-tree-leaf:focus-visible { color: #fff; text-decoration: underline; }
+.atlas-tree-body li code { color: #6b5f7f; font-size: .7rem; }
+.atlas-tree-foot { margin-top: 1.6rem; font-size: .76rem; color: #9d8db6; }
+@media (max-width: 720px) { .atlas-tree { inset: 0; border-radius: 0; } }
