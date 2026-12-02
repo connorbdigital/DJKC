@@ -1872,3 +1872,37 @@ button.menu-toggle { display: none; }
 .webmail-grid tr:last-child td { border-bottom: 0; }
 .webmail details summary { cursor: pointer; font-size: .88rem; }
 .webmail details ul { margin: .5rem 0 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .84rem; }
+
+/* The reader: a page over the space, at the size of the window. The space is for
+   finding a page; this is for reading it. */
+.atlas-reader {
+  position: fixed;
+  inset: 3vh 3vw;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b0910;
+  border: 1px solid #ffffff26;
+  box-shadow: 0 40px 120px #000000cc;
+}
+.atlas-reader-bar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: .7rem 1rem;
+  background: #14101f;
+  border-bottom: 1px solid #ffffff1a;
+}
+.atlas-reader-bar strong { display: block; font-size: .95rem; color: #fff; }
+.atlas-reader-bar code { font-size: .72rem; color: #9d8db6; }
+.atlas-reader-actions { display: flex; gap: .5rem; }
+.atlas-reader-frame { flex: 1; width: 100%; border: 0; background: #0b0910; }
+@media (max-width: 720px) {
+  .atlas-reader { inset: 0; border-radius: 0; }
+  .atlas-reader-bar { flex-wrap: wrap; }
+}
+.atlas-reader-missing { display: block; font-size: .74rem; font-style: normal; color: #fbbf24; margin-top: .2rem; }
+.atlas-read-it { margin: .6rem 0 0; width: 100%; }
