@@ -485,9 +485,9 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
-    id: "sitebuildup-homepage",
-    title: "Server-render the sitebuildup.co.uk homepage and settle the price ladder",
-    why: "The homepage answers a scripts-off fetch with an empty body and the title \"Homepage\", and /services/website-design quotes the same Starter website at £795, £995 and £1,995 in three blocks. Both are read on the live site today; both cost more than anything else on the list.",
+    id: "sitebuildup-prices",
+    title: "Settle one price ladder on sitebuildup.co.uk, and stop the counters reading zero",
+    why: "The homepage is fixed: it renders, and it has a title. What is left is the number bug — the services strip says apps from £3,995, /pricing says £6,995, the hero says from £795 and the pricing table starts at the same ladder at £995, and the four homepage counters render as \"0+\" whenever a script has not run. One source for prices, and counters that print the real figure and animate a copy of it.",
     effort: "M",
     where: "site",
     state: "next",
@@ -499,6 +499,14 @@ export const TODOS: StudioTodo[] = [
     effort: "M",
     where: "site",
     state: "later",
+  },
+  {
+    id: "djkc-menu",
+    title: "Give DJKC a menu, and get its pictures out of the HTML",
+    why: "Nineteen pages with lastmod dates — prices, shows, coverage, FAQ, about, event types and seven occasion pages — and the header is a logo and four social icons, so every one of them is reachable only by scrolling or by Google. The images are base64 inside the document, which cannot be cached, indexed or resized, and the proof counters read as negative numbers (\"-864% promoters rebook\") without scripts.",
+    effort: "M",
+    where: "site",
+    state: "next",
   },
   {
     id: "vercel-protection",
@@ -591,6 +599,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#114",
+    title: "The re-audit, the DJ site's audit, and a menu holding every page",
+    what: "sitebuildup.co.uk looked at again — the homepage is fixed, the counters say 0+, the prices still disagree; DJKC audited for the first time — nineteen pages and no menu, counters that read as negatives, base64 images; and a Pages menu in the side HUD with every page in it.",
+    date: "2026-11-20",
+  },
   {
     ref: "#113",
     title: "A pack per live site, an audit of each, and the library as a tree",

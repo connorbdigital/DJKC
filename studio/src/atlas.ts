@@ -964,11 +964,13 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       detail: `${pack.line}\n\n${pack.headline}\n\n${pack.needs.filter((need) => need.severity === "now").length} to fix now, ${pack.needs.length} in the audit, ${pack.cadence.length} things to keep current.`,
       bullets: [
         `${pack.needs.length} findings`,
+        ...(pack.resolved?.length ? ["1 fixed since the last look"] : []),
         `${pack.cadence.length} things to keep current`,
         pack.url,
       ],
       sections: [
         { title: "What it already has", lines: pack.has },
+        ...(pack.resolved?.length ? [{ title: "Already sorted", lines: pack.resolved }] : []),
         ...pack.cadence.map((entry) => ({
           title: `Keep current · ${entry.title} (${entry.when})`,
           lines: entry.lines,
