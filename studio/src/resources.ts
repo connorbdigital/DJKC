@@ -500,14 +500,6 @@ export const TODOS: StudioTodo[] = [
     where: "site",
     state: "later",
   },
-  {
-    id: "djkc-pictures",
-    title: "Get DJKC's photographs out of the HTML, and the price onto the confirmation",
-    why: "The menu is in — nineteen pages, generated from src/pages.ts, tested. What is left is mechanical: the images are base64 inside the document (no caching, no image search, no responsive sizing) and the booking confirmation does not repeat the price the form quoted.",
-    effort: "M",
-    where: "site",
-    state: "next",
-  },
 
   {
     id: "vercel-protection",
@@ -600,6 +592,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#117",
+    title: "The pictures out of the HTML, the price on the confirmation, and seven rules as tests",
+    what: "DJKC stops inlining its photographs (780 KB page → 420 KB, images cacheable and indexable), quotes the price back on the confirmation, and derives the wedding card's price from the tier; seven rules are now enforced by tests across both packages, including a text view of every room.",
+    date: "2026-11-20",
+  },
   {
     ref: "#116",
     title: "A menu for nineteen pages, rooms as arithmetic, and the rules written down",

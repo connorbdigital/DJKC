@@ -14,6 +14,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CAPABILITIES, CATEGORIES, categoryInfo } from "../src/features";
 import { libraryTree, libraryTreeText } from "../src/libraryTree";
+import { buildAtlas } from "../src/atlas";
+import { roomsText } from "../src/rooms";
 import { readFileSync } from "node:fs";
 
 const OUT = path.resolve("dist", "process");
@@ -322,5 +324,11 @@ ${body.join("\n")}
 `;
   writeFileSync(path.join(OUT, "start-again.html"), html, "utf8");
 }
+
+/* Every room as text: the whole space, readable, for anyone who would rather not
+   fly through it — and the file the "every district has a text view" rule points
+   at. */
+const atlas = buildAtlas();
+writeFileSync(path.join(OUT, "rooms.txt"), roomsText(atlas.nodes, atlas.districts), "utf8");
 
 console.log(`process pages written: ${CAPABILITIES.length} → dist/process/`);

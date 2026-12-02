@@ -252,6 +252,39 @@ export function Booking({ tier, onTier }: { tier: string; onTier: (t: string) =>
                   Your reference is <strong className="text-ink">{sent.id}</strong>. KC replies within 24 hours to confirm
                   the date, fee and travel. Nothing is booked until she confirms in writing.
                 </p>
+                {/* What was asked, and at what price. The form quoted a figure; a
+                    confirmation that does not repeat it makes the visitor check
+                    their own memory, and the email and the page can disagree. */}
+                {(quote || form.date || form.venue) && (
+                  <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm">
+                    {form.venue && (
+                      <>
+                        <dt className="text-faint">What</dt>
+                        <dd className="text-ink">{form.venue}</dd>
+                      </>
+                    )}
+                    {form.date && (
+                      <>
+                        <dt className="text-faint">Date</dt>
+                        <dd className="text-ink">{form.date}</dd>
+                      </>
+                    )}
+                    <dt className="text-faint">Package</dt>
+                    <dd className="text-ink">{tier}</dd>
+                    {quote && (
+                      <>
+                        <dt className="text-faint">Quoted</dt>
+                        <dd className="text-ink">
+                          {money(quote)}
+                          {offer ? " (your budget)" : ""}
+                          {depositAmount && form.pay === "deposit" ? (
+                            <span className="text-dim"> · {money(depositAmount)} to hold the date</span>
+                          ) : null}
+                        </dd>
+                      </>
+                    )}
+                  </dl>
+                )}
                 {sent.paymentUrl && (
                   <div className="rounded-2xl border border-magenta/40 bg-magenta/[0.07] p-4">
                     <p className="text-sm font-semibold text-ink">
