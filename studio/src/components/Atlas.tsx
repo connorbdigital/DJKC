@@ -43,7 +43,10 @@ import {
   type District,
   type NodeKind,
   SITE_SHOTS,
+  partShape,
+  screenshotUrl,
 } from "../atlas";
+import type { PartShape } from "../atlas";
 
 const KIND_DISTRICT: Record<NodeKind, District> = {
   capability: "library",
@@ -155,6 +158,24 @@ function readPose(): [number, number, number] | null {
  * so a client can be given a link to the space before anyone has signed in.
  * `#atlas/<node id>` opens it looking at that node.
  */
+/** The five shapes a part can be, drawn small in the panel. The space uses the
+ *  same five, so a coin here is the stack of coins in the room. */
+const PART_SHAPE_GLYPH: Record<PartShape, string> = {
+  coin: "◉",
+  calendar: "▦",
+  blade: "▯",
+  box: "◈",
+  plate: "▭",
+};
+
+const PART_SHAPE_LABEL: Record<PartShape, string> = {
+  coin: "Money — a stack of coins in the room",
+  calendar: "The diary — a grid with days filled in",
+  blade: "A page — a blade standing on its edge",
+  box: "Catalogue or stock — a crate",
+  plate: "Nothing shaped fits yet — a plate",
+};
+
 export function Atlas({ onClose }: { onClose?: () => void }) {
   const [ownProjects, setOwnProjects] = useState<CustomProject[]>(() => (typeof window === "undefined" ? [] : readProjects()));
   /* The apps on anything.com arrive after the space has been drawn: the atlas
@@ -1030,8 +1051,22 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
               const next = !shotsOn;
               setShotsOn(next);
               if (next) {
-                engine.current?.setShots(SITE_SHOTS.map((entry) => ({ label: entry.label, shot: entry.shot, url: entry.url })));
-                setStatus(`${Math.min(SITE_SHOTS.length, 6)} homepages as plates — third-party renders, and each one says which page it is.`);
+                const plates = [
+                  ...SITE_SHOTS.map((entry) => ({ id: entry.id, label: entry.label, url: entry.url, shot: entry.shot })),
+                  ...atlas.nodes
+                    .filter((node) => node.kind === "template" && node.href)
+                    .map((node) => {
+                      const url = new URL(node.href!, window.location.origin).toString();
+                      return { id: node.id, label: node.label, url, shot: screenshotUrl(url) };
+                    }),
+                ].map((entry) => {
+                  const anchor = atlas.nodes.find((node) => node.id === entry.id);
+                  return { label: entry.label, url: entry.url, shot: entry.shot, position: (anchor?.position ?? [0, 0, 0]) as [number, number, number] };
+                });
+                engine.current?.setShots(plates);
+                setStatus(
+                  `${plates.length} homepages hung over their own stars — third-party renders, each saying which page it is.`
+                );
               } else {
                 engine.current?.clearShots();
                 setStatus("Screenshots put away.");
@@ -1531,6 +1566,9 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
                       .filter((part) => part.group === group)
                       .map((part) => (
                         <li key={part.label}>
+                          <span className={`atlas-part-shape is-${partShape(part)}`} title={PART_SHAPE_LABEL[partShape(part)]}>
+                            {PART_SHAPE_GLYPH[partShape(part)]}
+                          </span>{" "}
                           <strong>{part.label}</strong>
                           {part.note ? <span className="muted"> — {part.note}</span> : null}
                         </li>

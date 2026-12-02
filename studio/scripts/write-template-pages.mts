@@ -1,0 +1,29 @@
+/**
+ * Writes the seven template sites into `public/templates/`.
+ *
+ * They are generated, not committed: the data is the source, and a page in the
+ * repo that nobody can regenerate is a page that drifts. Run by `npm run build`.
+ */
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { SITE_TEMPLATES } from "../src/siteTemplates";
+import { TEMPLATE_STYLE, buildTemplateIndex, buildTemplateSite } from "../src/templateSites";
+
+const root = join(process.cwd(), "public", "templates");
+await mkdir(root, { recursive: true });
+await writeFile(join(root, "style.css"), TEMPLATE_STYLE, "utf8");
+
+const index = buildTemplateIndex(SITE_TEMPLATES);
+await writeFile(join(root, index.file), index.html, "utf8");
+
+let written = 1;
+for (const template of SITE_TEMPLATES) {
+  const folder = join(root, template.id);
+  await mkdir(folder, { recursive: true });
+  for (const page of buildTemplateSite(template)) {
+    await writeFile(join(folder, page.file), page.html, "utf8");
+    written += 1;
+  }
+}
+
+console.log(`template pages written: ${written} → public/templates/${SITE_TEMPLATES.length} sites`);

@@ -477,20 +477,12 @@ export const TODOS: StudioTodo[] = [
     state: "later",
   },
   {
-    id: "own-screenshot-renderer",
-    title: "Render our own homepage screenshots",
-    why: "The Atlas asks a third-party service for a picture of each homepage, which means a plate that may never arrive, may be a day old, and cannot be checked. A Playwright job in CI would put a real screenshot of every site in the repo, dated, alongside the dates the space already reads from git.",
+    id: "template-copy",
+    title: "Write the copy the template pages ask for",
+    why: "The seven template sites are real pages with real navigation, schema and legal wording, and their bodies are briefs: this page is for a price table, this one for the postcodes. The next honest step is a copy pass on one of them — the plumber's price page, written as a plumber would — so the template stops describing the page and starts being one.",
     effort: "M",
-    where: "studio",
-    state: "later",
-  },
-  {
-    id: "atlas-parts-3d",
-    title: "Draw the parts as things, not plaques",
-    why: "Every part is a hologram plate with words on it. A shop's parts could be a stack of coins and a wire, the diary could be a calendar, a template's pages could be a row of blades — a shape you learn once and then read at a glance, which is the only reason to be in three dimensions at all.",
-    effort: "L",
-    where: "studio",
-    state: "later",
+    where: "site",
+    state: "next",
   },
   {
     id: "atlas-instancing",
@@ -499,14 +491,6 @@ export const TODOS: StudioTodo[] = [
     effort: "L",
     where: "studio",
     state: "later",
-  },
-  {
-    id: "template-demo",
-    title: "Build one business template all the way to a live page",
-    why: "Seven templates are data with pages, schema, plumbing and the list of what a business needs. One of them built end to end — a plumber's site from the template, with its real legal pages — is what proves the other six are worth having.",
-    effort: "M",
-    where: "site",
-    state: "next",
   },
   {
     id: "atlas-json",
@@ -583,6 +567,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#103",
+    title: "Parts as things, seven template sites, and screenshots we take ourselves",
+    what: "Coins, calendar grids, blades and crates standing around an opened node with a shape glyph in the panel; the seven templates written out as real pages by npm run pages:templates; a Playwright shot job and a weekly workflow that opens a PR with the new pictures.",
+    date: "2026-11-20",
+  },
   {
     ref: "#102",
     title: "Homepage screenshots, templates beside the projects, Anything parts",

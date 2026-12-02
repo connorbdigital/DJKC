@@ -199,10 +199,19 @@ export interface Atlas {
  * somebody meant to update. A file git has never seen is absent, and absent is
  * **unknown** — never "today".
  */
-const dateFiles = import.meta.glob("./generated/dates.json", { eager: true, import: "default" }) as Record<
-  string,
-  Record<string, string>
->;
+/* Vite replaces this call at build time. A plain node process — the screenshot
+   script — has no `import.meta.glob` at all, so the failure is caught and the
+   answer is "nothing known", which the rest of the file already treats as unknown
+   rather than today. */
+let dateFiles: Record<string, Record<string, string>> = {};
+try {
+  dateFiles = import.meta.glob("./generated/dates.json", { eager: true, import: "default" }) as Record<
+    string,
+    Record<string, string>
+  >;
+} catch {
+  dateFiles = {};
+}
 const DATES: Record<string, string> = dateFiles["./generated/dates.json"] ?? {};
 
 /** The newest commit date among a list of paths, matched by exact path or by folder. */
@@ -569,6 +578,35 @@ export const SITES: SiteRecord[] = [
   },
 ];
 
+/* -------------------------------------------------------------- part shapes */
+
+export type PartShape = "coin" | "calendar" | "blade" | "box" | "plate";
+
+/**
+ * What a part should be, when it is a thing rather than a line of text.
+ *
+ * The rule is the part's own name, not its group: `deposit.ts` is money wherever
+ * it lives, and a page is a blade whether it is a template's `/prices` or the
+ * shop's `build-site`. Anything that resists classification stays a plate —
+ * honest, and the reason the fallback exists.
+ */
+export function partShape(part: { group?: string; label: string; note?: string }): PartShape {
+  /* The group first: a project names its own quarters, and those names are
+     better evidence than any word in a filename. */
+  const group = (part.group ?? "").toLowerCase();
+  if (/money|price|payment|cost|revenue|takings/.test(group)) return "coin";
+  if (/diary|date|calendar|booking|desk/.test(group)) return "calendar";
+  if (/page|content|site|copy/.test(group)) return "blade";
+  if (/catalog|catalogue|sourc|stock|supply|shelf|supplier/.test(group)) return "box";
+
+  const text = `${part.label} ${part.note ?? ""}`.toLowerCase();
+  if (/date|diary|calendar|availability|booking|blocked|slot|ics|schedule/.test(text)) return "calendar";
+  if (/money|deposit|stripe|cart|checkout|margin|price|vat|refund|payout|invoice|cost|ledger|commission/.test(text)) return "coin";
+  if (/\.(html?|tsx?|css|mts|md)$|\bpage\b|about|faq|pricing|privacy|terms|cookie|blog|editorial|site ?model|build-site|sitemap|robots/.test(text)) return "blade";
+  if (/catalog|product|stock|shelf|supplier|sourcing|lane|sku|ali|import|order|fulfil/.test(text)) return "box";
+  return "plate";
+}
+
 /* ---------------------------------------------------------- the screenshots */
 
 /**
@@ -584,6 +622,38 @@ export function screenshotUrl(url: string): string {
   return `https://image.thum.io/get/width/1200/crop/800/noanimate/${url}`;
 }
 
+/**
+ * Screenshots we took ourselves, if any.
+ *
+ * `scripts/shoot-homepages.mts` writes this file: a picture per homepage in
+ * `public/shots/`, taken by a real browser in CI, dated. When an entry exists it
+ * is preferred — it is ours, it is checkable, and it is the same picture the
+ * build shipped with. When it does not, the third-party renderer is asked as a
+ * fallback, which is why neither path is allowed to be the only one.
+ */
+let shotFiles: Record<string, unknown> = {};
+try {
+  shotFiles = import.meta.glob("./generated/shots.json", { eager: true, import: "default" }) as Record<string, unknown>;
+} catch {
+  shotFiles = {};
+}
+
+export interface OwnShot {
+  file: string;
+  takenAt: string;
+}
+
+export function ownShot(id: string): OwnShot | null {
+  const manifest = (Object.values(shotFiles)[0] ?? {}) as Record<string, OwnShot>;
+  const entry = manifest[id];
+  return entry && typeof entry.file === "string" ? entry : null;
+}
+
+/** The best picture of a homepage we have: ours if it exists, a render if not. */
+export function shotFor(id: string, url: string): string {
+  return ownShot(id)?.file ?? screenshotUrl(url);
+}
+
 export interface SiteShot {
   id: string;
   label: string;
@@ -597,7 +667,7 @@ export const SITE_SHOTS: SiteShot[] = [
     id: project.id,
     label: project.label,
     url: project.href,
-    shot: screenshotUrl(project.href),
+    shot: shotFor(project.id, project.href),
   })),
   ...SITES.map((site) => ({ id: site.id, label: site.label, url: site.url, shot: screenshotUrl(site.url) })),
 ];
@@ -856,6 +926,9 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       ],
       sections: templateSections(template),
       parts: template.pages.map((page) => ({ group: "Pages", label: page.title, note: page.job })),
+      /* The demo is generated at build time from this same record, so the link
+         opens the template rather than a description of it. */
+      href: `/templates/${template.id}/`,
       position: [round(position[0]), round(position[1]), round(position[2])],
       size: SIZE.medium,
       date: latestDate(["studio/src/siteTemplates.ts"]),

@@ -14,7 +14,8 @@
 import * as THREE from "three";
 import { CSS3DObject, CSS3DRenderer } from "three/examples/jsm/renderers/CSS3DRenderer.js";
 import type { Atlas, AtlasNode, District, NodeKind } from "./atlas";
-import { compass, kindColour, nearestDistrict, nearestNode, responsiveFov } from "./atlas";
+import { compass, kindColour, nearestDistrict, nearestNode, partShape, responsiveFov } from "./atlas";
+import type { PartShape } from "./atlas";
 
 export interface EngineHandlers {
   onSelect: (node: AtlasNode | null) => void;
@@ -595,6 +596,89 @@ function hologramTexture(entry: { title: string; sub?: string; tag?: string }, a
   return texture;
 }
 
+/**
+ * A part as a thing.
+ *
+ * Four shapes carry most of it — money is a stack of coins, the diary is a grid
+ * with days filled in, a page is a blade standing on its edge, a catalogue is a
+ * box — and everything that resists the metaphor is a plate, which is the shape
+ * of "I do not know what this is yet" and better than a wrong guess.
+ */
+function partThing(shape: PartShape, accent: THREE.Color): THREE.Object3D {
+  const group = new THREE.Group();
+  const glow = new THREE.MeshStandardMaterial({
+    color: accent,
+    emissive: accent,
+    emissiveIntensity: 0.55,
+    metalness: 0.45,
+    roughness: 0.35,
+  });
+  const dim = new THREE.MeshStandardMaterial({
+    color: 0x1a1526,
+    emissive: accent,
+    emissiveIntensity: 0.12,
+    metalness: 0.2,
+    roughness: 0.7,
+  });
+
+  if (shape === "coin") {
+    for (let index = 0; index < 4; index += 1) {
+      const coin = new THREE.Mesh(new THREE.CylinderGeometry(1.15 - index * 0.06, 1.15 - index * 0.06, 0.16, 28), index === 3 ? glow : dim);
+      coin.position.y = index * 0.2;
+      coin.rotation.z = index * 0.04;
+      group.add(coin);
+    }
+    group.rotation.x = Math.PI / 2.4;
+  } else if (shape === "calendar") {
+    const board = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.7, 0.12), dim);
+    group.add(board);
+    for (let row = 0; row < 3; row += 1) {
+      for (let column = 0; column < 4; column += 1) {
+        const filled = (row * 4 + column) % 5 !== 3;
+        const cell = new THREE.Mesh(
+          new THREE.BoxGeometry(0.44, 0.34, 0.06),
+          filled ? glow : dim
+        );
+        cell.position.set(-0.78 + column * 0.52, 0.48 - row * 0.46, 0.1);
+        group.add(cell);
+      }
+    }
+  } else if (shape === "blade") {
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.2, 1.6), glow);
+    fin.position.y = 1.1;
+    group.add(fin);
+    const root = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.1, 1.6), dim);
+    group.add(root);
+  } else if (shape === "box") {
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), dim);
+    crate.position.y = 0.75;
+    group.add(crate);
+    const edges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(1.54, 1.54, 1.54)),
+      new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.75 })
+    );
+    edges.position.y = 0.75;
+    group.add(edges);
+  } else {
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.2, 0.08), dim);
+    plate.position.y = 1.1;
+    group.add(plate);
+    const rim = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(1.94, 1.24, 0.1)),
+      new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.6 })
+    );
+    rim.position.y = 1.1;
+    group.add(rim);
+  }
+
+  /* A lamp under each one so the scene reads as lit objects rather than decals
+     painted on the dark. Cheap: only while a node is open. */
+  const lamp = new THREE.PointLight(accent, 6, 9, 2);
+  lamp.position.set(0, 1.4, 0);
+  group.add(lamp);
+  return group;
+}
+
 /** The plate before the screenshot arrives: the address, a frame, and "waiting". */
 function blankPlate(url: string) {
   const canvas = document.createElement("canvas");
@@ -651,7 +735,8 @@ export class AtlasEngine {
   private readonly pointers = new Map<number, { x: number; y: number }>();
   private pinchDistance = 0;
   private holograms: { sprite: THREE.Sprite; base: THREE.Vector3; phase: number }[] = [];
-  private shots: THREE.Mesh[] = [];
+  private shots: THREE.Sprite[] = [];
+  private partObjects: { object: THREE.Object3D; base: THREE.Vector3; phase: number }[] = [];
   private highlight = new Set<string>();
   private highlightUntil = 0;
   private readonly panels = new Map<string, HTMLElement>();
@@ -1963,45 +2048,46 @@ export class AtlasEngine {
   }
 
   /**
-   * Hang a picture of each homepage in front of the visitor.
+   * Hang a picture of each homepage over the thing it is a picture of.
    *
    * A screenshot is a *render* from a service that keeps a headless browser, so it
-   * arrives late, it may never arrive, and it is a day old at best. The plate is
-   * therefore built with its address already on it: a picture with no address is
-   * a picture you cannot check, and a blank plate that says which page it is
-   * waiting for is more honest than a broken texture.
+   * arrives late, it may never arrive, and it is a day old at best. Each plate is
+   * therefore born with its own address on it: a picture with no address is a
+   * picture you cannot check, and a blank plate that says which page it is waiting
+   * for is more honest than a broken texture. They are sprites, so they face you
+   * from wherever you stand — a plate you have to walk behind is a plate you read
+   * once.
    */
-  setShots(entries: { label: string; shot: string; url: string }[]) {
+  setShots(entries: { label: string; shot: string; url: string; position: [number, number, number] }[]) {
     this.clearShots();
     if (!entries.length) return;
-    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
-    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(this.rig.quaternion);
-    const shown = entries.slice(0, 6);
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin("anonymous");
-    shown.forEach((entry, index) => {
-      const column = index % 3;
-      const row = Math.floor(index / 3);
-      const width = 7.4;
+    for (const entry of entries) {
+      const width = 16;
       const height = width * (800 / 1200);
-      const material = new THREE.MeshBasicMaterial({ map: blankPlate(entry.url), transparent: true, opacity: 0.96 });
-      const plate = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
-      plate.position.copy(this.rig.position)
-        .addScaledVector(forward, 12 + row * 0.6)
-        .addScaledVector(right, (column - 1) * (width + 0.8))
-        .add(new THREE.Vector3(0, 1.9 - row * (height + 0.9), 0));
-      plate.quaternion.copy(this.rig.quaternion);
-      this.scene.add(plate);
-      this.shots.push(plate);
+      const material = new THREE.SpriteMaterial({
+        map: blankPlate(entry.url),
+        transparent: true,
+        opacity: 0.94,
+        depthWrite: false,
+      });
+      const sprite = new THREE.Sprite(material);
+      sprite.position.set(entry.position[0], entry.position[1] + height / 2 + 5, entry.position[2]);
+      sprite.scale.set(width, height, 1);
+      sprite.userData.label = entry.label;
+      this.scene.add(sprite);
+      this.shots.push(sprite);
 
       loader.load(
         entry.shot,
         (texture) => {
           texture.colorSpace = THREE.SRGBColorSpace;
-          if (!this.shots.includes(plate)) {
+          if (!this.shots.includes(sprite)) {
             texture.dispose();
             return;
           }
+          material.map?.dispose();
           material.map = texture;
           material.needsUpdate = true;
         },
@@ -2010,14 +2096,26 @@ export class AtlasEngine {
            twice: the plate already says which page it is and that it is waiting. */
         () => undefined
       );
-    });
+    }
+  }
+
+  private clearPartObjects() {
+    for (const entry of this.partObjects) {
+      this.scene.remove(entry.object);
+      entry.object.traverse((child) => {
+        const mesh = child as THREE.Mesh;
+        mesh.geometry?.dispose?.();
+        const material = mesh.material as THREE.MeshStandardMaterial | undefined;
+        material?.dispose?.();
+      });
+    }
+    this.partObjects = [];
   }
 
   clearShots() {
-    for (const plate of this.shots) {
-      this.scene.remove(plate);
-      plate.geometry.dispose();
-      const material = plate.material as THREE.MeshBasicMaterial;
+    for (const sprite of this.shots) {
+      this.scene.remove(sprite);
+      const material = sprite.material as THREE.SpriteMaterial;
       material.map?.dispose();
       material.dispose();
     }
@@ -2090,18 +2188,6 @@ export class AtlasEngine {
     /* The parts, as holograms: what a project is made of stands in the room with
        it, rather than only in the panel. Everything else inside is a page; these
        are the pieces of the thing the pages are built from. */
-    const parts: { group: string; label: string; note?: string }[] =
-      node.parts ?? (node.modules ?? []).map((module) => ({ group: "Inside it", label: module }));
-    if (parts.length) {
-      this.setHolograms(
-        parts.slice(0, 9).map((part) => ({
-          title: part.label,
-          sub: part.note,
-          tag: part.group,
-          accent: kindColour[node.kind],
-        }))
-      );
-    }
     const group = new THREE.Group();
     const targets: { mesh: THREE.Mesh; href: string }[] = [];
     const curves: THREE.QuadraticBezierCurve3[] = [];
@@ -2119,7 +2205,35 @@ export class AtlasEngine {
     };
     const at = new Map<string, THREE.Vector3>();
 
-    /* The landing page is the middle: it is what the star *is*. */
+    /* The parts, as things. A coin is money, a grid is the diary, a blade is a
+       page, a box is the catalogue — landed on the floor around the node, each
+       with its own name underneath, so the room says what it is made of before
+       you read a single label. */
+    const parts: { group: string; label: string; note?: string }[] =
+      node.parts ?? (node.modules ?? []).map((module) => ({ group: "Inside it", label: module }));
+    if (parts.length) {
+      const shown = parts.slice(0, 10);
+      const span = Math.min(Math.PI * 1.1, 0.42 * shown.length);
+      const accent = new THREE.Color(kindColour[node.kind]);
+      shown.forEach((part, index) => {
+        const angle = shown.length === 1 ? 0 : -span / 2 + (span * index) / (shown.length - 1);
+        const shape = partShape(part);
+        const object = partThing(shape, accent);
+        const base = new THREE.Vector3(
+          origin.x + Math.sin(angle) * 17,
+          origin.y - 7,
+          origin.z + Math.cos(angle) * 17
+        );
+        object.position.copy(base);
+        object.lookAt(origin.x, base.y, origin.z);
+        object.scale.setScalar(shape === "blade" ? 1.15 : 1);
+        this.scene.add(object);
+        this.partObjects.push({ object, base, phase: index * 0.7 });
+        label(part.label, base.clone().add(new THREE.Vector3(0, -1.9, 0)), false);
+      });
+    }
+
+        /* The landing page is the middle: it is what the star *is*. */
     const landing = pages[0]!;
     const landingColour = new THREE.Color(kindColour[node.kind]);
     const heart = new THREE.Mesh(sphereFor(node.size * 1.5, 48, 34), sunMaterial(landingColour, 3.7));
@@ -2387,6 +2501,7 @@ export class AtlasEngine {
   closeInside(notify = true) {
     if (!this.inside) return;
     this.clearHolograms();
+    this.clearPartObjects();
     this.scene.remove(this.inside.group);
     this.inside.group.traverse((object) => {
       const mesh = object as THREE.Mesh;
@@ -2698,6 +2813,16 @@ export class AtlasEngine {
       for (const entry of this.holograms) {
         entry.sprite.position.y = entry.base.y + Math.sin(seconds * 0.9 + entry.phase) * 0.12;
         (entry.sprite.material as THREE.SpriteMaterial).opacity = 0.78 + Math.sin(seconds * 1.6 + entry.phase) * 0.12;
+      }
+    }
+
+    /* The parts turn slowly on their own axis. A coin seen edge-on is a line, so
+       a still one would be a shape you only recognise from one seat. */
+    if (this.partObjects.length) {
+      const seconds = this.clock.elapsedTime;
+      for (const entry of this.partObjects) {
+        entry.object.position.y = entry.base.y + Math.sin(seconds * 0.7 + entry.phase) * 0.28;
+        entry.object.rotation.y += delta * 0.35;
       }
     }
 
