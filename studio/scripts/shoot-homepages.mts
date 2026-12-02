@@ -19,7 +19,7 @@
  * Playwright is not a dependency of the Studio — it is a tool for one job, and
  * this script says so rather than half-installing it.
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 interface Target {
@@ -108,6 +108,9 @@ async function main() {
   const base = local?.base ?? argBase;
   const targets = await loadTargets(base);
   const folder = join(process.cwd(), "public", "shots");
+  /* Start from nothing. A page that is skipped today must not keep yesterday's
+     picture: a stale screenshot is the one kind of lie this job can still tell. */
+  await rm(folder, { recursive: true, force: true });
   await mkdir(folder, { recursive: true });
 
   const browser = await playwright.chromium.launch();
