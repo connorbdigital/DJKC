@@ -14,6 +14,7 @@ import { BRIEFS } from "./atlasBriefs";
 import { SITE_TEMPLATES, templateSections } from "./siteTemplates";
 import { STUDIO_PAGES, pageAddress } from "./studioPages";
 import { SITE_PACKS, SEVERITY_LABEL } from "./sitePacks";
+import { wallLayout } from "./rooms";
 import type { AnythingApp } from "./anythingClient";
 import { LINKS, LINK_GROUP_LABEL, TODOS, type Effort, type StudioTodo, type TodoState, type TodoWhere } from "./resources";
 
@@ -1002,10 +1003,12 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
   /* A shelf of pages, not a folder of links: every page the build writes, in the
      order a person would look for it, each one a star you can select and read.
      The wall is flat and low, because this is a library wall rather than an arm. */
+  const pagesArm = DISTRICTS.find((district) => district.id === "pages")!;
+  /* A wall, computed rather than measured: `wallLayout` centres every row on the
+     room and steps each one back, so adding a page cannot land on top of one. */
+  const pageWall = wallLayout(STUDIO_PAGES.length, { origin: pagesArm.centre, columns: 6, spacing: 13 });
   STUDIO_PAGES.forEach((page, index) => {
-    const column = index % 6;
-    const row = Math.floor(index / 6);
-    const pagesArm = DISTRICTS.find((district) => district.id === "pages")!;
+    const { position } = pageWall[index]!;
     nodes.push({
       id: page.id,
       kind: "page",
@@ -1016,11 +1019,7 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       bullets: [pageAddress(page.url), page.group],
       sections: [{ title: page.group, lines: [page.line] }],
       href: page.url,
-      position: [
-        round(pagesArm.centre[0] + (column - 2.5) * 13),
-        round(pagesArm.centre[1] + row * 8 - 8),
-        round(pagesArm.centre[2] + row * 4),
-      ],
+      position,
       size: SIZE.small,
     });
   });

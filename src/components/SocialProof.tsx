@@ -4,7 +4,11 @@ import { STATS, VENUES } from "../data";
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const { ref, inView } = useInView<HTMLSpanElement>(0.5);
-  const [n, setN] = useState(0);
+  /* The number starts at its real value, not at zero. A counter that counts *to*
+     the figure is a page that says "0 shows played" to anyone whose script is
+     slow, blocked or absent — which is a crawler, a reader, and sometimes a phone.
+     The animation counts a copy; the text never lies. */
+  const [n, setN] = useState(value);
   const done = useRef(false);
 
   useEffect(() => {
@@ -14,6 +18,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
       setN(value);
       return;
     }
+    setN(0);
     const t0 = performance.now();
     const dur = 1500;
     let raf = 0;
