@@ -6,10 +6,11 @@
   "description": "Studio: every project, every shipped feature, and an agent that drafts the next one.",
   "scripts": {
     "briefs": "tsx scripts/write-briefs.mts",
-    "build": "npm run scan:anything && tsc --noEmit && vite build && npm run pages:processes && npm run pages:templates && tsx scripts/publish-when-asked.ts",
+    "build": "npm run scan:anything && tsc --noEmit && vite build && npm run pages:processes && npm run pages:templates && npm run estate && tsx scripts/publish-when-asked.ts",
     "dev": "vite",
     "pages:processes": "tsx scripts/write-process-pages.mts",
     "pages:templates": "tsx scripts/write-template-pages.mts",
+    "estate": "tsx scripts/write-estate.mts",
     "preview": "vite preview",
     "processes": "tsx scripts/write-processes.mts",
     "publish:anything": "tsx scripts/publish-anything.ts",

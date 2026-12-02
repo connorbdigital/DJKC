@@ -517,14 +517,6 @@ export const TODOS: StudioTodo[] = [
     where: "studio",
     state: "later",
   },
-  {
-    id: "atlas-json",
-    title: "Publish the Atlas as JSON and llms.txt",
-    why: "The space already knows every project, process and todo as data. An agent asking what this repo can do should be able to read that, rather than parse a canvas written for a person.",
-    effort: "S",
-    where: "studio",
-    state: "later",
-  },
 
 ];
 
@@ -592,6 +584,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#118",
+    title: "The estate, published: atlas.json, llms.txt, llms-full.txt, sitemap.xml",
+    what: "The Studio now hands machines the same thing it hands a person — atlas.json (every node, edge, district, page, template and site), llms.txt with the pages worth opening, llms-full.txt with each page expanded, a sitemap of all 30 addresses with lastmod from git, and robots.txt that points at it. The facts printed in both files are measured at build time — nodes, pages, templates, sites, todos — rather than typed from memory, and five tests fail if the estate says anything the space does not say.",
+    date: "2026-11-20",
+  },
   {
     ref: "#117",
     title: "The pictures out of the HTML, the price on the confirmation, and seven rules as tests",

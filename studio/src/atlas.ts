@@ -1019,6 +1019,16 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       bullets: [pageAddress(page.url), page.group],
       sections: [{ title: page.group, lines: [page.line] }],
       href: page.url,
+      /* When the thing that decides this page last changed. Process pages follow
+         the feature library, the template demos follow the templates, the notes
+         follow the docs. */
+      date: latestDate(
+        page.group === "A page per process"
+          ? ["studio/src/features.ts", "scripts/write-process-pages.mts"]
+          : page.group === "The template sites"
+            ? ["studio/src/siteTemplates.ts", "studio/src/templateSites.ts"]
+            : ["docs/", "studio/src/sitePacks.ts"]
+      ),
       position,
       size: SIZE.small,
     });

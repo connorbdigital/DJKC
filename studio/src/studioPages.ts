@@ -31,6 +31,30 @@ const PROCESS_PAGES: StudioPage[] = CAPABILITIES.map((capability) => ({
   group: "A page per process",
 }));
 
+const ESTATE_PAGES: StudioPage[] = [
+  {
+    id: "page-atlas-json",
+    label: "The space as data",
+    url: "/atlas.json",
+    line: "Every district, node, page, template, site and shipped change as JSON — so an agent asking what this repo can do does not have to read a canvas.",
+    group: "For a machine",
+  },
+  {
+    id: "page-llms",
+    label: "llms.txt",
+    url: "/llms.txt",
+    line: "The short version, in the shape an answer engine expects: what this is, the pages, the templates, and where the data lives.",
+    group: "For a machine",
+  },
+  {
+    id: "page-llms-full",
+    label: "llms-full.txt",
+    url: "/llms-full.txt",
+    line: "The same, page by page, for a reader that wants the content rather than the index.",
+    group: "For a machine",
+  },
+];
+
 const DOC_PAGES: StudioPage[] = [
   {
     id: "page-start-again",
@@ -84,7 +108,13 @@ const TEMPLATE_PAGES: StudioPage[] = [
   })),
 ];
 
-export const STUDIO_PAGES: StudioPage[] = [...PROCESS_PAGES, ...LIBRARY_PAGES, ...DOC_PAGES, ...TEMPLATE_PAGES];
+export const STUDIO_PAGES: StudioPage[] = [
+  ...PROCESS_PAGES,
+  ...LIBRARY_PAGES,
+  ...DOC_PAGES,
+  ...TEMPLATE_PAGES,
+  ...ESTATE_PAGES,
+];
 
 /** Grouped for the panel, in the order the groups appear in the list. */
 export function pagesByGroup(): { group: string; pages: StudioPage[] }[] {
