@@ -397,14 +397,6 @@ export const TODOS: StudioTodo[] = [
     state: "now",
   },
   {
-    id: "deploy-production",
-    title: "Get production promoted past the Vercel cap",
-    why: "The shop, the lanes page and every AliExpress document are merged and nothing is live: production still serves the build from PR 78, and create_deployment answers 402 api-deployments-free-per-day. Nothing can be done until the daily cap resets, which is why this is not in 'now'.",
-    effort: "S",
-    where: "ops",
-    state: "next",
-  },
-  {
     id: "aliexpress-sample-order",
     title: "Order one at retail and time it",
     why: "The cheapest research in the whole plan: the real lead time, the real packaging, the real quality and something to photograph. Everything before it is a listing's promise, and everything after it is a fact.",
@@ -480,7 +472,7 @@ export const TODOS: StudioTodo[] = [
   {
     id: "vercel-protection",
     title: "Decide what Vercel preview protection is for",
-    why: "The Studio deployment answers a stranger with a login screen, which is right for a preview and wrong for the one URL that gets shared: the screenshot job cannot photograph it, and neither can anyone you send it to. Either protection comes off the production alias, or the job gets a protection-bypass secret in the repository secrets.",
+    why: "Checked on 2026-12-02: the djkc project carries ssoProtection `all_except_custom_domains`, so every preview answers a stranger with a login screen. That is right for a preview and wrong for the one URL that gets shared: the screenshot job cannot photograph it, and neither can anyone you send it to. Either protection comes off the production alias, or the job gets a protection-bypass secret in the repository secrets.",
     effort: "S",
     where: "studio",
     state: "next",
@@ -560,6 +552,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#123",
+    title: "Production is current again: the deploy cap reset and every merge is live",
+    what: "The daily deployment cap that pinned production to the PR 78 build has reset. The shop is promoted through PR #121 and the DJ KC site through PR #122, both built from main with no manual step — so \"merged but not live\" is no longer a standing excuse, and the todo that said otherwise is gone. The preview-protection item now records the setting it was read from.",
+    date: "2026-11-20",
+  },
   {
     ref: "#122",
     title: "A missing key now says its own name",
