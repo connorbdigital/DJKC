@@ -11,6 +11,7 @@
  * its robots.txt, its sitemap, /pricing, /services/website-design and /about.
  * Each one says what was seen, not what is probably true.
  */
+import { TODOS } from "./resources";
 
 export type SitePackSeverity = "now" | "next" | "later";
 
@@ -55,6 +56,14 @@ export interface SitePack {
   /** The one thing to do next. */
   headline: string;
 }
+
+/**
+ * Where this Studio is deployed — read off its own pack, so the Atlas, the estate
+ * files and the sitemap all agree without anybody typing the host twice.
+ */
+export const STUDIO_PACK_ID = "studio";
+
+export const STUDIO_ORIGIN = "https://studio-connorbdigital.vercel.app";
 
 export const SITE_PACKS: SitePack[] = [
   {
@@ -270,13 +279,13 @@ export const SITE_PACKS: SitePack[] = [
     headline: "Replace the placeholder images and put a warehouse and a delivery time on every product.",
   },
   {
-    id: "studio",
+    id: STUDIO_PACK_ID,
     label: "The Studio",
-    url: "https://studio-connorbdigital.vercel.app/",
+    url: `${STUDIO_ORIGIN}/`,
     line: "This space: the shelf, the space, the pages, and the agent that drafts the next thing.",
     has: [
       "A 3D Atlas with ten districts and a reader for every page the build writes",
-      "The shelf: 34 todos, what has shipped, and where everything lives",
+      `The shelf: ${TODOS.length} open todos, what has shipped, and where everything lives`,
       "Seven business templates, written out as real sites",
       "Screenshots of sixteen homepages, taken by a browser in CI",
     ],

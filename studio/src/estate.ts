@@ -13,11 +13,10 @@
 import type { Atlas } from "./atlas";
 import { STUDIO_PAGES } from "./studioPages";
 import { SITE_PACKS } from "./sitePacks";
-
-/** Where this Studio is deployed: taken from the audit record, not typed twice. */
-export const STUDIO_ORIGIN = SITE_PACKS.find((pack) => pack.id === "studio")!.url.replace(/\/$/, "");
 import { SITE_TEMPLATES } from "./siteTemplates";
 import { LANDED, TODOS } from "./resources";
+
+export { STUDIO_ORIGIN } from "./sitePacks";
 
 export interface Facts {
   nodes: number;

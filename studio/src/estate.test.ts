@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { STUDIO_ORIGIN, atlasJson, factsOf, llmsFullText, llmsText } from "./estate";
 import { buildAtlas } from "./atlas";
@@ -56,5 +57,30 @@ describe("the estate, published", () => {
   it("knows its own address, from one place", () => {
     expect(STUDIO_ORIGIN.startsWith("https://")).toBe(true);
     expect(STUDIO_ORIGIN.endsWith("/")).toBe(false);
+  });
+});
+
+/**
+ * The rule this closes: a figure in the Atlas is either counted from the data or
+ * it is not printed. Test totals used to be typed here with the day they were
+ * measured, which is how the space came to claim 498 tests when there were 660.
+ */
+describe("no figure is typed into the Atlas", () => {
+  const source = readFileSync(new URL("./atlas.ts", import.meta.url), "utf8");
+
+  it("has no hand-written test total", () => {
+    expect(source).not.toMatch(/"Tests",\s*value:/);
+    expect(source).not.toMatch(/measured 20\d\d-\d\d-\d\d/);
+  });
+
+  it("has no hand-written product or page total", () => {
+    expect(source).not.toMatch(/\b\d{2,} products\b/);
+    expect(source).not.toMatch(/\b\d{2,} pages\b/);
+  });
+
+  it("counts the Studio from its own registries", () => {
+    const built = buildAtlas();
+    expect(factsOf(built).pages).toBe(STUDIO_PAGES.length);
+    expect(atlasJson(built).pages).toHaveLength(STUDIO_PAGES.length);
   });
 });
