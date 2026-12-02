@@ -51,6 +51,9 @@ export function SiteThumb({ url, label }: { url: string; label: string }) {
       <img
         src={preview.image}
         alt={preview.title ? `Preview of ${preview.title}` : `Preview of ${label}`}
+        /* Sized, so the card does not jump when the picture lands. */
+        width={1200}
+        height={630}
         loading="lazy"
         referrerPolicy="no-referrer"
       />

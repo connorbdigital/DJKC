@@ -104,3 +104,26 @@ export function minDistance(placements: Placement[]): number {
   }
   return best;
 }
+
+/**
+ * A room as text.
+ *
+ * Rule 6 says text comes first, and until this existed there was no way to check
+ * it: the space was the only way to see what a district held. Every room now has
+ * a text view — a heading and one line per thing — which is what the tree, the
+ * list and a screen reader all read.
+ */
+export function roomsText(
+  nodes: { label: string; kind: string; district: string }[],
+  districts: { id: string; label: string; blurb: string }[]
+): string {
+  const lines: string[] = [];
+  for (const district of districts) {
+    const inRoom = nodes.filter((node) => node.district === district.id);
+    lines.push(`${district.label} — ${inRoom.length}`);
+    lines.push(`  ${district.blurb}`);
+    for (const node of inRoom) lines.push(`  · ${node.label}`);
+    lines.push("");
+  }
+  return lines.join("\n");
+}

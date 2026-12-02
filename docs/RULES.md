@@ -116,10 +116,14 @@ bundle, never in chat, never in `sessionStorage`.
 
 ---
 
-## The rules we do not have yet — and should
+## The rules we did not have, and now do
 
-1. **No literal money in a component.** A `£` in JSX or a page template fails the
-   build; prices come from one file. *Proposed.*
+Each of these was a proposal in an earlier draft of this page and is now a test.
+
+1. **No literal money in a component.** A `£` in JSX fails the build; prices come
+   from `data.ts` or a template's own record. *Enforced by* `tests/rules.test.ts`
+   and `studio/src/rules.test.ts`. It caught `Occasions.tsx` quoting "from £1,100"
+   by hand, now derived from the tier the pricing block uses.
 2. **A page has a job, or it does not ship.** Every page in a registry carries the
    one line that says what it is for — already true of the templates, not yet of the
    Studio's own pages.
@@ -127,5 +131,23 @@ bundle, never in chat, never in `sessionStorage`.
    rendered as a list.
 4. **Every claim on a route has an owner.** Route → page → who asked for it, so a
    page can be deleted without a committee.
-5. **No image without width, height and alt.** Layout shift and accessibility in one
-   rule, checkable by a regex over the built HTML.
+5. **No image without width, height and alt.** *Enforced* by both `rules.test.ts`
+   files — it caught `SiteThumb.tsx` in the Studio, which had an alt and no
+   dimensions, so every card jumped when the picture arrived.
+
+Two more that came out of doing the above:
+
+6. **No photograph inlined into the document.** The single-file build inlines the
+   script and the stylesheet, not the pictures: `assetsInlineLimit: 0`, asserted in
+   `tests/rules.test.ts`. DJKC's built page went from 780 KB to 420 KB, and the
+   images became cacheable, indexable files.
+7. **Every room has a text view.** *Enforced by* `roomsText()` in
+   `studio/src/rooms.ts`, the test in `rules.test.ts`, and `/process/rooms.txt` —
+   all ten districts, written out.
+
+## Still only review
+
+- **Every claim has an owner.** Route → page → who asked for it, so a page can be
+  deleted without a committee. Needs a field, not a convention.
+- **A page has a job, or it does not ship** is enforced in the Studio (every page
+  carries a `line`) and in the templates, not yet in DJKC's own registry.

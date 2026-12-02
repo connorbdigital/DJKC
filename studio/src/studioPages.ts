@@ -50,6 +50,13 @@ const LIBRARY_PAGES: StudioPage[] = [
     group: "The library, written out",
   },
   {
+    id: "page-rooms-text",
+    label: "Every room, as text",
+    url: "/process/rooms.txt",
+    line: "All ten districts and everything in them, written out — the whole space readable without the 3D renderer.",
+    group: "The library, written out",
+  },
+  {
     id: "page-library-text",
     label: "The library as plain text",
     url: "/process/index.txt",

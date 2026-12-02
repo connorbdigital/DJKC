@@ -1,4 +1,5 @@
 import { EVENT_TYPES } from "../eventTypes";
+import { TIERS } from "../data";
 import { Reveal } from "./Reveal";
 
 /**
@@ -16,11 +17,14 @@ import { Reveal } from "./Reveal";
  * the private party second, the wedding third, and the rest after.
  */
 const LEAD = ["club-night-dj", "festival-dj"];
+/* The wedding is the one occasion whose page is not in EVENT_TYPES, so its price
+   has to come from the same place the pricing block reads it. Hardcoding "from
+   £1,100" here meant a price rise could leave this card quoting last season. */
 const WEDDING = {
   id: "wedding-dj",
   nav: "Weddings",
   blurb: "Drinks reception to last dance, first dance handled, mic for speeches.",
-  price: "from £1,100",
+  price: `from ${TIERS.find((tier) => /signature/i.test(tier.name))?.price ?? TIERS[1]!.price}`,
 };
 
 const OCCASIONS = [
