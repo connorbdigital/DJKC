@@ -44,6 +44,14 @@ export interface SitePack {
   needs: SitePackNeed[];
   /** What was wrong and is now fixed — proof the audit is being worked, not filed. */
   resolved?: string[];
+  /**
+   * The note: what this property is meant to be, said plainly, in the voice of
+   * somebody who has just read the whole thing. The findings below are a list;
+   * this is the paragraph you would actually say out loud.
+   */
+  note: string[];
+  /** If this were started again, in what order would it be built. */
+  again: string[];
   /** The one thing to do next. */
   headline: string;
 }
@@ -122,6 +130,18 @@ export const SITE_PACKS: SitePack[] = [
     resolved: [
       "The homepage used to answer a scripts-off fetch with an empty body and the title “Homepage”. Today it renders, and its title is “SiteBuildUp | Website Design, Mobile Apps & AI Automation for UK Businesses — From £795”.",
     ],
+    note: [
+      "It is a good site with a hole in the middle of it: the writing is confident, the pricing is genuinely transparent by trade standards, and there are twenty-five pages of real content where most agencies have six and a phone number. The hole is that the same facts are told differently in different rooms — the hero says 500+, the about page says 200+, the services strip says an app starts at £3,995 and the pricing page says £6,995, and the counters at the top of the homepage say zero until a script finishes.",
+      "None of that is a design problem. It is a filing problem: the number lives in five components instead of one file, so every component gets it slightly wrong on a different day. Fix the filing and the site becomes what it already claims to be.",
+      "The second thing is proof. Three case studies with stock photographs of strangers and invented company names are worth less than one paragraph from one real client with a link to their site — and since the DMCC Act, an invented testimonial is a legal exposure as well as an embarrassing one. The reviews printed on the homepage (Google 4.9, Trustpilot 4.8, Clutch 5) need to open when clicked, or they read as decoration.",
+    ],
+    again: [
+      "One Next.js app, server-rendered, with prices in a single typed file — `pricing.ts` — that every table, calculator, service page and schema block reads from. A test that fails the build if two pages disagree.",
+      "Every claim lives in `claims.ts` with a `source` field that cannot be empty: a case study needs a client, a link and a quote; a rating needs a profile URL. A number without a source does not render.",
+      "Pages generated from data, not hand-built: services, packages, comparison, quote calculator all derive from the same two files, so a new package is one entry and appears in seven places.",
+      "Proof first on the page: one real client above the fold, the packages below it, the calculator last. The current order tells the visitor the price before it tells them anyone has paid it.",
+      "llms.txt, llms-full.txt, sitemap with lastmod from git, and robot rules that match what the site actually serves — all emitted by the build, none written by hand.",
+    ],
     headline:
       "The homepage is sorted. The price ladder and the counters are what is left — and both are the same bug: a number in three places.",
   },
@@ -177,6 +197,18 @@ export const SITE_PACKS: SitePack[] = [
         fix: "Echo the price and the deposit on the confirmation, so the email and the page agree before anyone rings the venue.",
       },
     ],
+    note: [
+      "The writing here is better than most agency sites and the offer is clear in the first line: a house DJ who sings live, from £650, in the North West, with a reply in 24 hours. The photographs are strong, the prices are consistent, and the sitemap has dates on it — this is the most finished thing in the portfolio.",
+      "What it is missing is a way around it. Nineteen pages exist — prices, shows, coverage, FAQ, about, event types and one per occasion — and the header is a logo and four social links. A promoter who lands on the homepage and wants the wedding page has to scroll three screens and hope. The same nineteen pages are the site's best SEO asset and they are effectively unlinked.",
+      "Two smaller things: the images are base64 inside the document, so nothing is cached and no image is indexable; and the proof counters read as negative numbers without scripts, which turns the strongest sentence on the page into nonsense for anyone whose browser is slow.",
+    ],
+    again: [
+      "A `pages.ts` registry that every page and every navigation item is generated from — the nav cannot forget a page that exists, because it is the same list.",
+      "A real header: Prices · Shows · Coverage · FAQ · About, with the seven occasion pages in a menu. On mobile, a sheet rather than a hamburger that hides the price.",
+      "Photographs as files at three widths, lazy-loaded, with alt text that names the venue. Base64 is a decision that costs you every cache.",
+      "Counters that print the final number and animate a copy of it, so the no-JS page is still true.",
+      "One booking flow that quotes the price back on the confirmation and in the email, from the same pricing table the page uses.",
+    ],
     headline:
       "Give it a menu: nineteen pages with no way in is the cheapest fix on this list and the one that pays first.",
   },
@@ -220,6 +252,15 @@ export const SITE_PACKS: SitePack[] = [
         fix: "Print the warehouse and the expected days on the product, because that is the question the basket asks.",
       },
     ],
+    note: [
+      "The shop is the most honest build in the estate: 32 products, a warehouse named per product, prices taken from the UK market rather than invented, and a margin that is stated rather than implied. The structure is right.",
+      "It is unfinished rather than wrong: three placeholder tiles on the homepage, and a delivery promise that lives in a banner instead of on the product. Both are the same kind of gap — a claim at the top of the page that the page below does not keep.",
+    ],
+    again: [
+      "Product data as the only source: name, warehouse, lead time, cost, price, margin — and the pages generated from it, so a product cannot exist on a grid and not on a page.",
+      "Warehouse and delivery days printed on every product card, because that is the question a basket asks and the thing AliExpress cannot answer.",
+      "Three real photographs before any new product: a shop with placeholders reads as a template.",
+    ],
     headline: "Replace the placeholder images and put a warehouse and a delivery time on every product.",
   },
   {
@@ -252,6 +293,16 @@ export const SITE_PACKS: SitePack[] = [
         seen: "The Studio's Vercel deployment returns Vercel's sign-in page to a headless browser, so neither the screenshot job nor anyone the link is sent to can see it.",
         fix: "Take protection off the production alias, or add a protection-bypass secret for the screenshot job. A space nobody can open is a space nobody reads.",
       },
+    ],
+    note: [
+      "This is the only thing here that is a tool rather than a site, and it is the one with the most truth in it: 549 tests, dates read from git rather than typed, an audit that quotes what it saw, and a space that can show you a page at the size you can read it. The weakness is the same one every tool has: it grows by addition, and additions accumulate.",
+      "The Atlas has ten districts, twenty-four pages, four site packs and a tree, and every one of them arrived as a good idea on a Tuesday. What it has not had is a pass that asks what the shape should be if you knew then what you know now. That is the document next to this note.",
+    ],
+    again: [
+      "Start from the registry, not the renderer: one file that enumerates every artifact with a stable id and a git date, and everything — the space, the pages, the tree, llms.txt, the screenshots — derived from it.",
+      "Districts as computed rooms: a room is a query over the registry, not a hand-placed arm, so adding a page adds it to the right room and the right menu.",
+      "One rendering strategy from day one: instanced meshes for the stars, DOM only for what is selected. The CSS3D layer was the right call for ten panels and the wrong one for a hundred.",
+      "The list view is the product; the 3D space is the map of it. Every feature must work as text before it works as a star.",
     ],
     headline: "Make the Studio reachable: the rest of this is already in the room.",
   },

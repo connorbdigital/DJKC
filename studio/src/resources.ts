@@ -600,6 +600,12 @@ export interface LandedItem {
 
 export const LANDED: LandedItem[] = [
   {
+    ref: "#115",
+    title: "A note on every site, and what starting again would look like",
+    what: "Each site pack carries a note — what the property is meant to be, said plainly — and the order it would be rebuilt in; the Studio and the Atlas get a design document for a rebuild from a registry, with rooms computed rather than placed and one renderer instead of two.",
+    date: "2026-11-20",
+  },
+  {
     ref: "#114",
     title: "The re-audit, the DJ site's audit, and a menu holding every page",
     what: "sitebuildup.co.uk looked at again — the homepage is fixed, the counters say 0+, the prices still disagree; DJKC audited for the first time — nineteen pages and no menu, counters that read as negatives, base64 images; and a Pages menu in the side HUD with every page in it.",

@@ -11,8 +11,10 @@ import { buildTemplateSite } from "./templateSites";
  */
 describe("the pages district", () => {
   it("has one page per process, at the address the writer uses", () => {
-    const processPages = STUDIO_PAGES.filter(
-      (page) => page.url.startsWith("/process/") && !page.url.includes("/index.")
+    /* Pages in /process/ that are not a process belong to the library notes and
+       the tree; the rule here is only that every capability has its own page. */
+    const processPages = STUDIO_PAGES.filter((page) =>
+      CAPABILITIES.some((capability) => page.url === `/process/${capability.id}.html`)
     );
     expect(processPages).toHaveLength(CAPABILITIES.length);
     for (const capability of CAPABILITIES) {

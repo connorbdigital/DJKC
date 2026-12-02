@@ -31,6 +31,16 @@ const PROCESS_PAGES: StudioPage[] = CAPABILITIES.map((capability) => ({
   group: "A page per process",
 }));
 
+const DOC_PAGES: StudioPage[] = [
+  {
+    id: "page-start-again",
+    label: "If it were started again",
+    url: "/process/start-again.html",
+    line: "The three properties and the Atlas, rebuilt on paper: what a price source, a page registry and one renderer would change, with an order of work for each.",
+    group: "The notes",
+  },
+];
+
 const LIBRARY_PAGES: StudioPage[] = [
   {
     id: "page-library-tree",
@@ -67,7 +77,7 @@ const TEMPLATE_PAGES: StudioPage[] = [
   })),
 ];
 
-export const STUDIO_PAGES: StudioPage[] = [...PROCESS_PAGES, ...LIBRARY_PAGES, ...TEMPLATE_PAGES];
+export const STUDIO_PAGES: StudioPage[] = [...PROCESS_PAGES, ...LIBRARY_PAGES, ...DOC_PAGES, ...TEMPLATE_PAGES];
 
 /** Grouped for the panel, in the order the groups appear in the list. */
 export function pagesByGroup(): { group: string; pages: StudioPage[] }[] {

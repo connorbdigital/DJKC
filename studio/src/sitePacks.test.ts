@@ -31,6 +31,15 @@ describe("site packs", () => {
     expect(needsNow().length).toBeGreaterThan(0);
   });
 
+  it("carries a note in a person's voice, and the order it would be rebuilt in", () => {
+    for (const pack of SITE_PACKS) {
+      expect(pack.note.length, pack.id).toBeGreaterThan(0);
+      for (const paragraph of pack.note) expect(paragraph.length, pack.id).toBeGreaterThan(120);
+      expect(pack.again.length, pack.id).toBeGreaterThanOrEqual(3);
+      for (const step of pack.again) expect(step.length, `${pack.id}: ${step}`).toBeGreaterThan(25);
+    }
+  });
+
   it("keeps something to update, for every pack", () => {
     for (const pack of SITE_PACKS) {
       expect(pack.cadence.length, pack.id).toBeGreaterThan(0);
