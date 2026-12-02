@@ -485,6 +485,14 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
+    id: "vercel-protection",
+    title: "Decide what Vercel preview protection is for",
+    why: "The Studio deployment answers a stranger with a login screen, which is right for a preview and wrong for the one URL that gets shared: the screenshot job cannot photograph it, and neither can anyone you send it to. Either protection comes off the production alias, or the job gets a protection-bypass secret in the repository secrets.",
+    effort: "S",
+    where: "studio",
+    state: "next",
+  },
+  {
     id: "atlas-instancing",
     title: "Merge the geometry into instanced meshes",
     why: "Every node is drawn on its own, which is invisible at 300 and a slideshow at 5,000 — the size the space reaches if the shop's catalogue becomes product nodes. A day's work now, a week's work late, and pointless until the space is big.",
@@ -567,6 +575,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#110",
+    title: "Sixteen homepage screenshots, taken by a browser in CI",
+    what: "Five public sites, the shop, the artist site and all seven template demos, shot at 1200×800 and committed — the job serves public/ itself for the demos, empties the folder first, and refuses to photograph a login wall.",
+    date: "2026-11-20",
+  },
   {
     ref: "#103",
     title: "Parts as things, seven template sites, and screenshots we take ourselves",
