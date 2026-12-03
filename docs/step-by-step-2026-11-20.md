@@ -141,6 +141,7 @@ then **one redeploy at the end**.
 | `ANTHROPIC_API_KEY` | <https://console.anthropic.com> → API keys | The **Agent** tab drafts files | Agent tab stops refusing; on a **preview** too, so tick Preview as well |
 | `VERCEL_TOKEN` | Vercel → **Account Settings** → **Tokens** → Create, scope **read** | The new **Deploys** tab: is production live, and from which commit | Open the tab: three projects, each with a commit and an age |
 | `VERCEL_TEAM_ID` *(optional)* | Vercel → Team settings → the ID in the URL or settings | Deploys for a team account | Only needed if the three projects live under a team |
+| `ATLAS_STORE_TOKEN` *(optional)* | Make one up: 32+ random characters | Atlas projects follow you between machines instead of living in one browser | Atlas → projects panel: the line under the list says *kept outside this browser*; paste the same token into `localStorage["atlas:store-token"]` |
 | `CLOUDFLARE_API_TOKEN` *(optional)* | <https://dash.cloudflare.com/profile/api-tokens> → Custom token → **Zone → DNS → Edit**, zone = `sitebuildup.co.uk` only | The **Webmail** tab can add a missing MX/TXT/CNAME after a dry run | Webmail tab stops saying "no token"; it still shows the payload before sending |
 
 **Check the Deploys tab:** <https://studio-connorbdigital.vercel.app/#tab=deploys>.

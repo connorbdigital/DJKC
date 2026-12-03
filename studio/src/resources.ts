@@ -309,14 +309,6 @@ export const TODOS: StudioTodo[] = [
     state: "later",
   },
   {
-    id: "projects-server-side",
-    title: "Move your own Atlas projects to storage",
-    why: "They live in one browser's localStorage. Behind KV they would follow you between machines, and a star could open a pull request.",
-    effort: "M",
-    where: "studio",
-    state: "later",
-  },
-  {
     id: "vr-hardware",
     title: "Test the Atlas in a headset",
     why: "WebXR is wired and has only ever answered 'No headset'. Untested is not the same as working.",
@@ -428,6 +420,7 @@ export interface EnvKey {
 export const ENV_KEYS: EnvKey[] = [
   { key: "ANTHROPIC_API_KEY", project: "studio", what: "Agent drafting", without: "the Agent tab refuses" },
   { key: "ANYTHING_API_KEY", project: "studio", what: "The /api/anything proxy: list your anything.com projects", without: "the Anything tab says it is not connected" },
+  { key: "ATLAS_STORE_TOKEN", project: "studio", what: "Atlas projects outside one browser", without: "they stay in this browser, and the Atlas says so" },
   { key: "VERCEL_TOKEN", project: "studio", what: "The Deploys tab: is production live, and from which commit", without: "the tab names the variable instead of guessing" },
   { key: "STUDIO_MODEL", project: "studio", what: "Optional model override", without: "claude-sonnet-4-5 is used" },
   { key: "GITHUB_TOKEN", project: "studio", what: "The /api/github proxy: browse without pasting a token", without: "the gate asks for one, as before" },
@@ -481,6 +474,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#134",
+    title: "Atlas projects that follow you between machines, without losing the browser copy",
+    what: "New `api/atlas-projects.ts` (KV, one small document, `ATLAS_STORE_TOKEN` required for both reading and writing, constant-time comparison, 2 MB and 200-project caps) and `src/atlasProjectStore.ts` (the rules, with `fetch` injected so every branch is tested). The four decisions: the browser copy is written **first and unconditionally**, so a KV that is down is an inconvenience rather than a loss; no token means no cloud call at all and a sentence naming `ATLAS_STORE_TOKEN`; a mismatch is **shown, not merged** — the browser copy is displayed because it is the one the person can see, the cloud copy is untouched until they save; and an empty KV is `nothing saved yet`, never `you have no projects`. The Atlas shows where its projects are kept under the list. 24 tests.",
+    date: "2026-11-20",
+  },
   {
     ref: "#133",
     title: "Step by step: eleven steps, each with a check that takes ten seconds",
