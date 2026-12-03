@@ -103,6 +103,7 @@ const navFor = (groups: Ctx["groups"], activeHref?: string): NavItem[] => [
   { label: "Guides", href: "guides/index.html", current: activeHref === "guides/index.html" },
   { label: "Delivery & returns", href: "pages/delivery-returns.html", current: activeHref === "pages/delivery-returns.html" },
   { label: "Where it ships from", href: "pages/where-it-ships-from.html", current: activeHref === "pages/where-it-ships-from.html" },
+  { label: "Buying from abroad", href: "pages/imports.html", current: activeHref === "pages/imports.html" },
 ];
 
 /* --------------------------------------------------------------- guides */
@@ -1823,6 +1824,123 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
     "utf8"
   );
   pagesWritten.push({ url: abs("pages/where-it-ships-from.html"), priority: "0.5" });
+
+  /* The pre-contract facts for a line that crosses a border.
+   *
+   * A UK distance seller has to answer five questions before money changes
+   * hands — who it is, what is included, when it arrives, who pays the postage,
+   * and how to cancel. Where the parcel comes from outside the UK there is a
+   * sixth: who the importer is, and who pays the border. This is the page a
+   * customer reads before paying, and every sentence on it is computed from
+   * something the shop already knows: the lanes, the seller, the return terms. */
+  const stockedLaneWords = [...new Set(imported.products.map((product) => originOf(product)))].map((lane) => laneById(lane));
+  const importPage = policyBody(
+    "Buying from abroad",
+    "If a line ships from outside the UK, six things have to be true before you pay. This page is all six, and it is written from what the shop actually does rather than from a template.",
+    [
+      {
+        heading: "Who you are buying from, and who imports it",
+        body: [
+          ...sellerSection(),
+          stockedLaneWords.every((lane) => lane.id === "uk")
+            ? "Every line in the shop is UK stock today, so there is no import for you to worry about. The rule below is what happens the day a line arrives from elsewhere, and the product page will say so on that day."
+            : `Where a line ships from outside the UK, the importer of record is the seller above: that is the name on the customs entry, and the name a carrier will ask for if a parcel is queried.`,
+        ],
+      },
+      {
+        heading: "What the price includes",
+        body: [
+          `Every price on the product page includes VAT at 20%. Delivery is ${format(
+            money(BRAND.delivery.standard, "GBP")
+          )} and free over ${format(money(BRAND.delivery.freeOver, "GBP"))}, added in the basket before you pay.`,
+          `A parcel from abroad worth less than ${format(money(IMPORT_THRESHOLD_MINOR, "GBP"))} is a simple sale: UK VAT is charged at the point of sale and there is no duty. At or over that figure — on the whole consignment, not per item — the parcel is an import, and import VAT, duty and a handling fee are collected before delivery unless they are paid in advance. The delivery page sets out the arithmetic; this page states the fact, which is that nothing on the product page hides it.`,
+          `If a price is wrong at the moment you order, the shop tells you before taking payment rather than shipping and invoicing the difference.`,
+        ],
+      },
+      {
+        heading: "When it arrives",
+        body: [
+          `From a UK warehouse: ${BRAND.delivery.standardDays[0]}–${BRAND.delivery.standardDays[1]} working days, dispatched the same day if ordered before ${BRAND.delivery.cutOff}.`,
+          ...stockedLaneWords
+            .filter((lane) => lane.id !== "uk")
+            .map((lane) => `From ${lane.shipsFrom.toLowerCase()}: ${deliveryPromise(lane.id)} once dispatched, and a customs query adds days nobody controls.`),
+          "A basket with lines from more than one warehouse is more than one parcel, and the slowest one decides when the order is complete — which is why the basket is grouped by warehouse rather than totalled as one thing.",
+        ],
+      },
+      {
+        heading: "Who pays the postage",
+        body: [
+          `Outward: ${format(money(BRAND.delivery.standard, "GBP"))}, or free over ${format(money(BRAND.delivery.freeOver, "GBP"))}.`,
+          BRAND.returns.free
+            ? `Back to us: free. A label is in the box and the return is free for ${BRAND.returns.days} days, including on a change of mind — the statutory minimum is 14, and this is longer on purpose.`
+            : `Back to us: a label is in the box for ${BRAND.returns.days} days; carriage is charged at cost and never marked up.`,
+          "On an imported line the parcel has to travel back across the border. The shop pays that carriage on anything faulty or not as described, and says so plainly: a right of return that costs the customer a courier is not the right the law gives them.",
+          "Duty and import VAT already paid are not refunded to the shop by HMRC on a return, which is why the estimate is quoted before you buy rather than discovered afterwards.",
+        ],
+      },
+      {
+        heading: "If you change your mind",
+        body: [
+          "You have 14 days from delivery to cancel for any reason under the Consumer Contracts Regulations 2013, and 14 days after that to send it back. An email is enough — no form, no reason required.",
+          "Refunds go to the card you paid with, within 14 days of the goods arriving back. The outbound delivery cost is refunded with it; the return carriage is not, unless the item was faulty.",
+          "Two honest exceptions: perishable goods, and anything cut or personalised to order. Nothing on this site is personalised today.",
+        ],
+      },
+      {
+        heading: "If something is wrong",
+        body: [
+          "Goods must be as described, of satisfactory quality and fit for purpose under the Consumer Rights Act 2015: repair, replace or refund, your choice and the law's.",
+          `Report it to ${BRAND.email} with the order reference and a photograph. A fault reported within 30 days is treated as having been there from the start, and a faulty import is collected at the shop's cost wherever it came from.`,
+        ],
+      },
+      {
+        heading: "If you are not happy with the answer",
+        body: [
+          `Write to ${BRAND.email} first: a person answers, and the aim is to fix the thing rather than the complaint.`,
+          "If that does not settle it, the Citizens Advice consumer service can advise you and will tell you which redress scheme applies. This shop is not a member of an alternative dispute resolution scheme, which is stated here rather than left for you to discover — membership is voluntary for a trader of this size, and pretending otherwise would be worse than the gap.",
+        ],
+      },
+    ]
+  );
+
+  await writeFile(
+    path.join(OUT, "pages", "imports.html"),
+    renderPage({
+      depth: 1,
+      title: `Buying from abroad — ${BRAND.name}`,
+      description:
+        "Who imports a parcel from outside the UK, what the price includes, when it arrives, who pays the postage and how to cancel — the six facts a customer is owed before paying.",
+      canonical: `${BRAND.url}/pages/imports.html`,
+      body: importPage,
+      nav: navFor(groups, "pages/imports.html"),
+      jsonLd: [
+        organisation(),
+        breadcrumbJsonLd([
+          { name: "Home", url: `${BRAND.url}/` },
+          { name: "Buying from abroad", url: abs("pages/imports.html") },
+        ]),
+        faqJsonLd([
+          {
+            question: "Who is the importer if my parcel comes from outside the UK?",
+            answer: `The seller. ${SELLER.tradingName} is the importer of record on the customs entry, and the name a carrier will ask for if the parcel is queried.`,
+          },
+          {
+            question: "Do I pay duty or import VAT on delivery?",
+            answer: `Only if the consignment is worth ${format(money(IMPORT_THRESHOLD_MINOR, "GBP"))} or more. Below that the price on the page is the price; at or above it, import VAT, duty and handling are collected before delivery unless they are paid in advance.`,
+          },
+          {
+            question: "Who pays the postage if I send something back?",
+            answer: BRAND.returns.free
+              ? `The shop does, for ${BRAND.returns.days} days, and the label is in the box. On a faulty item the shop also pays the return carriage across a border.`
+              : `Carriage is charged at cost for ${BRAND.returns.days} days; on a faulty item the shop pays it.`,
+          },
+        ]),
+      ],
+      updated: UPDATED,
+    }),
+    "utf8"
+  );
+  pagesWritten.push({ url: abs("pages/imports.html"), priority: "0.6" });
 
   await writeFile(
     path.join(OUT, "pages", "about.html"),

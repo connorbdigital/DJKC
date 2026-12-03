@@ -357,14 +357,6 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
-    id: "import-legal-page",
-    title: "The import page: returns address, importer, who pays the postage",
-    why: "Section 3b's five duties are the shop's, not the seller's. A China-direct line cannot lawfully sell until the pre-contract facts exist somewhere a customer reads before paying, and the £135 consignment rule is explained in the same place.",
-    effort: "M",
-    where: "site",
-    state: "next",
-  },
-  {
     id: "aliexpress-copy",
     title: "Write the copy and shoot the photos for the first lines",
     why: "The build refuses a catalogue where a line has no original paragraph, and correctly so. The seller's description is keyword soup and the seller's photograph is the seller's — the paragraph and a windowsill shot are what make the page ours.",
@@ -504,6 +496,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#129",
+    title: "The page a customer is owed before paying for a parcel from abroad",
+    what: "New `/pages/imports.html`, generated: who the seller is and who the importer of record is (with the blank registered details said out loud), what the price includes, when each lane arrives, who pays the postage out and back, the 14-day cancellation right, what happens when something is faulty, and where a complaint goes — including the admission that this shop is in no ADR scheme. Every sentence comes from the lanes, the seller record and the return terms, so it cannot drift from them; an FAQPage block carries the three questions a buyer asks, and the page is in the nav, the footer, the sitemap and the delivery page.",
+    date: "2026-11-20",
+  },
   {
     ref: "#128",
     title: "A count with no identifier: what the shop actually knows",
