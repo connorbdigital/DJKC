@@ -1267,6 +1267,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: title }])}
           body: [
             `A basket is kept in your own browser under the key "hearth-grain-basket". It never reaches a server: close the tab and it is still there, clear your site data and it is gone. There is no account, no login and no profile.`,
             "Your name, delivery address and email are typed on Stripe's payment page, not on this site. They go to Stripe, who process the payment, and to the shop only as part of the order when selling is switched on.",
+            "Page views are counted, not people. One number per page per day is added to when a page loads — no cookie, no identifier, no address and no browser details kept — and the search box is counted as a page, never with what was typed into it. A reader whose browser asks not to be tracked is not counted at all. That is why there is no consent banner: there is nothing here to consent to.",
             `Email sent to ${BRAND.email} is kept in the inbox it arrives in for as long as the question takes to answer, and then as long as tax law requires on a sale.`,
           ],
         },
@@ -1359,7 +1360,8 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: title }])}
           heading: "What is stored, and under what name",
           body: [
             `Local storage, key "hearth-grain-basket": the products in your basket and how many. Readable only by this site, never sent to a server, no expiry — it stays until you clear it.`,
-            "No preference cookies, no session cookie, no consent cookie, no analytics cookie, no advertising cookie. There is nothing here to consent to, which is why there is no banner asking for consent it would not use.",
+            "No preference cookies, no session cookie, no consent cookie, no analytics cookie, no advertising cookie. The page counter in the privacy notice sends one number and sets nothing on your device — the same sentence it has always made, now with the counting named.",
+            "There is nothing here to consent to, which is why there is no banner asking for consent it would not use.",
           ],
         },
         {

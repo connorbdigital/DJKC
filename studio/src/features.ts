@@ -349,6 +349,7 @@ export const CAPABILITIES: Capability[] = [
       { path: "commerce/src/exportFeed.ts", role: "Google Merchant feed, products.json, sitemap" },
       { path: "commerce/catalogue/site.ts", role: "The brand, twelve departments and the aliases that map supplier categories onto them", adapt: true },
       { path: "commerce/catalogue/render.ts", role: "The CSS, the basket JavaScript and every page component the build assembles" },
+      { path: "commerce/src/visits.ts", role: "The page counter and the beacon: two integers a day, no identifier" },
       { path: "commerce/src/referrer.ts", role: "Which assistant a referrer came from, and the cookie-less counter that records it" },
       { path: "commerce/catalogue/scripts/build-site.mts", role: "CSV → the whole shop: home, departments, product pages, schema, feed, llms.txt, sitemap, robots", adapt: true },
       { path: "commerce/src/seller.ts", role: "Who the customer is buying from, and the refusal to sell while a detail is missing" },
