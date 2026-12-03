@@ -4,6 +4,7 @@ import { clearToken, getToken, setToken } from "./token";
 import { PROXY_TOKEN, probeProxy } from "./proxy";
 import type { Repo } from "./types";
 import { Gate } from "./components/Gate";
+import { Deploys } from "./components/Deploys";
 import { Projects } from "./components/Projects";
 import { Features } from "./components/Features";
 import { Packs } from "./components/Packs";
@@ -35,6 +36,7 @@ type Tab =
   | "universal"
   | "webmail"
   | "resources"
+  | "deploys"
   | "anything"
   | "atlas"
   | "city";
@@ -118,6 +120,14 @@ const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string
     group: "look",
     glyph: "☰",
     blurb: "The todo, the sourcing links, and every key the two deployed projects read.",
+  },
+  {
+    id: "deploys",
+    label: "Deploys",
+    group: "look",
+    glyph: "◇",
+    blurb:
+      "What is serving, and from which commit: the three projects this repository deploys, read from Vercel — with a build in flight and a failed build reported separately from the commit that is live.",
   },
   {
     id: "city",
@@ -567,6 +577,7 @@ export function App() {
       {tab === "pitch" && <Pitch />}
       {tab === "audit" && <PageAudit />}
       {tab === "universal" && <Universal />}
+      {tab === "deploys" && <Deploys />}
       {tab === "webmail" && <Webmail />}
       {tab === "anything" && <Anything />}
       {tab === "atlas" && (
