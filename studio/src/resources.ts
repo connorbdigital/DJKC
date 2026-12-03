@@ -237,14 +237,6 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
-    id: "consent-analytics",
-    title: "Measure the shop, with consent",
-    why: "No analytics on either site, so every decision about the shop is a guess. Cookieless first, so there is nothing to consent to and nothing to leak.",
-    effort: "S",
-    where: "site",
-    state: "next",
-  },
-  {
     id: "supplier-account",
     title: "Open one real supplier account",
     why: "SUPPLIERS.md documents ten feeds and the catalogue is invented. One free trade account and one sample order turns the pipeline into a shop.",
@@ -291,14 +283,6 @@ export const TODOS: StudioTodo[] = [
     effort: "M",
     where: "ops",
     state: "now",
-  },
-  {
-    id: "sitemap",
-    title: "sitemap.xml and robots.txt",
-    why: "The pages are generated for search and then not listed. One file each.",
-    effort: "S",
-    where: "site",
-    state: "next",
   },
   {
     id: "price-mismatch",
@@ -422,11 +406,11 @@ export const TODOS: StudioTodo[] = [
   },
   {
     id: "sitebuildup-proof",
-    title: "Replace the invented case studies and publish llms.txt",
-    why: "The three case studies use stock photographs and invented client names, which the DMCC Act 2024 treats as a banned practice rather than a style; and robots.txt welcomes GPTBot and ClaudeBot to a site with no /llms.txt and a homepage that renders nothing without JavaScript.",
+    title: "sitebuildup.co.uk: real case studies, an /llms.txt, and one price ladder",
+    why: "Not in this repository — that site is deployed from its own project, so this is a list of three edits made in another checkout. Read on 2026-12-02: three case studies carry stock photographs and invented client names (a banned practice under the DMCC Act 2024, not a style choice); robots.txt welcomes GPTBot and ClaudeBot to a site with no /llms.txt; and the prices disagree with themselves — apps from £3,995 in the services strip and £6,995 on /pricing, the hero from £795 and the ladder starting at £995. Also stale here: this repo already writes sitemap.xml and robots.txt for every site it builds, so the old 'sitemap.xml and robots.txt' todo was about that other checkout.",
     effort: "M",
-    where: "site",
-    state: "later",
+    where: "ops",
+    state: "now",
   },
 
   {
@@ -520,6 +504,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#128",
+    title: "A count with no identifier: what the shop actually knows",
+    what: "The shop now counts page views without identifying anyone: new `src/visits.ts` turns a path into one key per page per day (query strings dropped, because on a shop a query is a search term), drops the obvious crawlers, and `api/hit.ts` answers 204 to a beacon whatever happens. `COUNT_JS` is the beacon itself — no cookie, no storage, no fingerprint, and a reader whose browser says Do Not Track or Global Privacy Control is not counted. The privacy page says it in one paragraph and the cookies page keeps the sentence it has always made, now naming the count. Nine unit tests, five endpoint tests and a test on the built pages.",
+    date: "2026-11-20",
+  },
   {
     ref: "#127",
     title: "Twenty a minute means twenty a minute, on every instance",

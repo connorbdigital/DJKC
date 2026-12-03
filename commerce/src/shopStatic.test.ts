@@ -206,6 +206,21 @@ describe("the legal pages", () => {
     }
   });
 
+  it("counts a page view without identifying anyone, and says it does", () => {
+    for (const page of ["index.html", "shop.html", "pages/privacy.html", "pages/terms.html"]) {
+      const html = read(page);
+      expect(html, page).toContain("/api/hit");
+      /* Nothing is written to the device, and a reader can opt out. */
+      expect(html, page).toContain("doNotTrack");
+      expect(html, page).not.toContain("document.cookie");
+    }
+    const privacy = read(path.join("pages", "privacy.html"));
+    expect(privacy).toContain("Page views are counted, not people");
+    expect(privacy).toContain("no cookie, no identifier");
+    const cookies = read(path.join("pages", "cookies.html"));
+    expect(cookies).toContain("sets nothing on your device");
+  });
+
   it("treats a basket as parcels, in the words the checkout uses", () => {
     const delivery = read(path.join("pages", "delivery-returns.html"));
     expect(delivery).toContain("A basket is a parcel");

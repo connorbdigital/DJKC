@@ -1,4 +1,5 @@
 import { BRAND } from "./site";
+import { COUNT_JS } from "../src/visits";
 import { listPrice, type Product } from "../src/catalog";
 import { format, money } from "../src/money";
 import { deliveryLine, savingPercent, stockLabel, type Fact, type Faq } from "../src/siteModel";
@@ -641,6 +642,7 @@ ${options.body}
   </div>
 </dialog>
 <script>${CLIENT_JS}</script>
+<script>${COUNT_JS}</script>
 </body>
 </html>
 `;
