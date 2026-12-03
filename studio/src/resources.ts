@@ -309,14 +309,6 @@ export const TODOS: StudioTodo[] = [
     state: "later",
   },
   {
-    id: "deploys-tab",
-    title: "A Deploys tab",
-    why: "The Studio could answer 'is production live, and from which commit' itself instead of being asked.",
-    effort: "M",
-    where: "studio",
-    state: "later",
-  },
-  {
     id: "projects-server-side",
     title: "Move your own Atlas projects to storage",
     why: "They live in one browser's localStorage. Behind KV they would follow you between machines, and a star could open a pull request.",
@@ -488,6 +480,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#131",
+    title: "Deploys: is production live, and from which commit",
+    what: "New tab, new endpoint, new shelf entry. `api/deploys.ts` makes one cached read of Vercel's v6/deployments (30s, GET only, token never returned or echoed, 8s timeout) and `src/deploys.ts` turns it into a sentence per project — tested without a key. The three distinctions the page exists for: a preview that passed is not production; a build in flight does not replace the commit serving (\"live from abc123, building def456\"); a failed production build does not mean the site is down, because Vercel keeps the last good one — so the sentence stays \"live from <commit>\" and the failure is named apart. Missing token says so and names VERCEL_TOKEN instead of showing an empty list. 25 tests.",
+    date: "2026-11-20",
+  },
   {
     ref: "#130",
     title: "May the Studio write to Anything? Yes — one prompt, and here is the list",

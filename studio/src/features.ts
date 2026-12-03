@@ -58,6 +58,28 @@ export const CAPABILITIES: Capability[] = [
     manual: ["Create a KV store in Vercel and connect it to the project"],
   },
   {
+    id: "deploy-window",
+    category: "operations",
+    version: "1.0.0",
+    name: "The deploy window",
+    summary:
+      "Answers \"is production live, and from which commit\" from Vercel's deployment list: three named projects, a build in flight reported apart from the commit serving, and a failed build that does not pretend the site is down.",
+    why:
+      "Every other answer in the Studio is about intention; this is the only one about what is actually on the internet. It is also the cheapest place to notice that nothing has shipped for a fortnight.",
+    without:
+      "The question is answered by opening Vercel, which means it is answered by whoever happens to be looking — and a failed build that left the last good commit serving is easily mistaken for an outage.",
+    source: "connorbdigital/DJKC",
+    files: [
+      { path: "studio/api/deploys.ts", role: "GET only: one cached read of v6/deployments, token never returned or echoed" },
+      { path: "studio/src/deploys.ts", role: "State words, ages, and the one sentence per project — worth testing without a key" },
+      { path: "studio/src/components/Deploys.tsx", role: "The Deploys tab: three projects, recent deployments, honest not-configured state" },
+    ],
+    expects: [],
+    env: ["VERCEL_TOKEN", "VERCEL_TEAM_ID"],
+    requires: [],
+    manual: ["Create a Vercel token (Account Settings → Tokens) with read scope, and set VERCEL_TOKEN on the project"],
+  },
+  {
     id: "booking-desk",
     category: "operations",
     version: "1.0.0",

@@ -1,13 +1,13 @@
 # The process catalogue
 
-14 processes on 7 shelves, and 8 steps the builder itself runs. Each entry says what it does, why the site needs it, and what specifically breaks without it.
+15 processes on 7 shelves, and 8 steps the builder itself runs. Each entry says what it does, why the site needs it, and what specifically breaks without it.
 
 Generated from `studio/src/features.ts` — run `npm run processes` after changing the library.
 
 ## Contents
 
 - [Bookings & enquiries](#bookings-enquiries) — 2 processes
-- [Running the desk](#running-the-desk) — 4 processes
+- [Running the desk](#running-the-desk) — 5 processes
 - [Marketing](#marketing) — 2 processes
 - [Store & catalogue](#store-catalogue) — 2 processes
 - [Design & conversion](#design-conversion) — 2 processes
@@ -50,6 +50,19 @@ _This is the shelf that makes money: the form, the deposit, the answers that sto
 ## Running the desk
 
 _A booking that is not run becomes a complaint. These are the processes that keep the diary true after the enquiry lands._
+
+### The deploy window
+
+**What it does.** Answers "is production live, and from which commit" from Vercel's deployment list: three named projects, a build in flight reported apart from the commit serving, and a failed build that does not pretend the site is down.
+
+**Why the site needs it.** Every other answer in the Studio is about intention; this is the only one about what is actually on the internet. It is also the cheapest place to notice that nothing has shipped for a fortnight.
+
+**What breaks without it.** The question is answered by opening Vercel, which means it is answered by whoever happens to be looking — and a failed build that left the last good commit serving is easily mistaken for an outage.
+
+- Version: 1.0.0 · source: `connorbdigital/DJKC`
+- Files: `studio/api/deploys.ts`, `studio/src/deploys.ts`, `studio/src/components/Deploys.tsx`
+- Environment: `VERCEL_TOKEN`, `VERCEL_TEAM_ID`
+- By hand: Create a Vercel token (Account Settings → Tokens) with read scope, and set VERCEL_TOKEN on the project
 
 ### Token-gated admin desk
 
@@ -279,7 +292,7 @@ The steps above install a process. These are the steps the builder runs on itsel
 
 ## Dependencies
 
-Nothing has to be installed before: `storage-kv`, `booking-chat`, `calendar-feed`, `static-seo-pages`, `sticky-cta-bar`, `theme-colour`, `store-core`, `page-audit`.
+Nothing has to be installed before: `storage-kv`, `deploy-window`, `booking-chat`, `calendar-feed`, `static-seo-pages`, `sticky-cta-bar`, `theme-colour`, `store-core`, `page-audit`.
 
 - `booking-form-deposits` needs `storage-kv` first
 - `booking-desk` needs `storage-kv` first
