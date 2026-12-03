@@ -144,6 +144,10 @@ Two more that came out of doing the above:
 7. **Every room has a text view.** *Enforced by* `roomsText()` in
    `studio/src/rooms.ts`, the test in `rules.test.ts`, and `/process/rooms.txt` —
    all ten districts, written out.
+8. **The Anything bridge writes only where the decision says.** *Enforced by*
+   `BRIDGE_SURFACE` and `anythingSurface.test.ts`: three reads and one prompt,
+   with rename, duplicate, delete, publish, settings and secret-reading refused by
+   name. A fifth call has to be argued for in the table first.
 
 ## Still only review
 

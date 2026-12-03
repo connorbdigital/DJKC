@@ -1,7 +1,14 @@
 /**
  * Anything (anything.com) speaks HTTP Basic: the API key is the *username* and
- * the password is empty. Two read endpoints are all this needs — who you are and
- * which projects you can open — so those are the only two the proxy forwards.
+ * the password is empty.
+ *
+ * **What the bridge may do is a decision, not a limit of the API.** Anything can
+ * create, duplicate, rename, publish and delete projects, read deployments, files,
+ * logs, secrets and databases. This bridge forwards exactly four calls — three
+ * reads and one write — and the write is a prompt that starts a revision, which
+ * is the thing the Studio exists to hand over. Everything else is refused here,
+ * and `BRIDGE_SURFACE` is the list a test holds the code to, so an agent cannot
+ * quietly grow a fifth.
  *
  * Docs: https://www.anything.com/docs/api-reference/projects/list-accessible-projects
  */
@@ -127,6 +134,42 @@ export function generateTarget(projectId: unknown, prompt: unknown): AnythingGen
   const path = `${PROJECT_PREFIX}${projectId}${GENERATE_SUFFIX}`;
   return { ok: true, path, url: `${ANYTHING_API}${path}`, prompt: text };
 }
+
+/**
+ * The whole of the bridge's contract with Anything, in one table.
+ *
+ * Read the four rows as the answer to "may the Studio write to Anything?" — yes,
+ * but only here: a prompt on a named project. Renaming, duplicating, publishing,
+ * deleting and reading secrets are all things the API can do and this bridge
+ * deliberately cannot, because none of them is a change a person asked for in
+ * the Studio at that moment.
+ */
+export interface BridgeCall {
+  method: "GET" | "POST";
+  path: string;
+  what: string;
+}
+
+export const BRIDGE_SURFACE: BridgeCall[] = [
+  { method: "GET", path: ME_PATH, what: "who the key belongs to" },
+  { method: "GET", path: PROJECTS_PATH, what: "the projects the key can open" },
+  { method: "GET", path: `${PROJECT_PREFIX}{id}`, what: "one project, its modules and its files" },
+  {
+    method: "POST",
+    path: `${PROJECT_PREFIX}{id}${GENERATE_SUFFIX}`,
+    what: "start a revision from a prompt — the only write, and the only thing that costs credits",
+  },
+];
+
+/** Said out loud, because "the API can" and "this may" are different sentences. */
+export const BRIDGE_REFUSES = [
+  "rename a project",
+  "duplicate a project",
+  "delete a project",
+  "publish a project",
+  "change project settings",
+  "read deployments, logs, secrets or databases",
+];
 
 /** Anything's auth: key as username, empty password. */
 export function basicAuth(key: string): string {

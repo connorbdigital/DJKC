@@ -261,14 +261,6 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
-    id: "anything-write",
-    title: "Decide whether the Studio may write to Anything",
-    why: "The bridge only reads today: /me and /projects. Anything's API also creates, duplicates, renames, publishes and deletes projects, and lists deployments, files, logs, secrets and databases. Read-only is a decision, not a limit of the API — write it down before an agent assumes either way.",
-    effort: "M",
-    where: "ops",
-    state: "later",
-  },
-  {
     id: "anthropic-key",
     title: "Give the Studio's Agent a key on preview too",
     why: "ANTHROPIC_API_KEY is set for Production only, so the Agent works on the live Studio and refuses on every preview deployment — which is where a change gets tried first.",
@@ -496,6 +488,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#130",
+    title: "May the Studio write to Anything? Yes — one prompt, and here is the list",
+    what: "The bridge's header claimed two reads were all it forwarded, which stopped being true when the prompt endpoint was added; a todo asked for the decision in writing. `BRIDGE_SURFACE` is now the whole contract in four rows — `/me`, `/projects`, one project, and `POST …/generate` — with `BRIDGE_REFUSES` naming what the API can do and this bridge cannot: rename, duplicate, delete, publish, settings, and reading deployments, logs, secrets or databases. `anythingSurface.test.ts` reads `api/anything.ts` and fails on any method outside GET/POST, any path written in place instead of built from a constant, or a fifth row sneaking into the table. Rule 8 in `docs/RULES.md`.",
+    date: "2026-11-20",
+  },
   {
     ref: "#129",
     title: "The page a customer is owed before paying for a parcel from abroad",
