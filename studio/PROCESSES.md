@@ -60,7 +60,7 @@ _A booking that is not run becomes a complaint. These are the processes that kee
 **What breaks without it.** The question is answered by opening Vercel, which means it is answered by whoever happens to be looking — and a failed build that left the last good commit serving is easily mistaken for an outage.
 
 - Version: 1.0.0 · source: `connorbdigital/DJKC`
-- Files: `api/deploys.ts`, `src/deploys.ts`, `src/components/Deploys.tsx`
+- Files: `studio/api/deploys.ts`, `studio/src/deploys.ts`, `studio/src/components/Deploys.tsx`
 - Environment: `VERCEL_TOKEN`, `VERCEL_TEAM_ID`
 - By hand: Create a Vercel token (Account Settings → Tokens) with read scope, and set VERCEL_TOKEN on the project
 
