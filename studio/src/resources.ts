@@ -428,6 +428,7 @@ export interface EnvKey {
 export const ENV_KEYS: EnvKey[] = [
   { key: "ANTHROPIC_API_KEY", project: "studio", what: "Agent drafting", without: "the Agent tab refuses" },
   { key: "ANYTHING_API_KEY", project: "studio", what: "The /api/anything proxy: list your anything.com projects", without: "the Anything tab says it is not connected" },
+  { key: "VERCEL_TOKEN", project: "studio", what: "The Deploys tab: is production live, and from which commit", without: "the tab names the variable instead of guessing" },
   { key: "STUDIO_MODEL", project: "studio", what: "Optional model override", without: "claude-sonnet-4-5 is used" },
   { key: "GITHUB_TOKEN", project: "studio", what: "The /api/github proxy: browse without pasting a token", without: "the gate asks for one, as before" },
   { key: "KV_REST_API_URL", project: "djkc", what: "Storage, address", without: "bookings and sign-ups fail" },
@@ -480,6 +481,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#133",
+    title: "Step by step: eleven steps, each with a check that takes ten seconds",
+    what: "`docs/step-by-step-2026-11-20.md` — the do-it order rather than the wish list. Stripe test key → webhook → KV → Resend email → the Studio's keys (including the new `VERCEL_TOKEN`) → seller details and `SELLING=on` → the shop's name and a phone that rings → installing the WordPress bridge (zip, dry run, import, the second run that must say 0 created) → the three sitebuildup edits in another checkout → the two decisions (preview protection, build quota) → AliExpress prices → the last three. Every step names the dashboard path, the exact variable, a verification (`/api/readiness`, `/api/hit`, the Deploys tab, the plugin's second import), what failure looks like, and a one-a-day plan. Indexed in `docs/README.md`.",
+    date: "2026-11-20",
+  },
   {
     ref: "#132",
     title: "WordPress code: a shop bridge that reads the catalogue and writes nothing back",
