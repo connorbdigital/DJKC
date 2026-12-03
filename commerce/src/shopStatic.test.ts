@@ -241,6 +241,54 @@ describe("the legal pages", () => {
   });
 });
 
+describe("buying from abroad", () => {
+  /**
+   * The page a customer is owed before paying for a line that crosses a border:
+   * who the importer is, what the price includes, when it arrives, who pays the
+   * postage, how to cancel, and where a complaint goes. Each of those is a
+   * sentence the shop can be held to, so each is checked for.
+   */
+  const page = () => read(path.join("pages", "imports.html"));
+
+  it("answers the six questions, in the order a buyer asks them", () => {
+    const html = page();
+    const headings = [
+      "Who you are buying from, and who imports it",
+      "What the price includes",
+      "When it arrives",
+      "Who pays the postage",
+      "If you change your mind",
+      "If something is wrong",
+      "If you are not happy with the answer",
+    ];
+    let cursor = -1;
+    for (const heading of headings) {
+      /* The heading itself, not the same words inside the FAQ structured data. */
+      const at = html.indexOf(`>${heading}</h2>`);
+      expect(at, `missing: ${heading}`).toBeGreaterThan(-1);
+      expect(at, `${heading} is out of order`).toBeGreaterThan(cursor);
+      cursor = at;
+    }
+  });
+
+  it("names the importer, the threshold and the cancellation right", () => {
+    const html = page();
+    expect(html).toContain("importer of record");
+    expect(html).toContain("£135");
+    expect(html).toContain("Consumer Contracts Regulations 2013");
+    expect(html).toContain("Consumer Rights Act 2015");
+    expect(html).toContain("30 days");
+    /* The ADR gap is admitted rather than implied away. */
+    expect(html).toContain("not a member of an alternative dispute resolution scheme");
+  });
+
+  it("is reachable: in the footer, the nav and the sitemap", () => {
+    expect(read("index.html")).toContain("pages/imports.html");
+    expect(read("sitemap.xml")).toContain("pages/imports.html");
+    expect(read(path.join("pages", "delivery-returns.html"))).toContain("pages/imports.html");
+  });
+});
+
 describe("the guides", () => {
   /**
    * Five pages that answer the question somebody asks *before* they know what to
