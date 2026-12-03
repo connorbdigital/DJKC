@@ -10,6 +10,7 @@ import { isIdle, pickGamepad, readGamepad, type GamepadInput } from "../gamepad"
 import { NODE_NOTES_KEY, noteCount, parseNodeNotes, setNodeNote, type NodeNotes } from "../nodeNotes";
 import { GIST_STORE_KEY, buildBundle, describeBundle, isGistId, mergeBundle, pullNotes, pushNotes } from "../notesSync";
 import { getToken } from "../token";
+import { loadProjects, saveProjects, readBrowserProjects } from "../atlasProjectStore";
 import { libraryTree } from "../libraryTree";
 import { STUDIO_PAGES, pagesByGroup } from "../studioPages";
 import { plateLayout } from "../plate";
@@ -124,22 +125,12 @@ function writeFeel(next: Partial<Feel>) {
   }
 }
 const NOTES_KEY = "atlas:notes:v1";
-const PROJECTS_KEY = "atlas:projects:v1";
 
+/* The browser copy is the floor; the cloud copy is an improvement. Both live in
+   `atlasProjectStore`, so the rules for reading a project are in one place and
+   the Atlas only decides when to ask. */
 function readProjects(): CustomProject[] {
-  try {
-    return parseCustomProjects(JSON.parse(window.localStorage.getItem(PROJECTS_KEY) ?? "[]"));
-  } catch {
-    return [];
-  }
-}
-
-function writeProjects(projects: CustomProject[]) {
-  try {
-    window.localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
-  } catch {
-    /* Storage is a convenience here, never a requirement. */
-  }
+  return parseCustomProjects(readBrowserProjects());
 }
 
 function readPose(): [number, number, number] | null {
@@ -184,6 +175,9 @@ const PART_SHAPE_LABEL: Record<PartShape, string> = {
 
 export function Atlas({ onClose }: { onClose?: () => void }) {
   const [ownProjects, setOwnProjects] = useState<CustomProject[]>(() => (typeof window === "undefined" ? [] : readProjects()));
+  /* Where these projects are actually kept, in a sentence: a browser copy that
+     silently pretends to be a cloud copy is the thing this replaces. */
+  const [storeNote, setStoreNote] = useState("");
   /* The apps on anything.com arrive after the space has been drawn: the atlas
      rebuilds when they do, and the pose carries across, so nothing jumps. */
   /* Seeded from the build-time scan: the suns and their parts are in the bundle
@@ -194,6 +188,18 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   const [anythingNote, setAnythingNote] = useState("");
   const [anythingTry, setAnythingTry] = useState(0);
   const atlas = useMemo(() => buildAtlas(ownProjects, apps), [ownProjects, apps]);
+
+  useEffect(() => {
+    let alive = true;
+    void loadProjects().then((loaded) => {
+      if (!alive) return;
+      setOwnProjects((current) => (loaded.projects.length ? parseCustomProjects(loaded.projects) : current));
+      setStoreNote(loaded.note);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -763,16 +769,19 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
     };
     const next = [...ownProjects.filter((entry) => entry.id !== project.id), project];
     setOwnProjects(next);
-    writeProjects(next);
     setDraft({ label: "", line: "", href: "", stack: "" });
     setPanel("none");
-    setStatus(`${label} is in the projects district. It lives in this browser, not the repository.`);
+    setStatus(`${label} is in the projects district.`);
+    void saveProjects(next).then((saved) => {
+      setStoreNote(saved.note);
+      setStatus(`${label} is in the projects district. ${saved.note}`);
+    });
   };
 
   const removeProject = (id: string) => {
     const next = ownProjects.filter((project) => project.id !== id);
     setOwnProjects(next);
-    writeProjects(next);
+    void saveProjects(next).then((saved) => setStoreNote(saved.note));
     if (selected?.id === id) closeDetail();
   };
 
@@ -1898,6 +1907,7 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
               Put it in the space
             </button>
           </div>
+          {storeNote && <p className="atlas-own-note muted small">{storeNote}</p>}
           {ownProjects.length > 0 && (
             <ul className="atlas-own">
               {ownProjects.map((project) => (
