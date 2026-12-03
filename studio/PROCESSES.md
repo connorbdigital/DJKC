@@ -1,6 +1,6 @@
 # The process catalogue
 
-15 processes on 7 shelves, and 8 steps the builder itself runs. Each entry says what it does, why the site needs it, and what specifically breaks without it.
+16 processes on 7 shelves, and 8 steps the builder itself runs. Each entry says what it does, why the site needs it, and what specifically breaks without it.
 
 Generated from `studio/src/features.ts` — run `npm run processes` after changing the library.
 
@@ -9,7 +9,7 @@ Generated from `studio/src/features.ts` — run `npm run processes` after changi
 - [Bookings & enquiries](#bookings-enquiries) — 2 processes
 - [Running the desk](#running-the-desk) — 5 processes
 - [Marketing](#marketing) — 2 processes
-- [Store & catalogue](#store-catalogue) — 2 processes
+- [Store & catalogue](#store-catalogue) — 3 processes
 - [Design & conversion](#design-conversion) — 2 processes
 - [Search & AI answers](#search-ai-answers) — 1 process
 - [Data & storage](#data-storage) — 1 process
@@ -150,6 +150,18 @@ _Getting one booking is expensive; getting the second from the same person is ne
 ## Store & catalogue
 
 _A shop is a catalogue plus arithmetic plus a payment. This shelf is the first two: pricing that is exact, products a search engine and an AI agent can read, and a supplier spreadsheet that becomes a store instead of a spreadsheet._
+
+### The WordPress bridge
+
+**What it does.** A WordPress plugin that reads the catalogue this shop publishes: imports it into WooCommerce by SKU with a dry run first, counts page views without a cookie, and renders the catalogue with a shortcode.
+
+**Why the site needs it.** Half the businesses this site is for already run WordPress. A shop that can only sell on its own stack loses those clients twice: once when they keep their WordPress, and again when they buy a plugin that writes back to a catalogue nobody owns.
+
+**What breaks without it.** The catalogue exists only on the shop's own deployment. A WordPress client retypes thirty-two products, the prices drift within a month, and nobody can say which copy is right.
+
+- Version: 1.0.0 · source: `connorbdigital/DJKC`
+- Files: `wordpress/djk-shop-bridge/djk-shop-bridge.php`, `wordpress/djk-shop-bridge/includes/class-catalogue.php`, `wordpress/djk-shop-bridge/includes/class-importer.php`, `wordpress/djk-shop-bridge/includes/class-counter.php`, `wordpress/djk-shop-bridge/includes/class-rest.php`, `wordpress/djk-shop-bridge/includes/class-admin.php`, `wordpress/djk-shop-bridge/includes/class-shortcode.php`
+- By hand: Install and activate the plugin in wp-content/plugins; Set the catalogue URL on Tools → Shop bridge
 
 ### Storefront core: prices, catalogue, cart, checkout audit
 
@@ -292,7 +304,7 @@ The steps above install a process. These are the steps the builder runs on itsel
 
 ## Dependencies
 
-Nothing has to be installed before: `storage-kv`, `deploy-window`, `booking-chat`, `calendar-feed`, `static-seo-pages`, `sticky-cta-bar`, `theme-colour`, `store-core`, `page-audit`.
+Nothing has to be installed before: `storage-kv`, `wordpress-bridge`, `deploy-window`, `booking-chat`, `calendar-feed`, `static-seo-pages`, `sticky-cta-bar`, `theme-colour`, `store-core`, `page-audit`.
 
 - `booking-form-deposits` needs `storage-kv` first
 - `booking-desk` needs `storage-kv` first

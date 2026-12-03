@@ -58,6 +58,32 @@ export const CAPABILITIES: Capability[] = [
     manual: ["Create a KV store in Vercel and connect it to the project"],
   },
   {
+    id: "wordpress-bridge",
+    category: "store",
+    version: "1.0.0",
+    name: "The WordPress bridge",
+    summary:
+      "A WordPress plugin that reads the catalogue this shop publishes: imports it into WooCommerce by SKU with a dry run first, counts page views without a cookie, and renders the catalogue with a shortcode.",
+    why:
+      "Half the businesses this site is for already run WordPress. A shop that can only sell on its own stack loses those clients twice: once when they keep their WordPress, and again when they buy a plugin that writes back to a catalogue nobody owns.",
+    without:
+      "The catalogue exists only on the shop's own deployment. A WordPress client retypes thirty-two products, the prices drift within a month, and nobody can say which copy is right.",
+    source: "connorbdigital/DJKC",
+    files: [
+      { path: "wordpress/djk-shop-bridge/djk-shop-bridge.php", role: "Plugin header, boot order, the activation promise that imports nothing" },
+      { path: "wordpress/djk-shop-bridge/includes/class-catalogue.php", role: "The feed's rules: price, availability, duplicate SKUs — no WordPress calls" },
+      { path: "wordpress/djk-shop-bridge/includes/class-importer.php", role: "Plan and apply, matched on SKU, never deletes" },
+      { path: "wordpress/djk-shop-bridge/includes/class-counter.php", role: "One number per page per day, no cookie, DNT honoured" },
+      { path: "wordpress/djk-shop-bridge/includes/class-rest.php", role: "Three routes: catalogue, counter, import — with permissions" },
+      { path: "wordpress/djk-shop-bridge/includes/class-admin.php", role: "Tools → Shop bridge: the dry run, then the button" },
+      { path: "wordpress/djk-shop-bridge/includes/class-shortcode.php", role: "[djk_catalogue] with prices read from the feed" },
+    ],
+    expects: [],
+    env: [],
+    requires: [],
+    manual: ["Install and activate the plugin in wp-content/plugins", "Set the catalogue URL on Tools → Shop bridge"],
+  },
+  {
     id: "deploy-window",
     category: "operations",
     version: "1.0.0",
