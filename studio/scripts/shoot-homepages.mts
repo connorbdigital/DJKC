@@ -21,6 +21,7 @@
  */
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { describeProtection, isLoginWall, protectionHeaders } from "../src/previewProtection.js";
 
 interface Target {
   id: string;
@@ -115,6 +116,10 @@ async function main() {
 
   const browser = await playwright.chromium.launch();
   const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
+  /* Vercel protects preview deployments, which is right; this job is the one
+     thing that needs through, so it sends the bypass header — to hosts this
+     repository owns and nowhere else. See src/previewProtection.ts for the
+     decision, and for why the default is fail-closed. */
   const manifest: Record<string, { file: string; takenAt: string; url: string }> = {};
   const failed: string[] = [];
 
@@ -123,6 +128,13 @@ async function main() {
       /* `domcontentloaded` rather than `load`, because a page with a chat widget
          and an analytics tag may never go quiet, and a picture of the top of the
          page is the picture this is for. */
+      const headers = protectionHeaders(target.url);
+      if (Object.keys(headers).length) {
+        await page.setExtraHTTPHeaders(headers);
+      } else {
+        await page.setExtraHTTPHeaders({});
+      }
+      console.log(`    ${describeProtection(target.url)}`);
       await page.goto(target.url, { waitUntil: "domcontentloaded", timeout: 30_000 });
       await page.waitForTimeout(1200);
       /* A login wall is not the page. Vercel protects preview deployments, so a
@@ -130,7 +142,8 @@ async function main() {
          picture would be of Vercel, filed under "Studio". Better to leave the
          plate waiting than to file a lie. */
       const landed = page.url();
-      if (/vercel\.com\/login|\/login\?|accounts\.google\.com|Sign in to/i.test(landed)) {
+      const title = await page.title().catch(() => "");
+      if (isLoginWall(landed, title)) {
         throw new Error(`a login wall (${landed})`);
       }
       const file = `/shots/${target.id}.jpg`;

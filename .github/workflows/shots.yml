@@ -44,7 +44,11 @@ jobs:
       - name: Take the shots
         # The template demos are shot from a server this job starts, because the
         # deployed copies sit behind Vercel's preview protection and answer a
-        # headless browser with a login screen.
+        # headless browser with a login screen. For the pages that only exist on
+        # a deployment, the job sends Vercel's protection-bypass header — to hosts
+        # this repository owns and nowhere else (src/previewProtection.ts).
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: npx tsx scripts/shoot-homepages.mts --local --base "${{ inputs.base }}"
       - name: Keep the pictures, whatever happened
         if: always()

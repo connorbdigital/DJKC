@@ -277,13 +277,19 @@ case studies, an /llms.txt, and one price ladder.**
 
 ## Step 10 — Two decisions, not builds
 
-**(a) Vercel preview protection.** Previews are behind Vercel's login, so a
-headless browser is refused and preview links cannot be shown to anyone outside
-the account. Decide one:
-- *Keep it on* — safest, and the cost is that a preview link only works for you.
-- *Turn it off for `studio` only* — preview links become shareable, and anyone
-  who guesses the URL can see unfinished work. Do not turn it off for the shop.
-Where: project → Settings → Deployment Protection.
+**(a) Vercel preview protection — decided, and there is one click left.** The
+decision is written down in `studio/src/previewProtection.ts`: **protection
+stays on**, and the screenshot job gets a bypass secret, because turning
+protection off is a decision made once and never revisited. The code sends
+Vercel's bypass header to hosts this repository owns and nowhere else, and sends
+nothing when the secret is missing — so nothing regresses while you do this.
+
+What you do: Vercel → project → **Settings → Deployment Protection →
+Protection Bypass for Automation → Generate**. Copy it, then GitHub → the repo →
+**Settings → Secrets and variables → Actions → New repository secret**, name
+`VERCEL_AUTOMATION_BYPASS_SECRET`. The next Monday run (or a manual
+**Homepage screenshots → Run workflow**) photographs the previews instead of
+reporting a login wall.
 
 **(b) The Hobby build quota.** The Hobby plan limits builds per day; rapid merges
 run out and a deploy fails with a quota message (the site keeps serving the last

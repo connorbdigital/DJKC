@@ -382,14 +382,6 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
-    id: "vercel-protection",
-    title: "Decide what Vercel preview protection is for",
-    why: "Checked on 2026-12-02: the djkc project carries ssoProtection `all_except_custom_domains`, so every preview answers a stranger with a login screen. That is right for a preview and wrong for the one URL that gets shared: the screenshot job cannot photograph it, and neither can anyone you send it to. Either protection comes off the production alias, or the job gets a protection-bypass secret in the repository secrets.",
-    effort: "S",
-    where: "studio",
-    state: "next",
-  },
-  {
     id: "atlas-instancing",
     title: "Merge the geometry into instanced meshes",
     why: "Every node is drawn on its own, which is invisible at 300 and a slideshow at 5,000 — the size the space reaches if the shop's catalogue becomes product nodes. A day's work now, a week's work late, and pointless until the space is big.",
@@ -466,6 +458,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#136",
+    title: "Preview protection stays on; one job gets a secret, and only to our own hosts",
+    what: "The decision, written down and enforced: `src/previewProtection.ts` sends Vercel's `x-vercel-protection-bypass` header **only** to hosts this repository owns — the two Vercel aliases, this account's preview aliases and the sitebuildup domains — and sends nothing at all when `VERCEL_AUTOMATION_BYPASS_SECRET` is absent, so the old behaviour (report the login wall, file no picture) is the fallback rather than a regression. `shoot-homepages.mts` uses it and logs presence, never the value; `.github/workflows/shots.yml` passes the secret through. The login-wall test moved into the same module and now also catches a wall that renders on our own host by title. 7 tests. Recorded in the Studio's own site pack, which now says the secret is the only missing piece.",
+    date: "2026-11-20",
+  },
   {
     ref: "#135",
     title: "A category off AliExpress, in the nine columns the importer already reads",
