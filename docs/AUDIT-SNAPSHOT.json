@@ -1,0 +1,965 @@
+{
+  "taken": "2026-12-07T08:00:02.732Z",
+  "kind": "site",
+  "source": "https://studio-connorbdigital.vercel.app",
+  "pages": [
+    {
+      "url": "https://studio-connorbdigital.vercel.app/",
+      "score": 40,
+      "failed": [
+        "h1",
+        "canonical",
+        "jsonld",
+        "og",
+        "questions",
+        "answer-first",
+        "dates",
+        "author",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/blocked-dates.html",
+      "score": 81,
+      "failed": [
+        "og",
+        "faq",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/booking-chat.html",
+      "score": 86,
+      "failed": [
+        "og",
+        "faq",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/booking-desk.html",
+      "score": 81,
+      "failed": [
+        "og",
+        "faq",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/booking-form-deposits.html",
+      "score": 81,
+      "failed": [
+        "title",
+        "og",
+        "faq",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/calendar-feed.html",
+      "score": 86,
+      "failed": [
+        "og",
+        "faq",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/deploy-window.html",
+      "score": 76,
+      "failed": [
+        "description",
+        "og",
+        "faq",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/",
+      "score": 60,
+      "failed": [
+        "canonical",
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "author",
+        "citations",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/mailing-list.html",
+      "score": 86,
+      "failed": [
+        "og",
+        "faq",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/notifications.html",
+      "score": 81,
+      "failed": [
+        "og",
+        "faq",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/page-audit.html",
+      "score": 71,
+      "failed": [
+        "title",
+        "description",
+        "og",
+        "faq",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/start-again.html",
+      "score": 52,
+      "failed": [
+        "canonical",
+        "jsonld",
+        "og",
+        "answer-first",
+        "faq",
+        "dates",
+        "author",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/static-seo-pages.html",
+      "score": 81,
+      "failed": [
+        "description",
+        "og",
+        "faq",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/sticky-cta-bar.html",
+      "score": 86,
+      "failed": [
+        "og",
+        "faq",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/storage-kv.html",
+      "score": 76,
+      "failed": [
+        "description",
+        "og",
+        "faq",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/store-core.html",
+      "score": 71,
+      "failed": [
+        "title",
+        "description",
+        "og",
+        "faq",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/supplier-catalogue.html",
+      "score": 71,
+      "failed": [
+        "title",
+        "description",
+        "og",
+        "faq",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/theme-colour.html",
+      "score": 76,
+      "failed": [
+        "title",
+        "og",
+        "faq",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/wordpress-bridge.html",
+      "score": 76,
+      "failed": [
+        "description",
+        "og",
+        "faq",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+      "score": 55,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "answer-first",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+      "score": 62,
+      "failed": [
+        "og",
+        "questions",
+        "answer-first",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/",
+      "score": 63,
+      "failed": [
+        "og",
+        "answer-first",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+      "score": 57,
+      "failed": [
+        "og",
+        "questions",
+        "answer-first",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/privacy.html",
+      "score": 62,
+      "failed": [
+        "description",
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+      "score": 57,
+      "failed": [
+        "jsonld",
+        "og",
+        "answer-first",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+      "score": 55,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "answer-first",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+      "score": 67,
+      "failed": [
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/areas.html",
+      "score": 67,
+      "failed": [
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+      "score": 65,
+      "failed": [
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+      "score": 65,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+      "score": 65,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/",
+      "score": 71,
+      "failed": [
+        "og",
+        "dates",
+        "citations",
+        "structure",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+      "score": 67,
+      "failed": [
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/privacy.html",
+      "score": 62,
+      "failed": [
+        "description",
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+      "score": 67,
+      "failed": [
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+      "score": 65,
+      "failed": [
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+      "score": 60,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/",
+      "score": 67,
+      "failed": [
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+      "score": 61,
+      "failed": [
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/privacy.html",
+      "score": 62,
+      "failed": [
+        "description",
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+      "score": 60,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+      "score": 67,
+      "failed": [
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/",
+      "score": 60,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "author",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+      "score": 60,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/",
+      "score": 58,
+      "failed": [
+        "description",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity",
+        "service-contact",
+        "service-area",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+      "score": 65,
+      "failed": [
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/privacy.html",
+      "score": 62,
+      "failed": [
+        "description",
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+      "score": 60,
+      "failed": [
+        "description",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+      "score": 67,
+      "failed": [
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+      "score": 60,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+      "score": 65,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/",
+      "score": 67,
+      "failed": [
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+      "score": 60,
+      "failed": [
+        "description",
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+      "score": 61,
+      "failed": [
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/privacy.html",
+      "score": 62,
+      "failed": [
+        "description",
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+      "score": 65,
+      "failed": [
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+      "score": 67,
+      "failed": [
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/",
+      "score": 67,
+      "failed": [
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+      "score": 67,
+      "failed": [
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/privacy.html",
+      "score": 62,
+      "failed": [
+        "description",
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+      "score": 58,
+      "failed": [
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity",
+        "product-offer",
+        "product-identifier",
+        "product-brand"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+      "score": 60,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+      "score": 65,
+      "failed": [
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+      "score": 62,
+      "failed": [
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "readable-without-js",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+      "score": 67,
+      "failed": [
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+      "score": 70,
+      "failed": [
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+      "score": 70,
+      "failed": [
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+      "score": 65,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/",
+      "score": 67,
+      "failed": [
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity",
+        "service-contact",
+        "service-price"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+      "score": 71,
+      "failed": [
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/privacy.html",
+      "score": 62,
+      "failed": [
+        "description",
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+      "score": 67,
+      "failed": [
+        "jsonld",
+        "og",
+        "faq",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html",
+      "score": 65,
+      "failed": [
+        "jsonld",
+        "og",
+        "questions",
+        "dates",
+        "citations",
+        "structure",
+        "entity"
+      ]
+    }
+  ]
+}

@@ -13,9 +13,31 @@ import {
   type AuditedProject,
   type SkippedProject,
 } from "../projectSeo";
+import { auditSite, SITE_GROUP_LABEL, urlsFromSitemap, type SiteReport } from "../siteWide";
+import { describeTodos, freshTodos, todosAsMarkdown, todosFromReport, todosFromSite, type AuditTodo } from "../auditTodos";
 import type { Report } from "../../../commerce/src/siteAudit";
 
 const MARK: Record<string, string> = { pass: "✓", fail: "✗", unknown: "?" };
+const LANE_KEY = "studio.audit.lane";
+
+/** Which findings have already been handed to the lane, so a re-run can say so. */
+function readLane(): string[] {
+  try {
+    const raw = localStorage.getItem(LANE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((entry): entry is string => typeof entry === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLane(ids: string[]) {
+  try {
+    localStorage.setItem(LANE_KEY, JSON.stringify(ids.slice(-400)));
+  } catch {
+    /* A browser that will not write is a browser that forgets. The todos still copy. */
+  }
+}
 const GROUP_LABEL = Object.fromEntries(AUDIT_GROUPS.map((group) => [group.id, group.label])) as Record<string, string>;
 
 /**
@@ -33,6 +55,62 @@ const GROUP_LABEL = Object.fromEntries(AUDIT_GROUPS.map((group) => [group.id, gr
  * lists at the bottom say all of that in the tab itself, where a person reading a
  * number will see it.
  */
+function SiteResult({
+  entry,
+  name,
+  onCopy,
+}: {
+  entry: SiteReport | { failed: string };
+  name: string;
+  onCopy: (site: SiteReport) => void;
+}) {
+  if ("failed" in entry) {
+    return (
+      <p className="muted small">
+        The crawl of {name} read nothing — {entry.failed}.
+      </p>
+    );
+  }
+  return <SiteChecks site={entry} onCopy={() => onCopy(entry)} />;
+}
+
+function SiteChecks({ site, onCopy }: { site: SiteReport; onCopy: () => void }) {
+  const shown = site.checks.filter((entry) => entry.verdict !== "pass");
+  return (
+    <div className="panel">
+      <div className="shelf-head">
+        <h3>All of it, not one page</h3>
+        <span className="pill">{site.score === null ? "no verdict" : `${site.score}%`}</span>
+      </div>
+      <p className="muted small">
+        {site.pages} page{site.pages === 1 ? "" : "s"} read · {site.counts.pass} pass · {site.counts.fail} fail ·{" "}
+        {site.counts.unknown} could not tell
+      </p>
+      <p className="muted small">{site.verdict}</p>
+      {shown.length === 0 ? (
+        <p className="muted small">Nothing here fails. The site holds together as a set of pages.</p>
+      ) : (
+        <ul className="seo-checks">
+          {shown.map((entry) => (
+            <li key={entry.id}>
+              <span className={`mark ${entry.verdict}`}>{MARK[entry.verdict]}</span>
+              <strong>{entry.name}</strong>{" "}
+              <span className="muted small">{SITE_GROUP_LABEL[entry.group]}</span>
+              <p className="muted small">{entry.evidence}</p>
+              <p className="small">{entry.fix}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="row-actions">
+        <button className="btn ghost small-btn" type="button" onClick={onCopy}>
+          Copy these as todos
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectSeo() {
   const [apps, setApps] = useState<AnythingApp[] | null>(null);
   const [listNote, setListNote] = useState("");
@@ -42,6 +120,9 @@ export function ProjectSeo() {
   const [open, setOpen] = useState<string | null>(null);
   const [url, setUrl] = useState("https://sitebuildup.co.uk/");
   const [oneOff, setOneOff] = useState<{ report: Report; project: { id: string; name: string; url: string } } | null>(null);
+  const [sites, setSites] = useState<Record<string, SiteReport | { failed: string }>>({});
+  const [sweeping, setSweeping] = useState("");
+  const [lane, setLane] = useState<string[]>(() => readLane());
 
   useEffect(() => {
     const controller = new AbortController();
@@ -67,6 +148,55 @@ export function ProjectSeo() {
   );
 
   const { audit: todo, skipped } = useMemo(() => auditable(projects), [projects]);
+
+  /**
+   * The whole site, not one page: read the sitemap, crawl what it lists, and hand
+   * every page to the site-wide checks. Capped at eight pages because this goes
+   * through a proxy that a person is waiting on — and the cap is said out loud in
+   * the result rather than implied.
+   */
+  const sweepSite = useCallback(async (project: { id: string; name: string; url: string }) => {
+    setSweeping(project.id);
+    setSaid(`Reading ${project.url} — its sitemap first, then up to eight of its pages…`);
+    const origin = new URL(project.url).origin;
+    const read = async (address: string) => {
+      const answer = await proxyFetch(`/api/site?raw=${encodeURIComponent(address)}`);
+      return answer.ok ? answer.text : null;
+    };
+    const [sitemap, robots, llms] = await Promise.all([read(`${origin}/sitemap.xml`), read(`${origin}/robots.txt`), read(`${origin}/llms.txt`)]);
+    const urls = urlsFromSitemap(sitemap, origin, 8);
+    const targets = urls.length ? urls : [project.url];
+    const fetched = await mapWithLimit(targets, 3, async (address) => {
+      const html = await read(address);
+      return html ? { url: address, html } : null;
+    });
+    const pages = fetched
+      .map((entry) => (entry.status === "fulfilled" ? entry.value : null))
+      .filter((entry): entry is { url: string; html: string } => Boolean(entry));
+    if (!pages.length) {
+      setSites((current) => ({ ...current, [project.id]: { failed: "none of its pages could be read — a firewall, or Vercel protection on a preview URL" } }));
+      setSweeping("");
+      setSaid("Nothing came back.");
+      return;
+    }
+    const report = auditSite({ origin, sitemap, robots, llms, pages }, new Date());
+    setSites((current) => ({ ...current, [project.id]: report }));
+    setSweeping("");
+    setSaid(`${pages.length} page${pages.length === 1 ? "" : "s"} read${urls.length ? " from the sitemap" : " (no sitemap, so just the front page)"}. ${report.verdict}`);
+  }, []);
+
+  const copyTodos = (name: string, todos: AuditTodo[]) => {
+    const { fresh, known } = freshTodos(lane, todos);
+    const text = todosAsMarkdown(fresh, `${name} — what the audit found`);
+    void navigator.clipboard?.writeText(text).then(
+      () => {
+        setLane([...lane, ...fresh.map((todo) => todo.id)]);
+        writeLane([...lane, ...fresh.map((todo) => todo.id)]);
+        setSaid(`${describeTodos(fresh, known)} Copied as Markdown, ready for docs/AUDIT.md or the registry.`);
+      },
+      () => setSaid("The browser refused the clipboard. Select the checks and copy them yourself.")
+    );
+  };
 
   const runOne = useCallback(async (project: { id: string; name: string; url: string }) => {
     const outcome = await auditUrl(project.url, proxyFetch);
@@ -195,6 +325,26 @@ export function ProjectSeo() {
                     <button className="btn ghost small-btn" type="button" onClick={() => setOpen(expanded ? null : audit.id)}>
                       {expanded ? "Hide the checks" : "The checks"}
                     </button>
+                    <button
+                      className="btn ghost small-btn"
+                      type="button"
+                      onClick={() => void sweepSite(audit)}
+                      disabled={sweeping !== ""}
+                    >
+                      {sweeping === audit.id ? "Crawling…" : "The whole site"}
+                    </button>
+                    <button
+                      className="btn ghost small-btn"
+                      type="button"
+                      onClick={() =>
+                        copyTodos(
+                          audit.name,
+                          [...todosFromReport(audit.id, audit.report), ...(sites[audit.id] && !("failed" in sites[audit.id]) ? todosFromSite(audit.id, sites[audit.id] as SiteReport) : [])]
+                        )
+                      }
+                    >
+                      Copy as todos
+                    </button>
                     <a className="btn ghost small-btn" href={audit.url} target="_blank" rel="noopener noreferrer">
                       Open
                     </a>
@@ -203,6 +353,7 @@ export function ProjectSeo() {
                 <p className="muted small">{seoLine(audit.report)}</p>
                 <p className="muted small">{audit.report.verdict}</p>
                 {expanded && <Checks report={audit.report} projectName={audit.name} />}
+                {sites[audit.id] && <SiteResult key={`site-${audit.id}`} entry={sites[audit.id]} name={audit.name} onCopy={(site) => copyTodos(`${audit.name} — the whole site`, [...todosFromReport(audit.id, audit.report), ...todosFromSite(audit.id, site)])} />}
               </li>
             );
           })}
@@ -236,6 +387,11 @@ export function ProjectSeo() {
           </div>
           <p className="muted small">{seoLine(oneOff.report)}</p>
           <p className="muted">{oneOff.report.verdict}</p>
+          <div className="row-actions">
+            <button className="btn ghost small-btn" type="button" onClick={() => copyTodos(oneOff.project.name, todosFromReport(oneOff.project.id || "one-off", oneOff.report))}>
+              Copy these as todos
+            </button>
+          </div>
           <Checks report={oneOff.report} projectName={oneOff.project.name} />
         </div>
       )}

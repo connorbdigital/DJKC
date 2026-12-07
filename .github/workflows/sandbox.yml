@@ -1,0 +1,151 @@
+name: Sandbox
+
+# The sandbox: a build, an audit and a set of pictures, on a machine with egress
+# and a browser — which is the one thing a coding session in a container does not
+# have. Everything here is a command that already runs locally; the workflow is
+# the machine, and the artifacts are the part a person (or an agent) can read
+# afterwards: PNGs to look at, JSON to compare against the next run.
+#
+# Manual on purpose: this is not a gate, it is a place to look. Press "Run
+# workflow", give it a URL, and read the summary.
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "A live page to audit as well (blank for the built pages only)"
+        required: false
+        default: "https://sitebuildup.co.uk/"
+      shots:
+        description: "Take pictures of the built Studio (chromium, ~2 minutes)"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  sandbox:
+    name: Build, audit, photograph
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+
+      - run: npm ci
+
+      - name: Typecheck everything, scripts included
+        # The scripts are the part nobody imports, so nothing else would notice
+        # them rotting. Playwright is stubbed for the checker, not installed here.
+        run: npm run typecheck:scripts
+
+      - name: Build the Studio
+        run: npm run build
+
+      - name: Audit every page this repository builds
+        # No network, no key: the pages are read from dist. This is the same
+        # command a laptop runs, and the number it prints is the number in the
+        # summary.
+        run: |
+          npx tsx scripts/audit-self.mts --json > "$RUNNER_TEMP/audit-self.json"
+          npx tsx scripts/audit-self.mts | tee "$RUNNER_TEMP/audit-self.txt"
+
+      - name: Audit a live site
+        if: inputs.url != ''
+        env:
+          TARGET: ${{ inputs.url }}
+        # The one thing this workflow has that the Studio does not: egress to
+        # anything. Failures here do not fail the run — an unreachable site is a
+        # finding, and the job's summary says which it was.
+        # `--site` crawls what the sitemap lists (eight pages, four at a time),
+        # `--todos` turns every failure into a Markdown todo, and the snapshot is
+        # downloaded in the artifact so the next run can be compared with this one.
+        run: |
+          npx tsx scripts/audit-url.mts "$TARGET" --site --cap 8 | tee "$RUNNER_TEMP/audit-live.txt"
+          npx tsx scripts/audit-url.mts "$TARGET" --site --cap 8 --json > "$RUNNER_TEMP/audit-live.json"
+          npx tsx scripts/audit-url.mts "$TARGET" --site --cap 8 --todos > "$RUNNER_TEMP/audit-live-todos.md"
+          npx tsx scripts/audit-url.mts "$TARGET" --site --cap 8 --save "$RUNNER_TEMP/audit-live-snapshot.json" --diff docs/AUDIT-SNAPSHOT.json > "$RUNNER_TEMP/audit-live-diff.txt"
+        continue-on-error: true
+
+      - name: Install a browser
+        if: inputs.shots
+        run: |
+          npm i --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: Photograph the Studio
+        if: inputs.shots
+        # A real browser against the built app, served by `vite preview`. The 3D
+        # space is included and may come out black: headless chromium has no GPU,
+        # and a black picture of a WebGL canvas is an honest failure, not a bug
+        # in the page.
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          npx tsx scripts/sandbox-shots.mts http://127.0.0.1:4173 "$RUNNER_TEMP/shots"
+        continue-on-error: true
+
+      - name: The summary
+        if: always()
+        run: |
+          {
+            echo "## Sandbox"
+            echo ""
+            echo '### The pages this repository builds'
+            echo '```'
+            head -n 24 "$RUNNER_TEMP/audit-self.txt" || echo "the self-audit did not run"
+            echo '```'
+            if [ -s "$RUNNER_TEMP/audit-live.txt" ]; then
+              echo ""
+              echo "### The live site: ${{ inputs.url }}"
+              echo '```'
+              grep -E '^(✓|✗|\?)' -A2 "$RUNNER_TEMP/audit-live.txt" | head -n 80 || true
+              echo '```'
+            fi
+            if [ -s "$RUNNER_TEMP/audit-live-diff.txt" ]; then
+              echo ""
+              echo "### Since the last run"
+              echo '```'
+              head -n 40 "$RUNNER_TEMP/audit-live-diff.txt"
+              echo '```'
+            fi
+            if [ -s "$RUNNER_TEMP/audit-live-todos.md" ]; then
+              echo ""
+              echo "### The work it adds up to"
+              echo ""
+              head -n 40 "$RUNNER_TEMP/audit-live-todos.md"
+            fi
+            if [ -d "$RUNNER_TEMP/shots" ]; then
+              echo ""
+              echo "### Pictures"
+              ls -la "$RUNNER_TEMP/shots" | head -n 20
+              echo ""
+              echo "The PNGs are in the artifact: download them and look."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep it
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sandbox
+          path: |
+            ${{ runner.temp }}/audit-self.json
+            ${{ runner.temp }}/audit-self.txt
+            ${{ runner.temp }}/audit-live.json
+            ${{ runner.temp }}/audit-live.txt
+            ${{ runner.temp }}/audit-live-todos.md
+            ${{ runner.temp }}/audit-live-diff.txt
+            ${{ runner.temp }}/audit-live-snapshot.json
+            ${{ runner.temp }}/shots
+          if-no-files-found: warn
