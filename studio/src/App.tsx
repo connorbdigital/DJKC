@@ -20,6 +20,7 @@ import { Anything } from "./components/Anything";
 import { Palette } from "./components/Palette";
 import type { Command } from "./palette";
 import { PROJECTS } from "./atlas";
+import { describeSplit, readSplit, splitLabel, splitLayout, splitTitle, writeSplit } from "./splitView";
 /* three.js is ~700kB; nobody pays for it until they ask for the space. */
 const Atlas = lazy(() => import("./components/Atlas").then((module) => ({ default: module.Atlas })));
 const City = lazy(() => import("./components/City"));
@@ -211,6 +212,17 @@ export function App() {
   const [deepWalk, setDeepWalk] = useState(() => /^#(city|entrance)(\/|$)/.test(window.location.hash));
   const [palette, setPalette] = useState(false);
   const [menu, setMenu] = useState(false);
+  /* Both at once: the space docked beside whatever tab is open. The choice is
+     remembered, because a way of working that resets every visit is a way of
+     working you stop using. */
+  const [spaceBeside, setSpaceBeside] = useState<boolean>(() =>
+    typeof window === "undefined" ? false : readSplit(window.localStorage)
+  );
+  const [windowWidth, setWindowWidth] = useState<number>(() =>
+    typeof window === "undefined" ? 1440 : window.innerWidth
+  );
+  /* What the last press said, in the one place the Studio already talks to you. */
+  const [splitNote, setSplitNote] = useState("");
   const [online, setOnline] = useState(() => (typeof navigator === "undefined" ? true : navigator.onLine));
   /* null = still asking. A deployment with GITHUB_TOKEN set can read without a
      token, so the gate has to wait for the answer rather than flash. */
@@ -309,6 +321,19 @@ export function App() {
     if (hash === `tab=${tab}`) return;
     window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#tab=${tab}`);
   }, [tab]);
+
+  useEffect(() => {
+    writeSplit(window.localStorage, spaceBeside);
+  }, [spaceBeside]);
+
+  /* The pane's shape depends on how wide the window is, so it is measured rather
+     than assumed — and measured with a listener, because a laptop is resized. */
+  useEffect(() => {
+    const measure = () => setWindowWidth(window.innerWidth);
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
 
   useEffect(() => {
     if (token) void load(token);
@@ -439,7 +464,8 @@ export function App() {
   ];
 
   return (
-    <div className="shell">
+    <div className={`shell${spaceBeside ? " is-split" : ""}`}>
+      <div className="studio-main">
       <header className="top">
         <div>
           <p className="eyebrow">Studio</p>
@@ -471,6 +497,20 @@ export function App() {
           >
             ✷ Atlas (3D)
           </a>
+          <button
+            className="btn ghost space-beside"
+            type="button"
+            aria-pressed={spaceBeside}
+            onClick={() => {
+              const next = !spaceBeside;
+              setSpaceBeside(next);
+              if (next && tab === "atlas") setTab(returnTab === "atlas" ? "anything" : returnTab);
+              setSplitNote(describeSplit(next, window.innerWidth));
+            }}
+            title={splitTitle(spaceBeside)}
+          >
+            ✥ {splitLabel(spaceBeside)}
+          </button>
           {!online && <span className="pill pill-offline">Offline — the space and the shelf still work</span>}
           {login && <span className="pill">{token === PROXY_TOKEN ? `${login} · server key` : login}</span>}
           {!token && <span className="pill">no key — repository tabs ask when you reach them</span>}
@@ -561,6 +601,11 @@ export function App() {
       )}
 
       <p className="lede">{active.blurb}</p>
+      {splitNote && (
+        <p className="split-note" role="status">
+          {splitNote}
+        </p>
+      )}
 
       {loading && <p className="muted">Reading GitHub…</p>}
       {error && <p className="error" role="alert">{error}</p>}
@@ -580,10 +625,22 @@ export function App() {
       {tab === "deploys" && <Deploys />}
       {tab === "webmail" && <Webmail />}
       {tab === "anything" && <Anything />}
-      {tab === "atlas" && (
+      {tab === "atlas" && !spaceBeside && (
         <Suspense fallback={<p className="atlas-boot">Loading the space…</p>}>
           <Atlas onClose={() => setTab(token || !REPO_TABS.has(returnTab) ? returnTab : "resources")} />
         </Suspense>
+      )}
+      {tab === "atlas" && spaceBeside && (
+        <div className="split-note-card">
+          <p className="eyebrow">The space</p>
+          <p>
+            It is in the pane beside this tab — the same space, at the width of the pane, so the tab underneath stays
+            readable while you fly.
+          </p>
+          <button className="btn ghost" type="button" onClick={() => setSpaceBeside(false)}>
+            Give the space its own screen
+          </button>
+        </div>
       )}
       {tab === "city" && (
         <Suspense fallback={<p className="atlas-boot">Unlocking the doors…</p>}>
@@ -601,6 +658,23 @@ export function App() {
           Nothing here merges a pull request, deploys, or runs your code: every change is opened for review.
         </p>
       </footer>
+      </div>
+
+      {/* Both at once: the space beside whatever tab is open. It is the same
+          component with a different box — `docked` — so there is one space, not a
+          second one that could drift from the first. */}
+      {spaceBeside && (
+        <aside
+          className="space-pane"
+          data-direction={splitLayout(true, windowWidth).direction}
+          style={{ width: splitLayout(true, windowWidth).direction === "row" ? `${splitLayout(true, windowWidth).spaceWidth}px` : undefined }}
+          aria-label="The space, beside the tab"
+        >
+          <Suspense fallback={<p className="atlas-boot">Loading the space…</p>}>
+            <Atlas docked onClose={() => setSpaceBeside(false)} />
+          </Suspense>
+        </aside>
+      )}
     </div>
   );
 }
