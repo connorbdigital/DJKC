@@ -12,6 +12,12 @@
  * layers instead — panels keep their own clicks, everything else flies.
  */
 import * as THREE from "three";
+import {
+  buildSunField,
+  sunBodyMaterial,
+  type FieldNode,
+  type SunField,
+} from "./atlasSunField";
 import { CSS3DObject, CSS3DRenderer } from "three/examples/jsm/renderers/CSS3DRenderer.js";
 import type { Atlas, AtlasNode, District, NodeKind } from "./atlas";
 import { compass, kindColour, nearestDistrict, nearestNode, partShape, responsiveFov } from "./atlas";
@@ -123,102 +129,10 @@ function starTexture(): THREE.Texture {
  * work a bloom pass would — light that spills past the edge instead of stopping
  * at it. Nothing here needs a render target, so it costs the same on a phone.
  */
-function sunMaterial(colour: THREE.Color, seed: number) {
-  const hot = colour.clone().lerp(new THREE.Color(0xffffff), 0.28);
-  return new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uColour: { value: colour.clone() },
-      uHot: { value: hot },
-      uSeed: { value: seed },
-      uFade: { value: 1 },
-      uHeat: { value: 1 },
-      uFlat: { value: 0 },
-    },
-    vertexShader: `
-      varying vec3 vNormal;
-      varying vec3 vView;
-      void main() {
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vView = normalize(-mv.xyz);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      uniform vec3 uColour;
-      uniform vec3 uHot;
-      uniform float uSeed;
-      uniform float uFade;
-      uniform float uHeat;
-      uniform float uFlat;
-      varying vec3 vNormal;
-      varying vec3 vView;
-
-      float hash(vec3 p) {
-        return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453123);
-      }
-      float noise(vec3 p) {
-        vec3 i = floor(p);
-        vec3 f = fract(p);
-        f = f * f * (3.0 - 2.0 * f);
-        float n000 = hash(i);
-        float n100 = hash(i + vec3(1.0, 0.0, 0.0));
-        float n010 = hash(i + vec3(0.0, 1.0, 0.0));
-        float n110 = hash(i + vec3(1.0, 1.0, 0.0));
-        float n001 = hash(i + vec3(0.0, 0.0, 1.0));
-        float n101 = hash(i + vec3(1.0, 0.0, 1.0));
-        float n011 = hash(i + vec3(0.0, 1.0, 1.0));
-        float n111 = hash(i + vec3(1.0, 1.0, 1.0));
-        return mix(
-          mix(mix(n000, n100, f.x), mix(n010, n110, f.x), f.y),
-          mix(mix(n001, n101, f.x), mix(n011, n111, f.x), f.y),
-          f.z
-        );
-      }
-      float fbm(vec3 p) {
-        float v = 0.0;
-        float a = 0.55;
-        for (int i = 0; i < 4; i++) {
-          v += a * noise(p);
-          p *= 2.07;
-          a *= 0.5;
-        }
-        return v;
-      }
-
-      void main() {
-        float facing = clamp(dot(vNormal, vView), 0.0, 1.0);
-        float churn = uTime * 0.03;
-
-        /* Fine granulation over slow convection: rice-grain cells, not continents.
-           Two frequencies because one alone reads as camouflage up close. */
-        float fine = fbm(vNormal * 46.0 + vec3(uSeed, churn, -churn));
-        float mid = fbm(vNormal * 15.0 - vec3(churn * 0.6, uSeed, churn * 0.3));
-        float cells = smoothstep(0.34, 0.74, fine) * 0.78 + smoothstep(0.46, 0.82, mid) * 0.22;
-
-        vec3 surface = mix(uColour * 0.86, uHot, clamp(cells, 0.0, 1.0) * 0.72 * (1.0 - uFlat));
-
-        /* Sunspots: a few darker, slower patches — the thing that tells you a
-           disc is a body turning and not a texture on a billboard. */
-        float spot = smoothstep(0.74, 0.93, fbm(vNormal * 3.4 + vec3(uSeed * 1.7, 0.0, churn * 0.25)));
-        surface = mix(surface, uColour * 0.28, spot * 0.6 * (1.0 - uFlat));
-
-        /* Limb darkening is what makes a disc read as a sphere: the middle burns,
-           the edge falls away, and a thin hot rim carries the corona. */
-        float limb = pow(facing, 1.45);
-        float rim = pow(1.0 - facing, 6.0);
-        vec3 lit = surface * (0.36 + 1.0 * limb) + uHot * rim * 0.95;
-        lit *= 1.1 * uHeat;
-        /* Flatter looks trade the granulation for a clean gradient: the disc
-           still reads as a sphere, but as a drawn one. */
-        lit = mix(lit, uColour * (0.34 + 0.9 * limb) * 1.05 * uHeat, uFlat * 0.85);
-        gl_FragColor = vec4(lit * uFade, 1.0);
-      }
-    `,
-  });
-}
+/* The sun body's shader lives in `atlasSunField` now, so the instanced sky and the
+   handful of lone planets — the landing heart, the world's beacons — cannot drift
+   into two different suns. */
+const sunMaterial = sunBodyMaterial;
 
 /**
  * One sphere per size, not one per node. The shelf added forty-odd suns, and a
@@ -808,14 +722,20 @@ export class AtlasEngine {
     phase: number;
     colour: number;
   }[] = [];
+  /** Every sun's own colour, so a look can tint it, and its last heat. */
   private readonly suns: {
     id: string;
-    material: THREE.ShaderMaterial;
-    mesh: THREE.Mesh;
     /** The district's own colour, before a look tints it. */
     base: THREE.Color;
-    spin: number;
+    /** What was last written into the instance, so an unchanged heat is not rewritten. */
+    heat: number;
   }[] = [];
+  /** The whole sky as two instanced batches; null in the city, where it is blocks. */
+  private sunField: SunField | null = null;
+  /** Described bodies, collected in the node loop and batched after it. */
+  private readonly sunSeeds: FieldNode[] = [];
+  /** Which nodes are instances, so picking knows not to look for their own mesh. */
+  private readonly fieldIds = new Set<string>();
   /* The world's own beacons: one small planet per source the space is fed by,
      so "is this live?" is answered by looking rather than by reading a badge. */
   private worldGroup: THREE.Group | null = null;
@@ -1256,6 +1176,14 @@ export class AtlasEngine {
     this.nodeGroups.length = 0;
     this.pickables.length = 0;
     this.suns.length = 0;
+    /* The sky is one batch, so it is disposed once rather than per node. */
+    if (this.sunField) {
+      this.scene.remove(this.sunField.root);
+      this.sunField.dispose();
+      this.sunField = null;
+    }
+    this.sunSeeds.length = 0;
+    this.fieldIds.clear();
     this.labels.length = 0;
     this.cards.length = 0;
     this.plated.clear();
@@ -1408,16 +1336,25 @@ export class AtlasEngine {
          a screen — which at any distance read as a block stuck in the sky. It is
          a ringed planet now: a sphere with a ring, which is what "somewhere you
          can go" looks like when everything around it is a star. */
-      const geometry = sphereFor(
-        node.size * (isSite ? 1.05 : 1.18),
-        node.kind === "project" || node.kind === "pack" ? 64 : 40,
-        node.kind === "project" || node.kind === "pack" ? 48 : 28
-      );
+      /* The body itself is not a mesh here any more. Every sun and every site is
+         one instance in the sky's two instanced meshes — see `atlasSunField` — so
+         the sphere is described rather than built: where, how big, and what
+         colour. The corona, the wide glow, the ring, the halo and the label stay
+         on this node's own group, because they are per-node in a way an instance
+         cannot be (yet). */
+      const fieldEntry: FieldNode = {
+        id: node.id,
+        position: node.position,
+        size: node.size,
+        colour: colour.clone(),
+        /* Projects and packs are the biggest discs on screen, so they keep the
+           finer sphere; everything else is a 40-segment ball, as it was. */
+        detail: node.kind === "project" || node.kind === "pack" ? 64 : 40,
+        site: isSite,
+      };
+      this.sunSeeds.push(fieldEntry);
       /* Sites glow like everything else: a matte ball next to a sky of suns
          reads as a lump of rock, not a place. The ring is what says "site". */
-      const material = sunMaterial(colour, node.id.length * 0.37 + node.position[0] * 0.11);
-      const mesh = new THREE.Mesh(geometry, material);
-      group.add(mesh);
       if (isSite) {
         const ring = new THREE.Mesh(
           new THREE.TorusGeometry(node.size * 1.75, node.size * 0.055, 8, 64),
@@ -1428,15 +1365,8 @@ export class AtlasEngine {
         group.add(ring);
       }
       if (!isSite) {
-        this.suns.push({
-          id: node.id,
-          material: material as THREE.ShaderMaterial,
-          base: colour.clone(),
-          mesh,
-          spin: node.kind === "project" ? 0.05 : node.kind === "pack" ? 0.04 : 0.028,
-        });
+        this.suns.push({ id: node.id, base: colour.clone(), heat: -1 });
       }
-
       /* Bloom, tuned rather than cranked. Two sprites per sun: a tight hot
          corona that belongs to the star, and a wide faint one that is the light
          it throws into the dark. The wide one used to be twice this bright,
@@ -1494,20 +1424,32 @@ export class AtlasEngine {
 
       this.scene.add(group);
       this.nodeGroups.push(group);
+      /* The group is the pickable, not the sphere: it carries the node's place in
+         the world (which the screen-space fallback measures against) and its
+         `visible` flag (which is how a district is filtered). The body is found
+         through the instanced hit instead. */
       this.pickables.push({
         node,
-        mesh,
-        material: isSite ? material : (glow.material as THREE.SpriteMaterial),
+        mesh: group,
+        material: glow.material as THREE.SpriteMaterial,
         halo,
-        fade: isSite ? undefined : (value: number) => {
-          const sun = material as THREE.ShaderMaterial;
-          sun.uniforms.uFade!.value = 0.35 + value * 0.65;
+        fade: (value: number) => {
+          this.sunField?.setFade(node.id, 0.35 + value * 0.65);
           (corona.material as THREE.SpriteMaterial).opacity = (isSite ? 0.16 : 0.34) * value * this.glowScale;
           /* The wide halo is the light thrown into the dark: the first thing a
              flatter look gives up, because it is what blurs a wire. */
           (glow.material as THREE.SpriteMaterial).opacity = (isSite ? 0.2 : 0.14) * value * this.glowScale;
         },
       });
+    }
+
+    /* The sky is built once, after the loop, because an instance batch needs every
+       star before it can allocate: a batch cannot be added to later. */
+    if (this.sunSeeds.length) {
+      this.sunField = buildSunField(this.sunSeeds);
+      this.scene.add(this.sunField.root);
+      for (const entry of this.sunSeeds) this.fieldIds.add(entry.id);
+      this.sunSeeds.length = 0;
     }
   }
 
@@ -1758,7 +1700,22 @@ export class AtlasEngine {
     this.pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
     this.raycaster.setFromCamera(this.pointer, this.camera);
     const visible = this.pickables.filter((entry) => entry.mesh.visible);
-    const hit = this.raycaster.intersectObjects(visible.map((entry) => entry.mesh), true)[0];
+    /* Two kinds of target: the sky's instance batches, whose hit says which
+       instance rather than which object, and everything that is still its own
+       object (the brief's cards, the city's blocks, the gallery's screens). */
+    const targets: THREE.Object3D[] = visible
+      .filter((entry) => !this.fieldIds.has(entry.node.id))
+      .map((entry) => entry.mesh);
+    if (this.sunField) for (const batch of this.sunField.meshes) targets.push(batch.mesh);
+    const hit = this.raycaster.intersectObjects(targets, true)[0];
+    if (hit && this.sunField && hit.object instanceof THREE.InstancedMesh) {
+      const found = this.sunField.nodeAt(hit.object, hit.instanceId ?? -1);
+      /* The instance's id is turned back into the node the space knows: a batch
+         that is out of step with the registry would silently pick the wrong star,
+         so the node is looked up by id rather than trusted by index. */
+      const node = found ? this.atlas.nodes.find((entry) => entry.id === found.id) ?? null : null;
+      if (node) return node;
+    }
     if (hit) {
       const owner = visible.find((entry) => {
         let object: THREE.Object3D | null = hit.object;
@@ -1974,13 +1931,14 @@ export class AtlasEngine {
 
     /* Heat and flat are the sun shader's own dials: a star, or a diagram. */
     const target = look.tint ? new THREE.Color(look.tint.colour) : null;
+    this.sunField?.setLook({ heat: look.heat, flat: look.flat });
     for (const sun of this.suns) {
-      sun.material.uniforms.uHeat!.value = look.heat;
-      sun.material.uniforms.uFlat!.value = look.flat;
       const colour = sun.base.clone();
       if (target) colour.lerp(target, look.tint!.amount);
-      sun.material.uniforms.uColour!.value.copy(colour);
-      sun.material.uniforms.uHot!.value.copy(colour.clone().lerp(new THREE.Color(0xffffff), 0.28));
+      this.sunField?.setColour(sun.id, colour);
+      /* A tint is a new colour, and heat is re-decided next frame anyway: forget
+         the remembered value so the highlight is written again. */
+      sun.heat = -1;
     }
     for (const star of this.stars) {
       if (look.starTint === null) star.material.color.setHex(star.colour);
@@ -2713,6 +2671,9 @@ export class AtlasEngine {
     for (const entry of this.pickables) {
       const visible = kind === "all" || entry.node.kind === kind;
       entry.mesh.visible = visible;
+      /* An instance has no `visible`, so the body is scaled out of sight instead:
+         a district that is filtered must vanish, not linger as an unlabelled sun. */
+      if (this.fieldIds.has(entry.node.id)) this.sunField?.setHidden(entry.node.id, !visible);
     }
     for (const label of this.labels) {
       label.sprite.visible = kind === "all" || label.kind === kind;
@@ -2895,15 +2856,17 @@ export class AtlasEngine {
     /* Stars turn slowly and breathe; edges fade with distance so the far side of
        the space recedes instead of drawing every wire at once. */
     const seconds = this.clock.elapsedTime;
+    this.sunField?.update(seconds);
     for (const sun of this.suns) {
-      sun.material.uniforms.uTime!.value = seconds;
-      sun.mesh.rotation.y += delta * sun.spin;
-      sun.mesh.rotation.x = Math.sin(seconds * 0.12 + sun.spin * 30) * 0.06;
-      /* A searched-for sun burns hotter than its neighbours, and the selected
-         one keeps a little extra heat so it still reads once the camera is
-         inside its corona. */
-      sun.material.uniforms.uHeat!.value =
-        (hot && this.highlight.has(sun.id) ? 1.5 : 1) + (sun.id === this.selected ? 0.25 : 0);
+      /* A searched-for sun burns hotter than its neighbours, and the selected one
+         keeps a little extra heat so it still reads once the camera is inside its
+         corona. Heat is an instance attribute now, so it is written when it
+         changes rather than every frame for every star. */
+      const heat = (hot && this.highlight.has(sun.id) ? 1.5 : 1) + (sun.id === this.selected ? 0.25 : 0);
+      if (heat !== sun.heat) {
+        sun.heat = heat;
+        this.sunField?.setHeat(sun.id, heat);
+      }
     }
     for (const star of this.stars) {
       star.points.rotation.y += delta * star.speed;
