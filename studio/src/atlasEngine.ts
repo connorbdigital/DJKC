@@ -48,6 +48,15 @@ export interface EngineHandlers {
   onStatus: (message: string) => void;
   /** A node's insides opened in the space, or closed again. */
   onInside?: (node: AtlasNode | null) => void;
+  /**
+   * A star was double-clicked: open the room, not the card.
+   *
+   * Selecting is a single click and it happens constantly — while looking
+   * around, while dragging, by accident. Asking the same gesture to also mean
+   * "go in" is how a person ends up inside a project they were only pointing at.
+   * A double click is deliberate, so it is the one that opens the door.
+   */
+  onEnter?: (node: AtlasNode) => void;
 }
 
 interface Pickable {
@@ -1666,7 +1675,23 @@ export class AtlasEngine {
     window.addEventListener("keyup", this.onKeyUp);
     window.addEventListener("resize", this.resize);
     this.stage.addEventListener("wheel", this.onWheel, { passive: false });
+    this.stage.addEventListener("dblclick", this.onDoubleClick);
   }
+
+  /**
+   * Two clicks on the same star: in.
+   *
+   * The picking is the same code a single click uses, so the thing you hit is
+   * the thing that opens, including the thumb-width fallback for a small star.
+   * Panels keep their own double clicks, exactly as they keep their clicks.
+   */
+  private onDoubleClick = (event: MouseEvent) => {
+    if ((event.target as HTMLElement).closest?.(".atlas-panel, .atlas-hud, .atlas-board")) return;
+    const node = this.nodeAt(event.clientX, event.clientY);
+    if (!node) return;
+    this.select(node.id);
+    this.handlers.onEnter?.(node);
+  };
 
   private onPointerDown = (event: PointerEvent) => {
     /* A click inside a live page, or on a panel laid over the world, belongs to
@@ -3240,6 +3265,7 @@ export class AtlasEngine {
     this.stage.removeEventListener("pointerdown", this.onPointerDown);
     this.stage.removeEventListener("pointermove", this.onPointerMove);
     this.stage.removeEventListener("wheel", this.onWheel);
+    this.stage.removeEventListener("dblclick", this.onDoubleClick);
     window.removeEventListener("pointerup", this.onPointerUp);
     window.removeEventListener("keydown", this.onKeyDown);
     window.removeEventListener("keyup", this.onKeyUp);

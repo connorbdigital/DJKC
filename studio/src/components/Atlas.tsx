@@ -520,9 +520,13 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
         {
           onSelect: (node) => {
             setSelected(node);
-            /* A project is a star with an inside: clicking one opens its own
-               space instead of only describing it in the panel. */
-            if (node?.kind === "project" || node?.kind === "app") setSpace(node);
+            /* A star with an inside opens its own room on one click — not only a
+               project and an app any more: a site with pages and a template with
+               pages have a room too, and asking a person to find a button before
+               the room will open is a door with a handle on the wrong side. A
+               node with nothing inside keeps the panel, because an empty room is
+               a worse answer than a description. */
+            if (node && hasRoom(node)) setSpace(node);
             if (node?.kind === "page" && node.href) setReader({ title: node.label, url: node.href });
             /* Anything else that has pages can still be opened inside the Atlas
                with the button in the actions row. */
@@ -554,6 +558,13 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
           /* A node opened *in the space*: the HUD shows which one, and how to
              get back out of it. */
           onInside: (node) => setInsideNode(node),
+          /* A deliberate double click is the same door, louder: it opens the room
+             even when the first click has already opened it, and it works on a
+             star that is small enough to have been missed. */
+          onEnter: (node) => {
+            if (hasRoom(node)) setSpace(node);
+            else setStatus(`“${node.label}” has no room of its own — its panel is what there is.`);
+          },
         },
         fromHash ? null : readPose()
       );
@@ -2383,6 +2394,17 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
 }
 
 /** A thumbstick that reports the vector it is being pushed towards. */
+/**
+ * Does this star have an inside worth opening?
+ *
+ * The room is built from pages or from an app's parts, so those are the two
+ * things that decide it. Everything else — a process step, a pack, a brief — is
+ * a paragraph and a link, and the panel is the right shape for it.
+ */
+export function hasRoom(node: { pages?: unknown[]; modules?: unknown[] }): boolean {
+  return Boolean(node.pages?.length || node.modules?.length);
+}
+
 /** A page cannot be shown inside itself: skip the preview for our own origin. */
 function sameOrigin(href: string): boolean {
   try {

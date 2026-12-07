@@ -374,6 +374,14 @@ export const TODOS: StudioTodo[] = [
   },
 
   {
+    id: "builder-to-anything",
+    title: "The builder can hand its page to Anything, but not publish it",
+    why: "`renderPage` produces a file and `pageBrief` produces the ask; what is missing is the middle: the bridge has no write for files, only for a prompt, so \"put this page in that project\" is a brief containing the HTML — which is honest but long, and past the 12,000 characters of most pages. Worth doing properly when Anything exposes a file write; until then the download button and the brief are the two real routes, and the tab says so rather than offering a Publish that would fail.",
+    effort: "M",
+    where: "studio",
+    state: "next",
+  },
+  {
     id: "follow-a-revision",
     title: "Sending a brief is the last thing this side can watch",
     why: "The bridge has four calls and one of them writes: a brief starts a revision, and what comes back is a revision id and a thread. There is no read for a revision's progress in the surface the key has, so \"is it done, and what did it change\" is answered by looking at the project page on anything.com — the Studio can only notice that a project's `updatedAt` moved. Worth doing when Anything exposes a revisions read; until then the honest move is the id, the link, and no invented progress bar. Not a key problem, so not in 'now'.",
@@ -466,6 +474,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "branch",
+    title: "The page, the room and the pane: the text off the picture, a door on every star, and a builder",
+    what: "**The words came off the picture.** A project's room — `ProjectSpace3D` — drew its card *over* the stage, so the pages you went in to look at were partly behind a paragraph about them. The stage and the card are now two columns, and below 1000px the card sits **above** the stage rather than on top of it; the card kept every button and gained a proper close in its own corner. **A star is a door.** A single click on any node with pages or parts opens its room — not only projects and apps, but sites and templates that have pages too — and a **double click** opens it deliberately, on any star, using the same picking (including the thumb-width fallback), with panels keeping their own double clicks. A node with nothing inside keeps the panel, because an empty room is a worse answer than a description. **The pane has four faces.** `src/panes.ts` (space · notes · work · anything) decides what is beside the tab, remembers the choice, and says whether it is beside or above at this width; the space is still the first face and still the same `Atlas` with `docked`. The Notes face is `src/notes.ts` — a debounced scratchpad, saved on this device, with an honest \"this browser would not keep it\" instead of a silent loss — and the Work face reads the same `TODOS` registry `docs/TODO.md` is written from, so the pane and the page cannot disagree. **And the builder.** `src/builder.ts` is a page as data (a name, one of five accents, an ordered list of fourteen parts) and `renderPage` turns it into **one self-contained HTML file**: no scripts, no fonts, no images, no requests, so it opens from disk or drops into a project as it is. The copy in it is square brackets and dashes on purpose — a placeholder that looks like a placeholder is one somebody replaces, and a scaffold that invents a client, a price or a review is a page that lies; the banner at the top of the document says exactly that. `pageBrief` asks for the same page, in the same order, as work. The tab is three columns — choose, arrange, look — and the look is the real document in a **sandboxed frame with its caption above the frame**, which is the same rule as the room: never cover the thing being judged. 36 tests: 24 on the builder (order kept, the twelve-section ceiling, escaping a page name that is an attack, no scripts or requests, the accent that is not used, the brief's prohibitions, a hand-edited page cleaned up on read) and 12 on the pane and the pad.",
+    date: "2026-11-20",
+  },
   {
     ref: "branch",
     title: "The empty \"New project\"s are put aside, and the brief knows which project it is for",
