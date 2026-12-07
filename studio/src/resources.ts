@@ -381,14 +381,6 @@ export const TODOS: StudioTodo[] = [
     where: "ops",
     state: "next",
   },
-  {
-    id: "atlas-instancing",
-    title: "Merge the geometry into instanced meshes",
-    why: "Every node is drawn on its own, which is invisible at 300 and a slideshow at 5,000 — the size the space reaches if the shop's catalogue becomes product nodes. A day's work now, a week's work late, and pointless until the space is big.",
-    effort: "L",
-    where: "studio",
-    state: "later",
-  },
 
 ];
 
@@ -458,6 +450,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "branch",
+    title: "The sky is two draw calls: every sun and site is one instance",
+    what: "`src/atlasSunField.ts` keeps one sphere geometry per detail level and draws every body as an instance of it — position, size, colour, noise seed, fade and heat are per-instance attributes — so the space is **2 draws** where it was one per star (and 4 per node counting the two bloom sprites, which are the next job). The shader moved into that module and is now the **only** sun shader: `bodyFragmentSource(true)` binds the per-instance attributes, `bodyFragmentSource(false)` binds the uniforms a lone planet — the landing heart, the world's beacons — still uses, and both splice the same `BODY` text, so the instanced sky and the planets beside it cannot drift into two different suns. The per-node material's baked-in `uHot` is gone (the shader mixes it from the colour, so a tint cannot leave a stale hot colour behind). Sites are bodies too, at their old 1.05 radius, with the ring left on their own group. Picking went with it: `nodeAt` raycasts the batches, turns `instanceId` back into a node by id, and keeps the screen-space fallback and the owner walk for the brief's cards, the city's blocks and the gallery's screens. A filtered district hides its bodies by scaling them to nothing, because an instance cannot have `visible`; heat is written only when it changes rather than for every star every frame; and `clearNodes` disposes one batch instead of hundreds of spheres. Honest limits, stated in the module: the two bloom sprites and the city's façades are still per node, and a star no longer spins its own mesh — the churn already moves with `uTime`, which is what was visible. 12 tests pin the matrices, the radius, the instance→node mapping, the attribute writes, the look uniforms, the disposal and the two shader bindings; the space itself could not be screenshotted here (no browser in this environment), so the picture is checked by CI's shots job.",
+    date: "2026-11-20",
+  },
   {
     ref: "#136",
     title: "Preview protection stays on; one job gets a secret, and only to our own hosts",
