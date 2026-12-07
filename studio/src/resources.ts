@@ -376,7 +376,7 @@ export const TODOS: StudioTodo[] = [
   {
     id: "template-share-picture",
     title: "A share picture for each of the seven templates",
-    why: "The audit run on 2026-11-20 scores the 54 template pages at 62% and the one failure left on every one of them is the same: no `og:image`. A link to a template with no picture is a grey rectangle in every message it is pasted into, which is the opposite of what a template is for. It needs one 1200×630 picture per template — generated or drawn — and one og:image line in `templateSites.ts`. The picture is the work; the tag is a line.",
+    why: "The audit run on 2026-11-20 scores the 54 template pages at 66% and the one failure left on every one of them is the same: no `og:image`. A link to a template with no picture is a grey rectangle in every message it is pasted into, which is the opposite of what a template is for. It needs one 1200×630 picture per template — generated or drawn — and one og:image line in `templateSites.ts`. The picture is the work; the tag is a line.",
     effort: "M",
     where: "studio",
     state: "next",
@@ -498,6 +498,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "branch",
+    title: "The audit reads the whole site, remembers what it found, and turns it into work",
+    what: "The page rubric answered 'is this page well formed'. It could not answer 'is this site a set of pages that make sense together, and is it better than it was in October' — so the audit grew the three things it was missing. **The whole site.** `src/siteWide.ts` takes the pages a sitemap lists and judges them as a set: a sitemap that exists and lists them, robots.txt pointing at it, the named AI crawlers, an `llms.txt`, duplicate titles and descriptions, canonical conflicts, a page in the sitemap that says `noindex`, orphans and link depth beyond three clicks, pages thinner than 300 words, JSON-LD that does not parse, images without `alt` or dimensions or `loading=lazy`, freshness and staleness past a year, hreflang, and — the one a spreadsheet is normally kept for — **a keyword map read off the titles**, because a phrase two pages both claim is a phrase neither wins. The keyphrase reader drops filler before it forms phrases, so 'wedding DJ in Leeds' and 'wedding DJ Leeds' are the same claim rather than two. **Over time.** `src/auditDiff.ts` compares two snapshots and says what broke, what was fixed, what appeared and what vanished, per check and per page, with a sentence that is the same every time for the same pair of snapshots; `docs/AUDIT-SNAPSHOT.json` is the committed baseline and `npm run audit:self -- --write` moves it. That is the only honest answer to 'is it working', and it is now a diff rather than a memory. **As work.** `src/auditTodos.ts` turns every failure into a registry-shaped todo with a stable id (`seo:<project>:<check>`), sorted so the checks that block the others are `now` and the rest after, deduplicated so seventy pages missing the same tag is one job and a second run updates rather than duplicates — the todo lane stops being a place findings never reach. **And a place to run it.** `.github/workflows/sandbox.yml` is a manual Sandbox job: build, self-audit, an optional live audit of any URL with `--site` (eight pages, four at a time), the findings as Markdown, a snapshot to compare next time, chromium screenshots of eight routes (`scripts/sandbox-shots.mts`), one step summary and one downloadable artifact. It is the machine this container is not: egress to any host and a real browser. `scripts/audit-url.mts` is the same engine from a terminal, and `npm run typecheck:scripts` now checks the scripts nobody imports. **The dial turned on this build:** auditing 73 pages against the sitemap's own host rather than a placeholder removed a failure the harness had invented, and the average moved from **62% to 66%** with nothing painted over — the og:image and JSON-LD gaps are still real failures and still on this page. 41 new tests: 24 on the site checks and the keyword map, 15 on the diff, and the todo emitter's rules.",
+    date: "2026-11-20",
+  },
   {
     ref: "branch",
     title: "An audit pointed at itself: SEO and AEO per project, and the templates' own head fixed",
