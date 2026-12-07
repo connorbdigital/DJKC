@@ -303,10 +303,10 @@ export const SITE_PACKS: SitePack[] = [
     ],
     needs: [
       {
-        severity: "now",
-        title: "The deployment answers strangers with a login screen",
-        seen: "The Studio's Vercel deployment returns Vercel's sign-in page to a headless browser, so neither the screenshot job nor anyone the link is sent to can see it.",
-        fix: "Take protection off the production alias, or add a protection-bypass secret for the screenshot job. A space nobody can open is a space nobody reads.",
+        severity: "next",
+        title: "The screenshot job has a way through the login screen — when the secret exists",
+        seen: "Decided: protection stays on and one job gets a bypass secret, because turning it off is a decision made once and never revisited. The code is in `src/previewProtection.ts` and the workflow passes `VERCEL_AUTOMATION_BYPASS_SECRET`; the secret itself is not in the repository yet, so until it is added the job still files nothing rather than a picture of a login screen.",
+        fix: "Add `VERCEL_AUTOMATION_BYPASS_SECRET` to the repository secrets (Vercel → project → Settings → Deployment Protection → Protection Bypass for Automation), and the next weekly run photographs the previews instead of reporting a wall.",
       },
     ],
     note: [
