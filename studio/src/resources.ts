@@ -341,14 +341,6 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
-    id: "aliexpress-api-pull",
-    title: "Pull a category from AliExpress\u2019s product API",
-    why: "The only route to bulk discovery: an approved app key, a paged loop, and the nine columns written straight into the shape the importer already reads. The benchmark to-do is already waiting for rows it did not have to invent.",
-    effort: "M",
-    where: "studio",
-    state: "later",
-  },
-  {
     id: "stock-conversion",
     title: "Move the first proven line to an agent or a 3PL",
     why: "The only lever that adds profit without adding an order: the same shelf price at a lower landed cost. It needs one line selling twenty times a month first, which is why it sits here rather than at the top.",
@@ -474,6 +466,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "#135",
+    title: "A category off AliExpress, in the nine columns the importer already reads",
+    what: "`commerce/src/aliexpressApi.ts` signs `aliexpress.affiliate.product.query` (parameters sorted, HMAC-SHA256, upper-cased hex, **GMT+8 timestamp** because a UTC one is refused as a bad signature for eight hours a day), pages through the answer, and writes the loose CSV the importer accepts. `npm run pull:aliexpress -- --keywords=… --shipping=2.50`. Three things it refuses to invent: **freight** (`--shipping` is required — a blank makes every margin look better than it is), **the UK price** (left empty on purpose, because the importer turns it into a to-do line), and **the warehouse** (carried through only when the listing states one). A refusal on page nine keeps the eight good pages. 26 tests, including a fixed signature vector in both sha256 and md5, the error-code hints (15 = signature, 11 = daily cap) and the CSV header the importer recognises — proved end to end against the real importer.",
+    date: "2026-11-20",
+  },
   {
     ref: "#134",
     title: "Atlas projects that follow you between machines, without losing the browser copy",

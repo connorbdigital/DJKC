@@ -307,7 +307,19 @@ actually be compared against.
    the **UK price including delivery**, the **UK warehouse** seller (vs CN), and the
    landed price. That is the number the shop prices from — not the CN cost plus a
    margin.
-3. Put them in the CSV (`RRP` is the UK price), then:
+3. **Or pull them straight from the API** once the app is approved — this writes
+   the nine columns the importer reads, with `UK Price` left blank on purpose:
+
+   ```bash
+   cd commerce
+   ALIEXPRESS_APP_KEY=… ALIEXPRESS_APP_SECRET=… \
+     npm run pull:aliexpress -- --keywords="bamboo shelf" --pages=3 --shipping=2.50
+   ```
+
+   `--dry-run` prints the signed request without sending it; `--shipping` is
+   required because the API returns no freight.
+
+4. Put them in the CSV (`RRP` is the UK price), then:
 
 ```bash
 cd commerce
@@ -315,7 +327,7 @@ npm run margins      # prices the whole catalogue against the £6 floor
 npm run site         # regenerates catalogue/dist, including products.json
 ```
 
-4. **Check:** `products.json` has a price for every row, and the shop's product
+5. **Check:** `products.json` has a price for every row, and the shop's product
    pages show the same number. The 10% undercut stays the default position — the
    margins report shows you what it costs before you commit to it.
 

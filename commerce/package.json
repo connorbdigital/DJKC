@@ -15,6 +15,7 @@
     "readiness": "tsx scripts/readiness.mts",
     "verify": "tsx scripts/verify-live.mts",
     "margins": "tsx scripts/margins.mts",
+    "pull:aliexpress": "tsx scripts/pull-aliexpress.mts",
     "queue": "tsx scripts/queue.mts",
     "links": "tsx scripts/affiliate-links.mts",
     "art": "tsx scripts/make-art.mts",
