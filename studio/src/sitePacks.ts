@@ -191,12 +191,6 @@ export const SITE_PACKS: SitePack[] = [
     ],
     needs: [
       {
-        severity: "now",
-        title: "The counters start at zero in the HTML",
-        seen: "The live page shows 1058+ club shows, 2203K streams and 864% rebooked — but this repository's Counter component renders `0` first and animates up, so any render without the animation says “0+”. An earlier note of mine read the minus signs in a fetched list as negatives; that was a reading error, and the numbers themselves are fine.",
-        fix: "Print the value, animate a copy — done in `src/components/SocialProof.tsx`. The test that would keep it done: render the component and assert the number is in the text before any effect runs.",
-      },
-      {
         severity: "next",
         title: "The photographs are inside the HTML",
         seen: "The homepage images come back as base64 data URIs — the hero, the deck, the crowd shot — so the document carries the pictures themselves and nothing is cached.",
@@ -210,6 +204,7 @@ export const SITE_PACKS: SitePack[] = [
       },
     ],
     resolved: [
+      "The counters no longer depend on a script: `src/components/SocialProof.tsx` starts each number at its value and animates a copy, and `tests/counters.test.tsx` now holds it there — it renders the section with `renderToStaticMarkup`, which runs no effects at all, and asserts every figure and label from `STATS` is in that markup. A number typed into the test would have been a second copy of the fact, so the numbers come from `src/data.ts`. Three tests, and one of them fails if a stat ever prints a zero again.",
       "Nineteen pages with no menu: the header now carries a Pages menu — Book, Money, The act and all seven occasions — generated from `src/pages.ts`, the same list the static pages are written from, so a page cannot be published and unlinked. Verified by `tests/pages.test.ts`; live once this deploys.",
     ],
     note: [
