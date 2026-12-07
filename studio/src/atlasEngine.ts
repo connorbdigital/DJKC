@@ -19,6 +19,18 @@ import {
   type SunField,
 } from "./atlasSunField";
 import { buildBloomField, type BloomBody, type BloomField } from "./atlasBloomField";
+import { buildCar, describeWrap, wrapById, WRAPS, type CarModel } from "./atlasCar";
+import { buildTorusField, type TorusField } from "./atlasTorusField";
+import {
+  chaseCamera,
+  describeHeading,
+  describeSpeed,
+  freeSpot,
+  startingCar,
+  stepCar,
+  type CarInput,
+  type CarState,
+} from "./atlasDrive";
 import { CSS3DObject, CSS3DRenderer } from "three/examples/jsm/renderers/CSS3DRenderer.js";
 import type { Atlas, AtlasNode, District, NodeKind } from "./atlas";
 import { compass, kindColour, nearestDistrict, nearestNode, partShape, responsiveFov } from "./atlas";
@@ -745,6 +757,17 @@ export class AtlasEngine {
   private readonly fieldColours = new Map<string, THREE.Color>();
   /** The selection ring: one mesh, moved, because only one is ever lit. */
   private haloRing: THREE.Mesh | null = null;
+  /* The wrap shop's car: a real object in the space you can recolour and drive.
+     It is built on demand and kept across a rebuild, because it is not part of
+     the atlas — it is a thing standing in the room. */
+  private car: CarModel | null = null;
+  private carState: CarState = startingCar([0, 0], Math.PI);
+  private carOn = true;
+  private driving = false;
+  private carWrap = "satin-black";
+  /* The rings between the districts: one instanced field, moving. */
+  private torusField: TorusField | null = null;
+  private torusOn = true;
   /** Described bodies, collected in the node loop and batched after it. */
   private readonly sunSeeds: FieldNode[] = [];
   /** Which nodes are instances, so picking knows not to look for their own mesh. */
@@ -834,6 +857,8 @@ export class AtlasEngine {
     this.buildEdges();
     this.buildNodes();
     this.buildGalleryPanels();
+    this.buildTorus();
+    this.ensureCar();
     this.bindEvents();
     this.start();
   }
@@ -1813,7 +1838,8 @@ export class AtlasEngine {
     if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(event.key.toLowerCase())) event.preventDefault();
     if (event.key === "f" && this.selected) this.flyToId(this.selected);
     if (event.key === "Escape") {
-      if (this.inside) this.closeInside();
+      if (this.driving) this.drive(false);
+      else if (this.inside) this.closeInside();
       else this.select(null);
     }
   };
@@ -2829,7 +2855,14 @@ export class AtlasEngine {
       }
     }
 
-    if (this.flight) {
+    if (this.torusField) this.torusField.update(this.clock.elapsedTime);
+
+    /* Driving replaces flying, rather than adding to it: one set of keys cannot
+       mean two things at once. The camera sits behind the car, which reuses the
+       yaw/pitch the rest of the space measures with. */
+    if (this.driving && this.car) {
+      this.driveStep(delta);
+    } else if (this.flight) {
       this.flight.t = Math.min(1, this.flight.t + delta / 1.15);
       const eased = easeInOut(this.flight.t);
       this.rig.position.lerpVectors(this.flight.from, this.flight.to, eased);
@@ -3044,7 +3077,161 @@ export class AtlasEngine {
     }
   }
 
+  /* ------------------------------------------------------ the car and rings */
+
+  /**
+   * The rings between the districts: one instanced field, moving.
+   *
+   * They are not part of the atlas and they say nothing. What they do is give the
+   * dark a shape, so that distance reads as distance: a ring passing behind a star
+   * is the cheapest depth cue there is, and it costs one draw call.
+   */
+  private buildTorus() {
+    this.torusField = buildTorusField();
+    this.scene.add(this.torusField.object);
+    this.torusField.setVisible(this.torusOn);
+    this.torusField.update(this.clock.elapsedTime);
+  }
+
+  setTorusField(on: boolean) {
+    this.torusOn = on;
+    if (!this.torusField) {
+      if (on) this.buildTorus();
+      return;
+    }
+    this.torusField.setVisible(on);
+  }
+
+  torusVisible(): boolean {
+    return Boolean(this.torusField?.object.visible);
+  }
+
+  /**
+   * The wrap shop's car, standing in the room.
+   *
+   * It is built once and kept across a theme change: it is not a node, it is a
+   * thing in the space. It is parked where `freeSpot` says the floor is empty,
+   * because a fixed coordinate puts it inside a district the moment the districts
+   * move.
+   */
+  private ensureCar() {
+    if (!this.carOn) return;
+    if (this.car) return;
+    this.car = buildCar(this.carWrap);
+    const spot = freeSpot(this.atlas.nodes.map((node) => node.position));
+    this.carState = startingCar([spot.x, spot.z], spot.heading);
+    this.scene.add(this.car.group);
+    this.placeCar();
+  }
+
+  private placeCar() {
+    if (!this.car) return;
+    this.car.group.position.set(this.carState.x, 0, this.carState.z);
+    /* The model is built along +x and heading 0 means "facing -z", so the group
+       carries a quarter turn the arithmetic does not know about. */
+    this.car.group.rotation.y = this.carState.heading + Math.PI / 2;
+  }
+
+  /** The same keys that fly the space, read as a car. */
+  private carControls(): CarInput {
+    const ahead = (this.keys.has("w") || this.keys.has("arrowup") ? 1 : 0) - (this.keys.has("s") || this.keys.has("arrowdown") ? 1 : 0);
+    const round = (this.keys.has("d") || this.keys.has("arrowright") ? 1 : 0) - (this.keys.has("a") || this.keys.has("arrowleft") ? 1 : 0);
+    return {
+      throttle: clamp(ahead + this.touch.forward, -1, 1),
+      steer: clamp(round + this.touch.strafe, -1, 1),
+      brake: this.keys.has(" "),
+      boost: this.keys.has("shift") || this.touch.boost,
+    };
+  }
+
+  private driveStep(delta: number) {
+    this.carState = stepCar(this.carState, this.carControls(), delta);
+    this.placeCar();
+    const chase = chaseCamera(this.carState);
+    this.rig.position.set(chase.position[0], chase.position[1], chase.position[2]);
+    this.yaw = this.carState.heading;
+    this.pitch = -0.26;
+    cameraLook(this.rig, this.camera, this.yaw, this.pitch);
+    this.settleFov(delta);
+  }
+
+  /** Get in, or get out. Returns whether the car is now being driven. */
+  drive(on: boolean): boolean {
+    if (on) this.ensureCar();
+    if (!this.car) {
+      this.handlers.onStatus("There is no car in this space to drive.");
+      return false;
+    }
+    if (on === this.driving) return this.driving;
+    this.driving = on;
+    this.carState = { ...this.carState, speed: 0 };
+    if (on) {
+      this.flight = null;
+      this.velocity.set(0, 0, 0);
+      this.handlers.onInteract?.();
+      this.handlers.onStatus(
+        "Driving. W and S for throttle, A and D to steer, Space to brake, Shift for more, Esc to get out."
+      );
+    } else {
+      this.placeCar();
+      this.handlers.onStatus(`Parked, facing ${describeHeading(this.carState.heading)}.`);
+    }
+    return this.driving;
+  }
+
+  /** Put it back where it started: the empty part of the floor, facing the middle. */
+  parkCar(): boolean {
+    const spot = freeSpot(this.atlas.nodes.map((node) => node.position));
+    this.carState = startingCar([spot.x, spot.z], spot.heading);
+    this.placeCar();
+    return Boolean(this.car);
+  }
+
+  /** Put a wrap on it: one line, because the paint is one material. */
+  setCarWrap(id: string): string {
+    const wrap = wrapById(id);
+    this.carWrap = wrap.id;
+    this.car?.setPaint(wrap.paint);
+    return describeWrap(wrap);
+  }
+
+  /** Have a car in the space at all. */
+  showCar(on: boolean): boolean {
+    this.carOn = on;
+    if (!on) {
+      this.drive(false);
+      if (this.car) this.car.group.visible = false;
+      return false;
+    }
+    this.ensureCar();
+    if (this.car) this.car.group.visible = true;
+    return Boolean(this.car);
+  }
+
+  /** Everything the panel needs, so the panel can be a panel. */
+  carInfo() {
+    return {
+      present: Boolean(this.car?.group.visible),
+      driving: this.driving,
+      wrap: this.carWrap,
+      colour: this.car?.colour() ?? wrapById(this.carWrap).paint,
+      speed: describeSpeed(this.carState.speed),
+      heading: describeHeading(this.carState.heading),
+      wraps: WRAPS.map((wrap) => ({ id: wrap.id, name: wrap.name, paint: wrap.paint, note: wrap.note })),
+    };
+  }
+
   dispose() {
+    if (this.car) {
+      this.scene.remove(this.car.group);
+      this.car.dispose();
+      this.car = null;
+    }
+    if (this.torusField) {
+      this.scene.remove(this.torusField.object);
+      this.torusField.dispose();
+      this.torusField = null;
+    }
     this.closeInside(false);
     this.disposed = true;
     this.renderer.setAnimationLoop(null);

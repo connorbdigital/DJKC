@@ -409,6 +409,38 @@ button.btn, a.btn {
 
 .atlas-hud { position: absolute; z-index: 4; }
 
+/* The car panel: a swatch card, because that is how a wrap is chosen. Two
+   columns on a phone, four on a desk, and the swatch itself is the colour — a
+   name alone ("Nardo grey") is a name nobody can picture. */
+.atlas-wraps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: .45rem;
+  margin: .2rem 0 .8rem;
+}
+.atlas-wrap {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .35rem .5rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(20, 12, 34, .65);
+  color: #e8dcff;
+  font: 600 .72rem/1.2 "Manrope", system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.atlas-wrap:hover { border-color: rgba(255, 43, 214, .5); }
+.atlas-wrap.is-on { border-color: var(--pink); background: rgba(58, 22, 74, .9); }
+.atlas-wrap:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
+.atlas-wrap-swatch {
+  width: 1.5rem; height: 1.5rem; flex: 0 0 auto;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 2px 8px rgba(0, 0, 0, .45);
+}
+.atlas-wrap-name { line-height: 1.15; }
+.atlas-car-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0 .6rem; }
+
 /* Focus mode: the space, with the menu taken away.
    Every piece of furniture is a `.atlas-hud`, so one class on the shell removes
    all of them at once — the head, the filters, the map, the detail panel, the

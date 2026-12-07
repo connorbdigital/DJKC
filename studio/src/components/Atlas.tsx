@@ -364,7 +364,11 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   const nearRef = useRef<string | null>(null);
   const jumpRef = useRef<(node: AtlasNode) => void>(() => {});
   const atlasNodesRef = useRef<AtlasNode[]>([]);
-  const [panel, setPanel] = useState<"none" | "projects" | "audit" | "scan">("none");
+  const [panel, setPanel] = useState<"none" | "projects" | "audit" | "scan" | "car">("none");
+  /* The car panel reads the engine rather than owning any of it: the car is a
+     thing in the space, and the panel is a window onto it. */
+  const [car, setCar] = useState<ReturnType<AtlasEngine["carInfo"]> | null>(null);
+  const [rings, setRings] = useState(true);
   const [scanSite, setScanSite] = useState<AtlasNode | null>(null);
   const [findings, setFindings] = useState<AuditFinding[] | null>(null);
   const [siteUrl, setSiteUrl] = useState("");
@@ -828,6 +832,16 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
     setPanel("scan");
   };
 
+  /* Four times a second while the car panel is open: fast enough for a speedo,
+     slow enough not to re-render a space sixty times a second. */
+  useEffect(() => {
+    if (panel !== "car") return;
+    const read = () => setCar(engine.current?.carInfo() ?? null);
+    read();
+    const timer = window.setInterval(read, 250);
+    return () => window.clearInterval(timer);
+  }, [panel]);
+
   useEffect(() => {
     if (panel === "none") return;
     const onKey = (event: KeyboardEvent) => {
@@ -1215,6 +1229,29 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
             title={focusTitle(focus)}
           >
             {focusLabel(focus)}
+          </button>
+          <button
+            className="btn ghost car-open"
+            type="button"
+            onClick={() => setPanel(panel === "car" ? "none" : "car")}
+            aria-expanded={panel === "car"}
+            title="The wrap shop's car: walk round it, change its colour, and drive it"
+          >
+            Car
+          </button>
+          <button
+            className="btn ghost rings-on"
+            type="button"
+            aria-pressed={rings}
+            onClick={() => {
+              const next = !rings;
+              setRings(next);
+              engine.current?.setTorusField(next);
+              setStatus(next ? "The rings are back." : "Rings away: the space with nothing between the districts.");
+            }}
+            title="Rings moving between the districts — a field of light, one draw call"
+          >
+            {rings ? "Rings on" : "Rings"}
           </button>
           <button
             className="btn ghost"
@@ -1985,6 +2022,83 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
               ))}
             </ul>
           )}
+        </section>
+      )}
+
+      {panel === "car" && (
+        <section className="atlas-hud atlas-panel-sheet atlas-car" aria-label="The car">
+          <div className="atlas-sheet-head">
+            <h2>The car</h2>
+            <button className="btn ghost" type="button" onClick={() => setPanel("none")} aria-label="Close">
+              ×
+            </button>
+          </div>
+          <p className="atlas-sheet-note">
+            A wrap shop's product, standing in the room: eight wraps on the card, and one button between walking round
+            it and driving it. It is geometry this repository builds — not somebody else's model file — so it can be
+            recoloured and moved without borrowing a brand, and the paint is one material, which is why a swatch is
+            instant.
+          </p>
+          <div className="atlas-wraps" role="group" aria-label="Wraps">
+            {(car?.wraps ?? []).map((wrap) => (
+              <button
+                key={wrap.id}
+                type="button"
+                className={`atlas-wrap${car?.wrap === wrap.id ? " is-on" : ""}`}
+                aria-pressed={car?.wrap === wrap.id}
+                onClick={() => {
+                  const said = engine.current?.setCarWrap(wrap.id);
+                  setStatus(said ?? "");
+                  setCar(engine.current?.carInfo() ?? null);
+                }}
+                title={wrap.note}
+              >
+                <span className="atlas-wrap-swatch" style={{ background: wrap.paint }} aria-hidden="true" />
+                <span className="atlas-wrap-name">{wrap.name}</span>
+              </button>
+            ))}
+          </div>
+          <div className="atlas-car-actions">
+            <button
+              className="btn"
+              type="button"
+              onClick={() => {
+                engine.current?.drive(!car?.driving);
+                setCar(engine.current?.carInfo() ?? null);
+              }}
+            >
+              {car?.driving ? "Get out" : "Drive it"}
+            </button>
+            <button
+              className="btn ghost"
+              type="button"
+              onClick={() => {
+                engine.current?.parkCar();
+                setCar(engine.current?.carInfo() ?? null);
+                setStatus("Parked where the floor is empty.");
+              }}
+            >
+              Park it back
+            </button>
+            <button
+              className="btn ghost"
+              type="button"
+              onClick={() => {
+                const on = engine.current?.showCar(!(car?.present ?? true)) ?? false;
+                setCar(engine.current?.carInfo() ?? null);
+                setStatus(on ? "The car is back in the room." : "Car away.");
+              }}
+            >
+              {car?.present ? "Take it away" : "Put it back"}
+            </button>
+          </div>
+          <p className="atlas-sheet-note" role="status">
+            {car?.driving
+              ? `Driving: ${car.speed}, heading ${car.heading}. W and S throttle, A and D steer, Space brakes, Shift boosts, Esc gets out.`
+              : car?.present
+                ? `Parked, facing ${car.heading}. Drive it and the camera sits behind you.`
+                : "No car in the space — put it back with the button above."}
+          </p>
         </section>
       )}
 
