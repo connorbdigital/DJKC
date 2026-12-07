@@ -1720,6 +1720,33 @@ export const STUDIO_COMPONENTS: {
     file: "studio/src/components/ProjectSpace3D.tsx",
   },
   {
+    id: "the-builder",
+    label: "The Builder",
+    line: "Parts on the left, the order in the middle, the finished page in a frame on the right.",
+    detail:
+      "A page assembled from fourteen parts, with five accents and nothing borrowed: the opening, who you are, what you do, the price list, the booking form, opening hours, the pictures, the reviews that link to where they were left, the numbers, the process, the questions, the writing, where you are, and the small print. The preview is a real document in a sandboxed frame with its caption above it — a single self-contained file with no scripts and no requests — and the two things you can take away are that file and a brief that asks for the same page in the same order. Every fact in it is in square brackets, every number is a dash, and the banner at the top says so: a scaffold that fills itself in with plausible copy is a page that lies.",
+    bullets: [
+      "studio/src/components/Builder.tsx",
+      "studio/src/builder.ts — the page as data, and the document it makes",
+      "14 parts · 5 accents · 12 sections · no scripts, no requests",
+    ],
+    file: "studio/src/components/Builder.tsx",
+    tab: "builder",
+  },
+  {
+    id: "the-pane",
+    label: "The pane beside the tab",
+    line: "Four faces — the space, the notes, the lane, the account — on the right of whatever you are doing.",
+    detail:
+      "The space began as the only thing that could sit beside the work, and the space is the one part of the Studio that needs a mouse, a wheel and a minute. The pane now has four faces: the Atlas at the width of the pane, a scratchpad saved on this device and sent nowhere, the lane read from the same registry the todo page is written from, and the account's projects. Which face it was left on is remembered; a browser that refuses storage is told, not swallowed.",
+    bullets: [
+      "studio/src/components/StudioPane.tsx",
+      "studio/src/panes.ts — four faces, and what is remembered",
+      "studio/src/notes.ts — a note that is saved when it settles",
+    ],
+    file: "studio/src/components/StudioPane.tsx",
+  },
+  {
     id: "city-bar",
     label: "The City's bar",
     line: "Where you are, a chip per room, and the way back to the Atlas.",

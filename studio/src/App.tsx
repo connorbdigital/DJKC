@@ -17,6 +17,8 @@ import PageAudit from "./components/PageAudit";
 import Universal from "./components/Universal";
 import Webmail from "./components/Webmail";
 import { Anything } from "./components/Anything";
+import { StudioPane } from "./components/StudioPane";
+import { Builder } from "./components/Builder";
 import { Palette } from "./components/Palette";
 import type { Command } from "./palette";
 import { PROJECTS } from "./atlas";
@@ -29,6 +31,7 @@ type Tab =
   | "projects"
   | "packs"
   | "features"
+  | "builder"
   | "search"
   | "draft"
   | "standards"
@@ -68,6 +71,13 @@ const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string
   { id: "projects", label: "Projects", group: "build", glyph: "▦", blurb: "Everything on the account, newest first, with its history." },
   { id: "packs", label: "Packs", group: "build", glyph: "▤", blurb: "Whole setups — a working site in one pull request, dependencies included." },
   { id: "features", label: "Feature library", group: "build", glyph: "◈", blurb: "What already ships, ready to copy into another project." },
+  {
+    id: "builder",
+    label: "Builder",
+    group: "build",
+    glyph: "▣",
+    blurb: "Assemble a page out of parts, see it whole, and take it away as HTML or as a brief.",
+  },
   { id: "search", label: "Search", group: "ask", glyph: "⌕", blurb: "Look inside every project, and at one public page outside them." },
   { id: "draft", label: "Agent", group: "ask", glyph: "✎", blurb: "Describe the change; the agent drafts files; you review and open the pull request." },
   {
@@ -614,6 +624,8 @@ export function App() {
       {repos && tab === "projects" && <Projects token={token} repos={repos} />}
       {repos && tab === "packs" && <Packs token={token} repos={repos} />}
       {repos && tab === "features" && <Features token={token} repos={repos} />}
+      {/* The builder needs no token and no repository: it is a page and a string. */}
+      {tab === "builder" && <Builder />}
       {repos && tab === "search" && <Search token={token} repos={repos} login={login} />}
       {repos && tab === "draft" && <Draft token={token} repos={repos} />}
       {/* The shelf needs no token and no network: it is the same on a bad day. */}
@@ -660,19 +672,18 @@ export function App() {
       </footer>
       </div>
 
-      {/* Both at once: the space beside whatever tab is open. It is the same
-          component with a different box — `docked` — so there is one space, not a
-          second one that could drift from the first. */}
+      {/* Both at once, and more than one thing "both" can be: the pane beside the
+          tab has four faces — the space, the notes, the lane, the account. The
+          space is the same component with a different box (`docked`), so there is
+          still one space, not a second one that could drift from the first. */}
       {spaceBeside && (
         <aside
           className="space-pane"
           data-direction={splitLayout(true, windowWidth).direction}
           style={{ width: splitLayout(true, windowWidth).direction === "row" ? `${splitLayout(true, windowWidth).spaceWidth}px` : undefined }}
-          aria-label="The space, beside the tab"
+          aria-label="The pane beside the tab"
         >
-          <Suspense fallback={<p className="atlas-boot">Loading the space…</p>}>
-            <Atlas docked onClose={() => setSpaceBeside(false)} />
-          </Suspense>
+          <StudioPane onClose={() => setSpaceBeside(false)} />
         </aside>
       )}
     </div>

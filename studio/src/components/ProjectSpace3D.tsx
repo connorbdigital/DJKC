@@ -815,15 +815,63 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
         </div>
       </header>
 
-      <div className="space3d-stage" ref={mount}>
-        <div className="space3d-zoom">
-          <button type="button" aria-label="Fly in" onClick={() => zoom.current(0.78)}>
-            +
-          </button>
-          <button type="button" aria-label="Fly out" onClick={() => zoom.current(1.28)}>
-            −
-          </button>
+      {/* The room and its words, side by side rather than one over the other.
+
+          The card used to float on top of the stage, which meant the pages you
+          came in to look at were partly behind a paragraph about them. They are
+          now two columns — the stage gets the width and the card gets its own —
+          and below 1000px the card sits *above* the stage, so the picture is
+          still whole, just lower. Nothing about the card changed except where it
+          lives: same buttons, same text, same close. */}
+      <div className="space3d-body" data-card={selectedNode ? "on" : "off"}>
+        <div className="space3d-stage" ref={mount}>
+          <div className="space3d-zoom">
+            <button type="button" aria-label="Fly in" onClick={() => zoom.current(0.78)}>
+              +
+            </button>
+            <button type="button" aria-label="Fly out" onClick={() => zoom.current(1.28)}>
+              −
+            </button>
+          </div>
         </div>
+
+        {selectedNode ? (
+          <aside className="space3d-card" aria-label={`${selectedNode.label} — what it is`}>
+            <div className="space3d-card-head">
+              <div>
+                <p className="space-kicker">{selectedNode.kind === "hub" ? "You are standing next to this one" : "This page"}</p>
+                <h3>{selectedNode.label}</h3>
+              </div>
+              <button className="space3d-card-close" type="button" onClick={() => setSelected(null)} aria-label="Close this card">
+                ×
+              </button>
+            </div>
+            {selectedNode.href ? <p className="space3d-address">{selectedNode.href.replace(/^https?:\/\//, "")}</p> : null}
+            <p className="space3d-state">{stateOf(selectedNode.id)}</p>
+            <div className="space-head-actions">
+              {selectedNode.href ? (
+                <a className="space-button" href={selectedNode.href} target="_blank" rel="noopener noreferrer">
+                  Open the page ↗
+                </a>
+              ) : null}
+              {selectedNode.href ? (
+                <button className="space-button quiet" type="button" onClick={() => show.current(selectedNode.id)}>
+                  Show it live
+                </button>
+              ) : null}
+              {selectedNode.href ? (
+                <button
+                  className="space-button quiet"
+                  type="button"
+                  onClick={() => void readOne(selectedNode.href, selectedNode.id)}
+                  disabled={readings[selectedNode.id] === "reading"}
+                >
+                  Read its links
+                </button>
+              ) : null}
+            </div>
+          </aside>
+        ) : null}
       </div>
 
       <p className="space3d-legend">
@@ -831,47 +879,6 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
           ? "Drag to turn, wheel to fly in · every star is a part of the app · every sheet is that part's own name, lit"
           : "Drag to turn, wheel to fly in · a star is a page · a panel is that page itself, fetched and made safe, not a drawing of it · a stream is a link read off the page"}
       </p>
-
-      {selectedNode ? (
-        <aside className="space3d-card">
-          <p className="space-kicker">{selectedNode.kind === "hub" ? "You are standing next to this one" : "This page"}</p>
-          <h3>{selectedNode.label}</h3>
-          {selectedNode.href ? (
-            <p className="space3d-address">{selectedNode.href.replace(/^https?:\/\//, "")}</p>
-          ) : null}
-          <p className="space3d-state">{stateOf(selectedNode.id)}</p>
-          <div className="space-head-actions">
-            {selectedNode.href ? (
-              <a className="space-button" href={selectedNode.href} target="_blank" rel="noopener noreferrer">
-                Open the page ↗
-              </a>
-            ) : null}
-            {selectedNode.href ? (
-              <button
-                className="space-button quiet"
-                type="button"
-                onClick={() => show.current(selectedNode.id)}
-              >
-                Show it live
-              </button>
-            ) : null}
-            {selectedNode.href ? (
-              <button
-                className="space-button quiet"
-                type="button"
-                onClick={() => void readOne(selectedNode.href, selectedNode.id)}
-                disabled={readings[selectedNode.id] === "reading"}
-              >
-                Read its links
-              </button>
-            ) : null}
-            <button className="space-button quiet" type="button" onClick={() => setSelected(null)}>
-              Close
-            </button>
-          </div>
-        </aside>
-      ) : null}
-
     </div>
   );
 }
