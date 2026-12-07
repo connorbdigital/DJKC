@@ -374,6 +374,14 @@ export const TODOS: StudioTodo[] = [
   },
 
   {
+    id: "atlas-city-instancing",
+    title: "The city is still one box per node",
+    why: "The stars, their light and the selection ring are batches now — the sky is four draw calls. The city view still builds a box, a plinth, a crown sprite and a per-node canvas façade texture for every node, which is the same problem one district further on, and a different geometry family with a repeating texture rather than a radial gradient. Worth doing when the city is somewhere a person actually stays, and worth doing with a browser open, because a façade is a thing you can only judge by looking at it.",
+    effort: "M",
+    where: "studio",
+    state: "later",
+  },
+  {
     id: "build-rate-limit",
     title: "A merged commit now waits for the Hobby build quota",
     why: "Checked on 2026-12-02: production is current through PR #122, then three Vercel checks answered `upgradeToPro=build-rate-limit` and PR #123's deploy went with them. The code was fine; the plan ran out of builds for the day. Either merge in batches and accept a lag, or the plan changes — nothing to code either way, which is why it is not in 'now'.",
@@ -450,6 +458,18 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "branch",
+    title: "Full screen, then the menu goes too: H for the space alone",
+    what: "Full screen filled the display and then put a menu bar over a third of it, which is not full screen. There is now a **Hide menu** button and the **H** key: one class on the shell (`is-focus`) takes away every piece of furniture at once, because every HUD block is a `.atlas-hud` — the head, the search, the filters, the map, the detail panel, the notes, the sheets. The way back is a small dim float in the corner that is **deliberately not a HUD block**, or hiding the menu would hide the control that returns it and the only exit would be a reload; it carries the key's name so the shortcut is learned by using the button. **Escape** also brings the menu back, from anywhere including a field, and the choice is remembered between visits. `F` was left alone because it already means \"fly to the selected node\" — a shortcut that does two things is one nobody trusts. The rules live in `src/atlasFocus.ts` (which key, when a field owns a letter, what is remembered, what the person is told) with 10 tests that need no browser; the component is the wiring, and the phone case — where there is no H — is the float, thumb-sized and clear of the safe-area edges.",
+    date: "2026-11-20",
+  },
+  {
+    ref: "branch",
+    title: "The sky's light is two batches too: four draw calls, whatever the number of stars",
+    what: "The instancing of the sun bodies left the light behind: two `Sprite`s per node, so the sky was two draws plus two per star, and at the size the space is built for (the shop's catalogue as product nodes) the sprites were the thing that would slide. New `src/atlasBloomField.ts` draws every corona and every wide glow as a **billboarded instanced quad** — the same trick as a sprite, because a sprite is a camera-facing quad: the vertex shader places it at the instance's position in view space and offsets it by its size (three declares `instanceMatrix` itself, so re-declaring it would be a shader that will not compile), and the fragment multiplies the texture's alpha by the instance's opacity, with `colorspace_fragment` included because a sprite went through the renderer's conversion and a raw shader does not. Two layers, hence two batches, and with `atlasSunField`'s two the sky is **4 draw calls** where it was four per node. Three things preserved rather than tidied: the two different bases a light is built at (0.6 / 0.24) and faded with (0.34 / 0.14), because the code this replaces was inconsistent and the first look is the one people have seen; `depthTest` off and the layers ordered as the sprites were, so light lands over the star; and a star that has never been faded keeps its built brightness when a look changes. One thing **fixed**: the theme's glow multiplier is now re-multiplied onto already-faded stars, which the sprite materials never did. The halo is one ring moved between stars instead of a torus per node drawing nothing, the halo texture is built **once** instead of twice per node (342 canvases of 256² before), and the per-frame turn-and-pulse loop skips instanced stars so it cannot scale the label hanging above one. 9 tests pin the batches, the two sizes, the built-versus-faded opacities, the glow re-multiply, hiding, separate geometries per layer, and the shader.",
+    date: "2026-11-20",
+  },
   {
     ref: "branch",
     title: "The sky is two draw calls: every sun and site is one instance",

@@ -409,6 +409,51 @@ button.btn, a.btn {
 
 .atlas-hud { position: absolute; z-index: 4; }
 
+/* Focus mode: the space, with the menu taken away.
+   Every piece of furniture is a `.atlas-hud`, so one class on the shell removes
+   all of them at once — the head, the filters, the map, the detail panel, the
+   notes, the sheets. This is the second half of full screen: filling the display
+   and then covering a third of it with a menu is not full screen. */
+.atlas.is-focus .atlas-hud { display: none; }
+
+/* The way back, and the reason it is not a `.atlas-hud`: hiding the menu must
+   never hide the control that returns it. Small, dim, in the corner, thumb-sized
+   on a phone, and it holds the key's name so the shortcut is learned by using
+   the button. */
+.atlas-unhide {
+  position: absolute; z-index: 30;
+  right: max(.9rem, env(safe-area-inset-right));
+  bottom: max(.9rem, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .5rem .85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(20, 10, 36, .82);
+  color: #efe6ff;
+  font: 600 .76rem/1 "Manrope", system-ui, sans-serif;
+  letter-spacing: .02em;
+  cursor: pointer;
+  opacity: .5;
+  backdrop-filter: blur(8px);
+  transition: opacity .18s ease, background .18s ease, border-color .18s ease;
+}
+.atlas-unhide:hover, .atlas-unhide:focus-visible {
+  opacity: 1;
+  background: rgba(29, 16, 51, .95);
+  border-color: var(--pink);
+  outline: none;
+}
+.atlas-unhide kbd {
+  font: inherit; font-size: .66rem;
+  padding: .16em .4em;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #b9a9cd;
+}
+@media (pointer: coarse) {
+  .atlas-unhide { padding: .7rem 1.1rem; font-size: .82rem; opacity: .82; }
+}
+
 /* The head is one column: title, search, actions, chips, results. Its children
    are in flow, so none of them can land on another however long the title's
    note gets. `--atlas-head` is measured from the DOM (see Atlas.tsx) and every
