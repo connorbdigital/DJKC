@@ -12,6 +12,7 @@ import { GIST_STORE_KEY, buildBundle, describeBundle, isGistId, mergeBundle, pul
 import { getToken } from "../token";
 import { loadProjects, saveProjects, readBrowserProjects } from "../atlasProjectStore";
 import { libraryTree } from "../libraryTree";
+import { describeFocus, focusIntent, focusLabel, focusTitle, readFocus, writeFocus } from "../atlasFocus";
 import { STUDIO_PAGES, pagesByGroup } from "../studioPages";
 import { plateLayout } from "../plate";
 import { loadPlate } from "../plateClient";
@@ -301,6 +302,11 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   const [boosting, setBoosting] = useState(false);
   const [copied, setCopied] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  /* Focus mode: the menu away, the space alone. Remembered between visits, because
+     a person who wants the furniture gone wants it gone next time too — and it is
+     the other half of "full screen", which until now filled the display and then
+     put a menu bar over the top of it. */
+  const [focus, setFocus] = useState<boolean>(() => readFocus(window.localStorage));
   const [workOpen, setWorkOpen] = useState(false);
   const [holo, setHolo] = useState(false);
   const [shotsOn, setShotsOn] = useState(false);
@@ -410,6 +416,30 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
     sync();
     return () => document.removeEventListener("fullscreenchange", sync);
   }, []);
+
+  useEffect(() => {
+    writeFocus(window.localStorage, focus);
+  }, [focus]);
+
+  /* H hides and shows the menu; Escape brings it back. The rules — which key, when
+     a field owns it, what is remembered — live in `atlasFocus.ts`, which is tested
+     without a browser. */
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const intent = focusIntent(event);
+      if (intent === "toggle") {
+        setFocus((on) => {
+          setStatus(describeFocus(!on));
+          return !on;
+        });
+      } else if (intent === "leave" && focus) {
+        setFocus(false);
+        setStatus(describeFocus(false));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [focus]);
 
   useEffect(() => {
     const node = headRef.current;
@@ -845,6 +875,7 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
     try {
       if (document.fullscreenElement) {
         await document.exitFullscreen();
+        setStatus("Back in the window. The menu stays as you left it.");
         return;
       }
       const element = shell.current;
@@ -853,6 +884,7 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
         return;
       }
       await element.requestFullscreen({ navigationUI: "hide" });
+      setStatus("Full screen. Press H — or “Hide menu” — and the menu goes too, which is the whole display.");
     } catch (problem) {
       setStatus(problem instanceof Error ? `Full screen was refused: ${problem.message}` : "Full screen was refused by the browser.");
     }
@@ -946,13 +978,31 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   return (
     <div
       ref={shell}
-      className={`atlas atlas-theme-${theme}${touch ? " is-touch" : ""}${hovering ? " is-hovering" : ""}${boosting ? " is-boosting" : ""}`}
+      className={`atlas atlas-theme-${theme}${touch ? " is-touch" : ""}${hovering ? " is-hovering" : ""}${boosting ? " is-boosting" : ""}${focus ? " is-focus" : ""}`}
     >
       <div className="atlas-stage" ref={stage}>
         <div ref={host} className="atlas-webgl" />
         <div ref={cssHost} className="atlas-css-host" />
         <div ref={boardHost} className="atlas-board" />
       </div>
+
+      {/* The way back from focus mode. Deliberately not a `.atlas-hud`: hiding the
+          menu must not hide the control that returns it, or the space is a room
+          with no door and the only exit is a reload. */}
+      {focus && (
+        <button
+          className="atlas-unhide"
+          type="button"
+          onClick={() => {
+            setFocus(false);
+            setStatus(describeFocus(false));
+          }}
+          title={focusTitle(true)}
+        >
+          <span aria-hidden="true">☰</span> Show menu
+          <kbd>H</kbd>
+        </button>
+      )}
 
       {/* The head: name, search, actions, the chips, and the search results, in
           one column. Every one of them used to be placed at a guessed offset from
@@ -1152,6 +1202,19 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
             title="Fill the screen with the space"
           >
             {fullscreen ? "Exit full screen" : "Full screen"}
+          </button>
+          <button
+            className="btn ghost atlas-focus-toggle"
+            type="button"
+            aria-pressed={focus}
+            onClick={() => {
+              const next = !focus;
+              setFocus(next);
+              setStatus(describeFocus(next));
+            }}
+            title={focusTitle(focus)}
+          >
+            {focusLabel(focus)}
           </button>
           <button
             className="btn ghost"
@@ -1473,11 +1536,11 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
       <div className="atlas-hud atlas-help">
         <p>
           {touch ? (
-            <>Drag to look · pinch to zoom · tap a node to inspect</>
+            <>Drag to look · pinch to zoom · tap a node to inspect · tap ☰ to bring the menu back</>
           ) : (
             <>
               <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly · <kbd>Q</kbd><kbd>E</kbd> down/up · <kbd>Shift</kbd> boost ·
-              drag to look · click a node to inspect · <kbd>F</kbd> fly to it · <kbd>Z</kbd><kbd>C</kbd> turn
+              drag to look · click a node to inspect · <kbd>F</kbd> fly to it · <kbd>Z</kbd><kbd>C</kbd> turn · <kbd>H</kbd> menu
             </>
           )}
         </p>

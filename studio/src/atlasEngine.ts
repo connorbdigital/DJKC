@@ -18,6 +18,7 @@ import {
   type FieldNode,
   type SunField,
 } from "./atlasSunField";
+import { buildBloomField, type BloomBody, type BloomField } from "./atlasBloomField";
 import { CSS3DObject, CSS3DRenderer } from "three/examples/jsm/renderers/CSS3DRenderer.js";
 import type { Atlas, AtlasNode, District, NodeKind } from "./atlas";
 import { compass, kindColour, nearestDistrict, nearestNode, partShape, responsiveFov } from "./atlas";
@@ -40,8 +41,13 @@ export interface EngineHandlers {
 interface Pickable {
   node: AtlasNode;
   mesh: THREE.Object3D;
-  /** The thing whose opacity changes on selection: a mesh material or a card sprite. */
-  material: THREE.Material & { opacity: number };
+  /**
+   * The thing whose opacity changes on selection: a mesh material or a card
+   * sprite. Absent for an instanced star, whose brightness is an attribute and
+   * which the fade already dims — writing an opacity to a batch would change
+   * every star at once.
+   */
+  material?: THREE.Material & { opacity: number };
   halo?: THREE.Mesh;
   /** Suns carry their own brightness uniform; this is how selection dims one. */
   fade?: (value: number) => void;
@@ -660,7 +666,6 @@ export class AtlasEngine {
   private latchedBoost = false;
   private wasBoosting = false;
   private theme: AtlasTheme = "nebula";
-  private glowScale = 1;
   private edgeScale = 1;
   private grid: THREE.GridHelper | null = null;
   /** City mode: buildings instead of suns. Rebuilt when the look changes. */
@@ -732,6 +737,14 @@ export class AtlasEngine {
   }[] = [];
   /** The whole sky as two instanced batches; null in the city, where it is blocks. */
   private sunField: SunField | null = null;
+  /** The corona and glow of every star, as two batches. */
+  private bloomField: BloomField | null = null;
+  /** Bloom described in the node loop, batched after it. */
+  private readonly sunBloom: BloomBody[] = [];
+  /** Each star's own colour, for the one halo ring that is moved between them. */
+  private readonly fieldColours = new Map<string, THREE.Color>();
+  /** The selection ring: one mesh, moved, because only one is ever lit. */
+  private haloRing: THREE.Mesh | null = null;
   /** Described bodies, collected in the node loop and batched after it. */
   private readonly sunSeeds: FieldNode[] = [];
   /** Which nodes are instances, so picking knows not to look for their own mesh. */
@@ -1182,7 +1195,20 @@ export class AtlasEngine {
       this.sunField.dispose();
       this.sunField = null;
     }
+    if (this.bloomField) {
+      this.scene.remove(this.bloomField.root);
+      this.bloomField.dispose();
+      this.bloomField = null;
+    }
+    if (this.haloRing) {
+      this.scene.remove(this.haloRing);
+      this.haloRing.geometry.dispose();
+      (this.haloRing.material as THREE.Material).dispose();
+      this.haloRing = null;
+    }
     this.sunSeeds.length = 0;
+    this.sunBloom.length = 0;
+    this.fieldColours.clear();
     this.fieldIds.clear();
     this.labels.length = 0;
     this.cards.length = 0;
@@ -1367,52 +1393,35 @@ export class AtlasEngine {
       if (!isSite) {
         this.suns.push({ id: node.id, base: colour.clone(), heat: -1 });
       }
-      /* Bloom, tuned rather than cranked. Two sprites per sun: a tight hot
-         corona that belongs to the star, and a wide faint one that is the light
-         it throws into the dark. The wide one used to be twice this bright,
-         which smeared every node into a pink bruise at distance. */
+      /* Bloom, tuned rather than cranked, and now part of the sky's light rather
+         than two sprites per star: a tight hot corona that belongs to the star,
+         and a wide faint one that is the light it throws into the dark. The wide
+         one used to be twice this bright, which smeared every node into a pink
+         bruise at distance. Small, numerous nodes carry a tighter halo: a
+         nine-unit halo on a two-unit sun turns a shelf of forty into a smear.
+
+         The two bases below are the sprite materials' own numbers — what a light
+         is built at, and what a filter multiplies it by — and they are not the
+         same value, because the code this replaces was not consistent. Keeping
+         both is how "the look has not changed" stays true. */
       const coronaColour = colour.clone().lerp(new THREE.Color(0xffffff), 0.5);
-      const corona = new THREE.Sprite(
-        new THREE.SpriteMaterial({
-          map: haloTexture(),
-          color: coronaColour,
-          transparent: true,
-          opacity: 0.6,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-          depthTest: false,
-          fog: false,
-        })
-      );
-      corona.renderOrder = 3;
-      /* Small, numerous nodes carry a tighter corona: a nine-unit halo on a
-         two-unit sun turns a shelf of forty into a smear at ten paces. */
       const haloScale = node.kind === "link" ? 2.1 : node.kind === "todo" ? 2.5 : node.kind === "built" ? 2.8 : 3.1;
-      corona.scale.setScalar(node.size * (isSite ? 4.8 : haloScale * 1.2));
-      group.add(corona);
-
-      const glow = new THREE.Sprite(
-        new THREE.SpriteMaterial({
-          map: haloTexture(),
-          color: colour,
-          transparent: true,
+      this.sunBloom.push({
+        id: node.id,
+        position: node.position,
+        corona: {
+          size: node.size * (isSite ? 4.8 : haloScale * 1.2),
+          colour: coronaColour,
+          opacity: 0.6,
+          fadeBase: isSite ? 0.16 : 0.34,
+        },
+        glow: {
+          size: node.size * (isSite ? 7.4 : haloScale * 2.4),
+          colour: colour.clone(),
           opacity: isSite ? 0.42 : 0.24,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-          depthTest: false,
-          fog: false,
-        })
-      );
-      glow.renderOrder = 2;
-      glow.scale.setScalar(node.size * (isSite ? 7.4 : haloScale * 2.4));
-      group.add(glow);
-
-      const halo = new THREE.Mesh(
-        new THREE.TorusGeometry(node.size * 1.34, node.size * 0.03, 8, 44),
-        new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.0 })
-      );
-      halo.rotation.x = Math.PI / 2;
-      group.add(halo);
+          fadeBase: isSite ? 0.2 : 0.14,
+        },
+      });
 
       const showLabel = node.kind === "project" || node.kind === "capability" || node.kind === "pack";
       if (showLabel) {
@@ -1420,10 +1429,15 @@ export class AtlasEngine {
         sprite.position.y = node.size + 2.2;
         group.add(sprite);
         this.labels.push({ sprite, kind: node.kind, base: sprite.scale.clone() });
+      } else {
+        /* The group has nothing left to draw: the body is in its batch and the
+           light in its own. It stays because it is the pickable's place in the
+           world and its visibility flag. */
       }
 
       this.scene.add(group);
       this.nodeGroups.push(group);
+      this.fieldColours.set(node.id, colour.clone());
       /* The group is the pickable, not the sphere: it carries the node's place in
          the world (which the screen-space fallback measures against) and its
          `visible` flag (which is how a district is filtered). The body is found
@@ -1431,14 +1445,9 @@ export class AtlasEngine {
       this.pickables.push({
         node,
         mesh: group,
-        material: glow.material as THREE.SpriteMaterial,
-        halo,
         fade: (value: number) => {
           this.sunField?.setFade(node.id, 0.35 + value * 0.65);
-          (corona.material as THREE.SpriteMaterial).opacity = (isSite ? 0.16 : 0.34) * value * this.glowScale;
-          /* The wide halo is the light thrown into the dark: the first thing a
-             flatter look gives up, because it is what blurs a wire. */
-          (glow.material as THREE.SpriteMaterial).opacity = (isSite ? 0.2 : 0.14) * value * this.glowScale;
+          this.bloomField?.setFade(node.id, value);
         },
       });
     }
@@ -1448,8 +1457,23 @@ export class AtlasEngine {
     if (this.sunSeeds.length) {
       this.sunField = buildSunField(this.sunSeeds);
       this.scene.add(this.sunField.root);
+      this.bloomField = buildBloomField(this.sunBloom, haloTexture());
+      this.scene.add(this.bloomField.root);
       for (const entry of this.sunSeeds) this.fieldIds.add(entry.id);
       this.sunSeeds.length = 0;
+      this.sunBloom.length = 0;
+
+      /* One ring for the whole sky. It is only ever visible on the selected node —
+         the other hundred were draw calls rendering nothing — so it is a unit torus
+         that is moved and scaled instead of a torus per star. The tube-to-radius
+         ratio is the old geometry's: 0.03 of a 1.34 radius. */
+      this.haloRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1, 0.03 / 1.34, 8, 44),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 })
+      );
+      this.haloRing.rotation.x = Math.PI / 2;
+      this.haloRing.visible = false;
+      this.scene.add(this.haloRing);
     }
   }
 
@@ -1837,10 +1861,23 @@ export class AtlasEngine {
     this.updateEdges();
     for (const entry of this.pickables) {
       const bright = !node || entry.node.id === node.id;
-      entry.material.opacity = bright ? 1 : 0.6;
+      if (entry.material) entry.material.opacity = bright ? 1 : 0.6;
       entry.fade?.(bright ? 1 : 0.5);
       if (entry.halo && entry.halo.material instanceof THREE.MeshBasicMaterial) {
         entry.halo.material.opacity = entry.node.id === node?.id ? 0.6 : 0;
+      }
+    }
+    /* The sky's one ring follows the selection instead of a torus per star being
+       lit and unlit. Its colour is the node's own, so the ring still reads as
+       belonging to the star it circles. */
+    if (this.haloRing) {
+      const ringed = node && this.fieldIds.has(node.id) ? node : null;
+      this.haloRing.visible = Boolean(ringed);
+      if (ringed && this.haloRing.material instanceof THREE.MeshBasicMaterial) {
+        this.haloRing.position.set(ringed.position[0], ringed.position[1], ringed.position[2]);
+        this.haloRing.scale.setScalar(ringed.size * 1.34);
+        this.haloRing.material.color.copy(this.fieldColours.get(ringed.id) ?? new THREE.Color(0xffffff));
+        this.haloRing.material.opacity = 0.6;
       }
     }
     this.handlers.onSelect(node);
@@ -1878,7 +1915,9 @@ export class AtlasEngine {
   setTheme(theme: AtlasTheme) {
     const look = THEMES[theme] ?? THEMES.nebula;
     this.theme = theme;
-    this.glowScale = look.glow;
+    /* The glow multiplier is the bloom's now: one uniform's worth of light, the
+       same for every star, and a look change re-multiplies the ones already faded. */
+    this.bloomField?.setGlowScale(look.glow);
     this.edgeScale = look.edges;
     if (this.scene.fog instanceof THREE.Fog) {
       this.scene.fog.color.setHex(look.fog.colour);
@@ -2673,7 +2712,10 @@ export class AtlasEngine {
       entry.mesh.visible = visible;
       /* An instance has no `visible`, so the body is scaled out of sight instead:
          a district that is filtered must vanish, not linger as an unlabelled sun. */
-      if (this.fieldIds.has(entry.node.id)) this.sunField?.setHidden(entry.node.id, !visible);
+      if (this.fieldIds.has(entry.node.id)) {
+        this.sunField?.setHidden(entry.node.id, !visible);
+        this.bloomField?.setHidden(entry.node.id, !visible);
+      }
     }
     for (const label of this.labels) {
       label.sprite.visible = kind === "all" || label.kind === kind;
@@ -2814,12 +2856,16 @@ export class AtlasEngine {
     const hot = this.highlight.size > 0 && this.highlightUntil > performance.now();
     if (!hot && this.highlight.size) this.highlight.clear();
     for (const entry of this.pickables) {
+      /* A star that is an instance has no mesh of its own to turn or pulse: its
+         body and its light are in batches, and scaling the group here would scale
+         the label hanging over it. City blocks and the brief's cards still do. */
+      if (this.fieldIds.has(entry.node.id)) continue;
       entry.mesh.rotation.y += delta * (entry.node.kind === "project" ? 0.12 : 0.05);
       const pulse = 1 + Math.sin(this.frame * 0.02 + entry.mesh.position.x) * 0.03;
       const beat = 1 + Math.sin(this.frame * 0.11) * 0.09;
       const scale = entry.node.id === this.selected ? 1.18 : hot && this.highlight.has(entry.node.id) ? beat : pulse;
       entry.mesh.scale.setScalar(scale);
-      if ("emissiveIntensity" in entry.material) {
+      if (entry.material && "emissiveIntensity" in entry.material) {
         const material = entry.material as THREE.MeshStandardMaterial;
         material.emissiveIntensity = hot && this.highlight.has(entry.node.id) ? 2.1 : entry.node.kind === "project" ? 1.1 : 0.8;
       }
