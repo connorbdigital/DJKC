@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { auditAsText, auditUrl, GROUP_LABEL, GROUP_ORDER, type AuditFetch, type AuditOutcome } from "../pageAudit";
+import { auditAsText, auditUrl, GROUP_LABEL, GROUP_ORDER, proxyFetch, type AuditOutcome } from "../pageAudit";
 import type { Report } from "../../../commerce/src/siteAudit";
 
 /**
@@ -15,21 +15,6 @@ import type { Report } from "../../../commerce/src/siteAudit";
  */
 
 const DEFAULT_TARGET = "https://sitebuildup.co.uk/";
-
-/** The proxy answers text/plain, so `response.json()` is not available for a refusal. */
-const proxyFetch: AuditFetch = async (url) => {
-  const response = await fetch(url, { headers: { accept: "text/plain" } });
-  const text = await response.text();
-  if (!response.ok) {
-    try {
-      const body = JSON.parse(text) as { error?: string };
-      return { ok: false, status: response.status, text: body.error ?? text };
-    } catch {
-      return { ok: false, status: response.status, text };
-    }
-  }
-  return { ok: true, status: response.status, text };
-};
 
 const MARK: Record<string, string> = { pass: "✓", fail: "✗", unknown: "?" };
 

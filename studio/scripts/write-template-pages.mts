@@ -7,20 +7,24 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { SITE_TEMPLATES } from "../src/siteTemplates";
-import { TEMPLATE_STYLE, buildTemplateIndex, buildTemplateSite } from "../src/templateSites";
+import { TEMPLATE_ORIGIN, TEMPLATE_STYLE, buildTemplateIndex, buildTemplateSite } from "../src/templateSites";
+
+/* The canonical and og:url tags have to be absolute, so the origin is a fact the
+   build has to be told. It defaults to the Studio's own address. */
+const origin = process.env.TEMPLATE_ORIGIN || TEMPLATE_ORIGIN;
 
 const root = join(process.cwd(), "public", "templates");
 await mkdir(root, { recursive: true });
 await writeFile(join(root, "style.css"), TEMPLATE_STYLE, "utf8");
 
-const index = buildTemplateIndex(SITE_TEMPLATES);
+const index = buildTemplateIndex(SITE_TEMPLATES, origin);
 await writeFile(join(root, index.file), index.html, "utf8");
 
 let written = 1;
 for (const template of SITE_TEMPLATES) {
   const folder = join(root, template.id);
   await mkdir(folder, { recursive: true });
-  for (const page of buildTemplateSite(template)) {
+  for (const page of buildTemplateSite(template, origin)) {
     await writeFile(join(folder, page.file), page.html, "utf8");
     written += 1;
   }

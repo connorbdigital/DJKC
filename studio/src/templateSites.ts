@@ -57,7 +57,25 @@ function schemaFor(template: SiteTemplate, types: string[], town: string) {
   });
 }
 
-function head(title: string, description: string, schema: unknown[]) {
+/**
+ * Where the template pages are served from, for the tags that have to be absolute.
+ *
+ * A canonical that is relative is not a canonical, and an `og:url` that is
+ * relative is ignored — so the generator has to know the origin. It defaults to
+ * the Studio's own address and can be overridden with `TEMPLATE_ORIGIN` when the
+ * pages are served from somewhere else.
+ */
+export const TEMPLATE_ORIGIN = "https://studio-connorbdigital.vercel.app";
+
+/** The absolute address of a generated page, with `index.html` folded to the folder. */
+export function templateUrl(origin: string, file: string, folder = ""): string {
+  const base = origin.replace(/\/+$/, "");
+  const prefix = folder ? `/templates/${folder}` : "/templates";
+  const clean = file === "index.html" ? "" : `/${file}`;
+  return `${base}${prefix}${clean}`;
+}
+
+function head(title: string, description: string, schema: unknown[], canonical: string) {
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -65,9 +83,14 @@ function head(title: string, description: string, schema: unknown[]) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
+<link rel="canonical" href="${escape(canonical)}">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="${escape(canonical)}">
+<meta property="og:site_name" content="The Studio's templates">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b0910">
 <link rel="stylesheet" href="../style.css">
 ${schema.map((entry) => `<script type="application/ld+json">${JSON.stringify(entry)}</script>`).join("\n")}
 </head>`;
@@ -100,7 +123,7 @@ function foot(template: SiteTemplate) {
  * job. Their text is drawn from the template's own `needs`, so the legal page
  * and the brief cannot drift apart.
  */
-export function buildTemplateSite(template: SiteTemplate): BuiltPage[] {
+export function buildTemplateSite(template: SiteTemplate, origin: string = TEMPLATE_ORIGIN): BuiltPage[] {
   const town = SAMPLE_TOWN;
   const pages: BuiltPage[] = template.pages.map((page) => {
     const file = fileFor(page.path);
@@ -126,7 +149,7 @@ export function buildTemplateSite(template: SiteTemplate): BuiltPage[] {
     return {
       file,
       title: pageTitle(page),
-      html: `${head(`${pageTitle(page)} — ${template.name}`, page.job, schemaFor(template, types, town))}
+      html: `${head(`${pageTitle(page)} — ${template.name}`, page.job, schemaFor(template, types, town), templateUrl(origin, file, template.id))}
 <body>
 <header>${nav(template, file)}</header>
 <main>
@@ -145,7 +168,7 @@ ${foot(template)}
   pages.push({
     file: "privacy.html",
     title: "Privacy",
-    html: `${head(`Privacy — ${template.name}`, "What is collected, why, and for how long.", [])}
+    html: `${head(`Privacy — ${template.name}`, "What is collected, why, and for how long.", [], templateUrl(origin, "privacy.html", template.id))}
 <body>
 <header>${nav(template, "privacy.html")}</header>
 <main>
@@ -169,7 +192,7 @@ ${foot(template)}
   pages.push({
     file: "terms.html",
     title: "Terms",
-    html: `${head(`Terms — ${template.name}`, "Cancellation, deposits and what happens when plans change.", [])}
+    html: `${head(`Terms — ${template.name}`, "Cancellation, deposits and what happens when plans change.", [], templateUrl(origin, "terms.html", template.id))}
 <body>
 <header>${nav(template, "terms.html")}</header>
 <main>
@@ -194,7 +217,7 @@ ${foot(template)}
 }
 
 /** The page listing the templates: an index you can actually visit. */
-export function buildTemplateIndex(templates: SiteTemplate[]): BuiltPage {
+export function buildTemplateIndex(templates: SiteTemplate[], origin: string = TEMPLATE_ORIGIN): BuiltPage {
   const cards = templates
     .map(
       (template) => `<article>
@@ -215,6 +238,12 @@ export function buildTemplateIndex(templates: SiteTemplate[]): BuiltPage {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business templates</title>
 <meta name="description" content="Seven businesses, each with the pages it needs and the list a theme never gives you.">
+<link rel="canonical" href="${escape(templateUrl(origin, "index.html"))}">
+<meta property="og:title" content="Business templates">
+<meta property="og:description" content="Seven businesses, each with the pages it needs and the list a theme never gives you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${escape(templateUrl(origin, "index.html"))}">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>

@@ -456,3 +456,104 @@ export function pageBrief(page: Page): string {
   ].join("\n");
   return prompt.slice(0, BRIEF_MAX);
 }
+
+/* --------------------------------------------------- from one of your projects */
+
+/**
+ * Which part of a project becomes which section of a page.
+ *
+ * Anything gives a project's parts as names — "Booking", "Prices", "Gallery",
+ * "Contact" — and a name is what a section is. These are the words those names
+ * use; the mapping is deliberately a table rather than a guess at what a part
+ * does, so the same project always produces the same page and a name nobody
+ * recognises is reported instead of being swallowed.
+ */
+const SECTION_WORDS: { id: BlockId; words: string[] }[] = [
+  { id: "booking", words: ["book", "booking", "appointment", "enquire", "enquiry", "reserve", "quote", "reservation"] },
+  { id: "prices", words: ["price", "prices", "pricing", "cost", "costs", "package", "packages", "plan", "plans", "tier", "tiers", "rate", "rates"] },
+  { id: "services", words: ["service", "services", "offering", "offerings", "what we do", "treatments", "menu", "products", "shop"] },
+  { id: "about", words: ["about", "story", "team", "who we are", "bio", "us"] },
+  { id: "gallery", words: ["gallery", "portfolio", "work", "photos", "photography", "showreel", "projects", "case"] },
+  { id: "reviews", words: ["review", "reviews", "testimonial", "testimonials", "feedback", "ratings"] },
+  { id: "faq", words: ["faq", "faqs", "question", "questions", "help"] },
+  { id: "blog", words: ["blog", "news", "post", "posts", "article", "articles", "journal", "insights"] },
+  { id: "contact", words: ["contact", "find us", "location", "where", "map", "visit"] },
+  { id: "hours", words: ["hours", "opening", "availability", "timetable", "schedule", "times"] },
+  { id: "process", words: ["process", "how it works", "steps", "step", "journey", "timeline"] },
+  { id: "stats", words: ["stat", "stats", "numbers", "results", "metrics", "impact"] },
+  { id: "footer", words: ["terms", "privacy", "cookie", "cookies", "legal", "policy", "policies", "footer", "small print"] },
+  { id: "hero", words: ["home", "homepage", "index", "landing", "hero", "start", "welcome"] },
+];
+
+/**
+ * The section a part's name points at, or null when it points nowhere.
+ *
+ * Matching is per **word**, never per substring: "bookings-page" is a booking, and
+ * "Notebooking" is not — one letter of difference and a rule that searches for
+ * "book" anywhere gets both wrong. A word counts when it is the mapped word, starts
+ * with it ("bookings" → booking), or the mapped word starts with it ("price" for
+ * "prices"), and the stem has to be at least four letters so "us" does not match
+ * everything that contains it.
+ */
+export function sectionForPart(name: string): BlockId | null {
+  const words = name
+    .toLowerCase()
+    .replace(/[._/\\-]+/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  const related = (token: string, word: string): boolean => {
+    if (token === word) return true;
+    const stem = word.length <= token.length ? word : token;
+    if (stem.length < 4) return false;
+    return token.startsWith(word) || word.startsWith(token);
+  };
+  for (const token of words) {
+    for (const entry of SECTION_WORDS) {
+      if (entry.words.some((word) => related(token, word))) return entry.id;
+    }
+  }
+  /* A two-word label ("how it works", "small print") is matched as a whole too. */
+  const said = ` ${words.join(" ")} `;
+  for (const entry of SECTION_WORDS) {
+    if (entry.words.some((word) => word.includes(" ") && said.includes(` ${word} `))) return entry.id;
+  }
+  return null;
+}
+
+/**
+ * A page seeded from one of your projects.
+ *
+ * The order is the project's own order, because that is the order its owner put
+ * its pages in. The opening goes first (a hero halfway down a page is a page with
+ * two openings), the small print goes last, and a part whose name points at no
+ * section is counted and named rather than quietly dropped — that count is the
+ * honest answer to "did you use everything from my project".
+ */
+export function pageFromProject(project: { name: string; modules: string[] }): {
+  page: Page;
+  mapped: number;
+  unmapped: string[];
+} {
+  const found: BlockId[] = [];
+  const unmapped: string[] = [];
+  for (const name of project.modules) {
+    const section = sectionForPart(name);
+    if (!section) {
+      unmapped.push(name.trim());
+      continue;
+    }
+    if (!found.includes(section) && found.length < PAGE_MAX) found.push(section);
+  }
+
+  const ordered = [
+    ...(found.includes("hero") ? (["hero"] as BlockId[]) : []),
+    ...found.filter((id) => id !== "hero" && id !== "footer"),
+    ...(found.includes("footer") ? (["footer"] as BlockId[]) : []),
+  ];
+  const blocks = ordered.length ? ordered : [...DEFAULT_PAGE.blocks];
+  return {
+    page: asPage({ name: project.name, accent: DEFAULT_PAGE.accent, blocks }),
+    mapped: ordered.length,
+    unmapped,
+  };
+}

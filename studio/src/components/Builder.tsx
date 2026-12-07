@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { loadAnythingApps, type AnythingApp } from "../anythingClient";
 import {
   ACCENTS,
   addBlock,
@@ -10,6 +11,7 @@ import {
   moveBlock,
   PAGE_MAX,
   pageBrief,
+  pageFromProject,
   readPage,
   removeBlock,
   renderPage,
@@ -39,6 +41,8 @@ export function Builder() {
   const [page, setPage] = useState<Page>(() => readPage(typeof window === "undefined" ? null : window.localStorage));
   const [said, setSaid] = useState("");
   const [preview, setPreview] = useState(true);
+  const [projects, setProjects] = useState<AnythingApp[] | null>(null);
+  const [reading, setReading] = useState(false);
 
   const keep = (next: Page) => {
     setPage(next);
@@ -48,6 +52,22 @@ export function Builder() {
   /* Rendering is cheap but not free, and it only needs doing when the page does. */
   const html = useMemo(() => renderPage(page), [page]);
   const brief = useMemo(() => pageBrief(page), [page]);
+
+  /* The account, read only when it is asked for: the builder works with no key,
+     no network and no Anything account, and that has to stay true. */
+  const readProjects = () => {
+    setReading(true);
+    setSaid("Asking Anything for your projects…");
+    void loadAnythingApps({ limit: 12 }).then((result) => {
+      setReading(false);
+      if (!result.ok) {
+        setSaid(`Anything could not be read: ${result.reason}`);
+        return;
+      }
+      setProjects(result.apps);
+      setSaid(`${result.apps.length} project${result.apps.length === 1 ? "" : "s"} read. Pick one and the page starts from its own parts.`);
+    });
+  };
 
   const copy = (what: "html" | "brief") => {
     const text = what === "html" ? html : brief;
@@ -71,6 +91,48 @@ export function Builder() {
   return (
     <div className="builder">
       <div className="builder-parts">
+        <div className="builder-projects">
+          <div className="shelf-head">
+            <span className="eyebrow">Start from a project</span>
+            <button className="btn ghost small-btn" type="button" onClick={readProjects} disabled={reading}>
+              {reading ? "Reading…" : projects ? "Read again" : "Read my projects"}
+            </button>
+          </div>
+          {projects && projects.length === 0 && <p className="muted small">That account has no projects yet.</p>}
+          {projects && projects.length > 0 && (
+            <ul>
+              {projects.map((project) => (
+                <li key={project.id}>
+                  <button
+                    type="button"
+                    className="builder-add"
+                    title={`${project.modules.length} parts`}
+                    onClick={() => {
+                      const seeded = pageFromProject({ name: project.name, modules: project.modules });
+                      keep(seeded.page);
+                      setSaid(
+                        `${project.name}: ${seeded.mapped} section${seeded.mapped === 1 ? "" : "s"} from ${project.modules.length} parts` +
+                          (seeded.unmapped.length ? `; ${seeded.unmapped.length} part${seeded.unmapped.length === 1 ? "" : "s"} had no section (${seeded.unmapped.slice(0, 3).join(", " )}${seeded.unmapped.length > 3 ? "…" : ""}).` : ".")
+                      );
+                    }}
+                  >
+                    <strong>{project.name}</strong>
+                    <span className="muted small">
+                      {project.modules.length} part{project.modules.length === 1 ? "" : "s"}
+                      {project.url ? " · published" : " · not published"}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="muted small">
+            A part becomes a section when its name is the section's name — Booking is the booking form, Prices is the price
+            list — in the project's own order, opening first and small print last. Anything that names no section is counted
+            and named, not dropped.
+          </p>
+        </div>
+
         <label className="builder-name">
           <span className="eyebrow">The page is called</span>
           <input value={page.name} onChange={(event) => keep(setName(page, event.target.value))} maxLength={70} />

@@ -19,6 +19,7 @@ import Webmail from "./components/Webmail";
 import { Anything } from "./components/Anything";
 import { StudioPane } from "./components/StudioPane";
 import { Builder } from "./components/Builder";
+import { ProjectSeo } from "./components/ProjectSeo";
 import { Palette } from "./components/Palette";
 import type { Command } from "./palette";
 import { PROJECTS } from "./atlas";
@@ -37,6 +38,7 @@ type Tab =
   | "standards"
   | "pitch"
   | "audit"
+  | "seo"
   | "universal"
   | "webmail"
   | "resources"
@@ -93,6 +95,13 @@ const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string
     group: "ask",
     glyph: "◫",
     blurb: "A prospect's URL in, a one-page audit out: five faults, what each costs, what to do first, and the package that fits — kept in a list you can reopen, with the email to send and a link to the site.",
+  },
+  {
+    id: "seo",
+    label: "SEO & AEO",
+    group: "ask",
+    glyph: "◎",
+    blurb: "Every published project against the three readers: what a search engine indexes, what an answer engine quotes, what a model can check.",
   },
   {
     id: "audit",
@@ -633,6 +642,7 @@ export function App() {
       {tab === "standards" && <Standards />}
       {tab === "pitch" && <Pitch />}
       {tab === "audit" && <PageAudit />}
+      {tab === "seo" && <ProjectSeo />}
       {tab === "universal" && <Universal />}
       {tab === "deploys" && <Deploys />}
       {tab === "webmail" && <Webmail />}

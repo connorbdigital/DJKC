@@ -97,3 +97,25 @@ export const GROUP_LABEL: Record<string, string> = {
   product: "Product page",
   service: "Service page",
 };
+
+/**
+ * The Studio's proxy, as an `AuditFetch`.
+ *
+ * `/api/site?raw=` answers text/plain, so `response.json()` is not available for
+ * a refusal — the body is either the page or an error written as plain text.
+ * Exported from here rather than pasted into each component: two copies of a
+ * fetch wrapper is two different ideas of what a failure looks like.
+ */
+export const proxyFetch: AuditFetch = async (url) => {
+  const response = await fetch(url, { headers: { accept: "text/plain" } });
+  const text = await response.text();
+  if (!response.ok) {
+    try {
+      const body = JSON.parse(text) as { error?: string };
+      return { ok: false, status: response.status, text: body.error ?? text };
+    } catch {
+      return { ok: false, status: response.status, text };
+    }
+  }
+  return { ok: true, status: response.status, text };
+};
