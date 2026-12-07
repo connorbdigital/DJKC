@@ -1,5 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { loadAnythingApps, loadAnythingList, loadAnythingProject, parseProjects, sendBrief, toApp } from "./anythingClient";
+import {
+  backoffDelay,
+  clearAnythingCache,
+  CACHE_MS,
+  loadAnythingApps,
+  loadAnythingList,
+  loadAnythingProject,
+  mapWithLimit,
+  parseProjects,
+  sendBrief,
+  shouldRetry,
+  toApp,
+} from "./anythingClient";
 import type { AnythingProject, AnythingProjectInfo } from "./anything";
 
 const project = (overrides: Partial<AnythingProject> = {}): AnythingProject => ({
@@ -31,7 +43,11 @@ const info = (overrides: Partial<AnythingProjectInfo> = {}): AnythingProjectInfo
   ...overrides,
 });
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  /* The cache is real and shared, so every test starts with an empty one. */
+  clearAnythingCache();
+});
 
 describe("every part, not the first screenful", () => {
   it("keeps all forty-one modules and says how many the project reported", () => {
@@ -128,6 +144,7 @@ describe("loading the apps", () => {
     vi.stubGlobal("fetch", async () =>
       new Response(JSON.stringify({ ok: false, error: "Set ANYTHING_API_KEY on this project." }), { status: 503 })
     );
+    clearAnythingCache();
     const missing = await loadAnythingApps();
     expect(missing.ok).toBe(false);
     if (!missing.ok) expect(missing.reason).toContain("ANYTHING_API_KEY");
@@ -242,5 +259,112 @@ describe("sending the brief", () => {
     const broken = await sendBrief("prj_9fk2");
     expect(broken.ok).toBe(false);
     if (!broken.ok) expect(broken.reason).toBe("offline");
+  });
+});
+
+describe("the connection, made better than it was", () => {
+  const json = (payload: unknown, status = 200) => new Response(JSON.stringify(payload), { status });
+
+  const counting = (answer: (path: string, call: number) => Response) => {
+    const paths: string[] = [];
+    vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+      const body = JSON.parse(String(init.body)) as { path: string };
+      paths.push(body.path);
+      return answer(body.path, paths.filter((path) => path === body.path).length);
+    });
+    return paths;
+  };
+
+  it("knows a blip from an answer", () => {
+    expect(shouldRetry("network")).toBe(true);
+    expect(shouldRetry(429)).toBe(true);
+    expect(shouldRetry(503)).toBe(true);
+    expect(shouldRetry(401)).toBe(false);
+    expect(shouldRetry(403)).toBe(false);
+    expect(shouldRetry(404)).toBe(false);
+    expect(shouldRetry(400)).toBe(false);
+  });
+
+  it("waits longer each time, and never in lockstep", () => {
+    const early = backoffDelay(0, { baseMs: 100 }, () => 0.5);
+    const later = backoffDelay(2, { baseMs: 100 }, () => 0.5);
+    expect(later).toBeGreaterThan(early);
+    /* Jitter: the same attempt does not always wait exactly the same. */
+    expect(backoffDelay(1, { baseMs: 100 }, () => 0)).not.toBe(backoffDelay(1, { baseMs: 100 }, () => 0.99));
+    /* And it is capped rather than growing without end. */
+    expect(backoffDelay(40, { baseMs: 100 }, () => 1)).toBeLessThanOrEqual(100 * 8 * 2);
+  });
+
+  it("tries again when the bridge stumbles, and believes the answer when it comes", async () => {
+    const projects = { projects: [project()] };
+    const paths = counting((path, call) => (path.startsWith("/v0/api/me") ? json({}) : call === 1 ? json({}, 503) : json(projects)));
+    const result = await loadAnythingList({ retry: { baseMs: 1 } });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.projects).toHaveLength(1);
+    expect(paths.filter((path) => path.includes("/projects?"))).toHaveLength(2);
+  });
+
+  it("does not argue with a refused key: one answer is the answer", async () => {
+    const paths = counting(() => json({ error: "401: the key was refused" }, 401));
+    const result = await loadAnythingList({ retry: { baseMs: 1, attempts: 4 } });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.reason).toContain("refused");
+    expect(paths).toHaveLength(1);
+  });
+
+  it("gives up eventually, and says what happened rather than showing an empty account", async () => {
+    const paths = counting(() => json(null, 500));
+    const result = await loadAnythingList({ retry: { baseMs: 1, attempts: 3 } });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.reason).toContain("function itself failed");
+    expect(paths).toHaveLength(3);
+  });
+
+  it("answers two looks with one request, and a Refresh with a real one", async () => {
+    const paths = counting(() => json({ projects: [project()] }));
+    await loadAnythingList();
+    await loadAnythingList();
+    expect(paths.filter((path) => path.includes("/projects?"))).toHaveLength(1);
+
+    await loadAnythingList({ refresh: true });
+    expect(paths.filter((path) => path.includes("/projects?"))).toHaveLength(2);
+    expect(CACHE_MS).toBeGreaterThan(0);
+  });
+
+  it("forgets a failure instead of remembering it", async () => {
+    let attempt = 0;
+    vi.stubGlobal("fetch", async () => {
+      attempt += 1;
+      return attempt === 1 ? json(null, 500) : json({ projects: [project()] });
+    });
+    const first = await loadAnythingList({ retry: { attempts: 1 } });
+    expect(first.ok).toBe(false);
+    const second = await loadAnythingList();
+    expect(second.ok).toBe(true);
+  });
+
+  it("opens four projects at a time, and hands them back in the order asked", async () => {
+    let live = 0;
+    let peak = 0;
+    const items = Array.from({ length: 12 }, (_, index) => index);
+    const results = await mapWithLimit(items, 4, async (item) => {
+      live += 1;
+      peak = Math.max(peak, live);
+      await new Promise((resolve) => setTimeout(resolve, 2));
+      live -= 1;
+      return item * 2;
+    });
+    expect(peak).toBeLessThanOrEqual(4);
+    expect(results.map((result) => (result.status === "fulfilled" ? result.value : null))).toEqual(items.map((item) => item * 2));
+  });
+
+  it("keeps one failure from taking the others down with it", async () => {
+    const results = await mapWithLimit([1, 2, 3], 2, async (item) => {
+      if (item === 2) throw new Error("no");
+      return item;
+    });
+    expect(results[0]).toEqual({ status: "fulfilled", value: 1 });
+    expect(results[1]!.status).toBe("rejected");
+    expect(results[2]).toEqual({ status: "fulfilled", value: 3 });
   });
 });

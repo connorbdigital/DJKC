@@ -374,6 +374,14 @@ export const TODOS: StudioTodo[] = [
   },
 
   {
+    id: "follow-a-revision",
+    title: "Sending a brief is the last thing this side can watch",
+    why: "The bridge has four calls and one of them writes: a brief starts a revision, and what comes back is a revision id and a thread. There is no read for a revision's progress in the surface the key has, so \"is it done, and what did it change\" is answered by looking at the project page on anything.com — the Studio can only notice that a project's `updatedAt` moved. Worth doing when Anything exposes a revisions read; until then the honest move is the id, the link, and no invented progress bar. Not a key problem, so not in 'now'.",
+    effort: "M",
+    where: "studio",
+    state: "later",
+  },
+  {
     id: "atlas-city-instancing",
     title: "The city is still one box per node",
     why: "The stars, their light and the selection ring are batches now — the sky is four draw calls. The city view still builds a box, a plinth, a crown sprite and a per-node canvas façade texture for every node, which is the same problem one district further on, and a different geometry family with a repeating texture rather than a radial gradient. Worth doing when the city is somewhere a person actually stays, and worth doing with a browser open, because a façade is a thing you can only judge by looking at it.",
@@ -458,6 +466,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "branch",
+    title: "The empty \"New project\"s are put aside, and the brief knows which project it is for",
+    what: "Anything names a new project **\"New project\"** and leaves it that way until somebody renames it, so an account with a dozen false starts reads as a dozen projects — and every one of them was also a sun in the sky and a plinth in the city with nothing on it. `src/anythingProjects.ts` is the rule, and it is deliberately narrow: it matches the shapes Anything generates (\"New project\", \"Untitled\", \"Untitled (2)\", \"Project 3\", \"copy of New project\") and **not** a bare word somebody typed, because \"project\" or \"app\" on its own is what a person writes and hiding a real project is the worse error. A placeholder that turns out to have parts in it is shown like anything else, so the rule reads the contents where it has them; anything it is unsure about is shown. Nothing is deleted: the bridge refuses delete by design, and the tab now says so in its own words rather than leaving the absence unexplained. The count is always printed (**\"4 untitled projects are put aside\"**), the button beside it brings them back, and the Atlas and the City apply the same rule so the sky, the corridor and the list cannot disagree about what the account is made of. The build-time scan is filtered the same way before a single sun is drawn. **The connection** got three fixes rather than a paragraph: a 429, a 5xx or a dropped connection is retried with a growing, jittered wait while a 401 or a 404 is believed on the first answer (retrying a refused key only makes the message later); responses are held for **30 seconds**, because the tab and the Atlas ask the same question moments apart, and a failed request is forgotten immediately rather than remembered; and project details now open **four at a time** instead of forty, which is how a refresh becomes a rate limit. Refresh is a real request — a refresh that shows a cache is a lie. **The brief** was one fixed audit for sitebuildup.co.uk, which is the right brief for exactly one project and a wrong one for every other; `src/briefFor.ts` writes one from the project's own inventory — every part by name (as many as fit inside the bridge's 12,000 characters, with an honest count of the rest), the shelves it has nothing on from the library's own categories, one h1 per part, one source for every repeated price or phone number, no invented client or review, and acceptance checks it can run on its own files. A project with no parts is refused with the reason, because a brief that asks for an empty project to be improved is how a rebuild gets invented. 25 tests: 9 on the names, 8 on the client (retry, cache, four at a time, order kept, one failure not taking the others down), 8 on the brief (the parts it names, the shelves it calls empty and the ones it does not, the ceiling, the refusal).",
+    date: "2026-11-20",
+  },
   {
     ref: "branch",
     title: "Both at once: the space docked beside whatever tab you are on",

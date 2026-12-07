@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { loadAnythingList, loadAnythingProject, sendBrief, type AnythingApp } from "../anythingClient";
-import { APEX_AUDIT_BRIEF, briefLength } from "../anythingAudit";
+import { APEX_AUDIT_BRIEF } from "../anythingAudit";
+import { briefForProject } from "../briefFor";
 import { scan, scanLine } from "../anythingScan";
 import { accountCategories, categoryOrder } from "../anythingCategories";
+import { describeHidden, hiddenLabel, triageProjects } from "../anythingProjects";
 import { CATEGORIES, categoryInfo } from "../features";
 import type { AnythingMe, AnythingProject } from "../anything";
 
@@ -60,8 +62,12 @@ function ShelfReading() {
  * it is sent — and what comes back is a revision id, so the change can be watched
  * where it happens rather than guessed at from here.
  */
-function SendBrief({ project, credits }: { project: AnythingProject; credits: number | null }) {
-  const [draft, setDraft] = useState(APEX_AUDIT_BRIEF.prompt);
+function SendBrief({ project, app, credits }: { project: AnythingProject; app: AnythingApp; credits: number | null }) {
+  /* The brief is written for this project out of its own inventory: the fixed
+     audit is right for exactly one project and stays the fallback for a project
+     whose parts could not be read. */
+  const written = briefForProject({ name: project.name, modules: app.modules, ...(app.url ? { url: app.url } : {}), platform: app.platform });
+  const [draft, setDraft] = useState(written.ok ? written.brief.prompt : APEX_AUDIT_BRIEF.prompt);
   const [step, setStep] = useState<"idle" | "confirm" | "sending">("idle");
   const [result, setResult] = useState<{ kind: "sent"; revisionId: string } | { kind: "failed"; reason: string } | null>(null);
 
@@ -78,10 +84,28 @@ function SendBrief({ project, credits }: { project: AnythingProject; credits: nu
     <div className="anything-brief">
       <details>
         <summary className="muted small">
-          The brief: the sitebuildup.co.uk audit, {briefLength({ ...APEX_AUDIT_BRIEF, prompt: draft }).toLocaleString("en-GB")} characters
+          {written.ok ? (
+            <>
+              The brief, written from this project: {written.brief.headline}, {written.brief.prompt.length.toLocaleString("en-GB")}{" "}
+              characters
+            </>
+          ) : (
+            <>The fallback brief: the sitebuildup.co.uk audit, {APEX_AUDIT_BRIEF.prompt.length.toLocaleString("en-GB")} characters</>
+          )}
         </summary>
         <p className="muted small">
-          From {APEX_AUDIT_BRIEF.source}. Edit it here if you want to send something else — only what is in this box is sent.
+          {written.ok ? (
+            <>
+              Every part named in it was read from this project a moment ago, and the shelves it has nothing on are the ones the{" "}
+              <strong>Atlas</strong> and the library already use. Edit it here if you want to send something else — only what is in this
+              box is sent.
+            </>
+          ) : (
+            <>
+              {written.reason} The fixed audit comes from {APEX_AUDIT_BRIEF.source}; edit it here if you want to send something else —
+              only what is in this box is sent.
+            </>
+          )}
         </p>
         <textarea
           className="anything-brief-text"
@@ -179,11 +203,15 @@ export function Anything() {
   const [open, setOpen] = useState<string | null>(null);
   const [details, setDetails] = useState<Record<string, { kind: "busy" } | { kind: "done"; app: AnythingApp } | { kind: "failed"; reason: string }>>({});
   const [reload, setReload] = useState(0);
+  /* Placeholders are put aside, not thrown away, and this is the way back. */
+  const [showEmpty, setShowEmpty] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
     setState({ kind: "loading" });
-    void loadAnythingList({ signal: controller.signal }).then((result) => {
+    /* Refresh is a real request. Everything else may reuse the half-minute cache,
+       because the Atlas and this list ask the same question moments apart. */
+    void loadAnythingList({ signal: controller.signal, refresh: reload > 0 }).then((result) => {
       if (controller.signal.aborted) return;
       if (result.ok) setState({ kind: "ready", me: result.me, projects: result.projects });
       else setState({ kind: "off", reason: result.reason });
@@ -247,16 +275,33 @@ export function Anything() {
         (project) => project.name.toLowerCase().includes(needle) || project.organizationName.toLowerCase().includes(needle)
       )
     : state.projects;
+
+  /**
+   * The ones Anything named for you and nobody came back to.
+   *
+   * A new project is called "New project" until it is renamed, so an account with a
+   * dozen false starts reads as a dozen real projects. They are hidden here rather
+   * than left out: the count below says how many, the toggle brings them back, and
+   * a placeholder that turns out to have files in it is shown like anything else.
+   * Nothing is deleted — the bridge refuses to delete, and that is the right call.
+   */
+  const triaged = triageProjects(projects, (project) => {
+    const detail = details[project.id];
+    return detail?.kind === "done" ? detail.app.modules.length > 0 : undefined;
+  });
+  const visible = showEmpty ? projects : triaged.shown;
+  const hiddenCount = triaged.hidden.length;
+
   const credits = state.me?.organizations.reduce((total, org) => total + (org.creditsBalance ?? 0), 0) ?? null;
-  const organisations = [...new Set(state.projects.map((project) => project.organizationName))];
+  const organisations = [...new Set(visible.map((project) => project.organizationName))];
 
   return (
     <div className="anything">
       <div className="shelf-head">
         <h2>
-          {projects.length === state.projects.length
+          {visible.length === state.projects.length
             ? `${state.projects.length} project${state.projects.length === 1 ? "" : "s"}`
-            : `${projects.length} of ${state.projects.length}`}
+            : `${visible.length} of ${state.projects.length}`}
         </h2>
         {credits !== null && <span className="pill">{credits.toLocaleString("en-GB")} credits</span>}
         {state.me?.email && <span className="muted small">{state.me.email}</span>}
@@ -294,15 +339,26 @@ export function Anything() {
         </p>
       )}
 
-      {projects.length === 0 ? (
+      {hiddenCount > 0 && (
+        <div className="row-actions">
+          <p className="muted small">{describeHidden(hiddenCount)}</p>
+          <button className="btn ghost small-btn" type="button" onClick={() => setShowEmpty((current) => !current)}>
+            {hiddenLabel(hiddenCount, showEmpty)}
+          </button>
+        </div>
+      )}
+
+      {visible.length === 0 ? (
         <p className="muted">
           {state.projects.length === 0
             ? "That account has no projects yet. Anything makes one from a sentence."
-            : `Nothing matched. Clear the filter to see all ${state.projects.length}.`}
+            : projects.length > 0
+              ? "Everything that matched is an untitled project with nothing in it yet. The button above shows them."
+              : `Nothing matched. Clear the filter to see all ${state.projects.length}.`}
         </p>
       ) : (
         <ul className="anything-list">
-          {projects.map((project) => {
+          {visible.map((project) => {
             const detail = details[project.id];
             const expanded = open === project.id;
             return (
@@ -358,7 +414,7 @@ export function Anything() {
                         ) : (
                           <p className="muted small">The API lists no files for this project yet.</p>
                         )}
-                        <SendBrief project={project} credits={credits} />
+                        <SendBrief project={project} app={detail.app} credits={credits} />
                       </>
                     )}
                   </div>
@@ -373,7 +429,9 @@ export function Anything() {
         This deployment holds an Anything API key and does two things with it. It reads: the list of projects (asked for
         100 at a time, the API's own ceiling) and, when you open one, its files and published URL. And it writes once:
         a brief into a project you open, which starts a revision — one endpoint, one shape, a project id and a prompt.
-        Creating, renaming, publishing and deleting still happen on anything.com, where you can see what you are doing.
+        Creating, renaming, publishing and deleting still happen on anything.com, where you can see what you are doing —
+        which is also why the half-finished ones are hidden here rather than removed: hiding is reversible, and a delete
+        that cannot be undone from this side should not be a button on this side.
         Each project also appears in the <strong>Atlas</strong> as a sun, once it can be read.
       </p>
     </div>

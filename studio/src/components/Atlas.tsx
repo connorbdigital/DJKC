@@ -5,6 +5,7 @@ import { AtlasWork } from "./AtlasWork";
 import { checkUrl, type SiteReport } from "../sitecheck";
 import { loadAnythingApps, loadAnythingList, type AnythingApp } from "../anythingClient";
 import { scanLine, scannedApps } from "../anythingScan";
+import { triageProjects } from "../anythingProjects";
 import { lookFromStick, moveFromStick, stickVector } from "../sticks";
 import { isIdle, pickGamepad, readGamepad, type GamepadInput } from "../gamepad";
 import { NODE_NOTES_KEY, noteCount, parseNodeNotes, setNodeNote, type NodeNotes } from "../nodeNotes";
@@ -212,8 +213,15 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
     void loadAnythingApps({ limit: 24, signal: controller.signal }).then(async (result) => {
       if (controller.signal.aborted) return;
       if (result.ok && result.apps.length) {
-        setApps(result.apps);
-        setAnythingNote("");
+        /* An empty "New project" is not a sun. The same rule as the tab, so the
+           sky and the list never disagree about what the account is made of. */
+        const read = triageProjects(result.apps, (app) => app.modules.length > 0);
+        setApps(read.shown);
+        setAnythingNote(
+          read.hidden.length
+            ? `${read.hidden.length} untitled project${read.hidden.length === 1 ? "" : "s"} with nothing in it are put aside — the Anything tab shows them.`
+            : ""
+        );
         return;
       }
       /* A live read that fails does not empty the space: the build already read
