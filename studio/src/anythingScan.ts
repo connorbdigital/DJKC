@@ -10,6 +10,7 @@
  * fallback below is what the spaces say in that case.
  */
 import type { AnythingApp } from "./anythingClient";
+import { triageProjects } from "./anythingProjects";
 
 export interface ScanFile {
   scannedAt: string;
@@ -75,6 +76,15 @@ export function describeScan(file: ScanFile): string {
   return `Read at build ${stamp}: ${apps}, ${parts}${file.counts.unread ? `, ${file.counts.unread} unread` : ""}.`;
 }
 
-export const scannedApps: AnythingApp[] = toApps(scan);
+/* The scan carries the account as it is, false starts included: "New project",
+   eight times over, each with no modules. The spaces draw suns and plinths from
+   this list, so a placeholder would be a dead star in the sky. The ones Anything
+   named and nobody came back to are left out here, by the same rule the Anything
+   tab uses — and counted, so the spaces can say so. */
+const readApps = toApps(scan);
+const triaged = triageProjects(readApps, (app) => app.modules.length > 0);
+
+export const scannedApps: AnythingApp[] = triaged.shown;
+export const scannedHidden = triaged.hidden.length;
 
 export const scanLine = (): string => describeScan(scan);

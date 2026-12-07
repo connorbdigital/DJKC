@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { buildAtlas, kindColour, type AtlasNode } from "../atlas";
 import { loadAnythingApps, type AnythingApp } from "../anythingClient";
 import { scannedApps } from "../anythingScan";
+import { triageProjects } from "../anythingProjects";
 import { CORRIDOR, DOOR, ROOM_HIDDEN_LABEL, doorSign, forwardOf, planCity, roomAt, step, yawFor, type CityRoom } from "../city";
 import { plateLayout } from "../plate";
 import { loadPlate } from "../plateClient";
@@ -83,7 +84,9 @@ export default function City({ onLeave, onAtlas }: CityProps) {
     let cancelled = false;
     void loadAnythingApps({ limit: 24 }).then((result) => {
       if (cancelled) return;
-      if (result.ok) setApps(result.apps);
+      /* Same rule as the sky: a project with no modules and a default name is a
+         plinth with nothing on it, and a room of those is a room of dust. */
+      if (result.ok) setApps(triageProjects(result.apps, (app) => app.modules.length > 0).shown);
     }).catch(() => undefined);
     return () => {
       cancelled = true;
