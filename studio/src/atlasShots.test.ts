@@ -90,6 +90,17 @@ describe("our own screenshots come first", () => {
     if (!ownShot("site-sitebuildup")) return;
     expect(shotFor("site-sitebuildup", "https://kaysie.sitebuildup.co.uk/")).toBe("/shots/site-sitebuildup.jpg");
   });
+
+  it("uses our picture for a site, not only for a project", () => {
+    /* The bug this holds shut: the site list asked the renderer unconditionally,
+       so a committed shot of ikea was drawn from a third party anyway. */
+    for (const entry of SITE_SHOTS) {
+      const own = ownShot(entry.id);
+      if (own) expect(entry.shot, entry.id).toBe(own.file);
+    }
+    const shot = SITE_SHOTS.filter((entry) => ownShot(entry.id)).length;
+    expect(shot).toBeGreaterThan(0);
+  });
 });
 
 describe("shapes for parts", () => {

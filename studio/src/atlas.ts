@@ -697,7 +697,11 @@ export const SITE_SHOTS: SiteShot[] = [
     url: project.href,
     shot: shotFor(project.id, project.href),
   })),
-  ...SITES.map((site) => ({ id: site.id, label: site.label, url: site.url, shot: screenshotUrl(site.url) })),
+  /* The same rule as the projects': ours first, the renderer only when we have
+     nothing. This asked thum.io for every site even when `shots.json` already
+     held a picture we took — so a site could be shot in CI, committed, and still
+     be drawn from someone else's server. */
+  ...SITES.map((site) => ({ id: site.id, label: site.label, url: site.url, shot: shotFor(site.id, site.url) })),
 ];
 
 
