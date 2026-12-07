@@ -172,7 +172,7 @@ _A shop is a catalogue plus arithmetic plus a payment. This shelf is the first t
 **What breaks without it.** Totals drift by a penny between components, delivery and discount maths is duplicated in the UI, and there is no way to say why checkout converts badly because nothing measures it.
 
 - Version: 1.0.0 · source: `connorbdigital/DJKC`
-- Files: `commerce/src/money.ts`, `commerce/src/catalog.ts` (needs editing), `commerce/src/search.ts`, `commerce/src/cart.ts`, `commerce/src/checkout.ts` (needs editing), `commerce/src/seo.ts`, `commerce/src/budget.ts`, `commerce/src/siteModel.ts`, `commerce/src/lanes.ts`, `commerce/src/affiliate.ts`, `commerce/src/gtin.ts`, `commerce/catalogue/site.ts` (needs editing), `commerce/src/fixtures.ts`, `commerce/src/index.ts`, `commerce/GAPS.md`
+- Files: `commerce/src/money.ts`, `commerce/src/catalog.ts` (needs editing), `commerce/src/search.ts`, `commerce/src/cart.ts`, `commerce/src/checkout.ts` (needs editing), `commerce/src/seo.ts`, `commerce/src/budget.ts`, `commerce/src/siteModel.ts`, `commerce/src/lanes.ts`, `commerce/src/aliexpressApi.ts`, `commerce/scripts/pull-aliexpress.mts`, `commerce/src/affiliate.ts`, `commerce/src/gtin.ts`, `commerce/catalogue/site.ts` (needs editing), `commerce/src/fixtures.ts`, `commerce/src/index.ts`, `commerce/GAPS.md`
 - By hand: Add vitest and run the tests before wiring it into a UI — they are the point; Replace fixtures.ts with your own products, or import them from a supplier CSV; Decide who takes payment: the framework prices an order, it does not charge one; Read GAPS.md and pick the first gap deliberately rather than discovering it in production
 
 ### Product catalogue from a supplier CSV

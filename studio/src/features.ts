@@ -332,6 +332,8 @@ export const CAPABILITIES: Capability[] = [
       { path: "commerce/src/budget.ts", role: "Performance and accessibility budgets that fail a build" },
       { path: "commerce/src/siteModel.ts", role: "Delivery promises, stock labels, key facts, related products, page titles and the FAQs answer engines read" },
       { path: "commerce/src/lanes.ts", role: "The four shipping lanes — UK, EU, US and China — with their windows, customs position, returns addresses and the warehouses behind each one" },
+      { path: "commerce/src/aliexpressApi.ts", role: "The AliExpress product query: the signature, the paged pull, and the nine columns the importer reads" },
+      { path: "commerce/scripts/pull-aliexpress.mts", role: "`npm run pull:aliexpress` — a category or a keyword, into a CSV, with freight stated rather than assumed" },
       { path: "commerce/src/affiliate.ts", role: "Affiliate and marketplace rates as typed data: payout with caps, referral value, resale net, the route decision" },
       { path: "commerce/src/gtin.ts", role: "GS1 check digit at 8, 12, 13 and 14 digits — a barcode is used only when it proves it is real" },
       { path: "commerce/catalogue/site.ts", role: "Brand, currency, delivery promises and the twelve-department taxonomy — the shop's config", adapt: true },

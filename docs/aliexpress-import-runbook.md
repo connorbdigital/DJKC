@@ -50,7 +50,7 @@ exists is slower and better:
 
 | Route | What you get | The catch |
 | --- | --- | --- |
-| **AliExpress Open Platform / Affiliate API** (`aliexpress.affiliate.product.query`, hot-product endpoints) | Keyword and category searches, paged, with price, image, orders and a product URL — the exact nine columns, as JSON | Needs an approved app key and secret; daily request caps (in the hundreds to a few thousand, and they move); each page returns tens of items, not thousands, so a category takes a loop and a night |
+| **AliExpress Open Platform / Affiliate API** (`aliexpress.affiliate.product.query`, hot-product endpoints) | Keyword and category searches, paged, with price, image, orders and a product URL — the exact nine columns, as JSON. **Built:** `npm run pull:aliexpress` below | Needs an approved app key and secret; daily request caps (in the hundreds to a few thousand, and they move); each page returns tens of items, not thousands, so a category takes a loop and a night |
 | **DSers / AutoDS bulk import** | Everything in your import list, exported as CSV | Only what you pushed there; volume limits on the cheaper plans |
 | **AliExpress Dropshipping Center** | Best-selling products per category, with order counts | Built for browsing, not exporting — you copy what you need |
 | **Scraping** | Anything | Against the terms, blocked within a day, and the numbers go stale in a week |
@@ -58,6 +58,37 @@ exists is slower and better:
 The affiliate API is the nearest thing to a bulk import, and it is worth being precise about the
 ceiling: a few thousand calls a day at tens of products a call is a **category**, not a catalogue.
 That is the right size anyway — see §3 for why 200 shortlisted lines beat 200,000 rows.
+
+### The pull, which is now a command
+
+```bash
+cd commerce
+ALIEXPRESS_APP_KEY=… ALIEXPRESS_APP_SECRET=… \
+  npm run pull:aliexpress -- --keywords="bamboo shelf" --pages=3 --shipping=2.50
+
+# a category, a night's worth, one page every couple of seconds
+… --category=100003070 --pages=20 --out=catalogue/aliexpress-raw.csv
+
+# the signed request, sent nowhere, when something is refused
+… --dry-run
+```
+
+Three things it will not do for you, all for the same reason — a number nobody
+entered is a guess wearing a number's clothes:
+
+- **`--shipping` is required.** The product query returns a price, not freight.
+  `--shipping=0` is allowed; it is a claim that the seller ships free, and it is
+  written into every row so a later reader can see it was a claim.
+- **`UK Price` is blank.** The importer turns a blank benchmark into
+  `catalogue/aliexpress-todo.csv`, which is where the judgement belongs.
+- **`Ships From` is blank unless the listing says.** Blank means China to the
+  importer, so a UK-warehoused line has to be marked by hand — and should be,
+  because the delivery promise and the import charges change with it.
+
+A refusal on page nine keeps the eight pages already fetched: `15` is the
+signature (check the secret and the clock), `11` is the daily cap (continue
+tomorrow). What it prints at the end is the next command, not a summary nobody
+reads.
 
 ### The bulk shape this pipeline is built for
 
