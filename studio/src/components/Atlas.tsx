@@ -174,7 +174,12 @@ const PART_SHAPE_LABEL: Record<PartShape, string> = {
   plate: "Nothing shaped fits yet — a plate",
 };
 
-export function Atlas({ onClose }: { onClose?: () => void }) {
+/**
+ * `docked` is the space beside the tabs rather than on its own screen: the same
+ * component, a different box — the shell stops being fixed to the viewport and
+ * fills its pane instead, which is the only difference the engine can see.
+ */
+export function Atlas({ onClose, docked = false }: { onClose?: () => void; docked?: boolean }) {
   const [ownProjects, setOwnProjects] = useState<CustomProject[]>(() => (typeof window === "undefined" ? [] : readProjects()));
   /* Where these projects are actually kept, in a sentence: a browser copy that
      silently pretends to be a cloud copy is the thing this replaces. */
@@ -992,7 +997,7 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
   return (
     <div
       ref={shell}
-      className={`atlas atlas-theme-${theme}${touch ? " is-touch" : ""}${hovering ? " is-hovering" : ""}${boosting ? " is-boosting" : ""}${focus ? " is-focus" : ""}`}
+      className={`atlas atlas-theme-${theme}${touch ? " is-touch" : ""}${hovering ? " is-hovering" : ""}${boosting ? " is-boosting" : ""}${focus ? " is-focus" : ""}${docked ? " is-docked" : ""}`}
     >
       <div className="atlas-stage" ref={stage}>
         <div ref={host} className="atlas-webgl" />
@@ -1283,8 +1288,13 @@ export function Atlas({ onClose }: { onClose?: () => void }) {
             {vr === "ready" ? "Enter VR" : vr === "none" ? "No headset" : "VR…"}
           </button>
           {onClose && (
-            <button className="btn ghost atlas-leave" type="button" onClick={onClose} title="Back to the Studio's 2D tabs">
-              ← Studio (2D)
+            <button
+              className="btn ghost atlas-leave"
+              type="button"
+              onClick={onClose}
+              title={docked ? "Close the space pane and give the tab its width back" : "Back to the Studio's 2D tabs"}
+            >
+              {docked ? "Close the space" : "← Studio (2D)"}
             </button>
           )}
         </div>

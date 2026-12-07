@@ -441,6 +441,59 @@ button.btn, a.btn {
 .atlas-wrap-name { line-height: 1.15; }
 .atlas-car-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0 .6rem; }
 
+/* Both at once: the space beside the tabs.
+   `.atlas` is normally fixed to the viewport, because it is a place you go. Docked
+   it fills its pane instead — same component, same engine, a different box — and
+   the Studio becomes two columns: the tab on the left, the room on the right.
+   Below the width two panes need, the space goes on top rather than squeezing both
+   into slivers, which the layout function decides and the label admits. */
+.shell.is-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  max-width: none;
+  /* The pane is a room, not a card: it goes to the edge of the window. */
+  padding-right: 0;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  gap: 1rem;
+}
+.shell.is-split .studio-main { min-width: 0; }
+.space-pane {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-left: 1px solid rgba(255, 255, 255, .08);
+  background: #07040d;
+  overflow: hidden;
+}
+.space-pane .atlas.is-docked {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.split-note { margin: -.4rem 0 1rem; font-size: .8rem; color: #b9a9cd; }
+.split-note-card {
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  background: rgba(20, 12, 34, .6);
+  display: grid;
+  gap: .6rem;
+  justify-items: start;
+}
+.split-note-card p { margin: 0; font-size: .86rem; color: #cfc2e0; }
+@media (max-width: 899px) {
+  .shell.is-split { grid-template-columns: minmax(0, 1fr); }
+  .space-pane {
+    position: relative;
+    width: 100% !important;
+    height: 58vh;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+  }
+}
+
 /* Focus mode: the space, with the menu taken away.
    Every piece of furniture is a `.atlas-hud`, so one class on the shell removes
    all of them at once — the head, the filters, the map, the detail panel, the
