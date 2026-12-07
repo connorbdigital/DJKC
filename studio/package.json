@@ -18,7 +18,8 @@
     "shots": "tsx scripts/shoot-homepages.mts",
     "test": "vitest run",
     "todos": "tsx scripts/write-todos.mts",
-    "dates": "tsx scripts/write-dates.mts"
+    "dates": "tsx scripts/write-dates.mts",
+    "audit:self": "tsx scripts/audit-self.mts"
   },
   "dependencies": {
     "react": "19.2.6",

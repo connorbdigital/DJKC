@@ -14,5 +14,23 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!--
+      Vercel Web Analytics and Speed Insights: only on the deployed site, and only
+      if they are switched on for this project in the Vercel dashboard. They set no
+      cookies and collect no personal data, so the Studio needs no consent banner —
+      and a local `npm run dev` does not load either script at all, because there
+      is no `/_vercel` route on a laptop.
+    -->
+    <script>
+      (function () {
+        if (!/(^|\.)vercel\.app$/.test(location.hostname)) return;
+        ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"].forEach(function (src) {
+          var s = document.createElement("script");
+          s.src = src;
+          s.defer = true;
+          document.head.appendChild(s);
+        });
+      })();
+    </script>
   </body>
 </html>

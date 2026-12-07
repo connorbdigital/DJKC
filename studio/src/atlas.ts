@@ -1734,6 +1734,21 @@ export const STUDIO_COMPONENTS: {
     tab: "builder",
   },
   {
+    id: "seo-and-aeo",
+    label: "SEO and AEO",
+    line: "Every published project against the three readers, worst score first.",
+    detail:
+      "A search engine needs a page it can index, an answer engine needs one it can quote, and a generative engine needs facts it can check — so the tab runs the shop's own audit engine (imported, never copied) over every published project and sorts them worst-first, with the three groups scored separately. A project with nothing published is not scored at all: there is nothing to crawl, and a zero would be a lie dressed as a mark. The lists underneath say what the audit is for, and every question it cannot answer — rankings, traffic, backlinks, field data, whether the structured data validates — with the place that does answer it.",
+    bullets: [
+      "studio/src/components/ProjectSeo.tsx",
+      "studio/src/projectSeo.ts — worst-first, and the three groups",
+      "commerce/src/siteAudit.ts — the rules, imported",
+      "npm run audit:self — the same engine, on this Studio's own pages",
+    ],
+    file: "studio/src/components/ProjectSeo.tsx",
+    tab: "seo",
+  },
+  {
     id: "the-pane",
     label: "The pane beside the tab",
     line: "Four faces — the space, the notes, the lane, the account — on the right of whatever you are doing.",

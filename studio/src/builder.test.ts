@@ -12,6 +12,8 @@ import {
   PAGE_KEY,
   PAGE_MAX,
   pageBrief,
+  pageFromProject,
+  sectionForPart,
   readPage,
   removeBlock,
   renderPage,
@@ -220,5 +222,62 @@ describe("having a look at the catalogue itself", () => {
   it("never returns undefined for an id", () => {
     expect(blockInfo("hero").id).toBe("hero");
     expect(blockInfo("missing" as never).id).toBe("hero");
+  });
+});
+
+describe("seeding a page from one of the projects", () => {
+  it("turns a booking site's parts into the sections that name them", () => {
+    const { page, mapped, unmapped } = pageFromProject({
+      name: "sitebuildup",
+      modules: ["Home", "Services", "Prices", "Booking", "Gallery", "Contact", "Terms"],
+    });
+    expect(mapped).toBe(7);
+    expect(unmapped).toEqual([]);
+    expect(page.name).toBe("sitebuildup");
+    /* The opening first, the small print last, everything else in the project's order. */
+    expect(page.blocks[0]).toBe("hero");
+    expect(page.blocks[page.blocks.length - 1]).toBe("footer");
+    expect(page.blocks).toEqual(["hero", "services", "prices", "booking", "gallery", "contact", "footer"]);
+  });
+
+  it("names the parts it could not place instead of dropping them quietly", () => {
+    const { unmapped } = pageFromProject({ name: "x", modules: ["Home", "Zorbing liability waiver", "Prices"] });
+    expect(unmapped).toEqual(["Zorbing liability waiver"]);
+  });
+
+  it("never uses the same section twice, whatever the project calls its pages", () => {
+    const { page } = pageFromProject({ name: "x", modules: ["Prices", "Pricing", "Our prices", "Packages"] });
+    expect(page.blocks.filter((id) => id === "prices")).toHaveLength(1);
+  });
+
+  it("stops at the ceiling and still reports every part", () => {
+    const parts = ["Home", "Services", "Prices", "Booking", "Gallery", "Reviews", "FAQ", "Blog", "Contact", "Hours", "Process", "Stats", "Terms", "About"];
+    const { page, mapped } = pageFromProject({ name: "x", modules: parts });
+    expect(page.blocks.length).toBeLessThanOrEqual(PAGE_MAX);
+    expect(mapped).toBe(page.blocks.length);
+  });
+
+  it("gives an unreadable project the default page rather than an empty one", () => {
+    const { page, mapped, unmapped } = pageFromProject({ name: "mystery", modules: [] });
+    expect(mapped).toBe(0);
+    expect(unmapped).toEqual([]);
+    expect(page.blocks).toEqual(DEFAULT_PAGE.blocks);
+    expect(page.name).toBe("mystery");
+  });
+
+  it("maps the words a name is made of, not a substring inside another word", () => {
+    expect(sectionForPart("Booking")).toBe("booking");
+    expect(sectionForPart("bookings-page")).toBe("booking");
+    expect(sectionForPart("Price list")).toBe("prices");
+    expect(sectionForPart("Zorbing")).toBeNull();
+    /* "booking" inside an unrelated word is not a booking section. */
+    expect(sectionForPart("Notebooking")).toBeNull();
+  });
+
+  it("always produces a page that renders", () => {
+    const { page } = pageFromProject({ name: "x", modules: ["Home", "Prices"] });
+    const html = renderPage(page);
+    expect(html).toContain("<!doctype html>");
+    expect(html).toContain("blk-hero");
   });
 });

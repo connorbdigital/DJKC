@@ -374,6 +374,30 @@ export const TODOS: StudioTodo[] = [
   },
 
   {
+    id: "template-share-picture",
+    title: "A share picture for each of the seven templates",
+    why: "The audit run on 2026-11-20 scores the 54 template pages at 62% and the one failure left on every one of them is the same: no `og:image`. A link to a template with no picture is a grey rectangle in every message it is pasted into, which is the opposite of what a template is for. It needs one 1200×630 picture per template — generated or drawn — and one og:image line in `templateSites.ts`. The picture is the work; the tag is a line.",
+    effort: "M",
+    where: "studio",
+    state: "next",
+  },
+  {
+    id: "process-pages-head",
+    title: "The process pages have no canonical and no schema",
+    why: "`npm run audit:self` scores `dist/process/*.html` between 48% and 60%: they are written by `write-process-pages.mts` with a title, a description and nothing else. Canonical, `og:url` and one `Article` or `HowTo` block each would lift the whole set — the same fix the templates just had, in the other generator. Not done in the same change because the process pages have no single origin: they are served from this deployment *and* quoted as files.",
+    effort: "S",
+    where: "studio",
+    state: "next",
+  },
+  {
+    id: "search-console",
+    title: "Search Console on both sitebuildup addresses",
+    why: "The audit can read a page; only Search Console knows which queries it was chosen for, who linked to it and what a real visitor's Core Web Vitals were — the four questions `NOT_VISIBLE` lists. It is free and it is a DNS or HTML-file verification on each domain. Nothing here can do it: it needs the domain's own DNS or the site's own root, and it is the only way to answer \"is it working\" rather than \"is it well-formed\".",
+    effort: "S",
+    where: "ops",
+    state: "next",
+  },
+  {
     id: "builder-to-anything",
     title: "The builder can hand its page to Anything, but not publish it",
     why: "`renderPage` produces a file and `pageBrief` produces the ask; what is missing is the middle: the bridge has no write for files, only for a prompt, so \"put this page in that project\" is a brief containing the HTML — which is honest but long, and past the 12,000 characters of most pages. Worth doing properly when Anything exposes a file write; until then the download button and the brief are the two real routes, and the tab says so rather than offering a Publish that would fail.",
@@ -474,6 +498,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "branch",
+    title: "An audit pointed at itself: SEO and AEO per project, and the templates' own head fixed",
+    what: "The Studio could audit one pasted URL. It could not answer the question people actually have — **which of my projects is worse than the others, and why** — and nothing had ever pointed the checker at the Studio's own output. Both are true now. `src/projectSeo.ts` takes the projects from Anything, decides which have a published https address worth auditing at all (an unpublished project gets a sentence, never a 0% — there is nothing to crawl, and a zero would be a lie dressed as a mark), sorts them **worst first** so the list is a work queue rather than a leaderboard, rolls the three groups up separately, and says in `NOT_VISIBLE` what no page's HTML can tell you: rankings, traffic, backlinks, field data, whether the structured data validates — each with the place that does answer it. The tab runs the shop's engine (`commerce/src/siteAudit.ts`, imported, never copied) through this deployment's proxy, three at a time, and every project's failures can be copied as a brief using the engine's own `fix` lines rather than a paraphrase. **And the dial turned on the templates:** `npm run audit:self` audits every built page from disk — no server, no key — and on its first run it found 73 pages averaging **55%**, every one of them failing. The cause was mechanical: the template generator wrote no canonical and no `og:url`, so all 54 pages competed with their own trailing-slash versions. `templateUrl()` builds an absolute address from a stated origin (overridable with `TEMPLATE_ORIGIN`), and the head now carries canonical, `og:url`, `og:site_name`, a twitter card and `theme-color`: the same build audits at **62%** with the canonical failure gone from every template page. What is still failing is real and named rather than papered over — no share picture per template, and no schema on the non-home pages — and both are on the todo page. Analytics: Vercel Web Analytics and Speed Insights are switched on by one guarded script in `index.html` that only runs on a `vercel.app` host, so a laptop loads neither; the tab says plainly that no key here can read a visitor count.",
+    date: "2026-11-20",
+  },
   {
     ref: "branch",
     title: "The page, the room and the pane: the text off the picture, a door on every star, and a builder",
