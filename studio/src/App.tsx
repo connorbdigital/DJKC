@@ -23,6 +23,7 @@ import { ProjectSeo } from "./components/ProjectSeo";
 import { Anatomy } from "./components/Anatomy";
 import { Answers } from "./components/Answers";
 import { Chalkboard } from "./components/Chalkboard";
+import { Supplier } from "./components/Supplier";
 import { Palette } from "./components/Palette";
 import type { Command } from "./palette";
 import { PROJECTS } from "./atlas";
@@ -51,7 +52,8 @@ type Tab =
   | "city"
   | "anatomy"
   | "answers"
-  | "board";
+  | "board"
+  | "supplier";
 
 /** `#tab=shelf` opens that tab, and `#atlas/<node>` has to open the space.
  *  A link you cannot share is a link you have to describe instead. */
@@ -178,6 +180,14 @@ const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string
     glyph: "“",
     blurb:
       "The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network.",
+  },
+  {
+    id: "supplier",
+    label: "Supplier",
+    group: "ask",
+    glyph: "⌸",
+    blurb:
+      "A distributor's email, and the website it is really asking about: the three answers to send, the four commitments in plain words, and the checklist the shop has to pass.",
   },
   {
     id: "board",
@@ -669,6 +679,7 @@ export function App() {
       {tab === "anatomy" && <Anatomy />}
       {tab === "answers" && <Answers />}
       {tab === "board" && <Chalkboard />}
+      {tab === "supplier" && <Supplier />}
       {repos && tab === "search" && <Search token={token} repos={repos} login={login} />}
       {repos && tab === "draft" && <Draft token={token} repos={repos} />}
       {/* The shelf needs no token and no network: it is the same on a bad day. */}

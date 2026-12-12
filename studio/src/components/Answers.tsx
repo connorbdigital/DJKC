@@ -220,6 +220,11 @@ export function Answers() {
                   <a className="btn ghost small-btn" href={tabHashFor(site.id)}>
                     Link to it
                   </a>
+                  {site.id === "ecommerce" && (
+                    <a className="btn ghost small-btn" href="#tab=supplier">
+                      Supplier terms
+                    </a>
+                  )}
                 </div>
               </li>
             );
@@ -239,6 +244,14 @@ export function Answers() {
             <span className="pill">{reading || "pick a page to read"}</span>
           </div>
           <p className="muted small">{siteById(siteId)!.line}</p>
+          {siteId === "ecommerce" && (
+            <p className="muted small">
+              This shop's answers are constrained before they are written: Aosom is the supplier, and their terms rule out
+              Amazon and rule in an independent webshop. The four commitments and the ten things the site has to have are
+              on the{" "}
+              <a href="#tab=supplier">Supplier tab</a>.
+            </p>
+          )}
           <ul className="platform-pages">
             {siteById(siteId)!.pages.map((page) => {
               const saved = manifest?.sites?.[siteId]?.pages.find((entry) => entry.url === page.url);
