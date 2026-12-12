@@ -49,6 +49,27 @@ if (pages.length === 0) {
   process.exit(1);
 }
 
+/*
+ * The three real sites, when the Snapshots workflow has saved them. They are read
+ * from the same files the AEO & GEO tab reads, so the ranking and the tab cannot
+ * disagree about what a page says — and a laptop with the network unplugged still
+ * gets the answer, because the copies are in the repository.
+ */
+const manifestPath = join(root, "public", "snapshots", "manifest.json");
+const saved = existsSync(manifestPath)
+  ? (JSON.parse(readFileSync(manifestPath, "utf8")) as { taken?: string; sites?: Record<string, { pages: { url: string; file: string }[] }> })
+  : null;
+if (saved?.sites) {
+  for (const site of Object.values(saved.sites)) {
+    for (const page of site.pages ?? []) {
+      const file = join(root, "public", page.file);
+      if (!existsSync(file)) continue;
+      pages.push({ url: page.url, html: readFileSync(file, "utf8") });
+    }
+  }
+  console.log(`including ${Object.keys(saved.sites).length} saved site(s) from ${saved.taken?.slice(0, 10) ?? "an earlier run"}`);
+}
+
 const sweep = sweepAnswers(pages);
 const snapshot = sweepSnapshot(sweep);
 const snapshotPath = new URL("../../docs/ANSWERS-SNAPSHOT.json", import.meta.url);

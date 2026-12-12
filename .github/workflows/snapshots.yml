@@ -1,0 +1,99 @@
+name: Snapshots
+
+# Save the three real sites so their AEO and GEO readings can be done anywhere.
+#
+# A coding session in a container cannot reach sitebuildup.co.uk, the DJ site or
+# the shop: its egress is GitHub, npm and PyPI. This machine can. So it fetches
+# the pages that decide the answers, commits them to `studio/public/snapshots/`,
+# and opens a pull request — which means the reading that follows is reviewable
+# in a diff, and repeatable on a laptop with the network unplugged.
+#
+# Manual on purpose: it opens a pull request, and a pull request a person did not
+# ask for is noise.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sitemap:
+        description: "Also take the first pages of each site's sitemap (up to 8 per site)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  snapshots:
+    name: Fetch, commit, open a pull request
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+
+      - run: npm ci
+
+      - name: Take the copies
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ inputs.sitemap }}" = "true" ]; then
+            npx tsx scripts/fetch-snapshots.mts --sitemap --cap=8
+          else
+            npx tsx scripts/fetch-snapshots.mts
+          fi
+
+      - name: Commit them, if there is anything new
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/snapshots
+          if git diff --cached --quiet; then
+            echo "nothing changed since the last snapshot" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="snapshots/$(date +%Y-%m-%d-%H%M)"
+          git checkout -b "$branch"
+          git commit -m "Snapshots: DJKC, SiteBuildup and the shop, as read on $(date +%F)"
+          git push origin "$branch"
+          gh pr create \
+            --title "Snapshots: the three sites, as read on $(date +%F)" \
+            --body "Saved copies of the pages that decide the AEO and GEO answers, written by \`npm run snapshots\`.
+
+          Merge this and the AEO & GEO tab reads all three real sites with no network: scores, the checks, the rewrite, and the plan. Nothing here is deployed; it is a reading, dated by \`public/snapshots/manifest.json\`.
+
+          If a page is missing, its site refused the reader — a 403 or a bot wall — and the manifest will say so by leaving it out rather than writing an empty file." \
+            --base main --head "$branch"
+
+      - name: What was taken
+        if: always()
+        run: |
+          {
+            echo "## Snapshots"
+            echo ""
+            if [ -f public/snapshots/manifest.json ]; then
+              node -e '
+                const m = require("./public/snapshots/manifest.json");
+                console.log("Taken " + m.taken);
+                console.log("");
+                console.log("| Site | Pages | Bytes |");
+                console.log("| --- | --- | --- |");
+                for (const [id, site] of Object.entries(m.sites)) {
+                  console.log(`| ${id} | ${site.pages.length} | ${site.pages.reduce((n, p) => n + p.bytes, 0)} |`);
+                }
+              '
+            else
+              echo "No manifest: the fetch did not run or saved nothing."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

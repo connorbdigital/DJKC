@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { proxyFetch } from "../pageAudit";
 import { answerAudit, ANSWER_OPTIONS, ENGINE_LABEL, type Engine } from "../aeoGeo";
 import { DEFAULT_PAGE, renderPage } from "../builder";
 import { todosFromAnswer } from "../answerTodos";
@@ -7,6 +8,16 @@ import { freshTodos, describeTodos, todosAsMarkdown } from "../auditTodos";
 import { diffAsMarkdown } from "../auditDiff";
 import type { AnswerSweep } from "../answerSweep";
 import type { AuditDiff } from "../auditDiff";
+import {
+  PLATFORM_SITES,
+  planAsMarkdown,
+  planFor,
+  platformLine,
+  siteById,
+  snapshotName,
+  tabHashFor,
+  type PlatformId,
+} from "../answerPlatform";
 
 /**
  * The AEO and GEO bench: the two engines that quote, and what they can see.
@@ -34,9 +45,33 @@ export function Answers() {
   const [llmsPaste, setLlmsPaste] = useState("");
   const [engine, setEngine] = useState<Engine | "all">("all");
   const [said, setSaid] = useState("");
+  const [siteId, setSiteId] = useState<PlatformId | null>(null);
+  const [manifest, setManifest] = useState<{ taken?: string; sites?: Record<string, { pages: { url: string; file: string; bytes: number }[] }> } | null>(null);
+  const [reading, setReading] = useState("");
   const [sweep, setSweep] = useState<{ sweep: AnswerSweep; diff?: AuditDiff | null } | null>(null);
   const [sweepSaid, setSweepSaid] = useState("not read yet");
   const [lane, setLane] = useState<string[]>([]);
+
+  /* The saved copies of the three real sites, if the Snapshots workflow has run.
+     A manifest that is not there is a platform that says so, not one that pretends
+     the sites are fine. */
+  useEffect(() => {
+    let live = true;
+    fetch("/snapshots/manifest.json")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body) => {
+        if (live && body && typeof body === "object") setManifest(body as typeof manifest);
+      })
+      .catch(() => {
+        /* no saved copies: the tab offers the live read and the paste instead */
+      });
+    const hash = typeof window === "undefined" ? "" : window.location.hash;
+    const named = /site=([a-z]+)/.exec(hash)?.[1];
+    if (named && siteById(named)) setSiteId(named as PlatformId);
+    return () => {
+      live = false;
+    };
+  }, []);
 
   /* The ranking of the pages this repository builds. It is written by
      `npm run answers` after a build; before that, it is not there and the panel
@@ -72,6 +107,39 @@ export function Answers() {
   const report = useMemo(() => answerAudit({ url, html, llms: llmsGiven ? llms : undefined }), [html, url, llms, llmsGiven]);
   const rewritten = useMemo(() => rewriteOpening(report), [report]);
   const shown = report.checks.filter((check) => engine === "all" || check.engine === engine);
+
+  /** The saved copy, straight off this deployment: no network to the site at all. */
+  const readSaved = async (url: string, file: string) => {
+    setReading(`reading the saved copy of ${url}…`);
+    try {
+      const response = await fetch(`/snapshots/${file}`);
+      if (!response.ok) throw new Error(String(response.status));
+      const html = await response.text();
+      setHtml(html);
+      setUrl(url);
+      setLlmsGiven(false);
+      setSaid(`This is the saved copy of ${url} — as it was when the Snapshots workflow last ran.`);
+      setReading("");
+    } catch {
+      setReading("");
+      setSaid("That saved copy is not there. Run the Snapshots workflow, or paste the page.");
+    }
+  };
+
+  /** The live page, through this deployment's proxy. Works where there is one. */
+  const readLive = async (url: string) => {
+    setReading(`reading ${url} live…`);
+    const answer = await proxyFetch(`/api/site?raw=${encodeURIComponent(url)}`);
+    setReading("");
+    if (!answer.ok) {
+      setSaid(`That page could not be read (${answer.status || "no answer"}). On a laptop with no deployment there is no proxy — use a saved copy, or paste the page.`);
+      return;
+    }
+    setHtml(answer.text);
+    setUrl(url);
+    setLlmsGiven(false);
+    setSaid(`Read ${url} live, through this deployment's proxy.`);
+  };
 
   const load = async (file: File) => {
     const text = await file.text();
@@ -120,6 +188,131 @@ export function Answers() {
           <span className="muted small">{said}</span>
         </div>
       </div>
+
+      <div className="panel platform">
+        <div className="shelf-head">
+          <h3>The three sites this is for</h3>
+          <span className="pill">{platformLine(PLATFORM_SITES.map((site) => ({ site, score: null })))}</span>
+        </div>
+        <p className="muted small">
+          The Studio is a tool; these are the properties that have to be answered for. Pick one and the whole tab
+          becomes its workspace: the pages that decide the answers, the reading for each, the rewrite, and the order to
+          fix them in. A saved copy is read from this deployment; a live read needs the proxy; a paste needs nothing.
+        </p>
+        <ul className="platform-cards">
+          {PLATFORM_SITES.map((site) => {
+            const pages = manifest?.sites?.[site.id]?.pages ?? [];
+            const active = siteId === site.id;
+            return (
+              <li key={site.id} className={active ? "is-on" : undefined}>
+                <div className="shelf-head">
+                  <strong>{site.label}</strong>
+                  <span className="pill">{pages.length ? `${pages.length} saved` : "no saved copy"}</span>
+                </div>
+                <a href={site.url} target="_blank" rel="noopener noreferrer" className="muted small">
+                  {site.url.replace(/^https?:\/\//, "")}
+                </a>
+                <p className="muted small">{site.soWhat}</p>
+                <div className="row-actions">
+                  <button className={`btn ghost small-btn ${active ? "is-on" : ""}`} type="button" onClick={() => setSiteId(active ? null : site.id)}>
+                    {active ? "Close the workspace" : "Open the workspace"}
+                  </button>
+                  <a className="btn ghost small-btn" href={tabHashFor(site.id)}>
+                    Link to it
+                  </a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="muted small">
+          Saved copies: {manifest?.taken ? `taken ${manifest.taken.slice(0, 10)}` : "none yet — run the Snapshots workflow"}. The
+          copies live in <code>studio/public/snapshots/</code>, one folder per site, committed, so a reading can be
+          reviewed in a diff.
+        </p>
+      </div>
+
+      {siteId && siteById(siteId) && (
+        <div className="panel platform-work">
+          <div className="shelf-head">
+            <h3>{siteById(siteId)!.label}</h3>
+            <span className="pill">{reading || "pick a page to read"}</span>
+          </div>
+          <p className="muted small">{siteById(siteId)!.line}</p>
+          <ul className="platform-pages">
+            {siteById(siteId)!.pages.map((page) => {
+              const saved = manifest?.sites?.[siteId]?.pages.find((entry) => entry.url === page.url);
+              const current = url === page.url;
+              return (
+                <li key={page.url} className={current ? "is-on" : undefined}>
+                  <div>
+                    <strong>{page.label}</strong>
+                    <p className="muted small">
+                      {page.url.replace(/^https?:\/\//, "")} — {page.why}
+                    </p>
+                  </div>
+                  <div className="row-actions">
+                    <button
+                      className="btn ghost small-btn"
+                      type="button"
+                      onClick={() => void readSaved(page.url, saved?.file ?? `${siteById(siteId)!.snapshotDir}/${snapshotName(page.url)}`)}
+                    >
+                      Saved copy{saved ? "" : "?"}
+                    </button>
+                    <button className="btn ghost small-btn" type="button" onClick={() => void readLive(page.url)}>
+                      Read live
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="muted small">
+            Or read any page of this site: <code>{siteById(siteId)!.url}</code> — paste it below, and the reading is the
+            same one.
+          </p>
+        </div>
+      )}
+
+      {siteId && siteById(siteId) && (
+        <div className="panel">
+          <div className="shelf-head">
+            <h3>The plan for {siteById(siteId)!.label}</h3>
+            <span className="pill">
+              {planFor(report, siteById(siteId)!).length} step{planFor(report, siteById(siteId)!).length === 1 ? "" : "s"}
+            </span>
+          </div>
+          <p className="muted small">
+            Order, not opinion: the checks that block the others first, then the answer engine, then the facts. Copy it
+            as a brief, or hand it to the todo lane below.
+          </p>
+          <ol className="platform-plan">
+            {planFor(report, siteById(siteId)!).map((step) => (
+              <li key={`${step.order}-${step.title}`}>
+                <strong>{step.title}</strong>{" "}
+                <span className={`pill ${step.state === "now" ? "is-warn" : ""}`}>
+                  {step.effort} · {step.state === "now" ? "blocking" : step.engine.toUpperCase()}
+                </span>
+                <p className="muted small">{step.why}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="row-actions">
+            <button
+              className="btn"
+              type="button"
+              onClick={() =>
+                copy(
+                  planAsMarkdown(planFor(report, siteById(siteId)!), siteById(siteId)!, report),
+                  "Copied the plan as a brief, with the site's address and the pages it was read from."
+                )
+              }
+            >
+              Copy the plan as a brief
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="answer-scores">
         <div className={`panel answer-score ${report.answers.aeo.score !== null && report.answers.aeo.score >= 60 ? "is-good" : ""}`}>

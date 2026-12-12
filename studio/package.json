@@ -22,7 +22,8 @@
     "audit:self": "tsx scripts/audit-self.mts",
     "audit:url": "tsx scripts/audit-url.mts",
     "typecheck:scripts": "tsc -p tsconfig.scripts.json",
-    "answers": "tsx scripts/write-answers.mts"
+    "answers": "tsx scripts/write-answers.mts",
+    "snapshots": "tsx scripts/fetch-snapshots.mts"
   },
   "dependencies": {
     "react": "19.2.6",
