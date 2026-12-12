@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { checkSite, checkUrl, pagePreview } from "../src/sitecheck.js";
 import { decideLinks } from "../src/atlasSpace.js";
 import { pageFacts } from "../src/plate.js";
+import { anatomyOf, stackOf } from "../src/pageAnatomy.js";
 import { PAGE_HEADERS, proxyPage } from "../src/pageProxy.js";
 import { clientKey, createLimiter, retryAfterSeconds } from "../src/rateLimit.js";
 
@@ -286,6 +287,9 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
               ...facts,
               image: facts.image ? `/api/site?image=${encodeURIComponent(facts.image)}` : null,
               truncated: page.truncated,
+              /* The page's parts, not just its picture: the room draws the stack
+                 the Anatomy tab draws, sized to hang where the poster hung. */
+              anatomy: stackOf(anatomyOf(page.html, verdict.url.toString())),
             },
           },
           PLATE_CACHE

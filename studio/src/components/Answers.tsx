@@ -1,6 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { answerAudit, ANSWER_OPTIONS, ENGINE_LABEL, type Engine } from "../aeoGeo";
 import { DEFAULT_PAGE, renderPage } from "../builder";
+import { todosFromAnswer } from "../answerTodos";
+import { rewriteAsMarkdown, rewriteOpening } from "../answerRewrite";
+import { freshTodos, describeTodos, todosAsMarkdown } from "../auditTodos";
+import { diffAsMarkdown } from "../auditDiff";
+import type { AnswerSweep } from "../answerSweep";
+import type { AuditDiff } from "../auditDiff";
 
 /**
  * The AEO and GEO bench: the two engines that quote, and what they can see.
@@ -28,8 +34,43 @@ export function Answers() {
   const [llmsPaste, setLlmsPaste] = useState("");
   const [engine, setEngine] = useState<Engine | "all">("all");
   const [said, setSaid] = useState("");
+  const [sweep, setSweep] = useState<{ sweep: AnswerSweep; diff?: AuditDiff | null } | null>(null);
+  const [sweepSaid, setSweepSaid] = useState("not read yet");
+  const [lane, setLane] = useState<string[]>([]);
+
+  /* The ranking of the pages this repository builds. It is written by
+     `npm run answers` after a build; before that, it is not there and the panel
+     says so rather than showing an empty table that looks like good news. */
+  useEffect(() => {
+    let live = true;
+    fetch("/answers.json")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: { sweep?: AnswerSweep; diff?: AuditDiff | null } | null) => {
+        if (!live) return;
+        if (!body?.sweep || !Array.isArray(body.sweep.pages)) {
+          setSweepSaid("no ranking yet — `npm run build` writes it (or `npm run answers`)");
+          return;
+        }
+        setSweep({ sweep: body.sweep, diff: body.diff ?? null });
+        setSweepSaid(body.sweep.line);
+      })
+      .catch(() => {
+        if (live) setSweepSaid("no ranking yet — `npm run build` writes it");
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  const copy = (text: string, done: string) => {
+    void navigator.clipboard?.writeText(text).then(
+      () => setSaid(done),
+      () => setSaid("The browser refused the clipboard.")
+    );
+  };
 
   const report = useMemo(() => answerAudit({ url, html, llms: llmsGiven ? llms : undefined }), [html, url, llms, llmsGiven]);
+  const rewritten = useMemo(() => rewriteOpening(report), [report]);
   const shown = report.checks.filter((check) => engine === "all" || check.engine === engine);
 
   const load = async (file: File) => {
@@ -139,6 +180,92 @@ export function Answers() {
             </li>
           ))}
         </ul>
+      </div>
+
+      <div className="panel">
+        <div className="shelf-head">
+          <h3>Every page this repository builds</h3>
+          <span className="pill">{sweepSaid}</span>
+        </div>
+        {sweep ? (
+          <>
+            <table className="answer-facts answer-sweep">
+              <thead>
+                <tr>
+                  <th>Page</th>
+                  <th>AEO</th>
+                  <th>GEO</th>
+                  <th>First thing wrong</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sweep.sweep.ranked.slice(0, 25).map((page) => (
+                  <tr key={page.url}>
+                    <td>{page.url.replace(/^https?:\/\/[^/]+/, "") || "/"}</td>
+                    <td className={page.aeo !== null && page.aeo < 50 ? "is-bad" : undefined}>{page.aeo ?? "—"}%</td>
+                    <td className={page.geo !== null && page.geo < 50 ? "is-bad" : undefined}>{page.geo ?? "—"}%</td>
+                    <td className="muted small">{page.worst}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="muted small">
+              {sweep.sweep.ranked.length > 25 ? `The worst 25 of ${sweep.sweep.ranked.length}. ` : ""}
+              Worst first. The ranking is written by <code>npm run answers</code> from the built pages, so it is the
+              same reading as the one above, applied seventy-odd times.
+            </p>
+            {sweep.sweep.common.length > 0 && (
+              <p className="muted small">
+                Failed most often: {sweep.sweep.common.slice(0, 5).map((entry) => `${entry.name} (${entry.count})`).join(" · ")}
+              </p>
+            )}
+            {sweep.diff && (
+              <pre className="answer-diff">{diffAsMarkdown(sweep.diff, "Since the last sweep")}</pre>
+            )}
+          </>
+        ) : (
+          <p className="muted small">{sweepSaid}</p>
+        )}
+      </div>
+
+      <div className="panel">
+        <h3>The opening paragraph, rewritten from the page's own facts</h3>
+        <p className="muted small">{rewritten.note}</p>
+        <blockquote className="answer-rewrite">{rewritten.paragraph}</blockquote>
+        <div className="row-actions">
+          <button className="btn ghost small-btn" type="button" onClick={() => copy(rewritten.paragraph, "Copied the paragraph.")}>
+            Copy the paragraph
+          </button>
+          <button
+            className="btn ghost small-btn"
+            type="button"
+            onClick={() => copy(rewriteAsMarkdown(rewritten, report.title || url), "Copied it with the facts it used and what is still to write.")}
+          >
+            Copy it with its working
+          </button>
+          {rewritten.missing.length > 0 && <span className="muted small">{rewritten.missing.length} gaps marked</span>}
+        </div>
+
+        <h3>Or hand the findings to the todo lane</h3>
+        <p className="muted small">
+          Every failure as a registry-shaped todo, with the check's own fix as the reason and the blocking ones first —
+          the same emitter the site audit uses, so the two lists cannot disagree.
+        </p>
+        <div className="row-actions">
+          <button
+            className="btn"
+            type="button"
+            onClick={() => {
+              const todos = todosFromAnswer(report, "this-page");
+              const { fresh, known } = freshTodos(lane, todos);
+              setLane([...lane, ...fresh.map((todo) => todo.id)]);
+              copy(todosAsMarkdown(fresh, `${report.title || url} — AEO and GEO`), `${describeTodos(fresh, known)} Copied as Markdown.`);
+            }}
+          >
+            Copy as todos
+          </button>
+          <span className="muted small">{report.checks.filter((check) => check.verdict === "fail").length} failures</span>
+        </div>
       </div>
 
       <div className="answer-split">

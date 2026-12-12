@@ -382,26 +382,10 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
-    id: "anatomy-in-the-room",
-    title: "The room shows the page's parts, not its picture",
-    why: "`PageAnatomy3D` draws a page as the blocks it is made of, and it stands in the Anatomy tab. The room — `ProjectSpace3D` — still hangs a plate: a flat screenshot where the header, the sidebar and the hero are the same grey smudge at poster size. The next step is to replace the plate in a project's room with the same stack, so opening a project shows you its shape before you open a page of it. The reading already exists and is pure; this is a swap of one renderer for another in one component.",
-    effort: "M",
-    where: "studio",
-    state: "next",
-  },
-  {
-    id: "answers-to-todos",
-    title: "AEO and GEO findings in the same lane as the SEO ones",
-    why: "`src/aeoGeo.ts` carries a fix line on every failure and `src/auditTodos.ts` already turns fixes into registry-shaped todos with a stable id. They are not connected: a page can fail six answer-engine checks and the todo page says nothing. Wiring `answerAudit` through `todosFromReport` (with an `aeo:` / `geo:` prefix so the two are not confused) is a small change and it is the difference between a score and a work queue.",
+    id: "answers-in-sandbox",
+    title: "The AEO and GEO sweep in the Sandbox workflow",
+    why: "`npm run answers` writes the ranking, the snapshot and the todos, and `docs/ANSWERS-SNAPSHOT.json` is the comparison. What is missing is the runner: a step in `Sandbox` that runs it after the build and puts the line — 73 pages, so much answer engine, so much generative, the movement since last time — in the summary and the artifact. Then the number in this repository moves in a place a person can watch without opening a terminal.",
     effort: "S",
-    where: "studio",
-    state: "next",
-  },
-  {
-    id: "answers-sweep",
-    title: "The bench, pointed at every page this repository builds",
-    why: "The AEO & GEO tab reads one page at a time, and the built pages are the ones most likely to be wrong in the same way. A build step that writes `src/generated/answers.json` for the 73 built pages would let the tab open with the work already ranked — worst first, with the fix beside each — and let the Sandbox workflow report the movement between runs.",
-    effort: "M",
     where: "studio",
     state: "next",
   },
@@ -522,6 +506,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "branch",
+    title: "The room shows the parts, and the two engines are measured across every page we build",
+    what: "**The plate in the room became the page.** `/api/site?plate=` now answers with the page's parts as well as its picture (`stackOf(anatomyOf(html))`), and `ProjectSpace3D` hangs the stack where the poster hung: header as the band it is, sidebar standing beside the content, hero above it — turning with the room so it reads as a page and not a wall of edges. The picture stays behind it for a page whose markup could not be read, and the frame stays for the highlight, so nothing that worked stopped working. **All four of the AEO and GEO directions, not one of them.** `answerSweep.ts` runs the bench over every built page and ranks them worst first; `npm run answers` writes `public/answers.json` for the tab, `docs/ANSWERS-SNAPSHOT.json` as the run to compare against next time, and `docs/ANSWERS.md` as todos. `answerRewrite.ts` writes the replacement first paragraph from the page's own facts — a price only if the page states one, a date only if it names one, and a square bracket wherever the page is silent — with the facts it used and the gaps still to write, because a draft that hides its gaps is a draft somebody publishes by mistake. `answerTodos.ts` hands every failure to the same emitter the site audit uses (ids prefixed `aeo:` and `geo:`, blocking checks as `now`, deduplicated across runs), so the two lanes cannot disagree. And the sweep carries a diff against the last snapshot, in the words the site audit already uses. **What it found, on its first run:** 73 built pages, **10% average for an answer engine and 8% for a generative one**, every page failing — no contact facts on any of them (73), no external source on any (73), question headings with no answer under 66 of them, and the answer never before the pitch on 58. The Studio's own front page scores **0% on both**. That is not a bug in the reading: the pages this repository builds genuinely have nothing for a model to quote, and now the todo page says so 188 times with the fix beside each.",
+    date: "2026-11-20",
+  },
   {
     ref: "branch",
     title: "The page as parts in three dimensions, a bench for the two engines that quote, and a chalkboard",
