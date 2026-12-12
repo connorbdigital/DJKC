@@ -382,6 +382,30 @@ export const TODOS: StudioTodo[] = [
     state: "next",
   },
   {
+    id: "anatomy-in-the-room",
+    title: "The room shows the page's parts, not its picture",
+    why: "`PageAnatomy3D` draws a page as the blocks it is made of, and it stands in the Anatomy tab. The room — `ProjectSpace3D` — still hangs a plate: a flat screenshot where the header, the sidebar and the hero are the same grey smudge at poster size. The next step is to replace the plate in a project's room with the same stack, so opening a project shows you its shape before you open a page of it. The reading already exists and is pure; this is a swap of one renderer for another in one component.",
+    effort: "M",
+    where: "studio",
+    state: "next",
+  },
+  {
+    id: "answers-to-todos",
+    title: "AEO and GEO findings in the same lane as the SEO ones",
+    why: "`src/aeoGeo.ts` carries a fix line on every failure and `src/auditTodos.ts` already turns fixes into registry-shaped todos with a stable id. They are not connected: a page can fail six answer-engine checks and the todo page says nothing. Wiring `answerAudit` through `todosFromReport` (with an `aeo:` / `geo:` prefix so the two are not confused) is a small change and it is the difference between a score and a work queue.",
+    effort: "S",
+    where: "studio",
+    state: "next",
+  },
+  {
+    id: "answers-sweep",
+    title: "The bench, pointed at every page this repository builds",
+    why: "The AEO & GEO tab reads one page at a time, and the built pages are the ones most likely to be wrong in the same way. A build step that writes `src/generated/answers.json` for the 73 built pages would let the tab open with the work already ranked — worst first, with the fix beside each — and let the Sandbox workflow report the movement between runs.",
+    effort: "M",
+    where: "studio",
+    state: "next",
+  },
+  {
     id: "process-pages-head",
     title: "The process pages have no canonical and no schema",
     why: "`npm run audit:self` scores `dist/process/*.html` between 48% and 60%: they are written by `write-process-pages.mts` with a title, a description and nothing else. Canonical, `og:url` and one `Article` or `HowTo` block each would lift the whole set — the same fix the templates just had, in the other generator. Not done in the same change because the process pages have no single origin: they are served from this deployment *and* quoted as files.",
@@ -498,6 +522,12 @@ export interface LandedItem {
 }
 
 export const LANDED: LandedItem[] = [
+  {
+    ref: "branch",
+    title: "The page as parts in three dimensions, a bench for the two engines that quote, and a chalkboard",
+    what: "**The plate stops being a picture.** `src/pageAnatomy.ts` reads a page instead of photographing it: the landmarks in the markup (`header`, `nav`, `main`, `aside`, `footer`, `form`, `section`, and the `div id=\"header\"` that does the same job a thousand times a day), the headings inside them, the repeated children that make a card grid, and the block that carries the `h1` — which is the hero whoever wrapped it. What comes out is a stack of boxes sized by the page's own content, and `PageAnatomy3D` extrudes it with three.js: header as a thin band, navigation as a strip, hero as the slab under it, sidebar standing beside the content, form and footer at the bottom. Drag to turn, wheel to come closer, hover to name a block; a page with no landmarks still gets one honest body block rather than an empty room. It works on pasted HTML, on a saved file, and on the builder's own page — no key, no network. **A bench for the two engines that quote.** `src/aeoGeo.ts` scores AEO and GEO apart, because they fail differently: answer engines want a question, an answer and the answer before the pitch (question-shaped headings, a definition, passages short enough to lift), while generative engines want checkable facts (a price with a currency, a date, an address, a unit, somebody accountable, a source). Every finding carries the sentence it rests on, and the report carries the passages worth quoting, the passages that cannot be lifted and why (a pronoun at the start needs the sentence before it), every fact with where it was found, and the questions the page answers with their word counts. Undecidable is never a pass. The tab also lists, as data, the six directions it could go in — ranked passes over every built page, a rewrite of the opening paragraph from the page's own facts, the findings handed to `auditTodos.ts`, snapshots over time, and the honest ceiling that asking ChatGPT and Perplexity directly needs keys and egress and therefore belongs in the Sandbox workflow. **And a chalkboard.** `src/board.ts` derives notes from the registry and `Chalkboard` lays them out as Now / Next / Later, drag to move, double click for the whole note, a chalk pen that draws on the board in five colours. It is a **view**: moving a note changes the board, not `resources.ts`, so `docs/TODO.md` still says what it said — the board says so in its own words rather than pretending. Chalk strokes are simplified to the points that turn a corner before they are saved, because a minute of scribbling is thousands of pointer events. 62 tests: 17 on the anatomy and its stack, 23 on the two engines and the facts, 22 on the board, the chalk and the saved layout.",
+    date: "2026-11-20",
+  },
   {
     ref: "branch",
     title: "A site's plate is our picture of it, not a stranger's",
