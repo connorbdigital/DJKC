@@ -448,3 +448,65 @@ function transformZ(block: AnatomyBlock): number {
 export function anatomyLines(anatomy: Anatomy): string[] {
   return anatomy.blocks.map((block, index) => `${String(index + 1).padStart(2, "0")} ${ANATOMY_LABEL[block.kind]} — ${block.label} · ${block.detail}`);
 }
+
+/**
+ * The drawn form, small enough to send to a browser.
+ *
+ * The room asks the proxy for a page's plate and gets its anatomy in the same
+ * breath, so the stack is drawn from the page's own markup rather than from a
+ * picture of it. Blocks keep only what the drawing needs — the kind decides the
+ * colour, the numbers decide the box — because nine pages of prose is a payload
+ * nobody wants on a phone.
+ */
+export interface AnatomyBox3D {
+  kind: AnatomyKind;
+  label: string;
+  x: number;
+  y: number;
+  z: number;
+  width: number;
+  height: number;
+  depth: number;
+}
+
+export interface AnatomyStack {
+  height: number;
+  note: string;
+  boxes: AnatomyBox3D[];
+}
+
+export function stackOf(anatomy: Anatomy): AnatomyStack {
+  return {
+    height: anatomy.height,
+    note: anatomy.note,
+    boxes: anatomy.boxes.map((box) => ({
+      kind: box.block.kind,
+      label: box.block.label,
+      x: box.x,
+      y: box.y,
+      z: box.z,
+      width: box.width,
+      height: box.height,
+      depth: box.depth,
+    })),
+  };
+}
+
+/** Is this a stack a room can draw? A proxy that answers with an error must not be trusted. */
+export function isAnatomyStack(value: unknown): value is AnatomyStack {
+  if (!value || typeof value !== "object") return false;
+  const stack = value as Partial<AnatomyStack>;
+  return (
+    typeof stack.height === "number" &&
+    stack.height > 0 &&
+    Array.isArray(stack.boxes) &&
+    stack.boxes.length > 0 &&
+    stack.boxes.every(
+      (box) =>
+        Boolean(box) &&
+        typeof box.kind === "string" &&
+        ANATOMY_KINDS.includes(box.kind as AnatomyKind) &&
+        ["x", "y", "z", "width", "height", "depth"].every((key) => typeof (box as unknown as Record<string, unknown>)[key] === "number")
+    )
+  );
+}

@@ -1,4 +1,5 @@
 import type { PageFacts } from "./plate";
+import { isAnatomyStack, type AnatomyStack } from "./pageAnatomy";
 
 /**
  * The client side of the plate endpoint.
@@ -17,6 +18,8 @@ export interface Plate extends PageFacts {
   image: string | null;
   /** True when the page was longer than the ceiling the reader allows. */
   truncated?: boolean;
+  /** The page's parts, when the proxy could read them: what the room draws. */
+  anatomy?: AnatomyStack;
 }
 
 const ENDPOINT = "/api/site?plate=";
@@ -101,6 +104,9 @@ export function loadPlate(url: string): Promise<Plate | null> {
       const body: unknown = await response.json();
       const plate = (body as { plate?: unknown })?.plate;
       if (!isPlate(plate)) return null;
+      /* The stack is optional: a proxy without it still gives a picture, and a
+         malformed one is dropped rather than drawn as a pile of zeroes. */
+      if (plate.anatomy !== undefined && !isAnatomyStack(plate.anatomy)) delete plate.anatomy;
       settled.set(url, plate);
       writeStore(url, plate);
       return plate;

@@ -17,6 +17,7 @@ studio/src/generated/*.json
 
 # Generated at build time from siteTemplates.ts (npm run pages:templates).
 studio/public/templates/
+studio/public/answers.json
 
 # Screenshots are ours and belong in the repo: taken in CI, dated by the manifest.
 !studio/public/shots/

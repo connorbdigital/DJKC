@@ -1,0 +1,1010 @@
+{
+  "taken": "2026-12-12T20:45:49.398Z",
+  "kind": "site",
+  "source": "the pages this repository builds",
+  "pages": [
+    {
+      "url": "https://studio-connorbdigital.vercel.app/",
+      "score": 0,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:definition",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/blocked-dates.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/booking-chat.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/booking-desk.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/booking-form-deposits.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/calendar-feed.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/deploy-window.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/",
+      "score": 17,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:definition",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/mailing-list.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/notifications.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/page-audit.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/start-again.html",
+      "score": 49,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/static-seo-pages.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/sticky-cta-bar.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/storage-kv.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/store-core.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/supplier-catalogue.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/theme-colour.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/wordpress-bridge.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+      "score": 32,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/",
+      "score": 42,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/privacy.html",
+      "score": 56,
+      "failed": [
+        "aeo:faq",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+      "score": 32,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+      "score": 40,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/areas.html",
+      "score": 47,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/",
+      "score": 59,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+      "score": 40,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/privacy.html",
+      "score": 56,
+      "failed": [
+        "aeo:faq",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+      "score": 40,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/",
+      "score": 47,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+      "score": 32,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/privacy.html",
+      "score": 56,
+      "failed": [
+        "aeo:faq",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+      "score": 40,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/",
+      "score": 44,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/",
+      "score": 42,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/privacy.html",
+      "score": 56,
+      "failed": [
+        "aeo:faq",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+      "score": 40,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+      "score": 31,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/",
+      "score": 42,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/privacy.html",
+      "score": 56,
+      "failed": [
+        "aeo:faq",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+      "score": 40,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/",
+      "score": 47,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+      "score": 40,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/privacy.html",
+      "score": 61,
+      "failed": [
+        "aeo:faq",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+      "score": 40,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+      "score": 44,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+      "score": 31,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+      "score": 31,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+      "score": 24,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/",
+      "score": 42,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+      "score": 40,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/privacy.html",
+      "score": 56,
+      "failed": [
+        "aeo:faq",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+      "score": 40,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html",
+      "score": 31,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    }
+  ]
+}

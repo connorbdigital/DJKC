@@ -7,6 +7,7 @@ import { knownPlate, loadPlate } from "../plateClient";
 import { plateLayout } from "../plate";
 import { plateTexture } from "../plateDraw";
 import { arcPoints, framingFor, PLATE_HEIGHT, PLATE_WIDTH, ringLayout, ringRadius, toneFor, type Vec3 } from "../space3d";
+import { anatomyStack, disposeStack } from "../anatomyScene";
 import ProjectSpace from "./ProjectSpace";
 
 /**
@@ -209,7 +210,13 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
   const zoom = useRef<(factor: number) => void>(() => {});
   /* The room is built once; these are the two things it hands back to React —
      the posters it can paint later, and the streams it redraws when reads land. */
-  const plates = useRef(new Map<string, THREE.Mesh>());
+  const plates = useRef(new Map<string, THREE.Object3D>());
+  /* The page's parts, standing where its picture hung. */
+  const stacks = useRef(new Map<string, THREE.Group>());
+  /* Where each poster hangs and how big it is, kept across effects so a stack can
+     be built when its page's markup arrives, after the room is already standing. */
+  const posters = useRef(new Map<string, { position: Vec3; width: number; height: number }>());
+  const plateScene = useRef<THREE.Scene | null>(null);
   /* The real thing, not a drawing of it: a page's own markup, framed from this
      origin. `show` promotes a page to live, and the room remembers the order so
      it can drop the oldest when a sixth is asked for. */
@@ -262,7 +269,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
   /* ------------------------------------------------------------------ plates */
   const paintPlate = useCallback((id: string, texture: THREE.Texture) => {
     const plate = plates.current.get(id);
-    if (!plate) return;
+    if (!plate || !(plate instanceof THREE.Mesh)) return;
     const material = plate.material as THREE.MeshBasicMaterial;
     if (material.map === texture && material.opacity === 1) return;
     material.map = texture;
@@ -271,6 +278,30 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
     material.needsUpdate = true;
     const frame = plate.userData.frame as THREE.LineSegments | undefined;
     if (frame) frame.visible = true;
+  }, []);
+
+  /**
+   * Hang the page's parts where its picture went.
+   *
+   * A plate is one plane; this is the page itself, extruded — the header as the
+   * band it is, the sidebar standing beside the content, the hero above it. The
+   * picture stays hidden behind it as the fallback for a page whose markup the
+   * proxy could not read, and the poster's frame is kept so the highlight still
+   * has something to light.
+   */
+  const buildStack = useCallback((id: string, plate: { anatomy?: import("../pageAnatomy").AnatomyStack }) => {
+    const poster = posters.current.get(id);
+    const scene = plateScene.current;
+    if (!plate.anatomy || !poster || !scene) return;
+    if (stacks.current.has(id)) return;
+    const built = anatomyStack(plate.anatomy, { width: poster.width * 0.92 });
+    built.group.position.set(poster.position[0], poster.position[1], poster.position[2]);
+    built.group.userData = { id, stack: true };
+    scene.add(built.group);
+    stacks.current.set(id, built.group);
+    /* The picture goes behind the parts: a page is not a poster. */
+    const mesh = plates.current.get(id);
+    if (mesh instanceof THREE.Mesh) mesh.visible = false;
   }, []);
 
   useEffect(() => {
@@ -285,6 +316,9 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
         withHref.map(async (node) => {
           const plate = knownPlate(node.href) || (await loadPlate(node.href));
           if (!live || !plate) return;
+          /* The parts first: they are read from the page itself and arrive with
+             the plate, so the room shows a shape before it shows a picture. */
+          if (plate.anatomy) buildStack(node.id, plate);
           const texture = await plateTexture(plateLayout(plate), plate.image, { scale: 2 });
           if (!live || !texture) return;
           paintPlate(node.id, texture);
@@ -295,13 +329,14 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
     return () => {
       live = false;
     };
-  }, [seed, paintPlate]);
+  }, [seed, paintPlate, buildStack]);
 
   /* ------------------------------------------------------------------ scene */
   useEffect(() => {
     const host = mount.current;
     if (!host) return;
     const scene = new THREE.Scene();
+    plateScene.current = scene;
     scene.background = new THREE.Color("#06030c");
     scene.fog = new THREE.FogExp2(0x06030c, 0.012);
 
@@ -421,6 +456,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       scene.add(plate);
       plates.current.set(node.id, plate);
       posterAt.set(node.id, { position: item.plate.position, width: item.plate.width, height: item.plate.height });
+      posters.current.set(node.id, { position: item.plate.position, width: item.plate.width, height: item.plate.height });
     });
 
     if (seed.hub.href && !moduleNames) {
@@ -444,6 +480,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
         width: PLATE_WIDTH * 1.15,
         height: PLATE_HEIGHT * 1.15,
       });
+      posters.current.set(seed.hub.id, { position: [0, 2.1, -2.2], width: PLATE_WIDTH * 1.15, height: PLATE_HEIGHT * 1.15 });
     }
 
     /* Streams. Redrawn whenever a page's links come back. */
@@ -686,6 +723,12 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
         const angle = id === seed.hub.id ? 0 : Math.atan2(camera.position.x - plate.position.x, camera.position.z - plate.position.z);
         plate.rotation.set(id === seed.hub.id ? 0 : -0.06, angle, 0);
       }
+      /* And the parts turn with them, so the stack reads as the page and not as
+         a wall of thin edges. */
+      for (const [id, stack] of stacks.current) {
+        const angle = id === seed.hub.id ? 0 : Math.atan2(camera.position.x - stack.position.x, camera.position.z - stack.position.z);
+        stack.rotation.set(id === seed.hub.id ? 0 : -0.06, angle, 0);
+      }
       renderer.render(scene, camera);
       cssRenderer.render(scene, camera);
       raf = requestAnimationFrame(loop);
@@ -713,13 +756,20 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
         else material?.dispose?.();
       });
       plates.current.clear();
+      for (const group of stacks.current.values()) {
+        scene.remove(group);
+        disposeStack(group);
+      }
+      stacks.current.clear();
+      posters.current.clear();
+      plateScene.current = null;
       if (renderer.domElement.parentElement === host) host.removeChild(renderer.domElement);
     };
     /* Built once per project, and rebuilt when the room is shown again after the
        list: the stage element is new each time, and an effect that did not re-run
        would leave it as an empty black rectangle. */
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seed, view, paintPlate]);
+  }, [seed, view, paintPlate, buildStack]);
 
   /* Redraw the streams when the reads land. */
   useEffect(() => {
