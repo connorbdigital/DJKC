@@ -20,6 +20,9 @@ import { Anything } from "./components/Anything";
 import { StudioPane } from "./components/StudioPane";
 import { Builder } from "./components/Builder";
 import { ProjectSeo } from "./components/ProjectSeo";
+import { Anatomy } from "./components/Anatomy";
+import { Answers } from "./components/Answers";
+import { Chalkboard } from "./components/Chalkboard";
 import { Palette } from "./components/Palette";
 import type { Command } from "./palette";
 import { PROJECTS } from "./atlas";
@@ -45,7 +48,10 @@ type Tab =
   | "deploys"
   | "anything"
   | "atlas"
-  | "city";
+  | "city"
+  | "anatomy"
+  | "answers"
+  | "board";
 
 /** `#tab=shelf` opens that tab, and `#atlas/<node>` has to open the space.
  *  A link you cannot share is a link you have to describe instead. */
@@ -156,6 +162,30 @@ const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string
     glyph: "▣",
     blurb:
       "Walk the building: a corridor with a room for every district. Stand in the Projects room and open one, and its own room holds every page and the links between them. Everything in the Atlas, at the scale of a person.",
+  },
+  {
+    id: "anatomy",
+    label: "Anatomy (3D)",
+    group: "look",
+    glyph: "◱",
+    blurb:
+      "A page as the parts it is made of, standing in the room: the header as a band, the sidebar beside the content, the hero above it. Read from the HTML, not photographed, so you can turn it and see the proportions.",
+  },
+  {
+    id: "answers",
+    label: "AEO & GEO",
+    group: "ask",
+    glyph: "“",
+    blurb:
+      "The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network.",
+  },
+  {
+    id: "board",
+    label: "Board",
+    group: "look",
+    glyph: "▨",
+    blurb:
+      "The todo lane on a chalkboard: drag a note between Now, Next and Later, pick up the chalk, and leave the registry itself untouched.",
   },
   {
     id: "atlas",
@@ -635,6 +665,10 @@ export function App() {
       {repos && tab === "features" && <Features token={token} repos={repos} />}
       {/* The builder needs no token and no repository: it is a page and a string. */}
       {tab === "builder" && <Builder />}
+      {/* Neither does any of these three: HTML in, shapes and judgements out. */}
+      {tab === "anatomy" && <Anatomy />}
+      {tab === "answers" && <Answers />}
+      {tab === "board" && <Chalkboard />}
       {repos && tab === "search" && <Search token={token} repos={repos} login={login} />}
       {repos && tab === "draft" && <Draft token={token} repos={repos} />}
       {/* The shelf needs no token and no network: it is the same on a bad day. */}

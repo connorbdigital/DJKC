@@ -1668,9 +1668,9 @@ export const STUDIO_COMPONENTS: {
   {
     id: "tabs",
     label: "The tab row",
-    line: "Projects, Packs, Feature library, Search, Agent, Standards, Pitch sheet, Anything, Shelf, City, Atlas (3D).",
+    line: "Projects, Packs, Feature library, Builder, Search, Agent, Standards, Pitch sheet, SEO & AEO, Page audit, Universal, AEO & GEO, Anything, Shelf, Deploys, Board, City, Anatomy (3D), Atlas (3D).",
     detail:
-      "Eleven tabs in three groups: build, ask and read, look around. The grouping is the point — a row of eleven names is a row, not a way around.",
+      "Every tab in three groups: build, ask and read, look around. The grouping is the point — a long row of names is a row, not a way around. The count is not typed here on purpose: it lives in `App.tsx` and is read from there by the tests.",
     bullets: ["studio/src/App.tsx", "Grouped: build / ask / look", "Every tab is a hash link"],
     file: "studio/src/App.tsx",
   },
@@ -1688,7 +1688,7 @@ export const STUDIO_COMPONENTS: {
     label: "The palette",
     line: "⌘K: every project, pack, process, brief and site, one key away.",
     detail:
-      "A command palette over everything the space knows. It exists because the tabs are eleven and the things are hundred-and-fifty: the keyboard has to be faster than the mouse.",
+      "A command palette over everything the space knows. It exists because the tabs are many and the things are hundred-and-fifty: the keyboard has to be faster than the mouse.",
     bullets: ["studio/src/components/Palette.tsx", "⌘K or Ctrl-K", "Search over the whole inventory"],
     file: "studio/src/components/Palette.tsx",
   },
