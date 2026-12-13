@@ -103,6 +103,7 @@ const navFor = (groups: Ctx["groups"], activeHref?: string): NavItem[] => [
   { label: "Guides", href: "guides/index.html", current: activeHref === "guides/index.html" },
   { label: "Delivery & returns", href: "pages/delivery-returns.html", current: activeHref === "pages/delivery-returns.html" },
   { label: "Where it ships from", href: "pages/where-it-ships-from.html", current: activeHref === "pages/where-it-ships-from.html" },
+  { label: "Supplier commitments", href: "pages/supplier-commitments.html", current: activeHref === "pages/supplier-commitments.html" },
   { label: "Buying from abroad", href: "pages/imports.html", current: activeHref === "pages/imports.html" },
 ];
 
@@ -1257,6 +1258,67 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: title }])}
      so that if the shop ever changes, the page it contradicts is obvious. */
 
   const legalPages: { slug: string; title: string; description: string; lede: string; sections: { heading: string; body: string[] }[] }[] = [
+    /* The page a distributor asks for and almost never gets: what this shop will
+       and will not do with a supplier's brand, in the shop's own words, dated. It
+       is deliberately narrower than a marketing page — each commitment is one a
+       customer or a supplier could check against a listing, and the ones this shop
+       cannot promise are named as not promised rather than quietly dropped. */
+    {
+      slug: "supplier-commitments",
+      title: "Supplier commitments",
+      description: `How ${BRAND.name} uses a supplier's brand, name and photographs: the four commitments, in plain words, dated.`,
+      lede: "Four commitments about how this shop uses a supplier's brand, name and photographs — written down because a sentence in an email is worth less than a page a listing can be pointed at.",
+      sections: [
+        {
+          heading: "Who this applies to",
+          body: [
+            `This page applies to every product ${BRAND.name} sells that is made or supplied by somebody else, whether it was bought for stock or shipped directly from the supplier. It is the shop's commitment, not the supplier's, and it does not replace their terms — where the two differ, the supplier's terms win and this page is wrong and should be corrected.`,
+            `It was last reviewed on ${UPDATED}. It is dated because a commitment without a date is an opinion.`,
+          ],
+        },
+        {
+          heading: "1. Not on Amazon",
+          body: [
+            "This shop does not list supplier products on Amazon, and does not authorise anybody else to list them on Amazon on its behalf.",
+            "If a listing that looks like this shop's appears there, it is not this shop's, and the finder is asked to report it to the address below so it can be disputed.",
+          ],
+        },
+        {
+          heading: "2. The brand belongs on our own site and in person",
+          body: [
+            "A supplier's name, logo and photographs are used on this shop's own pages, in its own product listings, and in physical retail where the shop is selling in person. They are not used to decorate anything unrelated to that supplier's products.",
+            "Product photographs are the supplier's. Where this shop has taken its own, it says so on the product page.",
+          ],
+        },
+        {
+          heading: "3. Marketplaces are white-label",
+          body: [
+            "Where this shop sells through a third-party marketplace, the listing is presented under this shop's own name. The supplier's brand is not used to win the listing, and their photographs are not the listing's only picture.",
+            "No marketplace listing is created for a product whose terms forbid it, whatever the commercial temptation — the terms are the constraint, and this page is where that is recorded.",
+          ],
+        },
+        {
+          heading: "4. No paid search on someone else's name",
+          body: [
+            "This shop does not bid on a supplier's brand names in any paid search system, and does not buy placements on price-comparison services that use those names to sell the click.",
+            "Ordinary editorial mentions are not paid search: writing about a product, linking to it, and being found for it are what a shop is for. What is ruled out is paying to appear in front of somebody who typed the supplier's name looking for the supplier.",
+          ],
+        },
+        {
+          heading: "What this page does not promise",
+          body: [
+            "It does not promise exclusivity, a price, a delivery time, or that a product will stay in stock — those are commercial matters settled with the supplier in writing.",
+            "It does not claim a trade account that does not exist yet. Where the shop is supplied directly and where it buys through a wholesaler is a fact about each product, and saying otherwise here would be the kind of claim this page exists to avoid.",
+          ],
+        },
+        {
+          heading: "How to check, or complain",
+          body: [
+            `Write to ${BRAND.email} with the page or listing you are looking at. A complaint about a brand being used wrongly is answered within two working days, with what was found — including when what was found is that this page was not followed.`,
+          ],
+        },
+      ],
+    },
     {
       slug: "privacy",
       title: "Privacy notice",
@@ -2331,7 +2393,7 @@ Sitemap: ${BRAND.url}/sitemap.xml
   for (const issue of imported.issues) byProblem.set(`${issue.action}: ${issue.problem}`, (byProblem.get(`${issue.action}: ${issue.problem}`) ?? 0) + 1);
   for (const [problem, count] of [...byProblem].sort((a, b) => b[1] - a[1])) console.log(`  ${String(count).padStart(3)} × ${problem}`);
   console.log(`departments   ${groups.map((group) => `${group.department.id} ${group.products.length}`).join(", ")}`);
-  console.log(`pages         home + ${groups.length} departments (${groups.filter((group) => !group.products.length).length} opening soon) + ${products.length} products + shop + search + 3 policy pages`);
+  console.log(`pages         home + ${groups.length} departments (${groups.filter((group) => !group.products.length).length} opening soon) + ${products.length} products + shop + search + ${legalPages.length} policy pages`);
   console.log(`schema        Product, Offer, ReturnPolicy, Breadcrumb, CollectionPage, ItemList, FAQPage, OnlineStore, WebSite+SearchAction`);
   console.log(`data          products.json, search-index.json, google-feed.csv (${feed.rows.length} rows, ${feed.rejected.length} rejected, ${feed.warnings.length} warned), openai-feed.csv (${acp.rows.length} rows, ${acp.rejected.length} rejected), .well-known/ucp, llms.txt, llms-full.txt, sitemap.xml, robots.txt`);
   console.log(`validation    ${validation.length === 0 ? "0 issues" : `${validation.length} issues: ${validation.slice(0, 4).join("; ")}`}`);

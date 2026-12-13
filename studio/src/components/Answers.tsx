@@ -7,6 +7,7 @@ import { rewriteAsMarkdown, rewriteOpening } from "../answerRewrite";
 import { freshTodos, describeTodos, todosAsMarkdown } from "../auditTodos";
 import { diffAsMarkdown } from "../auditDiff";
 import type { AnswerSweep } from "../answerSweep";
+import { SEO_BLIND, seoOf, type SeoLane } from "../seoParity";
 import type { AuditDiff } from "../auditDiff";
 import {
   PLATFORM_SITES,
@@ -36,6 +37,9 @@ const DEMO = renderPage(DEFAULT_PAGE);
 
 const MARK: Record<string, string> = { pass: "✓", fail: "✗", unknown: "?" };
 
+/** The search-engine reading of the same page, in the same shape as the two above. */
+const searchOf = (url: string, html: string) => seoOf(url, html);
+
 export function Answers() {
   const [html, setHtml] = useState(DEMO);
   const [url, setUrl] = useState("https://studio.example/builder/demo");
@@ -50,6 +54,8 @@ export function Answers() {
   const [reading, setReading] = useState("");
   const [sweep, setSweep] = useState<{ sweep: AnswerSweep; diff?: AuditDiff | null } | null>(null);
   const [sweepSaid, setSweepSaid] = useState("not read yet");
+  const [seo, setSeo] = useState<SeoLane | null>(null);
+  const [seoSaid, setSeoSaid] = useState("not read yet");
   const [lane, setLane] = useState<string[]>([]);
 
   /* The saved copies of the three real sites, if the Snapshots workflow has run.
@@ -97,6 +103,30 @@ export function Answers() {
     };
   }, []);
 
+  /* The search-engine lane, over exactly the pages the answer lane read. Written
+     by the same `npm run answers`, so the three readers are one run and not three
+     opinions of three runs. */
+  useEffect(() => {
+    let live = true;
+    fetch("/seo.json")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: SeoLane | null) => {
+        if (!live) return;
+        if (!body || !Array.isArray(body.pages)) {
+          setSeoSaid("no search sweep yet — `npm run answers` writes it");
+          return;
+        }
+        setSeo(body);
+        setSeoSaid(body.line);
+      })
+      .catch(() => {
+        if (live) setSeoSaid("no search sweep yet — `npm run answers` writes it");
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+
   const copy = (text: string, done: string) => {
     void navigator.clipboard?.writeText(text).then(
       () => setSaid(done),
@@ -107,6 +137,9 @@ export function Answers() {
   const report = useMemo(() => answerAudit({ url, html, llms: llmsGiven ? llms : undefined }), [html, url, llms, llmsGiven]);
   const rewritten = useMemo(() => rewriteOpening(report), [report]);
   const shown = report.checks.filter((check) => engine === "all" || check.engine === engine);
+  /* The third reader. Same page, same run, the engine the shop's own audit page
+     uses — so the number here and the number there cannot disagree. */
+  const search = useMemo(() => searchOf(url, html), [url, html]);
 
   /** The saved copy, straight off this deployment: no network to the site at all. */
   const readSaved = async (url: string, file: string) => {
@@ -342,6 +375,13 @@ export function Answers() {
             {report.answers.geo.pass} pass · {report.answers.geo.fail} fail · {report.answers.geo.unknown} unknown
           </span>
         </div>
+        <div className={`panel answer-score ${search.score !== null && search.score >= 60 ? "is-good" : ""}`}>
+          <span className="eyebrow">Search</span>
+          <strong>{search.score ?? "—"}%</strong>
+          <span className="muted small">
+            {search.failed} search checks failing · same engine as the shop's audit page
+          </span>
+        </div>
         <div className="panel answer-score">
           <span className="eyebrow">What it found</span>
           <strong>
@@ -386,6 +426,86 @@ export function Answers() {
             </li>
           ))}
         </ul>
+      </div>
+
+      <div className="panel">
+        <div className="shelf-head">
+          <h3>The same page, for a search engine</h3>
+          <span className={`pill ${search.failed ? "is-warn" : ""}`}>
+            {search.failed ? `${search.failed} failing` : "nothing failing"}
+          </span>
+        </div>
+        <p className="muted small">
+          Everything the answer engines need, the search engine needs too — a title, a canonical, a heading that names the
+          thing, text rather than a picture of text. What differs is what each one does with it, so the checks are the
+          search engine's own, run by the engine behind the shop's <code>/audit.html</code>: one verdict, two places.
+        </p>
+        <ul className="answer-checks">
+          {search.report.checks
+            .filter((check) => check.group === "seo")
+            .map((check) => (
+              <li key={check.id} className={`answer-check is-${check.verdict}`}>
+                <span className="mark">{MARK[check.verdict]}</span>
+                <div>
+                  <strong>{check.name}</strong>
+                  <p className="muted small">{check.evidence}</p>
+                  {check.verdict !== "pass" && <p className="small">{check.fix}</p>}
+                </div>
+              </li>
+            ))}
+        </ul>
+        <details className="answer-blind">
+          <summary>What a search engine cannot see from the page either</summary>
+          <ul>
+            {SEO_BLIND.map((entry) => (
+              <li key={entry.what}>
+                <strong>{entry.what}</strong> — {entry.where}.
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+
+      <div className="panel">
+        <div className="shelf-head">
+          <h3>The same pages, ranked for search</h3>
+          <span className="pill">{seoSaid}</span>
+        </div>
+        {seo ? (
+          <>
+            <table className="answer-facts answer-sweep">
+              <thead>
+                <tr>
+                  <th>Page</th>
+                  <th>SEO</th>
+                  <th>First thing wrong</th>
+                </tr>
+              </thead>
+              <tbody>
+                {seo.ranked.slice(0, 25).map((page) => (
+                  <tr key={page.url}>
+                    <td>{page.url.replace(/^https?:\/\/[^/]+/, "") || "/"}</td>
+                    <td className={page.score !== null && page.score < 60 ? "is-bad" : undefined}>{page.score ?? "—"}%</td>
+                    <td className="muted small">{page.worst}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="muted small">
+              Worst first, the same order and the same pages as the AEO and GEO ranking above. A check that fails on every
+              page is a template's habit — the fix belongs in the template, not in seventy pages:
+            </p>
+            <ul className="answer-common">
+              {seo.common.slice(0, 6).map((entry) => (
+                <li key={entry.id}>
+                  <strong>{entry.name}</strong> — {entry.count} pages
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p className="muted small">{seoSaid}</p>
+        )}
       </div>
 
       <div className="panel">

@@ -24,6 +24,8 @@ import { Anatomy } from "./components/Anatomy";
 import { Answers } from "./components/Answers";
 import { Chalkboard } from "./components/Chalkboard";
 import { Supplier } from "./components/Supplier";
+import { Payments } from "./components/Payments";
+import { Where } from "./components/Where";
 import { Palette } from "./components/Palette";
 import type { Command } from "./palette";
 import { PROJECTS } from "./atlas";
@@ -53,7 +55,9 @@ type Tab =
   | "anatomy"
   | "answers"
   | "board"
-  | "supplier";
+  | "supplier"
+  | "payments"
+  | "where";
 
 /** `#tab=shelf` opens that tab, and `#atlas/<node>` has to open the space.
  *  A link you cannot share is a link you have to describe instead. */
@@ -180,6 +184,22 @@ const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string
     glyph: "“",
     blurb:
       "The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network.",
+  },
+  {
+    id: "where",
+    label: "Where each is",
+    group: "build",
+    glyph: "◈",
+    blurb:
+      "Every property against the same six stages — brief, built, published, measured, answerable, earning — with what proves each one, what needs doing next, and a hologram of what is actually inside it.",
+  },
+  {
+    id: "payments",
+    label: "Money",
+    group: "build",
+    glyph: "◉",
+    blurb:
+      "The ways SiteBuildup can be paid: a deposit, an invoice, a monthly care plan, a card reader — what each is for, what it needs, and what is already in the code.",
   },
   {
     id: "supplier",
@@ -680,6 +700,8 @@ export function App() {
       {tab === "answers" && <Answers />}
       {tab === "board" && <Chalkboard />}
       {tab === "supplier" && <Supplier />}
+      {tab === "payments" && <Payments />}
+      {tab === "where" && <Where />}
       {repos && tab === "search" && <Search token={token} repos={repos} login={login} />}
       {repos && tab === "draft" && <Draft token={token} repos={repos} />}
       {/* The shelf needs no token and no network: it is the same on a bad day. */}

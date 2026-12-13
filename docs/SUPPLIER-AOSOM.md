@@ -2,7 +2,7 @@
 
 Received 2026-11-20 from Aosom — trade applications.
 
-0 of 10 in place · 4 to confirm · 6 missing. Nothing here is a reason to delay the reply; two of them are a reason to fix the site this week.
+0 of 10 in place · 8 to confirm · 2 missing. Nothing here is a reason to delay the reply; two of them are a reason to fix the site this week.
 
 ## The three questions, answered
 
@@ -90,11 +90,11 @@ Suppliers drop-ship or ship in bulk, and the promise on the shop has to match wh
 
 **What to put there:** A delivery page naming the dispatch cut-off, the carriers, the estimated days and the cost — the same figures the supplier gave you.
 
-### Returns and cancellation — Missing
+### Returns and cancellation — Needs confirming
 
 UK consumer law gives 14 days to cancel, and the buyer pays return postage unless the terms say otherwise. A shop selling to the public without that page is not trading lawfully.
 
-**What to put there:** Returns, refunds and the 14-day cancellation right, on a page of its own, in the terms and linked from every product page.
+**What to put there:** Returns, refunds and the 14-day cancellation right, on a page of its own, in the terms and linked from every product page. Built and linked; the live deploy is the part not checked from here.
 
 ### Terms, privacy and cookies — Needs confirming
 
@@ -102,11 +102,11 @@ Every trade account asks, and the ICO asks sooner. It is also where the white-la
 
 **What to put there:** Terms of sale, a privacy notice naming what is collected and why, and a cookie notice that matches the cookies actually set.
 
-### Every product with price, stock and delivery — Missing
+### Every product with price, stock and delivery — Needs confirming
 
 This is the same reading as the AEO and GEO bench: a model can only quote a price it can find, in text, with a currency, on a page that says when it ships.
 
-**What to put there:** Product pages generated from the supplier's feed — title, brand, SKU, price, availability, delivery estimate, dimensions and weight — with Product structured data and a canonical address each.
+**What to put there:** Product pages generated from the supplier's feed — title, brand, SKU, price, availability, delivery estimate, dimensions and weight — with Product structured data and a canonical address each. The build writes 32 of them from the CSV with price, stock and delivery in text.
 
 ### The supplier's brand, used properly — Needs confirming
 
@@ -114,17 +114,17 @@ The permission is specific: logos and images on your own shop and in person. Use
 
 **What to put there:** Product images and brand marks on the shop as the supplier supplied them, credited, never re-badged, and a note in the terms that the brands belong to their owners.
 
-### The four commitments, written down — Missing
+### The four commitments, written down — Needs confirming
 
 Answering an email is a promise to one person. A dated page is a promise the site can be held to — and it is the strongest thing to link to when a distributor is deciding.
 
-**What to put there:** A short supplier-policy page: no Amazon, brand use only on this shop and in person, marketplaces white-label only, no paid search on brand names and no price-comparison listings.
+**What to put there:** A short supplier-policy page: no Amazon, brand use only on this shop and in person, marketplaces white-label only, no paid search on brand names and no price-comparison listings. Written and built — /pages/supplier-commitments.html, dated, linked from every page — so this is now a deploy check rather than a page to write.
 
-### The facts an answer engine can quote — Missing
+### The facts an answer engine can quote — Needs confirming
 
 Increasingly the first look at a shop is a model's summary, not a person's. A shop whose delivery and returns exist only in an image or a chat widget is a shop that gets skipped.
 
-**What to put there:** The AEO & GEO bench run on the shop, with the product, delivery and returns facts in text, FAQ markup for the six questions buyers ask, and an llms.txt.
+**What to put there:** The AEO & GEO bench run on the shop, with the product, delivery and returns facts in text, FAQ markup for the six questions buyers ask, and an llms.txt. The build emits the markup, the FAQ and llms.txt; nobody has swept the live shop yet, so this stays open until a snapshot exists.
 
 ## Channels
 
@@ -174,7 +174,7 @@ Our webshop: [https://your-shop-domain/] — [it is on its own domain, and the c
 
 2. Distribution and branding conditions
 Yes to all four. We will not list your products on Amazon, we will use your brand name and images only on our own webshop and in person, any marketplace listing will be white-label, and we will not run paid search on your brand names or list on price-comparison services.
-To make that checkable rather than a promise: [https://your-shop-domain/supplier-policy] sets out the four commitments and the date they were adopted.
+To make that checkable rather than a promise: [https://your-shop-domain/pages/supplier-commitments.html] sets out the four commitments and the date they were adopted.
 
 3. Referral source
 [The honest answer — a search, a marketplace listing, a recommendation, or a trade show. One sentence is enough, and it is the one question here only you can answer.]
@@ -202,7 +202,7 @@ Our webshop: [https://your-shop-domain/] — [it is on its own domain, and the c
 
 2. Distribution and branding conditions
 Yes to all four. We will not list your products on Amazon, we will use your brand name and images only on our own webshop and in person, any marketplace listing will be white-label, and we will not run paid search on your brand names or list on price-comparison services.
-To make that checkable rather than a promise: [https://your-shop-domain/supplier-policy] sets out the four commitments and the date they were adopted.
+To make that checkable rather than a promise: [https://your-shop-domain/pages/supplier-commitments.html] sets out the four commitments and the date they were adopted.
 
 3. Referral source
 [The honest answer — a search, a marketplace listing, a recommendation, or a trade show. One sentence is enough, and it is the one question here only you can answer.]
@@ -215,4 +215,4 @@ Kind regards,
 [Phone · email]
 ```
 
-0 of 10 in place · 4 to confirm · 6 missing. Nothing here is a reason to delay the reply; two of them are a reason to fix the site this week.
+0 of 10 in place · 8 to confirm · 2 missing. Nothing here is a reason to delay the reply; two of them are a reason to fix the site this week.

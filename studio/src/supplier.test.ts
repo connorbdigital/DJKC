@@ -71,7 +71,9 @@ describe("what the website needs", () => {
   });
 
   it("puts the commitments on a page rather than only in an email", () => {
-    expect(STORE_REQUIREMENTS.find((entry) => entry.id === "policy-page")?.readiness).toBe("missing");
+    const page = STORE_REQUIREMENTS.find((entry) => entry.id === "policy-page")!;
+    expect(page.readiness).toBe("check");
+    expect(page.what).toContain("supplier-commitments");
   });
 
   it("gives every requirement a reason and a thing to put there", () => {
@@ -152,6 +154,10 @@ describe("the reply", () => {
     expect(reply).toContain("[https://your-shop-domain/]");
     expect(reply).toContain("[Name]");
     expect(reply).toContain("[The honest answer");
+  });
+
+  it("points at the page the shop actually builds", () => {
+    expect(replyDraft()).toContain("/pages/supplier-commitments.html");
   });
 
   it("does not claim a domain, a policy page or an account it does not have", () => {

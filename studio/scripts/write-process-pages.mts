@@ -90,6 +90,8 @@ function page(capability: (typeof CAPABILITIES)[number], index: number) {
 <meta property="og:title" content="${esc(capability.name)}" />
 <meta property="og:description" content="${esc(capability.summary.slice(0, 175))}" />
 <meta property="og:url" content="${url}" />
+<meta property="og:image" content="${SITE}/shots/project-commerce.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <style>${CSS}</style>
 </head>

@@ -21,6 +21,7 @@ import { sweepAnswers, sweepDiff, sweepSnapshot } from "../src/answerSweep.ts";
 import { todosFromAnswer } from "../src/answerTodos.ts";
 import { freshTodos, todosAsMarkdown } from "../src/auditTodos.ts";
 import { diffAsMarkdown, parseSnapshot } from "../src/auditDiff.ts";
+import { seoAsMarkdown, sweepSeo } from "../src/seoParity.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -76,7 +77,12 @@ const snapshotPath = new URL("../../docs/ANSWERS-SNAPSHOT.json", import.meta.url
 const previous = existsSync(snapshotPath) ? parseSnapshot(readFileSync(snapshotPath, "utf8")) : null;
 const diff = previous ? sweepDiff(previous, sweep) : null;
 
-writeFileSync(new URL("../public/answers.json", import.meta.url), `${JSON.stringify({ sweep, diff }, null, 2)}\n`);
+/* Written to `public/` and, when a build has run, to `dist/` as well: vite copies
+   `public/` before this script runs, so a file written only to `public/` is one
+   build behind what the deployed tab actually fetches. */
+const answerJson = `${JSON.stringify({ sweep, diff }, null, 2)}\n`;
+writeFileSync(new URL("../public/answers.json", import.meta.url), answerJson);
+if (existsSync(join(root, "dist"))) writeFileSync(join(root, "dist", "answers.json"), answerJson);
 writeFileSync(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`);
 
 /* One project per page family, so a failure in the templates does not read as a
@@ -100,7 +106,17 @@ const markdown = todosAsMarkdown(
 );
 writeFileSync(new URL("../../docs/ANSWERS.md", import.meta.url), `${markdown}\n`);
 
+/* The same pages, for the third reader. One run, three verdicts: the tab reads
+   `public/seo.json` beside `public/answers.json`, so the search lane and the
+   answer lane can never be readings of two different builds. */
+const seo = sweepSeo(pages);
+const seoJson = `${JSON.stringify(seo, null, 2)}\n`;
+writeFileSync(new URL("../public/seo.json", import.meta.url), seoJson);
+if (existsSync(join(root, "dist"))) writeFileSync(join(root, "dist", "seo.json"), seoJson);
+writeFileSync(new URL("../../docs/SEO-SWEEP.md", import.meta.url), `${seoAsMarkdown(seo)}\n`);
+
 console.log(sweep.line);
+console.log(seo.line);
 console.log("");
 for (const page of sweep.ranked.slice(0, 10)) {
   console.log(`${String(page.aeo ?? "—").padStart(3)}% AEO ${String(page.geo ?? "—").padStart(3)}% GEO  ${page.url.replace(origin, "") || "/"}`);
@@ -115,4 +131,4 @@ if (diff) {
   console.log(diffAsMarkdown(diff, `Compared with the run on ${previous?.taken.slice(0, 10) || "an earlier date"}`));
 }
 console.log("");
-console.log(`wrote public/answers.json, docs/ANSWERS-SNAPSHOT.json and docs/ANSWERS.md — ${fresh.length} todos${known ? `, ${known} repeats collapsed` : ""}`);
+console.log(`wrote public/answers.json, public/seo.json, docs/ANSWERS-SNAPSHOT.json, docs/ANSWERS.md and docs/SEO-SWEEP.md — ${fresh.length} todos${known ? `, ${known} repeats collapsed` : ""}`);
