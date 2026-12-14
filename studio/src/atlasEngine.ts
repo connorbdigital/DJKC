@@ -661,7 +661,7 @@ export class AtlasEngine {
   private readonly camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 1600);
   private readonly rig = new THREE.Object3D();
   private readonly pickables: Pickable[] = [];
-  private readonly labels: { sprite: THREE.Sprite; kind: NodeKind; base: THREE.Vector3 }[] = [];
+  private readonly labels: { sprite: THREE.Sprite; kind: NodeKind; base: THREE.Vector3; id: string }[] = [];
   /** The district signs. They fade as you walk under them, or they fill the sky. */
   private readonly districtLabels: { sprite: THREE.Sprite; centre: THREE.Vector3 }[] = [];
   private readonly cards: { sprite: THREE.Sprite; base: THREE.Vector3 }[] = [];
@@ -676,6 +676,10 @@ export class AtlasEngine {
   private readonly pointers = new Map<number, { x: number; y: number }>();
   private pinchDistance = 0;
   private holograms: { sprite: THREE.Sprite; base: THREE.Vector3; phase: number }[] = [];
+  /** Which names are allowed in the room. Null means every name, as it was. */
+  private calm: Set<string> | null = null;
+  /** Sheets of what a node holds, hung over the node itself. */
+  private nodeSheets: { sprite: THREE.Sprite; base: THREE.Vector3; phase: number }[] = [];
   private shots: THREE.Sprite[] = [];
   private partObjects: { object: THREE.Object3D; base: THREE.Vector3; phase: number }[] = [];
   private highlight = new Set<string>();
@@ -1375,7 +1379,7 @@ export class AtlasEngine {
           const sprite = labelSprite(node.label, { size: 26, max: 40 });
           sprite.position.y = height + 4.4;
           group.add(sprite);
-          this.labels.push({ sprite, kind: node.kind, base: sprite.scale.clone() });
+          this.labels.push({ sprite, kind: node.kind, base: sprite.scale.clone(), id: node.id });
         }
 
         const halo = new THREE.Mesh(
@@ -1462,7 +1466,7 @@ export class AtlasEngine {
         const sprite = labelSprite(node.label, { size: 26, max: 40 });
         sprite.position.y = node.size + 2.2;
         group.add(sprite);
-        this.labels.push({ sprite, kind: node.kind, base: sprite.scale.clone() });
+        this.labels.push({ sprite, kind: node.kind, base: sprite.scale.clone(), id: node.id });
       } else {
         /* The group has nothing left to draw: the body is in its batch and the
            light in its own. It stays because it is the pickable's place in the
@@ -2084,6 +2088,58 @@ export class AtlasEngine {
       this.scene.add(sprite);
       this.holograms.push({ sprite, base, phase: index * 0.7 });
     });
+  }
+
+  /**
+   * Set the name budget from `atlasLegibility.ts`.
+   *
+   * An empty list means "no names at all"; `null` restores the room as it was.
+   * The stars are untouched — a star without a name is still a star you can fly
+   * at and click, which is the whole point of calming the sky rather than
+   * emptying it.
+   */
+  setNamed(ids: string[] | null) {
+    this.calm = ids ? new Set(ids) : null;
+  }
+
+  /**
+   * Hang a sheet of what a node holds over the node itself.
+   *
+   * Used for the few things big enough to be worth glass — a project with its
+   * pages, a pack with its parts — so the room says *what* a thing is, not only
+   * that it is there. Position is the node's own, so the sheet moves with the
+   * ring rather than with your head, unlike the reading holograms in front of you.
+   */
+  setNodeSheets(entries: { id: string; title: string; sub?: string; tag?: string; accent?: string }[]) {
+    this.clearNodeSheets();
+    entries.forEach((entry, index) => {
+      const node = this.atlas.nodes.find((candidate) => candidate.id === entry.id);
+      if (!node) return;
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: hologramTexture(entry, entry.accent ?? "#7dd3fc"),
+          transparent: true,
+          opacity: 0.82,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          depthTest: true,
+        })
+      );
+      const base = new THREE.Vector3(node.position[0], node.position[1] + node.size * 2 + 2.6, node.position[2]);
+      sprite.position.copy(base);
+      sprite.scale.set(6, 3.2, 1);
+      this.scene.add(sprite);
+      this.nodeSheets.push({ sprite, base, phase: index * 0.9 });
+    });
+  }
+
+  clearNodeSheets() {
+    for (const entry of this.nodeSheets) {
+      this.scene.remove(entry.sprite);
+      (entry.sprite.material as THREE.SpriteMaterial).map?.dispose();
+      (entry.sprite.material as THREE.SpriteMaterial).dispose();
+    }
+    this.nodeSheets = [];
   }
 
   clearHolograms() {
@@ -2870,6 +2926,16 @@ export class AtlasEngine {
       }
     }
 
+    /* A sheet over a star breathes, slowly, so it reads as a projection and not
+       as a sign bolted to the sky. */
+    if (this.nodeSheets.length) {
+      const seconds = this.clock.elapsedTime;
+      for (const entry of this.nodeSheets) {
+        entry.sprite.position.y = entry.base.y + Math.sin(seconds * 0.6 + entry.phase) * 0.22;
+        (entry.sprite.material as THREE.SpriteMaterial).opacity = 0.72 + Math.sin(seconds * 1.1 + entry.phase) * 0.14;
+      }
+    }
+
     /* The parts turn slowly on their own axis. A coin seen edge-on is a line, so
        a still one would be a shape you only recognise from one seat. */
     if (this.partObjects.length) {
@@ -2929,19 +2995,25 @@ export class AtlasEngine {
       }
     }
 
-    /* Labels keep a readable size on screen instead of shrinking into pixels. */
+    /* Labels keep a readable size on screen instead of shrinking into pixels.
+       A budgeted sky is enforced here, in the same pass that already decides
+       which names are close enough to read: a name outside the plan is not
+       drawn at all, and the star under it stays exactly where it was. */
     for (const label of this.labels) {
+      const allowed = this.calm ? this.calm.has(label.id) : true;
       const world = label.sprite.getWorldPosition(new THREE.Vector3());
       const away = world.distanceTo(this.rig.position);
       const factor = clamp(away / 34, 0.55, 2.4);
       label.sprite.scale.set(label.base.x * factor, label.base.y * factor, 1);
       /* Thirteen process names inside one sphere become a wall of text from
          across the room; they appear when you are close enough to read them. */
-      if (label.kind === "capability" || label.kind === "step") label.sprite.visible = away < 62;
+      if (!allowed) label.sprite.visible = false;
+      else if (label.kind === "capability" || label.kind === "step") label.sprite.visible = away < 62;
       /* Far names fade instead of shrinking into a dark smear: past the point
          where a name could be read it is texture, and texture is not a label. */
       (label.sprite.material as THREE.SpriteMaterial).opacity = clamp(1 - (away - 70) / 110, 0, 1);
       if (away > 180) label.sprite.visible = false;
+      if (!allowed) label.sprite.visible = false;
     }
     for (const card of this.cards) {
       const world = card.sprite.getWorldPosition(new THREE.Vector3());

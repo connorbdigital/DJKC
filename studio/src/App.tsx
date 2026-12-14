@@ -26,205 +26,16 @@ import { Chalkboard } from "./components/Chalkboard";
 import { Supplier } from "./components/Supplier";
 import { Payments } from "./components/Payments";
 import { Where } from "./components/Where";
+import { Places } from "./components/Places";
 import { Palette } from "./components/Palette";
 import type { Command } from "./palette";
 import { PROJECTS } from "./atlas";
+import { projectStates, STAGES } from "./buildState";
+import { GROUPS, TABS, tabFromHash, type Tab } from "./tabs";
 import { describeSplit, readSplit, splitLabel, splitLayout, splitTitle, writeSplit } from "./splitView";
 /* three.js is ~700kB; nobody pays for it until they ask for the space. */
 const Atlas = lazy(() => import("./components/Atlas").then((module) => ({ default: module.Atlas })));
 const City = lazy(() => import("./components/City"));
-
-type Tab =
-  | "projects"
-  | "packs"
-  | "features"
-  | "builder"
-  | "search"
-  | "draft"
-  | "standards"
-  | "pitch"
-  | "audit"
-  | "seo"
-  | "universal"
-  | "webmail"
-  | "resources"
-  | "deploys"
-  | "anything"
-  | "atlas"
-  | "city"
-  | "anatomy"
-  | "answers"
-  | "board"
-  | "supplier"
-  | "payments"
-  | "where";
-
-/** `#tab=shelf` opens that tab, and `#atlas/<node>` has to open the space.
- *  A link you cannot share is a link you have to describe instead. */
-function tabFromHash(hash: string): Tab {
-  const wanted = hash.replace(/^#/, "");
-  /* `#atlas/<node>` opens the space; `#city` and `#stars` are shouted in words. */
-  if (wanted.startsWith("atlas/")) return "atlas";
-  const named = (wanted.startsWith("tab=") ? wanted.slice(4) : wanted).split("&")[0]!;
-  if (named === "stars") return "atlas";
-  if (named === "city") return "city";
-  if (named === "entrance") return "city";
-  return TABS.some((entry) => entry.id === named) ? (named as Tab) : "projects";
-}
-
-/** Three groups: a list of tabs in a row is a row, not a way around. */
-type Group = "build" | "ask" | "look";
-
-const GROUPS: { id: Group; label: string }[] = [
-  { id: "build", label: "Build" },
-  { id: "ask", label: "Ask and read" },
-  { id: "look", label: "Look around" },
-];
-
-const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string }[] = [
-  { id: "projects", label: "Projects", group: "build", glyph: "▦", blurb: "Everything on the account, newest first, with its history." },
-  { id: "packs", label: "Packs", group: "build", glyph: "▤", blurb: "Whole setups — a working site in one pull request, dependencies included." },
-  { id: "features", label: "Feature library", group: "build", glyph: "◈", blurb: "What already ships, ready to copy into another project." },
-  {
-    id: "builder",
-    label: "Builder",
-    group: "build",
-    glyph: "▣",
-    blurb: "Assemble a page out of parts, see it whole, and take it away as HTML or as a brief.",
-  },
-  { id: "search", label: "Search", group: "ask", glyph: "⌕", blurb: "Look inside every project, and at one public page outside them." },
-  { id: "draft", label: "Agent", group: "ask", glyph: "✎", blurb: "Describe the change; the agent drafts files; you review and open the pull request." },
-  {
-    id: "standards",
-    label: "Standards",
-    group: "build",
-    glyph: "✓",
-    blurb: "Everything a website should have, scored against the shop and the band — with the gaps named and the two best examples of each line.",
-  },
-  {
-    id: "pitch",
-    label: "Pitch sheet",
-    group: "ask",
-    glyph: "◫",
-    blurb: "A prospect's URL in, a one-page audit out: five faults, what each costs, what to do first, and the package that fits — kept in a list you can reopen, with the email to send and a link to the site.",
-  },
-  {
-    id: "seo",
-    label: "SEO & AEO",
-    group: "ask",
-    glyph: "◎",
-    blurb: "Every published project against the three readers: what a search engine indexes, what an answer engine quotes, what a model can check.",
-  },
-  {
-    id: "audit",
-    label: "Page audit",
-    group: "ask",
-    glyph: "◎",
-    blurb:
-      "One address in: the page and the three files beside it, judged for a search engine, an answer engine and a generative engine — with the evidence and the fix.",
-  },
-  {
-    id: "universal",
-    label: "Universal",
-    group: "ask",
-    glyph: "⊞",
-    blurb:
-      "What every site should have, worked out from the sites the Studio has actually read — and an audit of one site against it: what it has, what it does not, and the page that proves each one.",
-  },
-  {
-    id: "anything",
-    label: "Anything",
-    group: "ask",
-    glyph: "✧",
-    blurb: "The projects you built on anything.com, read with this deployment's key — listed, never changed.",
-  },
-  {
-    id: "webmail",
-    label: "Webmail",
-    group: "look",
-    glyph: "✉",
-    blurb:
-      "Your mail lives at Zoho, not here — but the records that make it work, the order to add them in, and a read-back of what the domain actually publishes are all here, because that is the part that goes wrong.",
-  },
-  {
-    id: "resources",
-    label: "Shelf",
-    group: "look",
-    glyph: "☰",
-    blurb: "The todo, the sourcing links, and every key the two deployed projects read.",
-  },
-  {
-    id: "deploys",
-    label: "Deploys",
-    group: "look",
-    glyph: "◇",
-    blurb:
-      "What is serving, and from which commit: the three projects this repository deploys, read from Vercel — with a build in flight and a failed build reported separately from the commit that is live.",
-  },
-  {
-    id: "city",
-    label: "City",
-    group: "look",
-    glyph: "▣",
-    blurb:
-      "Walk the building: a corridor with a room for every district. Stand in the Projects room and open one, and its own room holds every page and the links between them. Everything in the Atlas, at the scale of a person.",
-  },
-  {
-    id: "anatomy",
-    label: "Anatomy (3D)",
-    group: "look",
-    glyph: "◱",
-    blurb:
-      "A page as the parts it is made of, standing in the room: the header as a band, the sidebar beside the content, the hero above it. Read from the HTML, not photographed, so you can turn it and see the proportions.",
-  },
-  {
-    id: "answers",
-    label: "AEO & GEO",
-    group: "ask",
-    glyph: "“",
-    blurb:
-      "The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network.",
-  },
-  {
-    id: "where",
-    label: "Where each is",
-    group: "build",
-    glyph: "◈",
-    blurb:
-      "Every property against the same six stages — brief, built, published, measured, answerable, earning — with what proves each one, what needs doing next, and a hologram of what is actually inside it.",
-  },
-  {
-    id: "payments",
-    label: "Money",
-    group: "build",
-    glyph: "◉",
-    blurb:
-      "The ways SiteBuildup can be paid: a deposit, an invoice, a monthly care plan, a card reader — what each is for, what it needs, and what is already in the code.",
-  },
-  {
-    id: "supplier",
-    label: "Supplier",
-    group: "ask",
-    glyph: "⌸",
-    blurb:
-      "A distributor's email, and the website it is really asking about: the three answers to send, the four commitments in plain words, and the checklist the shop has to pass.",
-  },
-  {
-    id: "board",
-    label: "Board",
-    group: "look",
-    glyph: "▨",
-    blurb:
-      "The todo lane on a chalkboard: drag a note between Now, Next and Later, pick up the chalk, and leave the registry itself untouched.",
-  },
-  {
-    id: "atlas",
-    label: "Atlas (3D)",
-    group: "look",
-    glyph: "✷",
-    blurb: "Fly through every project, process, pathway and blog post at once. Works with the keyboard, and in a headset where one is attached.",
-  },
-];
 
 /** The tabs that read GitHub, and so the only ones that want a key. */
 const REPO_TABS = new Set<Tab>(["projects", "packs", "features", "search", "draft"]);
@@ -680,6 +491,24 @@ export function App() {
       )}
 
       <p className="lede">{active.blurb}</p>
+      {/* The front page answers the question a building has to answer before you
+          walk in: where is each thing, and what is next. It is a row, not a
+          banner — it sits in the page, and it says only what the Where tab can
+          prove. */}
+      <div className="home-where">
+        {projectStates().map((state) => (
+          <a key={state.siteId} className="home-where-item" href={`#tab=where`}>
+            <span className="home-where-name">{state.name.split(" — ")[0]}</span>
+            <span className="home-where-stage">{STAGES.find((stage) => stage.id === state.stage)!.label}</span>
+            <span className="home-where-next">{state.next}</span>
+          </a>
+        ))}
+        <a className="home-where-item is-link" href="#tab=places">
+          <span className="home-where-name">The building</span>
+          <span className="home-where-stage">Every tab as a room</span>
+          <span className="home-where-next">Open the Atlas of the Studio →</span>
+        </a>
+      </div>
       {splitNote && (
         <p className="split-note" role="status">
           {splitNote}
@@ -702,6 +531,7 @@ export function App() {
       {tab === "supplier" && <Supplier />}
       {tab === "payments" && <Payments />}
       {tab === "where" && <Where />}
+      {tab === "places" && <Places />}
       {repos && tab === "search" && <Search token={token} repos={repos} login={login} />}
       {repos && tab === "draft" && <Draft token={token} repos={repos} />}
       {/* The shelf needs no token and no network: it is the same on a bad day. */}

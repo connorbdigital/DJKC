@@ -52,6 +52,8 @@ import {
   screenshotUrl,
 } from "../atlas";
 import type { PartShape } from "../atlas";
+import { DENSITY_LABEL, legibilityPlan, type Density } from "../atlasLegibility";
+import { holoFor } from "../projectHologram";
 
 const KIND_DISTRICT: Record<NodeKind, District> = {
   capability: "library",
@@ -322,6 +324,9 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   const [focus, setFocus] = useState<boolean>(() => readFocus(window.localStorage));
   const [workOpen, setWorkOpen] = useState(false);
   const [holo, setHolo] = useState(false);
+  /* How much of the sky is allowed to speak. Calm by default: the room is a map,
+     and a map with every name on it is a list standing up. */
+  const [density, setDensity] = useState<Density>("calm");
   const [shotsOn, setShotsOn] = useState(false);
   /* A page is not a place you fly to: it is something you read. Selecting one
      opens it over the space, at the size of the window, because a page rendered
@@ -609,6 +614,36 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   useEffect(() => {
     engine.current?.setFilter(filter);
   }, [filter]);
+
+  /**
+   * Calm the sky: a budget of names, a handful of sheets, and the rest left as
+   * stars. Recomputed when the density changes or the selection moves, because
+   * the thing you selected always keeps its name — that is the one rule a budget
+   * must never override.
+   */
+  useEffect(() => {
+    if (!ready) return;
+    const plan = legibilityPlan(atlas.nodes, { density, focus: selected?.id ?? null, district: selected?.district ?? null });
+    engine.current?.setNamed(density === "dense" ? null : plan.named);
+    engine.current?.setNodeSheets(
+      plan.holos
+        .map((id) => atlas.nodes.find((node) => node.id === id))
+        .filter((node): node is AtlasNode => Boolean(node))
+        .map((node) => {
+          const sheet = holoFor(node, 3);
+          const first = sheet.lines[0];
+          return {
+            id: node.id,
+            title: node.label,
+            sub: first ? `${first.label}${first.note ? ` · ${first.note}` : ""}` : undefined,
+            tag: sheet.kicker,
+            accent: kindColour[node.kind],
+          };
+        })
+    );
+    setStatus(plan.line);
+    return () => engine.current?.setNodeSheets([]);
+  }, [ready, density, selected, atlas]);
 
   /* The beacons are the snapshot in the space: green answered, red did not. */
   useEffect(() => {
@@ -1180,6 +1215,14 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             title="Project the selected node's parts as holograms in front of you"
           >
             {holo ? "Holograms on" : "Holograms"}
+          </button>
+          <button
+            className="btn ghost"
+            type="button"
+            onClick={() => setDensity((current) => (current === "calm" ? "balanced" : current === "balanced" ? "dense" : "calm"))}
+            title={`${DENSITY_LABEL[density]} — click to change how much of the sky speaks`}
+          >
+            {density === "calm" ? "Calm sky" : density === "balanced" ? "Balanced" : "Dense sky"}
           </button>
           <button
             className="btn ghost"

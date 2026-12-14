@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { readinessOf, replyDraft, supplierAsMarkdown } from "../src/supplier.ts";
 import { buildStateAsMarkdown, projectStates, whereLine } from "../src/buildState.ts";
 import { paymentsAsMarkdown, paymentLine } from "../src/paymentOptions.ts";
+import { studioAtlasAsMarkdown, studioAtlasLine } from "../src/studioAtlas.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const docs = join(root, "..", "docs");
@@ -42,8 +43,10 @@ writeFileSync(join(docs, "SUPPLIER-AOSOM.md"), markdown);
    or the same six stages. */
 writeFileSync(join(docs, "WHERE-EACH-IS.md"), `${buildStateAsMarkdown()}\n`);
 writeFileSync(join(docs, "PAYMENTS-SITEBUILDUP.md"), `${paymentsAsMarkdown()}\n`);
+writeFileSync(join(docs, "STUDIO-ATLAS.md"), `${studioAtlasAsMarkdown()}\n`);
 
 console.log(`docs/SUPPLIER-AOSOM.md — ${markdown.split("\n").length} lines, ${readinessOf().line.toLowerCase()}`);
 console.log(`docs/WHERE-EACH-IS.md — ${whereLine()}`);
 console.log(`docs/PAYMENTS-SITEBUILDUP.md — ${paymentLine()}`);
+console.log(`docs/STUDIO-ATLAS.md — ${studioAtlasLine()}`);
 console.log(`  ${projectStates().length} properties placed, ${projectStates().reduce((total, state) => total + state.needs.length, 0)} next actions`);

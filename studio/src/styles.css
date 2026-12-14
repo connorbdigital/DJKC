@@ -2668,3 +2668,37 @@ button.menu-toggle { display: none; }
 .answer-blind { margin-top: .7rem; font-size: .78rem; color: #cfc7e6b8; }
 .answer-blind summary { cursor: pointer; }
 .answer-blind ul, .answer-common { margin: .4rem 0 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+
+/* ---------------------------------------------------------- where, on the front */
+.home-where { display: grid; gap: .4rem; margin: .2rem 0 .9rem; }
+@media (min-width: 820px) { .home-where { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home-where-item { display: grid; gap: .1rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 12px; background: #ffffff06; text-decoration: none; }
+.home-where-item:hover { background: #ffffff10; }
+.home-where-item.is-link { border-style: dashed; }
+.home-where-name { font-size: .82rem; font-weight: 700; }
+.home-where-stage { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: #cdb8ff; }
+.home-where-next { font-size: .72rem; color: #cfc7e6b8; line-height: 1.35; }
+
+/* ------------------------------------------------------- the atlas of the studio */
+.places-props { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .7rem; }
+@media (min-width: 820px) { .places-props { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.places-props li { border: 1px solid var(--line); border-radius: 14px; padding: .7rem; background: #ffffff06; }
+.places-props p { margin: .2rem 0 .45rem; }
+.places-plan-panel { padding-bottom: .8rem; }
+.places-plan { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 420px; border-radius: 16px; background:
+  radial-gradient(circle at 50% 40%, #1a1030 0%, #0a0714 62%, #07040e 100%); border: 1px solid var(--line); overflow: hidden; }
+.places-district { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+.places-district-name { display: block; transform: translate(-50%, 0); font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--tint, #8b7bff) 75%, white); opacity: .7; white-space: nowrap; }
+.places-dot { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: .1rem; text-decoration: none; max-width: 8.5rem; }
+.places-glyph { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 999px; font-size: .82rem; color: #fff; background: color-mix(in srgb, var(--tint, #8b7bff) 30%, #0b0714); border: 1px solid var(--tint, #8b7bff); box-shadow: 0 0 14px -4px var(--tint, #8b7bff); }
+.places-name { font-size: .58rem; text-align: center; line-height: 1.1; color: #e9e2ffcc; }
+.places-dot:hover .places-glyph { background: var(--tint, #8b7bff); color: #0b0714; }
+.places-dot:hover .places-name { color: #fff; }
+.places-rooms { display: grid; gap: .9rem; }
+@media (min-width: 1000px) { .places-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.places-district-block { border-top: 2px solid var(--tint, #8b7bff); }
+.places-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.places-row { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: .55rem; align-items: start; text-decoration: none; padding: .35rem; border-radius: 10px; }
+.places-row:hover { background: #ffffff08; }
+.places-holds { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .25rem; }
+.places-holds span { font-size: .64rem; color: #cfc7e6a8; border: 1px solid #ffffff14; border-radius: 999px; padding: .05rem .4rem; }
