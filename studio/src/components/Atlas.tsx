@@ -54,6 +54,8 @@ import {
 import type { PartShape } from "../atlas";
 import { DENSITY_LABEL, legibilityPlan, type Density } from "../atlasLegibility";
 import { holoFor } from "../projectHologram";
+import { chalkboard } from "../atlasBoard";
+import { TODOS } from "../resources";
 
 const KIND_DISTRICT: Record<NodeKind, District> = {
   capability: "library",
@@ -327,6 +329,8 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   /* How much of the sky is allowed to speak. Calm by default: the room is a map,
      and a map with every name on it is a list standing up. */
   const [density, setDensity] = useState<Density>("calm");
+  /* The board in the sky, and whether it is standing. */
+  const [chalk, setChalk] = useState(false);
   const [shotsOn, setShotsOn] = useState(false);
   /* A page is not a place you fly to: it is something you read. Selecting one
      opens it over the space, at the size of the window, because a page rendered
@@ -1215,6 +1219,26 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             title="Project the selected node's parts as holograms in front of you"
           >
             {holo ? "Holograms on" : "Holograms"}
+          </button>
+          <button
+            className="btn ghost"
+            type="button"
+            aria-pressed={chalk}
+            onClick={() => {
+              const next = !chalk;
+              setChalk(next);
+              if (next) {
+                const board = chalkboard(TODOS);
+                engine.current?.setChalkboard(board);
+                setStatus(`The board is standing in front of you: ${board.line}`);
+              } else {
+                engine.current?.clearChalkboard();
+                setStatus("The board is down. The Chalkboard tab still has every note on it.");
+              }
+            }}
+            title="Stand the todo board in the room, in front of where you are looking"
+          >
+            {chalk ? "Board up" : "Chalkboard"}
           </button>
           <button
             className="btn ghost"

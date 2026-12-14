@@ -16,6 +16,8 @@ import { readinessOf, replyDraft, supplierAsMarkdown } from "../src/supplier.ts"
 import { buildStateAsMarkdown, projectStates, whereLine } from "../src/buildState.ts";
 import { paymentsAsMarkdown, paymentLine } from "../src/paymentOptions.ts";
 import { studioAtlasAsMarkdown, studioAtlasLine } from "../src/studioAtlas.ts";
+import { chalkboard, chalkboardAsMarkdown } from "../src/atlasBoard.ts";
+import { TODOS } from "../src/resources.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const docs = join(root, "..", "docs");
@@ -45,8 +47,15 @@ writeFileSync(join(docs, "WHERE-EACH-IS.md"), `${buildStateAsMarkdown()}\n`);
 writeFileSync(join(docs, "PAYMENTS-SITEBUILDUP.md"), `${paymentsAsMarkdown()}\n`);
 writeFileSync(join(docs, "STUDIO-ATLAS.md"), `${studioAtlasAsMarkdown()}\n`);
 
+/* The board as it stands in the room, held-back counts included: the same layout
+   the engine paints, written down so a board with eleven notes held back is a
+   documented decision rather than a thing somebody noticed. */
+const board = chalkboard(TODOS);
+writeFileSync(join(docs, "CHALKBOARD-3D.md"), `${chalkboardAsMarkdown(board)}\n`);
+
 console.log(`docs/SUPPLIER-AOSOM.md — ${markdown.split("\n").length} lines, ${readinessOf().line.toLowerCase()}`);
 console.log(`docs/WHERE-EACH-IS.md — ${whereLine()}`);
 console.log(`docs/PAYMENTS-SITEBUILDUP.md — ${paymentLine()}`);
 console.log(`docs/STUDIO-ATLAS.md — ${studioAtlasLine()}`);
+console.log(`docs/CHALKBOARD-3D.md — ${board.line}`);
 console.log(`  ${projectStates().length} properties placed, ${projectStates().reduce((total, state) => total + state.needs.length, 0)} next actions`);

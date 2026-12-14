@@ -12,6 +12,7 @@
  * layers instead — panels keep their own clicks, everything else flies.
  */
 import * as THREE from "three";
+import type { Chalkboard } from "./atlasBoard";
 import {
   buildSunField,
   sunBodyMaterial,
@@ -294,6 +295,121 @@ function cityTexture(colour: THREE.Color) {
 const SPEED = 26;
 const BOOST = 3.2;
 const EYE_HEIGHT = 1.7;
+
+/**
+ * The chalkboard's face: a slate, three lanes, and the notes chalked on it.
+ *
+ * Drawn at 2048x1152 because the board is thirty metres across and the point of it
+ * is being readable from where you are standing. Everything on it comes from
+ * `atlasBoard.ts`, including the count of notes that did not fit — a board that
+ * hides the size of the pile is a board that lies politely.
+ */
+function chalkboardTexture(board: Chalkboard) {
+  const width = 2048;
+  const height = 1152;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d")!;
+
+  /* Slate, not black: a board reflects the room a little. */
+  const slate = ctx.createLinearGradient(0, 0, width, height);
+  slate.addColorStop(0, "#1b2a26");
+  slate.addColorStop(0.5, "#152320");
+  slate.addColorStop(1, "#101b19");
+  ctx.fillStyle = slate;
+  ctx.fillRect(0, 0, width, height);
+
+  /* Chalk dust: faint speckle, so a huge flat plane does not band. */
+  for (let index = 0; index < 2600; index += 1) {
+    const x = Math.random() * width;
+    const y = Math.random() * height;
+    ctx.fillStyle = `rgba(226,240,232,${0.02 + Math.random() * 0.05})`;
+    ctx.beginPath();
+    ctx.arc(x, y, Math.random() * 1.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  /* The frame: two bands of wood, which is what makes it read as a board rather
+     than a hole in space. */
+  ctx.strokeStyle = "#6b4a2f";
+  ctx.lineWidth = 28;
+  ctx.strokeRect(14, 14, width - 28, height - 28);
+  ctx.strokeStyle = "#8a5f3b";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(38, 38, width - 76, height - 76);
+
+  ctx.fillStyle = "#f2f8f4";
+  ctx.font = "700 62px Manrope, system-ui, sans-serif";
+  ctx.fillText(board.title, 90, 128);
+  ctx.fillStyle = "rgba(226,240,232,0.62)";
+  ctx.font = "400 28px 'IBM Plex Mono', monospace";
+  ctx.fillText(board.subtitle.slice(0, 96), 90, 176);
+
+  ctx.strokeStyle = "rgba(226,240,232,0.5)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(90, 198);
+  ctx.bezierCurveTo(width * 0.3, 192, width * 0.7, 206, width - 90, 196);
+  ctx.stroke();
+
+  const px = (unit: number) => unit * width;
+  const py = (unit: number) => unit * height;
+
+  for (const column of board.columns) {
+    const left = px(column.x);
+    const top = py(0.12);
+    ctx.fillStyle = "#ffe9a8";
+    ctx.font = "700 38px Manrope, system-ui, sans-serif";
+    ctx.fillText(column.label.toUpperCase(), left, top);
+    ctx.fillStyle = "rgba(226,240,232,0.55)";
+    ctx.font = "400 24px 'IBM Plex Mono', monospace";
+    ctx.fillText(`${column.count} ${column.count === 1 ? "note" : "notes"}`, left + 210, top);
+    if (column.hidden) ctx.fillText(`(${column.hidden} held back)`, left + 400, top);
+    ctx.fillText(column.note.slice(0, 52), left, top + 34);
+  }
+
+  for (const slip of board.slips) {
+    const x = px(slip.x);
+    const y = py(slip.y);
+    const w = px(slip.w);
+    const h = py(slip.h);
+
+    ctx.fillStyle = "rgba(255,255,255,0.055)";
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 10);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(226,240,232,0.28)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 10);
+    ctx.stroke();
+
+    ctx.fillStyle = "#f6fbf7";
+    ctx.font = "600 30px Manrope, system-ui, sans-serif";
+    ctx.fillText(slip.title, x + 18, y + 36);
+
+    ctx.fillStyle = "rgba(226,240,232,0.62)";
+    ctx.font = "400 22px 'IBM Plex Mono', monospace";
+    ctx.fillText(`${slip.effort} · ${slip.where}`.toUpperCase(), x + 18, y + 64);
+
+    ctx.fillStyle = "rgba(232,244,236,0.78)";
+    ctx.font = "400 24px Manrope, system-ui, sans-serif";
+    ctx.fillText(slip.body, x + 18, y + 94);
+  }
+
+  if (board.hidden > 0) {
+    ctx.fillStyle = "rgba(255,233,168,0.8)";
+    ctx.font = "400 26px 'IBM Plex Mono', monospace";
+    const note = `+${board.hidden} more — open the Chalkboard tab to see them all`;
+    ctx.fillText(note, width - ctx.measureText(note).width - 90, height - 66);
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  return texture;
+}
 
 function labelSprite(text: string, options: { size?: number; colour?: string; weight?: number; max?: number } = {}) {
   const size = options.size ?? 30;
@@ -680,6 +796,8 @@ export class AtlasEngine {
   private calm: Set<string> | null = null;
   /** Sheets of what a node holds, hung over the node itself. */
   private nodeSheets: { sprite: THREE.Sprite; base: THREE.Vector3; phase: number }[] = [];
+  /** The board in the sky: one plane, stood where the visitor was standing. */
+  private chalkboard: THREE.Mesh | null = null;
   private shots: THREE.Sprite[] = [];
   private partObjects: { object: THREE.Object3D; base: THREE.Vector3; phase: number }[] = [];
   private highlight = new Set<string>();
@@ -2088,6 +2206,49 @@ export class AtlasEngine {
       this.scene.add(sprite);
       this.holograms.push({ sprite, base, phase: index * 0.7 });
     });
+  }
+
+  /**
+   * Stand the chalkboard in the room, in front of wherever the visitor is.
+   *
+   * Placed once, where you are looking, and then part of the world: turn around
+   * and it is behind you, fly away and it is smaller. That is what makes it a
+   * thing in the space rather than a HUD — and it is why it is only placed when
+   * asked for, since a board you did not ask for is furniture in your way.
+   */
+  setChalkboard(board: Chalkboard, size = { width: 34, height: 19 }) {
+    this.clearChalkboard();
+    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
+    forward.y = 0;
+    if (forward.lengthSq() < 0.0001) forward.set(0, 0, -1);
+    forward.normalize();
+    const at = this.rig.position.clone().addScaledVector(forward, 30);
+    at.y = Math.max(6, this.rig.position.y + 2.5);
+
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(size.width, size.height),
+      new THREE.MeshBasicMaterial({ map: chalkboardTexture(board), side: THREE.DoubleSide, transparent: true })
+    );
+    mesh.position.copy(at);
+    /* Facing back at the visitor, which is the only way a board is readable. */
+    mesh.lookAt(this.rig.position.x, at.y, this.rig.position.z);
+    this.scene.add(mesh);
+    this.chalkboard = mesh;
+  }
+
+  clearChalkboard() {
+    if (!this.chalkboard) return;
+    this.scene.remove(this.chalkboard);
+    const material = this.chalkboard.material as THREE.MeshBasicMaterial;
+    material.map?.dispose();
+    material.dispose();
+    this.chalkboard.geometry.dispose();
+    this.chalkboard = null;
+  }
+
+  /** Where the board stands, so a control can fly to it. */
+  chalkboardAt(): THREE.Vector3 | null {
+    return this.chalkboard ? this.chalkboard.position.clone() : null;
   }
 
   /**
