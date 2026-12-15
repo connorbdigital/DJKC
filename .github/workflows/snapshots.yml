@@ -59,6 +59,19 @@ jobs:
             npx tsx scripts/fetch-snapshots.mts
           fi
 
+      # The copies as an artifact as well as a commit: if opening the pull request
+      # ever fails (a token without pull-request rights, a protected base branch),
+      # the reading is still recoverable from the run rather than lost with the
+      # runner, which is what happened the first time this ran.
+      - name: Keep the copies on the run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshots
+          path: studio/public/snapshots
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Commit them, if there is anything new
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -73,8 +86,9 @@ jobs:
           branch="snapshots/$(date +%Y-%m-%d-%H%M)"
           git checkout -b "$branch"
           git commit -m "Snapshots: DJKC, SiteBuildup and the shop, as read on $(date +%F)"
-          git push origin "$branch"
-          gh pr create \
+          echo "pushing $branch"
+          git push --verbose origin "$branch"
+          gh pr create --repo "$GITHUB_REPOSITORY" \
             --title "Snapshots: the three sites, as read on $(date +%F)" \
             --body "Saved copies of the pages that decide the AEO and GEO answers, written by \`npm run snapshots\`.
 
