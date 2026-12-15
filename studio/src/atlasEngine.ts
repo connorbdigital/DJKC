@@ -13,6 +13,8 @@
  */
 import * as THREE from "three";
 import type { Chalkboard } from "./atlasBoard";
+import { CAR, CAR_PLACEMENT } from "./car";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
   buildSunField,
   sunBodyMaterial,
@@ -798,6 +800,7 @@ export class AtlasEngine {
   private nodeSheets: { sprite: THREE.Sprite; base: THREE.Vector3; phase: number }[] = [];
   /** The board in the sky: one plane, stood where the visitor was standing. */
   private chalkboard: THREE.Mesh | null = null;
+  private carModel: THREE.Object3D | null = null;
   private shots: THREE.Sprite[] = [];
   private partObjects: { object: THREE.Object3D; base: THREE.Vector3; phase: number }[] = [];
   private highlight = new Set<string>();
@@ -2249,6 +2252,61 @@ export class AtlasEngine {
   /** Where the board stands, so a control can fly to it. */
   chalkboardAt(): THREE.Vector3 | null {
     return this.chalkboard ? this.chalkboard.position.clone() : null;
+  }
+
+  /**
+   * The car, parked.
+   *
+   * A real `.gltf` — the Kenney Car Kit's saloon, CC0, 143 KB, no textures — put on
+   * the ground a few metres to the right of where you are standing, nose turned
+   * three quarters towards you. It is a file loaded by three's own loader, so what
+   * you walk round is the model: no shape is invented here, and if the file cannot
+   * be read the space says so instead of putting a box on the tarmac.
+   */
+  async setCar(): Promise<{ ok: boolean; because?: string }> {
+    this.clearCar();
+    try {
+      const gltf = await new GLTFLoader().loadAsync(CAR.gltf);
+      const model = gltf.scene;
+      model.scale.setScalar(CAR_PLACEMENT.atlas.scale);
+      const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
+      forward.y = 0;
+      if (forward.lengthSq() < 0.0001) forward.set(0, 0, -1);
+      forward.normalize();
+      const right = new THREE.Vector3(forward.z, 0, -forward.x);
+      const at = this.rig.position
+        .clone()
+        .addScaledVector(forward, CAR_PLACEMENT.atlas.z)
+        .addScaledVector(right, CAR_PLACEMENT.atlas.x);
+      at.y = 0;
+      model.position.copy(at);
+      model.rotation.y = CAR_PLACEMENT.atlas.turn;
+      this.scene.add(model);
+      this.carModel = model;
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, because: (error as Error).message };
+    }
+  }
+
+  clearCar() {
+    if (!this.carModel) return;
+    this.scene.remove(this.carModel);
+    this.carModel.traverse((child) => {
+      const mesh = child as THREE.Mesh;
+      if (mesh.isMesh) {
+        mesh.geometry.dispose();
+        const material = mesh.material as THREE.Material | THREE.Material[];
+        if (Array.isArray(material)) material.forEach((entry) => entry.dispose());
+        else material.dispose();
+      }
+    });
+    this.carModel = null;
+  }
+
+  /** Where the car is parked, so a control can go and look at it. */
+  carAt(): THREE.Vector3 | null {
+    return this.carModel ? this.carModel.position.clone() : null;
   }
 
   /**

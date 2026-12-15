@@ -55,6 +55,7 @@ import type { PartShape } from "../atlas";
 import { DENSITY_LABEL, legibilityPlan, type Density } from "../atlasLegibility";
 import { holoFor } from "../projectHologram";
 import { chalkboard } from "../atlasBoard";
+import { CAR } from "../car";
 import { TODOS } from "../resources";
 
 const KIND_DISTRICT: Record<NodeKind, District> = {
@@ -331,6 +332,7 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   const [density, setDensity] = useState<Density>("calm");
   /* The board in the sky, and whether it is standing. */
   const [chalk, setChalk] = useState(false);
+  const [parked, setParked] = useState(false);
   const [shotsOn, setShotsOn] = useState(false);
   /* A page is not a place you fly to: it is something you read. Selecting one
      opens it over the space, at the size of the window, because a page rendered
@@ -1239,6 +1241,31 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             title="Stand the todo board in the room, in front of where you are looking"
           >
             {chalk ? "Board up" : "Chalkboard"}
+          </button>
+          <button
+            className="btn ghost"
+            type="button"
+            aria-pressed={parked}
+            onClick={() => {
+              const next = !parked;
+              setParked(next);
+              if (!next) {
+                engine.current?.clearCar();
+                setStatus("The car is gone. The strip at the foot of every tab still has one.");
+                return;
+              }
+              setStatus("Parking the car…");
+              void engine.current?.setCar().then((result) => {
+                setStatus(
+                  result.ok
+                    ? `${CAR.name}.gltf is parked on the right. ${CAR.credit}, ${CAR.licence} — walk round it.`
+                    : `The car would not load: ${result.because}. It is a file, so there is nothing to park in its place.`,
+                );
+              });
+            }}
+            title={`${CAR.what} Park it on the ground to the right of where you are standing`}
+          >
+            {parked ? "Car parked" : "Park the car"}
           </button>
           <button
             className="btn ghost"

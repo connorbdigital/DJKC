@@ -1,5 +1,5 @@
 {
-  "taken": "2026-12-15T03:19:35.816Z",
+  "taken": "2026-12-15T03:29:06.563Z",
   "kind": "site",
   "source": "the pages this repository builds",
   "pages": [
@@ -225,6 +225,146 @@
         "geo:prices",
         "geo:contact-facts",
         "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/faq.html",
+      "score": 74,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/how-much-does-a-dj-cost.html",
+      "score": 78,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+      "score": 42,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:sources",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/prices.html",
+      "score": 60,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/wedding-dj.html",
+      "score": 78,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/ecommerce/",
+      "score": 63,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+      "score": 0,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:definition",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+      "score": 0,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:definition",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+      "score": 0,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:definition",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+      "score": 0,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:definition",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
       ]
     },
     {

@@ -34,6 +34,7 @@ import { projectStates, STAGES } from "./buildState";
 import { GROUPS, TABS, tabFromHash, type Tab } from "./tabs";
 import { describeSplit, readSplit, splitLabel, splitLayout, splitTitle, writeSplit } from "./splitView";
 /* three.js is ~700kB; nobody pays for it until they ask for the space. */
+const Car = lazy(() => import("./components/Car").then((module) => ({ default: module.Car })));
 const Atlas = lazy(() => import("./components/Atlas").then((module) => ({ default: module.Atlas })));
 const City = lazy(() => import("./components/City"));
 
@@ -566,6 +567,13 @@ export function App() {
           <City onLeave={() => setTab(token || !REPO_TABS.has(returnTab) ? returnTab : "resources")} />
         </Suspense>
       )}
+
+      {/* The car is on every tab, not one: the same 143 KB `.gltf` the Atlas parks
+          in front of you, at the foot of the page, turning slowly unless the visitor
+          asked it not to. */}
+      <Suspense fallback={null}>
+        <Car height={132} />
+      </Suspense>
 
       {palette && <Palette commands={commands} onClose={() => setPalette(false)} />}
 

@@ -17,6 +17,7 @@ import { buildStateAsMarkdown, projectStates, whereLine } from "../src/buildStat
 import { paymentsAsMarkdown, paymentLine } from "../src/paymentOptions.ts";
 import { studioAtlasAsMarkdown, studioAtlasLine } from "../src/studioAtlas.ts";
 import { chalkboard, chalkboardAsMarkdown } from "../src/atlasBoard.ts";
+import { carAsMarkdown } from "../src/car.ts";
 import { TODOS } from "../src/resources.ts";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -52,6 +53,8 @@ writeFileSync(join(docs, "STUDIO-ATLAS.md"), `${studioAtlasAsMarkdown()}\n`);
    documented decision rather than a thing somebody noticed. */
 const board = chalkboard(TODOS);
 writeFileSync(join(docs, "CHALKBOARD-3D.md"), `${chalkboardAsMarkdown(board)}\n`);
+/* The car's credit, written by the build so the licence cannot drift from the file. */
+writeFileSync(join(docs, "CAR.md"), carAsMarkdown());
 
 console.log(`docs/SUPPLIER-AOSOM.md — ${markdown.split("\n").length} lines, ${readinessOf().line.toLowerCase()}`);
 console.log(`docs/WHERE-EACH-IS.md — ${whereLine()}`);

@@ -2702,3 +2702,28 @@ button.menu-toggle { display: none; }
 .places-row:hover { background: #ffffff08; }
 .places-holds { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .25rem; }
 .places-holds span { font-size: .64rem; color: #cfc7e6a8; border: 1px solid #ffffff14; border-radius: 999px; padding: .05rem .4rem; }
+
+/* The car: a real .gltf at the foot of every tab. It is wide and short so it sits
+   under the content rather than pushing it, and it says what it is underneath. */
+.car-strip {
+  margin: 2.4rem 0 1.2rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: radial-gradient(120% 140% at 50% 0%, #191128 0%, #0c0916 70%);
+  overflow: hidden;
+}
+.car-stage {
+  width: 100%;
+  min-height: 96px;
+}
+.car-credit {
+  margin: 0;
+  padding: 0.55rem 0.9rem 0.7rem;
+  font: 400 11px/1.5 "IBM Plex Mono", ui-monospace, monospace;
+  color: rgba(240, 236, 255, 0.62);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.car-failed {
+  color: #ffb4b4;
+}
