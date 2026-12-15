@@ -57,6 +57,7 @@ import { holoFor } from "../projectHologram";
 import { chalkboard } from "../atlasBoard";
 import { blueprintSheet } from "../blueprint";
 import { atlasMenu } from "../everything";
+import { FLIGHT_KEYS, flightLine, pitchLabel } from "../flight";
 import { Everything } from "./Everything";
 import { CAR } from "../car";
 import { TODOS } from "../resources";
@@ -308,6 +309,8 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   const [hovering, setHovering] = useState(false);
   const [tour, setTour] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  /* The aim, as the engine reports it: degrees for the readout, and the mode. */
+  const [aim, setAim] = useState<{ pitch: number; followAim: boolean }>({ pitch: 0, followAim: true });
   const [space, setSpace] = useState<AtlasNode | null>(null);
   /* The head measures itself so everything below it can be placed under it
      rather than under a number that was true at one width with no note. */
@@ -551,7 +554,9 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
           },
           onHover: (node) => setHovering(Boolean(node)),
           onInteract: () => setTour(null),
+          onAim: (pitch, followAim) => setAim({ pitch, followAim }),
           onTick: (info) => {
+            if (typeof info.pitch === "number") setAim({ pitch: info.pitch, followAim: info.followAim ?? true });
             setPosition(info.position);
             setDistrict(info.district);
             setNear(info.near);
@@ -1506,6 +1511,10 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
           ))}
         </div>
         <div className="atlas-feel-row" data-desktop-only>
+          <span className="atlas-feel-label">Aim</span>
+          <AimPad engine={engine} aim={aim} onAim={setAim} inline />
+        </div>
+        <div className="atlas-feel-row" data-desktop-only>
           <span className="atlas-feel-label">Style</span>
           {(Object.keys(THEMES) as AtlasTheme[]).map((id) => (
             <button
@@ -1694,6 +1703,7 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             >
               ↓
             </button>
+            <AimPad engine={engine} aim={aim} onAim={setAim} />
             <button
               className={`atlas-pad is-boost${boosting ? " is-on" : ""}`}
               type="button"
@@ -1723,11 +1733,15 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
       <div className="atlas-hud atlas-help">
         <p>
           {touch ? (
-            <>Drag to look · pinch to zoom · tap a node to inspect · tap ☰ to bring the menu back</>
+            <>
+              Drag to look · the ▲▼ buttons aim up and down · pinch to zoom · tap a node to inspect · tap ☰ for the
+              menu
+            </>
           ) : (
             <>
-              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly · <kbd>Q</kbd><kbd>E</kbd> down/up · <kbd>Shift</kbd> boost ·
-              drag to look · click a node to inspect · <kbd>F</kbd> fly to it · <kbd>Z</kbd><kbd>C</kbd> turn · <kbd>H</kbd> menu
+              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly · <kbd>Q</kbd><kbd>E</kbd> down/up ·
+              <kbd>R</kbd><kbd>V</kbd> aim up/down · <kbd>X</kbd> aim flight / level · <kbd>Shift</kbd> boost · drag to look ·
+              click a node to inspect · <kbd>F</kbd> fly to it · <kbd>Z</kbd><kbd>C</kbd> turn · <kbd>H</kbd> menu
             </>
           )}
         </p>
@@ -2568,6 +2582,90 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
 
       {!ready && !failed && <div className="atlas-hud atlas-loading">Building the space…</div>}
     </div>
+  );
+}
+
+/**
+ * The aim, as two buttons and a mode.
+ *
+ * Same three changes the keys make — up a step, down a step, and switch between
+ * flying where you look and flying level — because a control that only exists on a
+ * keyboard is a control half the visitors cannot use. A held button repeats at
+ * about eight steps a second, which is the same sweep a held key gives.
+ */
+function AimPad({
+  engine,
+  aim,
+  onAim,
+  inline = false,
+}: {
+  engine: React.RefObject<AtlasEngine | null>;
+  aim: { pitch: number; followAim: boolean };
+  onAim: (next: { pitch: number; followAim: boolean }) => void;
+  inline?: boolean;
+}) {
+  const timer = useRef<number | null>(null);
+
+  const stop = () => {
+    if (timer.current !== null) {
+      window.clearInterval(timer.current);
+      timer.current = null;
+    }
+  };
+
+  const nudge = (direction: -1 | 1) => {
+    const pitch = engine.current?.aim(direction);
+    onAim({ pitch: typeof pitch === "number" ? pitch : aim.pitch, followAim: aim.followAim });
+  };
+
+  const hold = (direction: -1 | 1) => {
+    nudge(direction);
+    stop();
+    timer.current = window.setInterval(() => nudge(direction), 120);
+  };
+
+  useEffect(() => stop, []);
+
+  return (
+    <span className={`atlas-aim${inline ? " is-inline" : ""}`}>
+      <button
+        className="atlas-pad is-aim"
+        type="button"
+        aria-label="Aim up"
+        title={`Aim up — ${FLIGHT_KEYS.aimUp.join(" / ")}`}
+        onPointerDown={() => hold(1)}
+        onPointerUp={stop}
+        onPointerLeave={stop}
+        onPointerCancel={stop}
+      >
+        ▲
+      </button>
+      <button
+        className="atlas-pad is-aim"
+        type="button"
+        aria-label="Aim down"
+        title={`Aim down — ${FLIGHT_KEYS.aimDown.join(" / ")}`}
+        onPointerDown={() => hold(-1)}
+        onPointerUp={stop}
+        onPointerLeave={stop}
+        onPointerCancel={stop}
+      >
+        ▼
+      </button>
+      <button
+        className={`atlas-aim-mode${aim.followAim ? " is-on" : ""}`}
+        type="button"
+        aria-pressed={aim.followAim}
+        title={flightLine(aim.pitch, aim.followAim)}
+        onClick={() => {
+          const followAim = engine.current?.setFollowAim(!aim.followAim) ?? !aim.followAim;
+          onAim({ pitch: aim.pitch, followAim });
+        }}
+      >
+        {aim.followAim ? "Aim flight" : "Level flight"}
+        <span className="atlas-aim-deg">{pitchLabel(aim.pitch)}</span>
+      </button>
+    </span>
   );
 }
 

@@ -14,6 +14,16 @@
 import * as THREE from "three";
 import type { Chalkboard } from "./atlasBoard";
 import { CAR, CAR_PLACEMENT } from "./car";
+import {
+  FLIGHT_KEYS,
+  aimDirection,
+  flightLine,
+  flightVector,
+  pitchAfterHold,
+  pitchAfterStep,
+  pitchLabel,
+  type Vector3Like,
+} from "./flight";
 import { DISTRICT_INK, type BlueprintSheet } from "./blueprint";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
@@ -48,8 +58,19 @@ export interface EngineHandlers {
   onInteract?: () => void;
   /** Turbo went on or off, however it was asked for. */
   onBoost?: (on: boolean) => void;
-  onTick: (info: { position: [number, number, number]; district: District; heading: string; near: string | null }) => void;
+  onTick: (info: {
+    position: [number, number, number];
+    district: District;
+    heading: string;
+    /** Radians, positive up. */
+    pitch?: number;
+    /** Whether forward follows the aim. */
+    followAim?: boolean;
+    near: string | null;
+  }) => void;
   onStatus: (message: string) => void;
+  /** The aim moved: pitch in radians, and whether forward follows it. */
+  onAim?: (pitch: number, followAim: boolean) => void;
   /** A node's insides opened in the space, or closed again. */
   onInside?: (node: AtlasNode | null) => void;
   /**
@@ -950,6 +971,12 @@ export class AtlasEngine {
   private readonly velocity = new THREE.Vector3();
   /** Look speed: 1 is the house rate, and the house rate is slow on purpose. */
   private lookSpeed = 1;
+  /**
+   * Fly where you look. On by default: this is a space you fly through, and the
+   * complaint that produced it was that looking up and pressing forward still
+   * walked along the floor.
+   */
+  private followAim = true;
   private latchedBoost = false;
   private wasBoosting = false;
   private theme: AtlasTheme = "nebula";
@@ -2128,6 +2155,9 @@ export class AtlasEngine {
     this.keys.add(event.key.toLowerCase());
     if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(event.key.toLowerCase())) event.preventDefault();
     if (event.key === "f" && this.selected) this.flyToId(this.selected);
+    /* X switches between flying where you look and flying level. It is a mode, not
+       a modifier, because a modifier you have to hold is a modifier you forget. */
+    if (event.key.toLowerCase() === FLIGHT_KEYS.toggleAim) this.setFollowAim(!this.followAim);
     if (event.key === "Escape") {
       if (this.driving) this.drive(false);
       else if (this.inside) this.closeInside();
@@ -3514,29 +3544,41 @@ export class AtlasEngine {
         position: [Math.round(position.x), Math.round(position.y), Math.round(position.z)],
         district,
         heading: compass(this.yaw),
+        pitch: this.pitch,
+        followAim: this.followAim,
         near: near && near.distance < 14 ? near.node.label : null,
       });
     }
   }
 
   private applyKeys(delta: number) {
-    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
-    forward.y = 0;
-    forward.normalize();
-    const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
-    const direction = new THREE.Vector3();
-    if (this.keys.has("w") || this.keys.has("arrowup")) direction.add(forward);
-    if (this.keys.has("s") || this.keys.has("arrowdown")) direction.sub(forward);
-    if (this.keys.has("d") || this.keys.has("arrowright")) direction.add(right);
-    if (this.keys.has("a") || this.keys.has("arrowleft")) direction.sub(right);
-    /* The thumbstick is an input like any other, not a second code path. */
-    if (this.touch.forward) direction.addScaledVector(forward, this.touch.forward);
-    if (this.touch.strafe) direction.addScaledVector(right, this.touch.strafe);
-    if (this.keys.has("e") || this.keys.has(" ")) direction.y += 1;
-    if (this.keys.has("q")) direction.y -= 1;
-    if (this.touch.lift) direction.y += this.touch.lift;
+    /* Every axis in one place, and the arithmetic in `flight.ts` where a test can
+       hold it: forward, strafe, lift, and a pitch-following forward that makes a
+       diagonal out of "aim up and go". */
+    const held = (...codes: readonly string[]) => codes.some((code) => this.keys.has(code));
+    const forwardAxis =
+      (held("w", "arrowup") ? 1 : 0) - (held("s", "arrowdown") ? 1 : 0) + this.touch.forward;
+    const strafeAxis =
+      (held("d", "arrowright") ? 1 : 0) - (held("a", "arrowleft") ? 1 : 0) + this.touch.strafe;
+    const liftAxis =
+      (held("e", " ") ? 1 : 0) - (held("q") ? 1 : 0) + this.touch.lift;
 
-    if (direction.lengthSq() > 0) direction.normalize();
+    const aimAxis = (held(...FLIGHT_KEYS.aimUp) ? 1 : 0) - (held(...FLIGHT_KEYS.aimDown) ? 1 : 0);
+    if (aimAxis) {
+      this.pitch = pitchAfterHold(this.pitch, aimAxis as -1 | 0 | 1, delta);
+      cameraLook(this.rig, this.camera, this.yaw, this.pitch);
+      this.handlers.onAim?.(this.pitch, this.followAim);
+    }
+
+    const move = flightVector({
+      yaw: this.yaw,
+      pitch: this.pitch,
+      forward: forwardAxis,
+      strafe: strafeAxis,
+      lift: liftAxis,
+      followAim: this.followAim,
+    });
+    const direction = new THREE.Vector3(move.x, move.y, move.z);
     const boosting = this.keys.has("shift") || this.touch.boost || this.latchedBoost;
     const boost = boosting ? BOOST : 1;
     if (boosting !== this.wasBoosting) {
@@ -3563,6 +3605,52 @@ export class AtlasEngine {
       cameraLook(this.rig, this.camera, this.yaw, this.pitch);
     }
     this.clampRig();
+  }
+
+  /**
+   * Aim, from a button or a shortcut rather than a drag.
+   *
+   * A phone has no mouse and a keyboard user should not have to learn a gesture to
+   * look up, so the same change is available three ways: drag, the aim keys, and
+   * these two clicks. One step is about 6°, which is small enough to compose with
+   * forward into a diagonal and large enough to feel like something happened.
+   */
+  aim(direction: -1 | 1) {
+    this.pitch = pitchAfterStep(this.pitch, direction);
+    cameraLook(this.rig, this.camera, this.yaw, this.pitch);
+    this.handlers.onAim?.(this.pitch, this.followAim);
+    this.handlers.onStatus(`${flightLine(this.pitch, this.followAim)}`);
+    return this.pitch;
+  }
+
+  /** Aim straight at a point: what a "look at that star" control does. */
+  aimAt(target: Vector3Like) {
+    const dx = target.x - this.rig.position.x;
+    const dy = target.y - this.rig.position.y;
+    const dz = target.z - this.rig.position.z;
+    const flat = Math.hypot(dx, dz);
+    this.yaw = Math.atan2(-dx, -dz);
+    this.pitch = clamp(Math.atan2(dy, flat), -1.32, 1.32);
+    cameraLook(this.rig, this.camera, this.yaw, this.pitch);
+    this.handlers.onAim?.(this.pitch, this.followAim);
+    return { yaw: this.yaw, pitch: this.pitch };
+  }
+
+  /** Level flight or aim flight. Returns the mode now in force. */
+  setFollowAim(on: boolean) {
+    this.followAim = on;
+    this.handlers.onAim?.(this.pitch, this.followAim);
+    this.handlers.onStatus(flightLine(this.pitch, this.followAim));
+    return this.followAim;
+  }
+
+  get aimState(): { pitch: number; followAim: boolean; label: string; direction: Vector3Like } {
+    return {
+      pitch: this.pitch,
+      followAim: this.followAim,
+      label: pitchLabel(this.pitch),
+      direction: aimDirection(this.yaw, this.pitch),
+    };
   }
 
   /** Keep the visitor inside the space, in every input path. */

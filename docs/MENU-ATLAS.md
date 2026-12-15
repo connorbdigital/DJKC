@@ -1,6 +1,6 @@
 # Everything in the Atlas
 
-239 things: 24 tabs, 24 places, 3 projects, 183 nodes, 5 controls.
+238 things: 24 tabs, 24 places, 3 projects, 182 nodes, 5 controls.
 
 ## Projects
 
@@ -186,7 +186,6 @@
 - **Reconcile £795 and £995** — The hero says 'from £795' and the services list says 'from £995'. Whichever is right, one of them is lying to a customer. (`#atlas/todo-price-mismatch`)
 - **Replace the demo name with the real one** — The shop is called Ecommerce because that is what the misspelling meant; when there is a trading name, it goes in commerce/catalogue/site.ts and every page follows. (`#atlas/todo-brand-name`)
 - **The AEO and GEO sweep in the Sandbox workflow** — `npm run answers` writes the ranking, the snapshot and the todos, and `docs/ANSWERS-SNAPSHOT.json` is the comparison. What is missing is the runner: a step in `Sandbox` that runs it after the build and puts the line — 73 pages, so much answer engine, so much generative, the movement since last time — in the summary and the artifact. Then the number in this repository moves in a place a person can watch without opening a terminal. (`#atlas/todo-answers-in-sandbox`)
-- **The process pages have no canonical and no schema** — `npm run audit:self` scores `dist/process/*.html` between 48% and 60%: they are written by `write-process-pages.mts` with a title, a description and nothing else. Canonical, `og:url` and one `Article` or `HowTo` block each would lift the whole set — the same fix the templates just had, in the other generator. Not done in the same change because the process pages have no single origin: they are served from this deployment *and* quoted as files. (`#atlas/todo-process-pages-head`)
 - **Walk the Atlas on a real phone** — Everything so far is emulated touch in desktop Chromium. It sends the same pointer events; it is not a phone. (`#atlas/todo-physical-device`)
 - **Open one real supplier account** — SUPPLIERS.md documents ten feeds and the catalogue is invented. One free trade account and one sample order turns the pipeline into a shop. (`#atlas/todo-supplier-account`)
 - **Three case studies for SiteBuildup** — Every quote in the market is compared against proof. The band's site sells nothing yet because there is nothing on it that says what was built and what it did. (`#atlas/todo-band-case-studies`)

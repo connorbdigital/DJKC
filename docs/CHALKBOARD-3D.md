@@ -2,7 +2,7 @@
 
 Now, Next and Later — the registry, chalked. Nothing here moves unless a commit moves it.
 
-5 now, 17 next, 5 later — 16 chalked on the board, 11 held back so it can be read standing up.
+5 now, 16 next, 5 later — 16 chalked on the board, 10 held back so it can be read standing up.
 
 ## Now — 5
 
@@ -14,7 +14,7 @@ Blocking something else, or already broken.
 - **Open AliExpress and price the first ten…** (M, ops) — The importer, the sweep and the benchmark to-do are built and tested, and…
 - **sitebuildup.co.uk: real case studies, an…** (M, ops) — Not in this repository — that site is deployed from its own project, so this…
 
-## Next — 17
+## Next — 16
 
 Worth doing in this stretch of work.
 
@@ -24,7 +24,7 @@ Worth doing in this stretch of work.
 - **Claim the Google Business Profile** (S, ops) — The strongest free lead source for a local service business, and SiteBuildup…
 - **Reconcile £795 and £995** (S, site) — The hero says 'from £795' and the services list says 'from £995'. Whichever…
 - **Replace the demo name with the real one** (S, site) — The shop is called Ecommerce because that is what the misspelling meant;…
-- … and 11 more, held back on the board
+- … and 10 more, held back on the board
 
 ## Later — 5
 

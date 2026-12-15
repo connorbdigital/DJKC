@@ -2864,3 +2864,35 @@ button.menu-toggle { display: none; }
   margin: 0 0 0.5rem;
   line-height: 1.55;
 }
+
+/* Aim: the axis that was missing. Two steps and a mode, sized to sit in the touch
+   dock and in the desktop feel row without changing either. */
+.atlas-aim {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.atlas-pad.is-aim {
+  min-width: 2.4rem;
+}
+.atlas-aim-mode {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 8, 20, 0.72);
+  color: rgba(240, 236, 255, 0.78);
+  font: 500 11px/1.2 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.atlas-aim-mode.is-on {
+  border-color: rgba(255, 43, 214, 0.55);
+  color: #fdf6ff;
+  box-shadow: 0 0 0 1px rgba(255, 43, 214, 0.18) inset;
+}
+.atlas-aim-deg {
+  color: rgba(240, 236, 255, 0.55);
+}

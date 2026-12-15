@@ -22,6 +22,7 @@ import { blueprintAsMarkdown, blueprintSheet } from "../src/blueprint.ts";
 import { atlasMenu, menuAsMarkdown, studioEverything } from "../src/everything.ts";
 import { tourAsMarkdown } from "../src/studioTour.ts";
 import { repoTemplateLine, repoTemplatesAsMarkdown } from "../src/templatesFromRepos.ts";
+import { flightAsMarkdown } from "../src/flight.ts";
 import { buildAtlas as blueprintAtlas } from "../src/atlas.ts";
 import { TODOS } from "../src/resources.ts";
 
@@ -72,6 +73,8 @@ writeFileSync(join(docs, "MENU-STUDIO.md"), `${menuAsMarkdown(studioEverything(m
 writeFileSync(join(docs, "STUDIO-WALK.md"), tourAsMarkdown());
 /* The templates read off the account's own repositories, with the sections quoted. */
 writeFileSync(join(docs, "TEMPLATES-FROM-REPOS.md"), repoTemplatesAsMarkdown());
+/* The flying controls, so the axes are written down as well as drawn. */
+writeFileSync(join(docs, "FLIGHT.md"), flightAsMarkdown());
 
 console.log(`docs/SUPPLIER-AOSOM.md — ${markdown.split("\n").length} lines, ${readinessOf().line.toLowerCase()}`);
 console.log(`docs/WHERE-EACH-IS.md — ${whereLine()}`);
