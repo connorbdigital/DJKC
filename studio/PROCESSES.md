@@ -28,8 +28,8 @@ _This is the shelf that makes money: the form, the deposit, the answers that sto
 
 **What breaks without it.** Enquiries arrive as unstructured texts and DMs, two people can hold the same Saturday, and the price gets negotiated twice. Nothing records what was quoted.
 
-- Version: 1.0.1 · source: `connorbdigital/DJKC`
-- Files: `api/bookings.ts` (needs editing), `src/envKeys.ts`, `api/deposit.ts`, `src/components/Booking.tsx` (needs editing), `src/components/Reveal.tsx`, `src/components/Icons.tsx`, `src/utils/dates.ts`, `src/data.ts` (needs editing)
+- Version: 1.0.2 · source: `connorbdigital/DJKC`
+- Files: `api/bookings.ts` (needs editing), `src/envKeys.ts`, `api/deposit.ts`, `src/rateLimit.ts`, `src/components/Booking.tsx` (needs editing), `src/components/Reveal.tsx`, `src/components/Icons.tsx`, `src/utils/dates.ts`, `src/data.ts` (needs editing)
 - Environment: `STRIPE_SECRET_KEY`, `STRIPE_DEPOSIT_PERCENT`, `SITE_URL`
 - Install after: storage-kv
 - By hand: Replace the tiers and prices in the copied data file with this project's own; Point the copy at your booking address and social links; Decide the deposit percentage, or leave it at 50

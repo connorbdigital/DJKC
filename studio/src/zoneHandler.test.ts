@@ -8,13 +8,15 @@ import handler from "../api/zone";
  */
 
 const ZONE_ID = "zone-abc";
+const ACTION_TOKEN = "test-action-token";
+process.env.STUDIO_ACTION_TOKEN = ACTION_TOKEN;
 
 function request(url: string, payload?: unknown, method = "GET") {
   const body = payload === undefined ? "" : JSON.stringify(payload);
   return {
     method,
     url,
-    headers: { "x-forwarded-for": "203.0.113.9" },
+    headers: { "x-forwarded-for": "203.0.113.9", "x-studio-action-token": ACTION_TOKEN },
     async *[Symbol.asyncIterator]() {
       yield Buffer.from(body);
     },
