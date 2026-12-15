@@ -12,6 +12,13 @@ name: Snapshots
 # ask for is noise.
 
 on:
+  # A push to the working branch is a deliberate act: the run is kicked off by a
+  # commit that says "measure the real sites", and the result arrives as a branch
+  # with the HTML in it. `workflow_dispatch` needs the file on the default branch,
+  # which it is not yet, so the push trigger is how it gets used first.
+  push:
+    branches: [arena/be02b9ea-djkc]
+    paths: [".github/workflows/snapshots.yml"]
   workflow_dispatch:
     inputs:
       sitemap:
