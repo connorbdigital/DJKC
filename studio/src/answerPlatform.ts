@@ -95,7 +95,7 @@ export const PLATFORM_SITES: PlatformSite[] = [
       "A shop is the easiest of the three to make quotable — price, stock, delivery, returns — and the most damaging to leave vague, because an engine that cannot read a delivery time says nothing, and the customer buys where the answer is.",
     pages: [
       { label: "The shop", url: "https://ecommerce-two-psi-13.vercel.app/", why: "the catalogue an engine reads" },
-      { label: "Where it ships from", url: "https://ecommerce-two-psi-13.vercel.app/where-it-ships-from.html", why: "the fact buyers ask for first" },
+      { label: "Where it ships from", url: "https://ecommerce-two-psi-13.vercel.app/pages/where-it-ships-from.html", why: "the fact buyers ask for first" },
     ],
     snapshotDir: "snapshots/ecommerce",
   },

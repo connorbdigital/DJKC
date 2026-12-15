@@ -105,6 +105,20 @@ describe("the report", () => {
     expect(markdown).toContain("| ok.test | ok | 200 |");
   });
 
+  it("reports a declared-down link without failing the run", () => {
+    const known: LiveRow = row({
+      url: "https://down.test",
+      verdict: "declared",
+      why: "checked 20 November 2026: the root answers 500 — Dropship For You",
+    });
+    expect(isFailure(known)).toBe(false);
+    const markdown = liveAsMarkdown([...rows.filter((entry) => entry.verdict !== "gone"), known], "2026-11-20T00:00:00.000Z");
+    expect(markdown).toContain("## Declared down, not counted against the run");
+    expect(markdown).toContain("https://down.test");
+    expect(liveLine([known])).toContain("1 declared down");
+    expect(liveLine([known])).toContain("nothing broken");
+  });
+
   it("says plainly when nothing is broken", () => {
     const clean = liveAsMarkdown(rows.filter((entry) => entry.verdict !== "gone"), "2026-11-20T00:00:00.000Z");
     expect(clean).toContain("Nothing is broken");

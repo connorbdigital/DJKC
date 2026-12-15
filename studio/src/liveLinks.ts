@@ -19,6 +19,10 @@
  *   - **redirected** — a 3xx to somewhere else, reported with where it goes. Not a
  *     failure: sites move, and a link that follows is doing its job. Said out loud so
  *     a redirect chain nobody meant is visible before it is a 404.
+ *   - **declared** — the Studio already records this site as down, with the date and
+ *     what was seen (`LINKS.down`). Printed every week, failing none of them: a known
+ *     outage is not the same as a broken promise, and a checker that confuses the two
+ *     is a checker everybody learns to ignore.
  *
  * Everything here except `fetchOne` is pure, so the judgement can be tested without a
  * network and the run itself can be dry-run on a laptop.
@@ -26,7 +30,7 @@
 
 import { classify, type LinkCheckable } from "./linkAudit";
 
-export type LiveVerdict = "ok" | "redirected" | "blocked" | "gone" | "error" | "unchecked";
+export type LiveVerdict = "ok" | "redirected" | "blocked" | "gone" | "error" | "unchecked" | "declared";
 
 export interface LiveRow {
   url: string;
@@ -108,9 +112,10 @@ export const isFailure = (row: LiveRow): boolean => row.verdict === "gone" || ro
 export function liveLine(rows: LiveRow[]): string {
   const count = (verdict: LiveVerdict) => rows.filter((row) => row.verdict === verdict).length;
   const failed = rows.filter(isFailure).length;
-  return `${rows.length} links outside the repository · ${count("ok")} answered · ${count("redirected")} redirect · ${count("blocked")} refuse programs · ${count("unchecked")} not reached · ${
-    failed ? `**${failed} broken**` : "nothing broken"
-  }.`;
+  const declared = count("declared");
+  return `${rows.length} links outside the repository · ${count("ok")} answered · ${count("redirected")} redirect · ${count("blocked")} refuse programs · ${count("unchecked")} not reached${
+    declared ? ` · ${declared} declared down` : ""
+  } · ${failed ? `**${failed} broken**` : "nothing broken"}.`;
 }
 
 export function liveAsMarkdown(rows: LiveRow[], taken: string): string {
@@ -135,6 +140,15 @@ export function liveAsMarkdown(rows: LiveRow[], taken: string): string {
     lines.push("");
   } else {
     lines.push("Nothing is broken: every outside link answers, or asks a program to go away.", "");
+  }
+
+  const declared = rows.filter((row) => row.verdict === "declared");
+  if (declared.length) {
+    lines.push("## Declared down, not counted against the run", "");
+    for (const row of declared) {
+      lines.push(`- \`${row.url}\` — ${row.why}`);
+    }
+    lines.push("");
   }
 
   lines.push("| link | verdict | status | where it goes |", "| --- | --- | --- | --- |");

@@ -18,6 +18,7 @@ import { join } from "node:path";
 import { buildAtlas } from "../src/atlas.ts";
 import { externalLinks, isFailure, judgeLive, liveAsMarkdown, liveLine, type FetchResult, type LiveRow } from "../src/liveLinks.ts";
 import { literalLinks, studioLinks } from "../src/linkAudit.ts";
+import { KNOWN_DOWN } from "../src/resources.ts";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 
 const args = process.argv.slice(2);
@@ -51,7 +52,15 @@ const collect = (dir: string) => {
 };
 collect(join(studio, "src"));
 
-const all = externalLinks([...studioLinks(buildAtlas()), ...literalLinks(sources, CONTENT_MODULES)]);
+const outside = externalLinks([...studioLinks(buildAtlas()), ...literalLinks(sources, CONTENT_MODULES)]);
+
+/* A link the Studio already records as down is not fetched: fetching it every week to
+   be told again that it is down is 66 requests' worth of waste and a red run for a fact
+   we already know and already print. It is reported, with the date and the reason the
+   Studio gives, so it stays visible instead of quietly disappearing. */
+const down = new Map(KNOWN_DOWN.map((entry) => [entry.href, entry]));
+const declared = outside.filter((link) => down.has(link.url));
+const all = outside.filter((link) => !down.has(link.url));
 
 const only = flag("only");
 const limit = Number(flag("limit") ?? "0");
@@ -60,7 +69,8 @@ if (limit > 0) targets = targets.slice(0, limit);
 
 if (has("list")) {
   for (const target of targets) console.log(`${target.url}  ← ${target.sources.length} place${target.sources.length === 1 ? "" : "s"}`);
-  console.log(`${targets.length} of ${all.length} outside links would be fetched.`);
+  for (const link of declared) console.log(`${link.url}  ← declared down: ${down.get(link.url)?.why}`);
+  console.log(`${targets.length} of ${all.length} outside links would be fetched; ${declared.length} declared down and left alone.`);
   process.exit(0);
 }
 
@@ -95,7 +105,12 @@ async function fetchOne(url: string): Promise<FetchResult> {
   }
 }
 
-const rows: LiveRow[] = [];
+const rows: LiveRow[] = declared.map<LiveRow>((link) => ({
+  url: link.url,
+  verdict: "declared",
+  why: `${down.get(link.url)?.why ?? "declared down"} — ${down.get(link.url)?.label ?? link.url}`,
+  sources: link.sources,
+}));
 const CONCURRENCY = 6;
 for (let index = 0; index < targets.length; index += CONCURRENCY) {
   const batch = targets.slice(index, index + CONCURRENCY);
@@ -109,6 +124,8 @@ for (let index = 0; index < targets.length; index += CONCURRENCY) {
      server belonging to somebody who never asked for this. */
   if (index + CONCURRENCY < targets.length) await new Promise((resolve) => setTimeout(resolve, 250));
 }
+
+for (const row of declared) console.log(`declared   — ${row.url} (not fetched: ${down.get(row.url)?.why})`);
 
 rows.sort((a, b) => (isFailure(a) === isFailure(b) ? a.url.localeCompare(b.url) : isFailure(a) ? -1 : 1));
 

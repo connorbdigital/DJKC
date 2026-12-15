@@ -1101,6 +1101,24 @@ button.btn, a.btn {
 .shelf-group li:first-child { border-top: 0; padding-top: 0; }
 .shelf-group a { color: #fff; font-size: .84rem; text-decoration-color: #ffffff40; text-underline-offset: .2em; }
 .shelf-group a:hover { color: var(--pink); }
+/* A supplier whose site has stopped answering: the link stays, the claim goes. */
+.shelf-down {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #ffd7d7;
+  background: rgba(180, 40, 40, 0.28);
+  border: 1px solid rgba(255, 120, 120, 0.45);
+}
+
+.shelf-group li.is-down > a {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
 .shelf-host {
   display: block; font-family: "IBM Plex Mono", monospace; font-size: .62rem;
   color: #8d81a4; margin: .1rem 0 .25rem;

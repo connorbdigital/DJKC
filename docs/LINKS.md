@@ -987,7 +987,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 ### atlas.ts · Commerce — the shop → Where it ships from
 
-- `https://ecommerce-two-psi-13.vercel.app/where-it-ships-from.html` — external: On somebody else's server: not checked without a network.
+- `https://ecommerce-two-psi-13.vercel.app/pages/where-it-ships-from.html` — external: On somebody else's server: not checked without a network.
 
 ### atlas.ts · Commerce — the shop → The framework (README)
 
@@ -1935,7 +1935,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 ### atlas.ts · Something Different
 
-- `https://www.somethingdifferentdropship.co.uk` — external: On somebody else's server: not checked without a network.
+- `https://www.somethingdifferentwholesale.com/uk/` — external: On somebody else's server: not checked without a network.
 
 ### atlas.ts · AW Dropship
 
@@ -4623,7 +4623,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 ### resources.ts · Something Different
 
-- `https://www.somethingdifferentdropship.co.uk` — external: On somebody else's server: not checked without a network.
+- `https://www.somethingdifferentwholesale.com/uk/` — external: On somebody else's server: not checked without a network.
 
 ### resources.ts · AW Dropship
 

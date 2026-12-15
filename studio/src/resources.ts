@@ -28,9 +28,29 @@ export interface StudioLink {
   /** Why you would open this, in one line. */
   note: string;
   group: LinkGroup;
+  /**
+   * Set when the site has stopped answering — dated, with what was seen. The link
+   * stays, because the supplier is still a supplier and the address is still the
+   * address it will come back on; it is the *claim that it works* that has to go.
+   *
+   * The live audit reads this: a declared-down link is reported every week and
+   * never fails the run, which is the difference between a known outage and a
+   * broken promise. Anything without this note that fails still goes red.
+   */
+  down?: string;
 }
 
 export type LinkGroup = "supply" | "market" | "research" | "providers" | "this-project";
+
+/**
+ * The links whose site has stopped answering, as declared in `LINKS.down`.
+ *
+ * Exported so the live audit can tell a known outage from a broken promise: these are
+ * printed in every run and fail none of them. A test holds every entry here to a real
+ * `LINKS` entry, so the list cannot rot into a place where dead links go to be
+ * forgotten — deleting it from the link deletes it from here too.
+ */
+export const KNOWN_DOWN: { href: string; label: string; why: string }[] = [];
 
 export const LINK_GROUP_LABEL: Record<LinkGroup, string> = {
   supply: "Where stock comes from",
@@ -39,6 +59,7 @@ export const LINK_GROUP_LABEL: Record<LinkGroup, string> = {
   providers: "Accounts the work depends on",
   "this-project": "This project",
 };
+
 
 export const LINK_GROUP_NOTE: Record<LinkGroup, string> = {
   supply: "Feeds and wholesalers. Check carriage before pricing anything large.",
@@ -59,7 +80,8 @@ export const LINKS: StudioLink[] = [
     group: "supply",
     label: "Dropship For You",
     href: "https://www.dropshipforyou.co.uk/datafeed-downloads/",
-    note: "Two documented UK feeds — products and stock — which is what the importer was built against.",
+    note: "Two documented UK feeds — products and stock — which is what the importer was built against. Their server answers 500 at its root and times out on the feeds, so the importer has nothing to import from until they are back.",
+    down: "checked 20 November 2026: the root answers 500, the feed page times out",
   },
   {
     group: "supply",
@@ -76,8 +98,8 @@ export const LINKS: StudioLink[] = [
   {
     group: "supply",
     label: "Something Different",
-    href: "https://www.somethingdifferentdropship.co.uk",
-    note: "Swansea giftware and homeware, trading since 1999. Same-day dispatch before 1pm.",
+    href: "https://www.somethingdifferentwholesale.com/uk/",
+    note: "Swansea giftware and homeware, trading since 1999. Same-day dispatch before 1pm. The old dropship address (somethingdifferentdropship.co.uk) stopped answering in November 2026 — the trade site is the live door.",
   },
   {
     group: "supply",
@@ -218,6 +240,10 @@ export const LINKS: StudioLink[] = [
     note: "Three routes to money, with the arithmetic for each.",
   },
 ];
+/* Filled from LINKS once it exists: one place to look for "what is currently down". */
+KNOWN_DOWN.push(
+  ...LINKS.filter((link) => link.down).map((link) => ({ href: link.href, label: link.label, why: link.down as string })),
+);
 
 /**
  * What has been finished, and the proof.
@@ -906,7 +932,9 @@ export function shelfAsMarkdown(): string {
     .join("\n\n");
   const groups = (Object.keys(LINK_GROUP_LABEL) as LinkGroup[])
     .map((group) => {
-      const rows = linksByGroup(group).map((link) => `- [${link.label}](${link.href}) — ${link.note}`);
+      const rows = linksByGroup(group).map(
+        (link) => `- [${link.label}](${link.href}) — ${link.note}${link.down ? ` **Down:** ${link.down}.` : ""}`,
+      );
       return `### ${LINK_GROUP_LABEL[group]}\n\n${LINK_GROUP_NOTE[group]}\n\n${rows.join("\n")}`;
     })
     .join("\n\n");
