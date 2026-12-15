@@ -99,14 +99,26 @@ jobs:
           set -e
           cd ..
           [ -f docs/LINKS-LIVE.md ] || exit 0
+          branch="${GITHUB_REF#refs/heads/}"
           git config user.name "link audit"
           git config user.email "link-audit@users.noreply.github.com"
           git add docs/LINKS-LIVE.md
           if git diff --cached --quiet; then
-            echo "The report is unchanged: nothing moved this week."
-          else
-            git commit -m "The live link audit, $(date -u +%Y-%m-%d) [skip ci]"
-            git push origin "HEAD:${GITHUB_REF#refs/heads/}"
+            echo "The report is unchanged: nothing moved." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "The live link audit, $(date -u +%Y-%m-%d) [skip ci]"
+
+          # Two runs can land together — the report from the second is as good as from
+          # the first, so keep the newer file and take whatever history arrived first.
+          if ! git push origin "HEAD:$branch"; then
+            cp docs/LINKS-LIVE.md "$RUNNER_TEMP/report.md"
+            git fetch --quiet origin "$branch"
+            git reset --hard FETCH_HEAD
+            cp "$RUNNER_TEMP/report.md" docs/LINKS-LIVE.md
+            git add docs/LINKS-LIVE.md
+            git commit -m "The live link audit, $(date -u +%Y-%m-%d) [skip ci]" || exit 0
+            git push origin "HEAD:$branch" || echo "::warning::The report could not be published; it is still in the artifact."
           fi
 
       # The run is green when nothing is broken. When something is, the names go in the

@@ -130,8 +130,20 @@ for (const row of declared) console.log(`declared   — ${row.url} (not fetched:
 rows.sort((a, b) => (isFailure(a) === isFailure(b) ? a.url.localeCompare(b.url) : isFailure(a) ? -1 : 1));
 
 const taken = new Date().toISOString();
-const markdown = liveAsMarkdown(rows, taken);
-writeFileSync(join(repo, "docs", "LINKS-LIVE.md"), `${markdown}\n`);
+const target = join(repo, "docs", "LINKS-LIVE.md");
+let markdown = liveAsMarkdown(rows, taken);
+
+/* If the only thing that changed is when it was taken, the file is left alone: a commit
+   that says "same as last week, but Tuesday" is noise in a history, and noise in a
+   history is how a report stops being read. */
+try {
+  const previous = readFileSync(target, "utf8");
+  const body = (text: string) => text.replace(/^Taken .*$/m, "");
+  if (body(previous) === body(markdown)) markdown = previous.trimEnd();
+} catch {
+  /* First run: nothing to compare against. */
+}
+writeFileSync(target, `${markdown}\n`);
 
 const failures = rows.filter(isFailure);
 console.log("");
