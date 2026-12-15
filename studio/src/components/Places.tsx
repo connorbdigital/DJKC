@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { PLACES, STUDIO_DISTRICTS, placeHref, placesByDistrict, studioAtlasLine, type Place } from "../studioAtlas";
 import { projectStates, whereLine } from "../buildState";
+import { studioTour, tourLine } from "../studioTour";
 
 /**
  * The Atlas of the Studio.
@@ -16,6 +17,11 @@ export function Places() {
   const groups = useMemo(() => placesByDistrict(), []);
   const [mode, setMode] = useState<"plan" | "list">("plan");
   const [district, setDistrict] = useState<string | null>(null);
+  /* The walk: the rooms in the order they are worth visiting, so a first visit is a
+     route rather than twenty tabs. It is the same list as the menu, walked. */
+  const walk = useMemo(() => studioTour(), []);
+  const [step, setStep] = useState<number | null>(null);
+  const stop = step === null ? null : walk[Math.min(step, walk.length - 1)];
 
   const shown = district ? groups.filter((group) => group.district.id === district) : groups;
 
@@ -29,6 +35,40 @@ export function Places() {
           itself is the sky. Nothing here renames a tab — each place carries the name it already has and the link it
           already answers to, so a map is a way round the building rather than a second building.
         </p>
+        <div className="walk">
+          <div className="row-actions">
+            <button
+              className={`btn ghost small-btn${step !== null ? " is-on" : ""}`}
+              type="button"
+              onClick={() => setStep(step === null ? 0 : null)}
+            >
+              {step === null ? "Walk it" : "Stop walking"}
+            </button>
+            {stop && (
+              <>
+                <button className="btn ghost small-btn" type="button" onClick={() => setStep(Math.max(0, (step ?? 0) - 1))}>
+                  ← Back
+                </button>
+                <button
+                  className="btn ghost small-btn"
+                  type="button"
+                  onClick={() => setStep(Math.min(walk.length - 1, (step ?? 0) + 1))}
+                >
+                  Next →
+                </button>
+                <span className="pill">{tourLine(step ?? 0, walk)}</span>
+              </>
+            )}
+          </div>
+          {stop && (
+            <div className="walk-stop">
+              <p className="walk-caption">{stop.caption}</p>
+              <a className="btn ghost small-btn" href={stop.href}>
+                Go into {stop.place.label} →
+              </a>
+            </div>
+          )}
+        </div>
         <div className="row-actions">
           <button className={`btn ghost small-btn ${mode === "plan" ? "is-on" : ""}`} type="button" onClick={() => setMode("plan")}>
             Plan

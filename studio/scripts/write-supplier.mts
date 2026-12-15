@@ -19,6 +19,8 @@ import { studioAtlasAsMarkdown, studioAtlasLine } from "../src/studioAtlas.ts";
 import { chalkboard, chalkboardAsMarkdown } from "../src/atlasBoard.ts";
 import { carAsMarkdown } from "../src/car.ts";
 import { blueprintAsMarkdown, blueprintSheet } from "../src/blueprint.ts";
+import { atlasMenu, menuAsMarkdown, studioEverything } from "../src/everything.ts";
+import { tourAsMarkdown } from "../src/studioTour.ts";
 import { buildAtlas as blueprintAtlas } from "../src/atlas.ts";
 import { TODOS } from "../src/resources.ts";
 
@@ -60,6 +62,13 @@ writeFileSync(join(docs, "CAR.md"), carAsMarkdown());
 /* The blueprint, as the table a person can read rather than the sheet they can fly. */
 const sheet = blueprintSheet(blueprintAtlas());
 writeFileSync(join(docs, "BLUEPRINT.md"), blueprintAsMarkdown(sheet));
+/* The two menus as text: everything in the Atlas, everything in the Studio, with
+   the destination written beside each entry so the list is usable without a browser. */
+const menuAtlas = blueprintAtlas();
+writeFileSync(join(docs, "MENU-ATLAS.md"), `${menuAsMarkdown(atlasMenu(menuAtlas), "Everything in the Atlas")}\n`);
+writeFileSync(join(docs, "MENU-STUDIO.md"), `${menuAsMarkdown(studioEverything(menuAtlas), "Everything in the Studio")}\n`);
+/* The walk, written down: the route through the rooms, in order. */
+writeFileSync(join(docs, "STUDIO-WALK.md"), tourAsMarkdown());
 
 console.log(`docs/SUPPLIER-AOSOM.md — ${markdown.split("\n").length} lines, ${readinessOf().line.toLowerCase()}`);
 console.log(`docs/WHERE-EACH-IS.md — ${whereLine()}`);

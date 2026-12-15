@@ -29,11 +29,13 @@ import { Where } from "./components/Where";
 import { Places } from "./components/Places";
 import { Palette } from "./components/Palette";
 import type { Command } from "./palette";
-import { PROJECTS } from "./atlas";
+import { buildAtlas, PROJECTS } from "./atlas";
 import { projectStates, STAGES } from "./buildState";
 import { GROUPS, TABS, tabFromHash, type Tab } from "./tabs";
+import { studioEverything } from "./everything";
 import { describeSplit, readSplit, splitLabel, splitLayout, splitTitle, writeSplit } from "./splitView";
 /* three.js is ~700kB; nobody pays for it until they ask for the space. */
+const EverythingLazy = lazy(() => import("./components/Everything").then((module) => ({ default: module.Everything })));
 const Car = lazy(() => import("./components/Car").then((module) => ({ default: module.Car })));
 const Atlas = lazy(() => import("./components/Atlas").then((module) => ({ default: module.Atlas })));
 const City = lazy(() => import("./components/City"));
@@ -103,6 +105,7 @@ export function App() {
   const [deepWalk, setDeepWalk] = useState(() => /^#(city|entrance)(\/|$)/.test(window.location.hash));
   const [palette, setPalette] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [allOpen, setAllOpen] = useState(false);
   /* Both at once: the space docked beside whatever tab is open. The choice is
      remembered, because a way of working that resets every visit is a way of
      working you stop using. */
@@ -478,6 +481,16 @@ export function App() {
                 type="button"
                 onClick={() => {
                   setMenu(false);
+                  setAllOpen(true);
+                }}
+              >
+                Everything, listed
+              </button>
+              <button
+                className="btn ghost"
+                type="button"
+                onClick={() => {
+                  setMenu(false);
                   setPalette(true);
                 }}
               >
@@ -574,6 +587,34 @@ export function App() {
       <Suspense fallback={null}>
         <Car height={132} />
       </Suspense>
+
+      {/* Everything in the Studio, listed: every tab, every room, every project,
+          every document the build writes. The drawer is the short menu; this is the
+          one you can search. */}
+      {allOpen && (
+        <Suspense fallback={null}>
+          <EverythingLazy
+            title="Everything in the Studio"
+            note="Every tab, every room in the building, every project, and every document the build writes."
+            entries={studioEverything(buildAtlas())}
+            onClose={() => setAllOpen(false)}
+            onChoose={(entry) => {
+              setAllOpen(false);
+              if (!entry.href) return;
+              if (entry.href.startsWith("#tab=")) {
+                setTab(entry.href.slice("#tab=".length) as Tab);
+                return;
+              }
+              if (entry.href.startsWith("#atlas/")) {
+                setTab("atlas");
+                window.location.hash = entry.href.slice(1);
+                return;
+              }
+              window.open(entry.href, "_blank", "noreferrer");
+            }}
+          />
+        </Suspense>
+      )}
 
       {palette && <Palette commands={commands} onClose={() => setPalette(false)} />}
 

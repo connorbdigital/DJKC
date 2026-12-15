@@ -1499,12 +1499,15 @@ export interface TourStop {
 }
 
 export const TOUR: TourStop[] = [
-  { district: "library", caption: "Thirteen processes we can install, each one something that has already shipped." },
-  { district: "packs", caption: "Four pathways: several processes, resolved in dependency order, opened as one pull request." },
-  { district: "builder", caption: "The eight steps every build goes through — the reasons, not just the tasks." },
-  { district: "projects", caption: "The work itself: this site, the shop, and the build behind them." },
-  { district: "content", caption: "Fourteen posts for sitebuildup.co.uk, each arguing from a number we can show.", node: "brief-checkout-losing-money" },
-  { district: "gallery", caption: "Live sites as panels you can fly up to and open, when they allow being framed." },
+  { district: "library", caption: "The process library: what we can install, each one something that has already shipped." },
+  { district: "packs", caption: "Packs: several processes resolved in dependency order and opened as one pull request." },
+  { district: "builder", caption: "The steps every build goes through — the reasons, not just the tasks." },
+  { district: "projects", caption: "The work itself: the DJ site, the shop, and the Studio that builds both. Open one and its pages hang under it." },
+  { district: "content", caption: "The writing, each piece arguing from a number we can show.", node: "brief-checkout-losing-money" },
+  /* The tour ends where the building is: the chalkboard, the car, and the sheet.
+     They are the three things you can put in front of yourself, so the last stop
+     says so rather than leaving them to be found by accident. */
+  { district: "gallery", caption: "The building: live sites as panels, the chalkboard with every lane on it, the car parked on your right, and the blueprint — the projects as a drawing." },
 ];
 
 /** `#atlas/<node id>` opens the space already looking at that node. */

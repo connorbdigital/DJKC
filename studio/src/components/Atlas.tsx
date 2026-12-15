@@ -56,6 +56,8 @@ import { DENSITY_LABEL, legibilityPlan, type Density } from "../atlasLegibility"
 import { holoFor } from "../projectHologram";
 import { chalkboard } from "../atlasBoard";
 import { blueprintSheet } from "../blueprint";
+import { atlasMenu } from "../everything";
+import { Everything } from "./Everything";
 import { CAR } from "../car";
 import { TODOS } from "../resources";
 
@@ -305,6 +307,7 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   const [touch, setTouch] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [tour, setTour] = useState<number | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [space, setSpace] = useState<AtlasNode | null>(null);
   /* The head measures itself so everything below it can be placed under it
      rather than under a number that was true at one width with no note. */
@@ -1168,6 +1171,15 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             title="Go to the stars — every project, then inside it"
           >
             ✷ Stars
+          </button>
+          <button
+            className="btn ghost everything-open"
+            type="button"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+            title="Everything in the Atlas: every project, every star, every room, every control"
+          >
+            ☰ Everything
           </button>
           <button
             className="btn ghost"
@@ -2495,6 +2507,63 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             onLoad={() => setStatus(`Reading ${reader.title}.`)}
           />
         </div>
+      )}
+
+      {/* Everything in the Atlas, in one list. The space is a place you fly
+          through; this is the index at the back of the book, and it is the only way
+          to reach a star you cannot see from where you are standing. */}
+      {menuOpen && (
+        <Everything
+          title="Everything in the Atlas"
+          note="Every project, every star, every room, and the controls that change what you are looking at."
+          entries={atlasMenu(atlas)}
+          onClose={() => setMenuOpen(false)}
+          onChoose={(entry) => {
+            setMenuOpen(false);
+            if (!entry.href) return;
+            if (entry.href.startsWith("#atlas/")) {
+              const id = entry.href.replace("#atlas/", "");
+              const node = atlas.nodes.find((candidate) => candidate.id === id);
+              if (node) {
+                setSpace(node);
+                setStatus(`${node.label} — ${node.line}`);
+              }
+              return;
+            }
+            if (entry.href.startsWith("#tab=")) {
+              window.location.hash = entry.href.slice(1);
+              return;
+            }
+            window.location.href = entry.href;
+          }}
+          onControl={(entry) => {
+            setMenuOpen(false);
+            if (entry.id === "control-chalkboard") {
+              const board = chalkboard(TODOS);
+              engine.current?.setChalkboard(board);
+              setChalk(true);
+              setStatus(`The board is standing in front of you: ${board.line}`);
+            }
+            if (entry.id === "control-car") {
+              setStatus("Parking the car…");
+              void engine.current?.setCar().then((result) => {
+                setParked(result.ok);
+                setStatus(result.ok ? `${CAR.name}.gltf is parked on the right.` : `The car would not load: ${result.because}`);
+              });
+            }
+            if (entry.id === "control-blueprint") {
+              const sheet = blueprintSheet(atlas);
+              engine.current?.setBlueprint(sheet);
+              setTheme("blueprint");
+              engine.current?.setTheme("blueprint");
+              setStatus(`The sheet is up: ${sheet.line}`);
+            }
+            if (entry.id === "control-legibility") {
+              setDensity((current) => (current === "calm" ? "balanced" : current === "balanced" ? "dense" : "calm"));
+            }
+            if (entry.id === "control-tour") setTour(0);
+          }}
+        />
       )}
 
       {!ready && !failed && <div className="atlas-hud atlas-loading">Building the space…</div>}

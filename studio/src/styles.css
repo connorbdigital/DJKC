@@ -2727,3 +2727,140 @@ button.menu-toggle { display: none; }
 .car-failed {
   color: #ffb4b4;
 }
+
+/* Everything: one overlay, used by the Atlas and by the Studio. It has to be
+   readable over a 3D sky, so it is opaque, it is centred, and it lists rather
+   than decorates — the entries are the content. */
+.everything-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  background: rgba(4, 3, 10, 0.72);
+  backdrop-filter: blur(6px);
+}
+.everything {
+  width: min(760px, 100%);
+  max-height: min(82vh, 760px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: #0b0916;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.everything-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.everything-line {
+  margin: 0.2rem 0 0;
+  font: 400 12px/1.5 "IBM Plex Mono", ui-monospace, monospace;
+  color: rgba(240, 236, 255, 0.66);
+}
+.everything-search {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.everything-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #07060f;
+  color: #f4f0ff;
+  font: inherit;
+}
+.everything-search kbd {
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font: 500 10px/1.6 "IBM Plex Mono", ui-monospace, monospace;
+  color: rgba(240, 236, 255, 0.6);
+}
+.everything-groups {
+  overflow-y: auto;
+  padding: 0.4rem 0.6rem 0.9rem;
+}
+.everything-group h3 {
+  margin: 0.8rem 0.4rem 0.35rem;
+  font: 600 11px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 43, 214, 0.85);
+}
+.everything-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.everything-item {
+  display: flex;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.everything-item.is-picked,
+.everything-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.everything-kind {
+  flex: 0 0 4.2rem;
+  font: 500 10px/1.9 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 255, 0.45);
+}
+.everything-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.everything-text strong {
+  font-weight: 600;
+}
+.everything-text span {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(240, 236, 255, 0.62);
+}
+.everything-empty {
+  padding: 1.2rem;
+  color: rgba(240, 236, 255, 0.7);
+}
+
+/* The walk through the Studio: a route, one room at a time, with the room's own
+   words rather than a second script that would go stale. */
+.walk {
+  margin: 0.6rem 0 0.9rem;
+}
+.walk-stop {
+  margin-top: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 2px solid rgba(255, 43, 214, 0.6);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 10px 10px 0;
+}
+.walk-caption {
+  margin: 0 0 0.5rem;
+  line-height: 1.55;
+}
