@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crawlable static pages — a process in the Studio library</title>
+<meta name="description" content="Builds real HTML pages — prices, FAQs, dates, coverage — plus sitemap.xml and llms.txt from your data file, so search engines and answer bots can read the site without running" />
+<link rel="canonical" href="https://studio-connorbdigital.vercel.app/process/static-seo-pages.html" />
+<meta name="robots" content="noindex, follow" />
+<meta property="og:title" content="Crawlable static pages" />
+<meta property="og:description" content="Builds real HTML pages — prices, FAQs, dates, coverage — plus sitemap.xml and llms.txt from your data file, so search engines and answer bots can read the site without running" />
+<meta property="og:url" content="https://studio-connorbdigital.vercel.app/process/static-seo-pages.html" />
+<meta property="og:image" content="https://studio-connorbdigital.vercel.app/shots/project-commerce.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Crawlable static pages","headline":"Crawlable static pages","description":"Builds real HTML pages — prices, FAQs, dates, coverage — plus sitemap.xml and llms.txt from your data file, so search engines and answer bots can read the site without running JavaScript.","url":"https://studio-connorbdigital.vercel.app/process/static-seo-pages.html","inLanguage":"en-GB","version":"1.2.0","dateModified":"2026-12-15","author":{"@type":"Organization","name":"The Studio"},"about":{"@type":"SoftwareApplication","name":"KC Studio","applicationCategory":"BusinessApplication","url":"https://studio-connorbdigital.vercel.app"},"isPartOf":{"@type":"WebSite","name":"KC Studio","url":"https://studio-connorbdigital.vercel.app"},"keywords":"search, SITE_URL"}</script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#07040d;color:#f4efff;font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#8ef0d0;text-decoration:none}
+a:hover{color:#fff}
+.wrap{max-width:880px;margin:0 auto;padding:26px 20px 72px}
+.top{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff1f;padding-bottom:16px;margin-bottom:32px}
+.brand{font:700 13px/1 ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:#fff;border:1px solid #7c5cff;padding:9px 11px;border-radius:8px}
+nav{display:flex;flex-wrap:wrap;gap:16px;font:500 12px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+nav a{color:#a99cbd}
+.eyebrow{font:500 11px/1 ui-monospace,monospace;letter-spacing:.3em;text-transform:uppercase;color:#b9a5ff;margin:0 0 14px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:21px;line-height:1.25;margin:38px 0 10px}
+h3{font-size:16px;margin:22px 0 6px}
+p{color:#d9cdf0;margin:0 0 14px;max-width:70ch}
+ul,ol{color:#d9cdf0;padding-left:20px;max-width:70ch}
+li{margin:0 0 7px}
+.lede{font-size:18px;color:#f0e8fa}
+.card{border:1px solid #ffffff1f;border-radius:16px;padding:18px 20px;margin:16px 0;background:#ffffff08}
+.warn{border-color:#ff2bd655;background:#ff2bd612}
+table{width:100%;border-collapse:collapse;margin:10px 0 8px;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #ffffff1a;vertical-align:top}
+th{font:500 10px/1.7 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9b8ab0}
+code{font:13px/1.5 ui-monospace,monospace;color:#8ef0d0;background:#ffffff0d;padding:1px 5px;border-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid #ffffff24;border-radius:999px;padding:4px 11px;font:500 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#c9bbd8}
+.foot{margin-top:48px;border-top:1px solid #ffffff1f;padding-top:18px;font-size:13px;color:#9b8ab0}
+.muted{color:#9b8ab0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://studio-connorbdigital.vercel.app/#atlas">The Studio</a>
+    <nav aria-label="Processes">
+      <a href="https://studio-connorbdigital.vercel.app/#atlas">Atlas</a>
+      <a href="https://studio-connorbdigital.vercel.app/#tab=processes">Processes</a>
+      <a href="#" aria-current="page">Search &amp; AI answers</a>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">Search &amp; AI answers · v1.2.0</p>
+    <h1>Crawlable static pages</h1>
+    <p class="lede">Builds real HTML pages — prices, FAQs, dates, coverage — plus sitemap.xml and llms.txt from your data file, so search engines and answer bots can read the site without running JavaScript.</p>
+
+    <h2>Why it exists</h2>
+    <p>Search is where a large share of buying starts — commonly quoted at 40–60% of shoppers going straight to a search box or engine — and answer engines only quote pages they can read without running JavaScript. The generated pages are how the site gets found at all.</p>
+
+    <div class="card warn">
+      <h3 style="margin-top:0">What goes wrong without it</h3>
+      <p style="margin:0">The site is a single JavaScript page: crawlers index a shell, AI assistants have nothing to quote, and every price, date and FAQ is invisible to the thing people now ask first.</p>
+    </div>
+
+    <h2>The files it installs</h2>
+    <table>
+      <thead><tr><th>File</th><th>What it does</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><code>scripts/build-static-pages.mts</code></td><td>The generator</td><td class="muted">adapt</td></tr>
+        <tr><td><code>src/eventTypes.ts</code></td><td>One entry per kind of booking: answer-first copy, facts, questions</td><td class="muted">adapt</td></tr>
+        <tr><td><code>src/components/Occasions.tsx</code></td><td>The homepage block that links every generated page</td><td class="muted">adapt</td></tr>
+        <tr><td><code>src/pages.ts</code></td><td>The one list of pages: the menu, the footer and the generator all read it, so a page cannot be published and unlinked</td><td class="muted">adapt</td></tr>
+        <tr><td><code>src/components/Navbar.tsx</code></td><td>The header, including the Pages menu built from that list</td><td class="muted">adapt</td></tr>
+        <tr><td><code>src/components/Logo.tsx</code></td><td>The wordmark the header shows</td><td class="muted">copy</td></tr>
+        <tr><td><code>src/components/Icons.tsx</code></td><td>The icon set the header and the page blocks use</td><td class="muted">copy</td></tr>
+        <tr><td><code>src/components/Reveal.tsx</code></td><td>The scroll-in wrapper that block uses</td><td class="muted">copy</td></tr>
+        <tr><td><code>index.html</code></td><td>noscript facts, JSON-LD, meta — copy the shape, not the content</td><td class="muted">adapt</td></tr>
+        <tr><td><code>public/robots.txt</code></td><td>Sitemap line and answer-engine access</td><td class="muted">adapt</td></tr>
+        <tr><td><code>src/trading.ts</code></td><td>The trader identity, retention periods and postal-address fallback the terms and privacy pages print</td><td class="muted">adapt</td></tr>
+      </tbody>
+    </table>
+    <h2>What it reads but never writes</h2>
+    <table>
+      <thead><tr><th>File</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><code>src/data.ts</code></td><td>the facts the generated pages are built from — your own content</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What it needs</h2>
+    <p>Environment: <code>SITE_URL</code>. Installs after: nothing.</p>
+
+    <h2>What a human still has to do</h2>
+    <ol><li>Add a postbuild script: node --experimental-strip-types scripts/build-static-pages.mts</li><li>Replace the page bodies with this project&#39;s facts</li><li>Give every kind of booking its own entry in src/eventTypes.ts — one page per buyer, not one page listing all of them</li></ol>
+
+    <p class="muted">Copied from <code>connorbdigital/DJKC</code> · updated 2026-12-15 · <a href="https://github.com/connorbdigital/DJKC/blob/main/studio" rel="noreferrer">the source in the repository</a> · <a href="https://studio-connorbdigital.vercel.app/#atlas/cap-static-seo-pages">see it in the Atlas</a></p>
+
+    <nav aria-label="Other processes" class="muted">
+      <p>Previous: <a href="calendar-feed.html">Public calendar feed</a> · Next: <a href="sticky-cta-bar.html">Sticky booking bar</a></p>
+      <p>Shelves: Bookings &amp; enquiries (2) · Running the desk (5) · Marketing (2) · Store &amp; catalogue (3) · Design &amp; conversion (2) · Search &amp; AI answers (1) · Data &amp; storage (1)</p>
+    </nav>
+  </main>
+  <footer class="foot">
+    <p><strong>The Studio</strong> — every project, every shipped feature, and the processes that build them. This page is generated from <code>studio/src/features.ts</code>; nothing on it is written by hand.</p>
+  </footer>
+</div>
+</body>
+</html>

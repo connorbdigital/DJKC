@@ -1,7 +1,7 @@
 /**
  * Writes one page per process in the library.
  *
- *   npm run pages:processes   (runs after `vite build`, into dist/process/)
+ *   npm run pages:processes   (into public/process/, so the dev server has them too)
  *
  * The Atlas already draws each process as a star, but a star is a place, not a
  * page: you cannot read it without the 3D renderer, link to it from outside, or
@@ -18,7 +18,12 @@ import { buildAtlas } from "../src/atlas";
 import { roomsText } from "../src/rooms";
 import { readFileSync } from "node:fs";
 
-const OUT = path.resolve("dist", "process");
+/* `public/`, not `dist/`: Vite copies `public/` into the build, so the deployed
+   site gets them either way — and the dev server can serve them too. Writing into
+   `dist/` made every `/process/…` link work in production and 404 on a laptop,
+   which is exactly the kind of broken link nobody sees until they are showing
+   somebody. */
+const OUT = path.resolve("public", "process");
 
 const esc = (value: string) =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
@@ -333,4 +338,4 @@ ${body.join("\n")}
 const atlas = buildAtlas();
 writeFileSync(path.join(OUT, "rooms.txt"), roomsText(atlas.nodes, atlas.districts), "utf8");
 
-console.log(`process pages written: ${CAPABILITIES.length} → dist/process/`);
+console.log(`process pages written: ${CAPABILITIES.length} → public/process/`);

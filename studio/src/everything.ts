@@ -43,6 +43,7 @@ export const STUDIO_DOCUMENTS: { file: string; label: string; hint: string }[] =
   { file: "BLUEPRINT.md", label: "The blueprint", hint: "The projects as a schedule: pages, contents, sheet number" },
   { file: "STUDIO-ATLAS.md", label: "The building", hint: "A place for every tab, in six districts, and what is in each" },
   { file: "STUDIO-PARTS.md", label: "The parts", hint: "Every part of every room, filed by category" },
+  { file: "LINKS.md", label: "Every link, checked", hint: "Every address the Studio and the Atlas emit, and whether it resolves" },
   { file: "WHERE-EACH-IS.md", label: "Where each is", hint: "The three sites, their stage and their next action" },
   { file: "ANSWERS.md", label: "The answers sweep", hint: "The AEO and GEO scores, with the checks behind them" },
   { file: "SEO-SWEEP.md", label: "The SEO sweep", hint: "The same sweep for search: titles, descriptions, schema" },
@@ -90,7 +91,9 @@ const documentEntries = (): Entry[] =>
     group: "Written down",
     label: doc.label,
     hint: `${doc.file} — ${doc.hint}`,
-    href: `docs/${doc.file}`,
+    /* A browser cannot open `docs/X.md` on the Studio's own origin: it is not
+       served from there. GitHub can, and the audit checks the file exists. */
+    href: `https://github.com/connorbdigital/DJKC/blob/main/docs/${doc.file}`,
   }));
 
 const districtOf = (atlas: Atlas, id: District): string =>

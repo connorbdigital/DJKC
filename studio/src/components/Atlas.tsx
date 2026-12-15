@@ -297,10 +297,31 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   const [wide, setWide] = useState(() => (typeof window === "undefined" ? true : window.innerWidth >= 900));
   const engine = useRef<AtlasEngine | null>(null);
   const [selected, setSelected] = useState<AtlasNode | null>(null);
+  /* The category a room or part is filed under is a place of its own: opening it
+     lists the rooms in it, so "the observatory" is a thing you can go to rather
+     than a word on a chip. */
+  const [categoryOpen, setCategoryOpen] = useState(false);
   /* The node a part belongs to, so a part can say where it is filed and fly back up
      to the room it is inside — a part with no way back is a dead end. */
   const parentNode = useMemo(
     () => (selected?.parent ? atlas.nodes.find((node) => node.id === selected.parent) ?? null : null),
+    [selected, atlas],
+  );
+  /* The whole way up — a part is in a room, and a room is in a category — so the
+     panel can show the path rather than one hop of it. */
+  const chain = useMemo(() => {
+    const nodes: AtlasNode[] = [];
+    let cursor = parentNode;
+    let guard = 0;
+    while (cursor && guard < 8) {
+      nodes.unshift(cursor);
+      cursor = cursor.parent ? atlas.nodes.find((node) => node.id === cursor!.parent) ?? null : null;
+      guard += 1;
+    }
+    return nodes;
+  }, [parentNode, atlas]);
+  const categoryNodes = useMemo(
+    () => (selected?.category ? atlas.nodes.filter((node) => node.category === selected.category && node.id !== selected.id) : []),
     [selected, atlas],
   );
   const [query, setQuery] = useState("");
@@ -1844,20 +1865,49 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             </button>
           </div>
           <h2>{selected.label}</h2>
-          {selected.category && (
-            <p className="atlas-detail-category">
-              <span>Filed under</span> {selected.category}
-              {parentNode && (
-                <>
-                  {" · "}
-                  <button type="button" className="atlas-linkish" onClick={() => flyTo(parentNode.id)}>
-                    part of {parentNode.label}
-                  </button>
-                </>
+          {(selected.category || chain.length > 0) && (
+            <nav className="atlas-crumbs" aria-label="Where this is filed">
+              {selected.category && (
+                <button
+                  type="button"
+                  className={`atlas-crumb is-category${categoryOpen ? " is-open" : ""}`}
+                  onClick={() => setCategoryOpen(!categoryOpen)}
+                  title={`${categoryNodes.length} more in ${selected.category}`}
+                >
+                  {selected.category}
+                  <span>{categoryNodes.length}</span>
+                </button>
               )}
-            </p>
+              {chain.map((node) => (
+                <button key={node.id} type="button" className="atlas-crumb" onClick={() => flyTo(node.id)}>
+                  {node.label}
+                </button>
+              ))}
+              <span className="atlas-crumb is-here">{selected.label}</span>
+            </nav>
+          )}
+          {categoryOpen && categoryNodes.length > 0 && (
+            <ul className="atlas-category-list">
+              {categoryNodes.slice(0, 24).map((node) => (
+                <li key={node.id}>
+                  <button type="button" onClick={() => flyTo(node.id)}>
+                    {node.label}
+                  </button>
+                  <span>{node.kind}</span>
+                </li>
+              ))}
+            </ul>
           )}
           <p className="atlas-detail-line">{selected.line}</p>
+          {/* What the Open button will do, said before it is pressed: a place with
+              no address and a page in another window are different promises. */}
+          <p className={`atlas-detail-link${selected.href ? "" : " is-none"}`}>
+            {selected.href
+              ? selected.href.startsWith("#")
+                ? `Opens here, in this Studio · ${selected.href}`
+                : `Opens in a new tab · ${selected.href.replace(/^https?:\/\//, "")}`
+              : "No address: this is a place in the space, not a page."}
+          </p>
           {selected.kind === "page" && selected.href && (
             <button
               className="btn atlas-read-it"

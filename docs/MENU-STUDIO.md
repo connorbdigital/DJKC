@@ -1,6 +1,6 @@
 # Everything in the Studio
 
-157 things: 26 tabs, 26 places, 3 projects, 89 nodes, 13 documents.
+158 things: 26 tabs, 26 places, 3 projects, 89 nodes, 14 documents.
 
 ## Tabs
 
@@ -175,17 +175,18 @@
 
 ## Written down
 
-- **The chalkboard** — CHALKBOARD-3D.md — Every lane on the board, and what was held back (`docs/CHALKBOARD-3D.md`)
-- **The blueprint** — BLUEPRINT.md — The projects as a schedule: pages, contents, sheet number (`docs/BLUEPRINT.md`)
-- **The building** — STUDIO-ATLAS.md — A place for every tab, in six districts, and what is in each (`docs/STUDIO-ATLAS.md`)
-- **The parts** — STUDIO-PARTS.md — Every part of every room, filed by category (`docs/STUDIO-PARTS.md`)
-- **Where each is** — WHERE-EACH-IS.md — The three sites, their stage and their next action (`docs/WHERE-EACH-IS.md`)
-- **The answers sweep** — ANSWERS.md — The AEO and GEO scores, with the checks behind them (`docs/ANSWERS.md`)
-- **The SEO sweep** — SEO-SWEEP.md — The same sweep for search: titles, descriptions, schema (`docs/SEO-SWEEP.md`)
-- **The audit todos** — AUDIT-TODOS.md — What the audits found, fed into the lane (`docs/AUDIT-TODOS.md`)
-- **The supplier letter** — SUPPLIER-AOSOM.md — The questions for Aosom and the reply to send (`docs/SUPPLIER-AOSOM.md`)
-- **Payment options** — PAYMENTS-SITEBUILDUP.md — What a client can pay with, and what each costs (`docs/PAYMENTS-SITEBUILDUP.md`)
-- **The car** — CAR.md — What the model is, who made it, and its licence (`docs/CAR.md`)
-- **The rules** — RULES.md — The decisions this repository keeps, and why (`docs/RULES.md`)
-- **The todo** — TODO.md — The list as text, for anything that cannot read the Studio (`docs/TODO.md`)
+- **The chalkboard** — CHALKBOARD-3D.md — Every lane on the board, and what was held back (`https://github.com/connorbdigital/DJKC/blob/main/docs/CHALKBOARD-3D.md`)
+- **The blueprint** — BLUEPRINT.md — The projects as a schedule: pages, contents, sheet number (`https://github.com/connorbdigital/DJKC/blob/main/docs/BLUEPRINT.md`)
+- **The building** — STUDIO-ATLAS.md — A place for every tab, in six districts, and what is in each (`https://github.com/connorbdigital/DJKC/blob/main/docs/STUDIO-ATLAS.md`)
+- **The parts** — STUDIO-PARTS.md — Every part of every room, filed by category (`https://github.com/connorbdigital/DJKC/blob/main/docs/STUDIO-PARTS.md`)
+- **Every link, checked** — LINKS.md — Every address the Studio and the Atlas emit, and whether it resolves (`https://github.com/connorbdigital/DJKC/blob/main/docs/LINKS.md`)
+- **Where each is** — WHERE-EACH-IS.md — The three sites, their stage and their next action (`https://github.com/connorbdigital/DJKC/blob/main/docs/WHERE-EACH-IS.md`)
+- **The answers sweep** — ANSWERS.md — The AEO and GEO scores, with the checks behind them (`https://github.com/connorbdigital/DJKC/blob/main/docs/ANSWERS.md`)
+- **The SEO sweep** — SEO-SWEEP.md — The same sweep for search: titles, descriptions, schema (`https://github.com/connorbdigital/DJKC/blob/main/docs/SEO-SWEEP.md`)
+- **The audit todos** — AUDIT-TODOS.md — What the audits found, fed into the lane (`https://github.com/connorbdigital/DJKC/blob/main/docs/AUDIT-TODOS.md`)
+- **The supplier letter** — SUPPLIER-AOSOM.md — The questions for Aosom and the reply to send (`https://github.com/connorbdigital/DJKC/blob/main/docs/SUPPLIER-AOSOM.md`)
+- **Payment options** — PAYMENTS-SITEBUILDUP.md — What a client can pay with, and what each costs (`https://github.com/connorbdigital/DJKC/blob/main/docs/PAYMENTS-SITEBUILDUP.md`)
+- **The car** — CAR.md — What the model is, who made it, and its licence (`https://github.com/connorbdigital/DJKC/blob/main/docs/CAR.md`)
+- **The rules** — RULES.md — The decisions this repository keeps, and why (`https://github.com/connorbdigital/DJKC/blob/main/docs/RULES.md`)
+- **The todo** — TODO.md — The list as text, for anything that cannot read the Studio (`https://github.com/connorbdigital/DJKC/blob/main/docs/TODO.md`)
 

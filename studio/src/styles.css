@@ -3074,3 +3074,60 @@ button.menu-toggle { display: none; }
   text-decoration: none;
 }
 .places-atlas-link:hover { text-decoration: underline; }
+
+/* Where a thing sits, and what its Open button will do. A part is in a room and a
+   room is in a category; the crumbs are the path, and the category opens the rooms
+   filed with it. */
+.atlas-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.3rem 0 0.45rem;
+  font: 500 0.68rem/1.2 ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.atlas-crumb {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.22rem 0.5rem;
+  color: #93c5fd;
+  font: inherit;
+  cursor: pointer;
+}
+.atlas-crumb:hover { border-color: #60a5fa99; color: #dbeafe; }
+.atlas-crumb.is-category { border-color: #60a5fa66; color: #bfdbfe; }
+.atlas-crumb.is-category.is-open { background: #60a5fa1a; }
+.atlas-crumb span { margin-left: 0.35rem; color: var(--dim); }
+.atlas-crumb.is-here { border-color: transparent; color: var(--ink); text-transform: none; letter-spacing: 0.02em; }
+.atlas-category-list {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+  max-height: 11rem;
+  overflow: auto;
+}
+.atlas-category-list li { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+.atlas-category-list button {
+  background: none;
+  border: 0;
+  padding: 0.1rem 0;
+  color: var(--ink);
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+}
+.atlas-category-list button:hover { color: #7dd3fc; }
+.atlas-category-list span { color: var(--dim); font: 500 0.62rem/1 ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+.atlas-detail-link {
+  margin: 0.1rem 0 0.5rem;
+  font: 500 0.68rem/1.4 ui-monospace, monospace;
+  color: #7dd3fc;
+  word-break: break-all;
+}
+.atlas-detail-link.is-none { color: var(--dim); font-style: italic; }

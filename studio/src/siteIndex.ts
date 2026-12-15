@@ -58,6 +58,7 @@ export const DOCS: { file: string; what: string }[] = [
   { file: "AUDIT-TODOS.md", what: "How an audit becomes a todo instead of a paragraph." },
   { file: "STUDIO-ATLAS.md", what: "Every tab as a place: six districts, the rooms around them, what is inside each." },
   { file: "STUDIO-PARTS.md", what: "Every part of every room, filed by category — the same list the Atlas draws in the sky." },
+  { file: "LINKS.md", what: "Every address the Studio and the Atlas emit — every tab, node, file and outside link — and whether it resolves. The suite fails if one breaks." },
   { file: "STUDIO-WALK.md", what: "The route through the rooms, in the order they are worth visiting." },
   { file: "MENU-ATLAS.md", what: "Everything in the Atlas as a list, with a destination beside each entry." },
   { file: "MENU-STUDIO.md", what: "The same for the Studio." },
