@@ -25,7 +25,8 @@
     "answers": "tsx scripts/write-answers.mts",
     "snapshots": "tsx scripts/fetch-snapshots.mts",
     "supplier": "tsx scripts/write-supplier.mts",
-    "links": "tsx scripts/audit-links.mts"
+    "links": "tsx scripts/audit-links.mts",
+    "links:live": "tsx scripts/audit-live-links.mts"
   },
   "dependencies": {
     "react": "19.2.6",

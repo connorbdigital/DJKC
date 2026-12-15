@@ -1,0 +1,130 @@
+name: Links
+
+# Check the links that leave this repository, against the live internet.
+#
+# The offline audit (`npm run links`, `docs/LINKS.md`) resolves every link against
+# this repository and is honest that it cannot answer for other people's servers: the
+# machine that runs it has no network. This is the other half. It runs here, weekly,
+# where the network exists — and it fails the run, writes a summary and opens an issue
+# when a link is gone or erroring, because a dead link found in six months is a dead
+# link that was live for six months.
+#
+# A 403 is not a failure: most servers refuse programs. Only 404/410 and 5xx/DNS/
+# timeout are. See `studio/src/liveLinks.ts` for the whole judgement.
+
+on:
+  # A commit that touches this file is a deliberate act: it runs the audit once, so
+  # the first run of a new checker is watched rather than trusted. The schedule below
+  # only starts once this file is on the default branch.
+  push:
+    paths: [".github/workflows/links.yml"]
+  schedule:
+    # Mondays, 06:17 UTC — before the week starts, after the weekend's edits.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only fetch links containing this text (blank for all)"
+        type: string
+        default: ""
+      limit:
+        description: "Stop after this many links (0 for all)"
+        type: string
+        default: "0"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  live:
+    name: Every outside link, fetched once
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+
+      - run: npm ci
+
+      # The offline half first: if a hash or a file is broken there is no point
+      # fetching 113 pages to find out, and the run should fail on the thing this
+      # repository can decide.
+      - name: Every link the Studio emits, against this repository
+        run: npm run links 2>&1 | tee /tmp/links.txt
+
+      - name: Every outside link, against the live internet
+        id: live
+        # `|| true` on purpose: the failure is recorded and reported on purpose below,
+        # where it can be turned into an issue rather than a red cross nobody opens.
+        run: |
+          set +e
+          args=()
+          if [ -n "${{ inputs.only }}" ]; then args+=("--only=${{ inputs.only }}"); fi
+          if [ -n "${{ inputs.limit }}" ] && [ "${{ inputs.limit }}" != "0" ]; then args+=("--limit=${{ inputs.limit }}"); fi
+          npx tsx scripts/audit-live-links.mts "${args[@]}"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "exit=$code" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: links-live
+          path: |
+            docs/LINKS-LIVE.md
+            docs/LINKS.md
+          if-no-files-found: warn
+
+      # The run is green when nothing is broken. When something is, an issue is opened
+      # once and updated on subsequent runs rather than a new one every Monday: an
+      # issue per week is a folder, not a queue.
+      - name: Open or update the issue
+        if: steps.live.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -e
+          # The label has to exist before an issue can wear it; `--force` is how `gh`
+          # says "create it, or leave the existing one alone".
+          gh label create link-audit --color B60205 --description "A link outside this repository is broken" --force >/dev/null 2>&1 || true
+          body=$(cat <<'EOF'
+          The weekly live link audit found links that are gone or erroring.
+
+          This issue is opened once and updated when it already exists — one link broke, it did not break again every week.
+
+          The full table is in `docs/LINKS-LIVE.md` (attached to the run as an artifact).
+
+          What counts as broken: 404/410 (gone), 5xx, DNS, refused, timeout. A 403 is **not** broken — that is a server refusing a program, not a person.
+          EOF
+          )
+          existing=$(gh issue list --label link-audit --state open --json number --jq '.[0].number' || true)
+          if [ -n "$existing" ] && [ "$existing" != "null" ]; then
+            gh issue comment "$existing" --body "$body"$'\n\n'"Run: $RUN_URL"
+          else
+            gh issue create \
+              --title "A link outside this repository is broken" \
+              --label link-audit \
+              --body "$body"$'\n\n'"Run: $RUN_URL" || true
+          fi
+
+      - name: Fail the run
+        if: steps.live.outputs.code != '0'
+        run: |
+          echo "::error title=Broken links::The live link audit found links that are gone or erroring. See docs/LINKS-LIVE.md."
+          exit 1
