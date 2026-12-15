@@ -1,6 +1,6 @@
 # Every link, checked
 
-1299 links · 1121 resolve · 160 outside the repository · 18 inside pages the Studio writes · 0 broken.
+1301 links · 1123 resolve · 160 outside the repository · 18 inside pages the Studio writes · 0 broken.
 
 The links that leave this repository cannot be resolved from here — no network, and no business guessing about somebody else's server. `docs/LINKS-LIVE.md` is that half: `.github/workflows/links.yml` fetches each one every Monday and fails the run when one is gone.
 
@@ -17,7 +17,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 | content | 18 | 0 | 0 | 0 |
 | external | 159 | 0 | 159 | 0 |
 | public-file | 58 | 57 | 1 | 0 |
-| repo-file | 110 | 110 | 0 | 0 |
+| repo-file | 112 | 112 | 0 | 0 |
 | tab | 632 | 632 | 0 | 0 |
 
 ## Every link, by source
@@ -3957,6 +3957,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `https://github.com/connorbdigital/DJKC/blob/main/docs/LINKS.md` — ok
 
+### everything.ts · Studio menu · Every outside link, live
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/LINKS-LIVE.md` — ok
+
 ### everything.ts · Studio menu · The answers sweep
 
 - `https://github.com/connorbdigital/DJKC/blob/main/docs/ANSWERS.md` — ok
@@ -4562,6 +4566,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### siteIndex.ts · LINKS.md
 
 - `https://github.com/connorbdigital/DJKC/blob/main/docs/LINKS.md` — ok
+
+### siteIndex.ts · LINKS-LIVE.md
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/LINKS-LIVE.md` — ok
 
 ### siteIndex.ts · STUDIO-WALK.md
 

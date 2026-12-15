@@ -1,6 +1,6 @@
 # Everything in the Studio
 
-158 things: 26 tabs, 26 places, 3 projects, 89 nodes, 14 documents.
+159 things: 26 tabs, 26 places, 3 projects, 89 nodes, 15 documents.
 
 ## Tabs
 
@@ -180,6 +180,7 @@
 - **The building** — STUDIO-ATLAS.md — A place for every tab, in six districts, and what is in each (`https://github.com/connorbdigital/DJKC/blob/main/docs/STUDIO-ATLAS.md`)
 - **The parts** — STUDIO-PARTS.md — Every part of every room, filed by category (`https://github.com/connorbdigital/DJKC/blob/main/docs/STUDIO-PARTS.md`)
 - **Every link, checked** — LINKS.md — Every address the Studio and the Atlas emit, and whether it resolves (`https://github.com/connorbdigital/DJKC/blob/main/docs/LINKS.md`)
+- **Every outside link, live** — LINKS-LIVE.md — The same addresses on other people's servers, fetched weekly with the network on (`https://github.com/connorbdigital/DJKC/blob/main/docs/LINKS-LIVE.md`)
 - **Where each is** — WHERE-EACH-IS.md — The three sites, their stage and their next action (`https://github.com/connorbdigital/DJKC/blob/main/docs/WHERE-EACH-IS.md`)
 - **The answers sweep** — ANSWERS.md — The AEO and GEO scores, with the checks behind them (`https://github.com/connorbdigital/DJKC/blob/main/docs/ANSWERS.md`)
 - **The SEO sweep** — SEO-SWEEP.md — The same sweep for search: titles, descriptions, schema (`https://github.com/connorbdigital/DJKC/blob/main/docs/SEO-SWEEP.md`)

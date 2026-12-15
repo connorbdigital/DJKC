@@ -44,6 +44,7 @@ export const STUDIO_DOCUMENTS: { file: string; label: string; hint: string }[] =
   { file: "STUDIO-ATLAS.md", label: "The building", hint: "A place for every tab, in six districts, and what is in each" },
   { file: "STUDIO-PARTS.md", label: "The parts", hint: "Every part of every room, filed by category" },
   { file: "LINKS.md", label: "Every link, checked", hint: "Every address the Studio and the Atlas emit, and whether it resolves" },
+  { file: "LINKS-LIVE.md", label: "Every outside link, live", hint: "The same addresses on other people's servers, fetched weekly with the network on" },
   { file: "WHERE-EACH-IS.md", label: "Where each is", hint: "The three sites, their stage and their next action" },
   { file: "ANSWERS.md", label: "The answers sweep", hint: "The AEO and GEO scores, with the checks behind them" },
   { file: "SEO-SWEEP.md", label: "The SEO sweep", hint: "The same sweep for search: titles, descriptions, schema" },
