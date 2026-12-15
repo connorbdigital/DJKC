@@ -110,11 +110,13 @@ interface Feel {
   look: number;
   theme: AtlasTheme;
   turbo: boolean;
+  /** Aim flight or level flight — a preference about how you move, so it persists. */
+  aim: boolean;
 }
 
 /** A stored feel that no longer parses is a feel with the defaults. */
 export function readFeel(): Feel {
-  const fallback: Feel = { look: 1, theme: "nebula", turbo: false };
+  const fallback: Feel = { look: 1, theme: "nebula", turbo: false, aim: true };
   try {
     const raw = JSON.parse(window.localStorage.getItem(FEEL_KEY) ?? "null") as Partial<Feel> | null;
     if (!raw || typeof raw !== "object") return fallback;
@@ -122,6 +124,9 @@ export function readFeel(): Feel {
       look: typeof raw.look === "number" && raw.look > 0 ? raw.look : fallback.look,
       theme: raw.theme && raw.theme in THEMES ? raw.theme : fallback.theme,
       turbo: raw.turbo === true,
+      /* Missing means the new default: aim flight on. Only an explicit `false`
+         turns it off, so a stored feel from before this existed still flies. */
+      aim: raw.aim !== false,
     };
   } catch {
     return fallback;
@@ -595,6 +600,8 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
       }
       instance.setLookSpeed(readFeel().look);
       instance.setTheme(readFeel().theme);
+      instance.setFollowAim(readFeel().aim);
+      setAim({ pitch: 0, followAim: readFeel().aim });
       instance.setBoost(readFeel().turbo);
       setBoosting(readFeel().turbo);
       setReady(true);
@@ -2660,6 +2667,7 @@ function AimPad({
         onClick={() => {
           const followAim = engine.current?.setFollowAim(!aim.followAim) ?? !aim.followAim;
           onAim({ pitch: aim.pitch, followAim });
+          writeFeel({ aim: followAim });
         }}
       >
         {aim.followAim ? "Aim flight" : "Level flight"}
