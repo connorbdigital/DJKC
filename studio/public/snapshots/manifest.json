@@ -1,0 +1,74 @@
+{
+  "taken": "2026-12-15T03:17:40.218Z",
+  "note": "Saved by scripts/fetch-snapshots.mts. Read in the AEO & GEO tab with no network.",
+  "sites": {
+    "djkc": {
+      "label": "DJKC — the artist site",
+      "url": "https://kaysie.sitebuildup.co.uk/",
+      "pages": [
+        {
+          "url": "https://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html",
+          "file": "snapshots/djkc/how-much-does-a-dj-cost.html",
+          "bytes": 15356
+        },
+        {
+          "url": "https://kaysie.sitebuildup.co.uk/prices.html",
+          "file": "snapshots/djkc/prices.html",
+          "bytes": 11995
+        },
+        {
+          "url": "https://kaysie.sitebuildup.co.uk/faq.html",
+          "file": "snapshots/djkc/faq.html",
+          "bytes": 19407
+        },
+        {
+          "url": "https://kaysie.sitebuildup.co.uk/wedding-dj.html",
+          "file": "snapshots/djkc/wedding-dj.html",
+          "bytes": 13342
+        },
+        {
+          "url": "https://kaysie.sitebuildup.co.uk/",
+          "file": "snapshots/djkc/index.html",
+          "bytes": 420915
+        }
+      ]
+    },
+    "sitebuildup": {
+      "label": "SiteBuildup — the agency",
+      "url": "https://www.sitebuildup.co.uk/",
+      "pages": [
+        {
+          "url": "https://www.sitebuildup.co.uk/pricing",
+          "file": "snapshots/sitebuildup/pricing.html",
+          "bytes": 1364816
+        },
+        {
+          "url": "https://www.sitebuildup.co.uk/services/website-design",
+          "file": "snapshots/sitebuildup/services-website-design.html",
+          "bytes": 1378275
+        },
+        {
+          "url": "https://www.sitebuildup.co.uk/about",
+          "file": "snapshots/sitebuildup/about.html",
+          "bytes": 1290483
+        },
+        {
+          "url": "https://www.sitebuildup.co.uk/",
+          "file": "snapshots/sitebuildup/index.html",
+          "bytes": 1412182
+        }
+      ]
+    },
+    "ecommerce": {
+      "label": "The shop",
+      "url": "https://ecommerce-two-psi-13.vercel.app/",
+      "pages": [
+        {
+          "url": "https://ecommerce-two-psi-13.vercel.app/",
+          "file": "snapshots/ecommerce/index.html",
+          "bytes": 59103
+        }
+      ]
+    }
+  }
+}
