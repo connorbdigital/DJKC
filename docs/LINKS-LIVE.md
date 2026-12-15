@@ -1,6 +1,6 @@
 # Every outside link, checked against the live internet
 
-Taken 2026-12-15 11:57:10 UTC by `.github/workflows/links.yml`.
+Taken 2026-12-15 11:59:12 UTC by `.github/workflows/links.yml`.
 
 66 links outside the repository · 29 answered · 13 redirect · 23 refuse programs · 0 not reached · 1 declared down · nothing broken.
 
@@ -44,7 +44,7 @@ Nothing is broken: every outside link answers, or asks a program to go away.
 | kaysie.sitebuildup.co.uk/shows.html | ok | 200 | 2xx. |
 | kaysie.sitebuildup.co.uk/wedding-dj.html | ok | 200 | 2xx. |
 | marketplace.therange.co.uk/ | blocked | 403 | The server refused a program (403), which is not the same as refusing a person. |
-| partners.wayfair.com | redirected | 200 | partners.wayfair.com/auth/realms/Partner_Home/protocol/openid-connect/auth?client_id=partner-home-monolith&response_type=code&scope=openid&redirect_uri=https%3A%2F%2Fpartners.wayfair.com%2Fv%2Flogin%2Flogin&state=a4d8f5149eba91658d976ead52c99714 |
+| partners.wayfair.com | redirected | 200 | partners.wayfair.com/auth/realms/Partner_Home/protocol/openid-connect/auth?client_id=partner-home-monolith&response_type=code&scope=openid&redirect_uri=https%3A%2F%2Fpartners.wayfair.com%2Fv%2Flogin%2Flogin&state=5e814101494bed80e0926f65e073a4f5 |
 | platform.openai.com/api-keys | ok | 200 | 2xx. |
 | resend.com/api-keys | redirected | 200 | resend.com/login |
 | sell.amazon.co.uk | redirected | 200 | sell.amazon.co.uk/ |
