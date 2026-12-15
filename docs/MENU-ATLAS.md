@@ -1,6 +1,6 @@
 # Everything in the Atlas
 
-234 things: 24 tabs, 24 places, 3 projects, 178 nodes, 5 controls.
+239 things: 24 tabs, 24 places, 3 projects, 183 nodes, 5 controls.
 
 ## Projects
 
@@ -79,6 +79,11 @@
 
 ## In the sky — Projects
 
+- **Emergency-Locksmiths** — Locksmiths Wirral | 100% Free Security Check for Domestic & Commercial (`#atlas/template-from-emergency-locksmiths`)
+- **wigan-grab-hire** — Wigan Grab Hire & Aggregates | 8-Wheel Grab Lorries & Primary Aggregates North West (`#atlas/template-from-wigan-grab-hire`)
+- **NW-Security** — Northwest Vehicle Security | Ghost Immobilisers & Trackers, Fitted (`#atlas/template-from-nw-security`)
+- **A2** — A2 Auto Locksmiths | 24/7 Mobile Car Key Specialists in Manchester (`#atlas/template-from-a2`)
+- **Mintrs** — Mintrs Ltd | 24h Vehicle Recovery Services | Whalley, Clitheroe & North West UK (`#atlas/template-from-mintrs`)
 - **Emergency plumber** — One phone number, a postcode list, and a call-out price that is on the page before anyone rings it. (`#atlas/template-emergency-plumber`)
 - **Neighbourhood café** — The menu, the hours, the map, and a table booking that does not need a table plan. (`#atlas/template-neighbourhood-cafe`)
 - **Hair and beauty salon** — A price list by stylist, a diary that takes its own bookings, and a cancellation policy people read. (`#atlas/template-hair-and-beauty`)

@@ -21,6 +21,7 @@ import { carAsMarkdown } from "../src/car.ts";
 import { blueprintAsMarkdown, blueprintSheet } from "../src/blueprint.ts";
 import { atlasMenu, menuAsMarkdown, studioEverything } from "../src/everything.ts";
 import { tourAsMarkdown } from "../src/studioTour.ts";
+import { repoTemplateLine, repoTemplatesAsMarkdown } from "../src/templatesFromRepos.ts";
 import { buildAtlas as blueprintAtlas } from "../src/atlas.ts";
 import { TODOS } from "../src/resources.ts";
 
@@ -69,6 +70,8 @@ writeFileSync(join(docs, "MENU-ATLAS.md"), `${menuAsMarkdown(atlasMenu(menuAtlas
 writeFileSync(join(docs, "MENU-STUDIO.md"), `${menuAsMarkdown(studioEverything(menuAtlas), "Everything in the Studio")}\n`);
 /* The walk, written down: the route through the rooms, in order. */
 writeFileSync(join(docs, "STUDIO-WALK.md"), tourAsMarkdown());
+/* The templates read off the account's own repositories, with the sections quoted. */
+writeFileSync(join(docs, "TEMPLATES-FROM-REPOS.md"), repoTemplatesAsMarkdown());
 
 console.log(`docs/SUPPLIER-AOSOM.md — ${markdown.split("\n").length} lines, ${readinessOf().line.toLowerCase()}`);
 console.log(`docs/WHERE-EACH-IS.md — ${whereLine()}`);

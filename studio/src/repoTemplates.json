@@ -1,0 +1,179 @@
+{
+ "read": "2026-11-20",
+ "source": "connorbdigital — the other repositories on the account",
+ "sites": {
+  "Emergency-Locksmiths": {
+   "repo": "Emergency-Locksmiths",
+   "title": "Locksmiths Wirral | 100% Free Security Check for Domestic & Commercial",
+   "sections": [
+    "AudienceSolutions",
+    "AuditBreakdown",
+    "BookingModal",
+    "CTASection",
+    "CoverageMap",
+    "EmergencyStickyBar",
+    "FAQ",
+    "Footer",
+    "Hero",
+    "Navbar",
+    "PricingSection",
+    "ProductShowcase",
+    "SecurityCalculator",
+    "Testimonials",
+    "TrustProof"
+   ],
+   "dataFile": "premium-locksmith-landing-page/src/data/locksmithData.ts",
+   "services": [
+    "North West Emergency Locksmiths",
+    "Birkenhead & Birkenhead Docks",
+    "Birkenhead South & Tranmere",
+    "Oxton, Claughton & Noctorum",
+    "Wallasey & Liscard",
+    "Wallasey, New Brighton & HQ",
+    "Moreton & Leasowe",
+    "Hoylake & Meols",
+    "West Kirby & Caldy",
+    "Upton & Greasby"
+   ],
+   "phone": "0151 678 0124"
+  },
+  "nw-locksmiths": {
+   "repo": "nw-locksmiths",
+   "title": "North West Emergency Locksmiths | 24/7 Wirral Locksmiths",
+   "sections": [],
+   "dataFile": null,
+   "services": [],
+   "phone": ""
+  },
+  "wigan-grab-hire": {
+   "repo": "wigan-grab-hire",
+   "title": "Wigan Grab Hire & Aggregates | 8-Wheel Grab Lorries & Primary Aggregates North West",
+   "sections": [
+    "AggregateShowcase",
+    "GrabVsSkipCalculator",
+    "HeroSection",
+    "Navbar",
+    "PricingSection",
+    "QuoteModalAndFooter",
+    "ServicesGrid",
+    "SocialProofBar",
+    "TestimonialsAndFAQ"
+   ],
+   "dataFile": "premium-grab-hire-landing-page (1)/src/data/businessData.ts",
+   "services": [
+    "Wigan Grab Hire & Aggregates",
+    "MOT Type 1 Crushed Limestone",
+    "Screened Multi-Purpose Topsoil",
+    "Washed Sharp Sand & 10/20mm Shingle",
+    "Recycled Crushed Concrete (Type 1 / 6F2)",
+    "Half-Load Grab / Small Drop",
+    "Full 17-Ton 8-Wheel Grab",
+    "Combo Drop & Grab / Trade Fleet"
+   ],
+   "phone": "07927 200523"
+  },
+  "NW-Security": {
+   "repo": "NW-Security",
+   "title": "Northwest Vehicle Security | Ghost Immobilisers & Trackers, Fitted",
+   "sections": [
+    "Benefits",
+    "Booking",
+    "Faq",
+    "Footer",
+    "Hero",
+    "Navbar",
+    "Pricing",
+    "Reality",
+    "Showcase",
+    "Testimonials",
+    "TrustStrip",
+    "ui"
+   ],
+   "dataFile": null,
+   "services": [],
+   "phone": ""
+  },
+  "A2": {
+   "repo": "A2",
+   "title": "A2 Auto Locksmiths | 24/7 Mobile Car Key Specialists in Manchester",
+   "sections": [
+    "Benefits",
+    "CTA",
+    "Coverage",
+    "FAQ",
+    "Footer",
+    "Hero",
+    "MobileActionBar",
+    "Navbar",
+    "Pricing",
+    "QuoteModal",
+    "Services",
+    "Showcase",
+    "SocialProof",
+    "Testimonials",
+    "ui"
+   ],
+   "dataFile": "premium-automotive-locksmith-landing-page/src/data.ts",
+   "services": [
+    "Lockout rescue",
+    "Spare key",
+    "Lost-key recovery",
+    "Hannah R.",
+    "Daniel O.",
+    "Priya S.",
+    "Marcus W.",
+    "Tom B.",
+    "Ellie M."
+   ],
+   "phone": "07742 442779"
+  },
+  "Mintrs": {
+   "repo": "Mintrs",
+   "title": "Mintrs Ltd | 24h Vehicle Recovery Services | Whalley, Clitheroe & North West UK",
+   "sections": [
+    "Benefits",
+    "Booking",
+    "CallToAction",
+    "CommercialDomesticToggle",
+    "CoverageSection",
+    "EmergencyBanner",
+    "FAQSection",
+    "Faq",
+    "FleetEquipment",
+    "Footer",
+    "Hero",
+    "MintrsLogo",
+    "Navbar",
+    "Pricing",
+    "PricingCalculator",
+    "Reality",
+    "RecoveryModal",
+    "SafetySOSGuide",
+    "ServicesSection",
+    "Showcase",
+    "SocialProof",
+    "StickyMobileBar",
+    "Testimonials",
+    "TrustStrip",
+    "WhyMintrs",
+    "ui"
+   ],
+   "dataFile": "premium-vehicle-recovery-landing-page (1)/src/data/mockData.ts",
+   "services": [
+    "Marcus Hetherington",
+    "Eleanor Vance",
+    "Julian Croft",
+    "Gareth Pendlebury"
+   ],
+   "phone": ""
+  },
+  "True-North": {
+   "repo": "True-North",
+   "title": "True North | Vehicle Transportation & 24-Hour Recovery",
+   "sections": [],
+   "dataFile": null,
+   "services": [],
+   "phone": ""
+  }
+ }
+}

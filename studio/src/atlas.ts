@@ -12,6 +12,7 @@ import { CAPABILITIES, CATEGORIES, categoryInfo } from "./features";
 import { PACKS, resolvePack } from "./packs";
 import { BRIEFS } from "./atlasBriefs";
 import { SITE_TEMPLATES, templateSections } from "./siteTemplates";
+import { templatesFromRepos } from "./templatesFromRepos";
 import { STUDIO_PAGES, pageAddress } from "./studioPages";
 import { SITE_PACKS, SEVERITY_LABEL, STUDIO_ORIGIN } from "./sitePacks";
 import { wallLayout } from "./rooms";
@@ -937,6 +938,46 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
         { label: "Read the process", href: `/process/${capability.id}.html` },
         { label: `Source: ${capability.source}`, href: `https://github.com/${capability.source}` },
       ],
+    });
+  });
+
+  /* ------------------------------------------------- templates from the account */
+  /* Five more, and a different kind of thing: each is read off a site that already
+     exists in the account — its own section list, its own services, its own phone
+     number. They stand behind the eight written ones, in their own rows, because a
+     template with a repository behind it is a stronger claim than a template with a
+     trade behind it. The link opens the repository, which is where the shape was
+     read from. */
+  const fromRepos = templatesFromRepos();
+  fromRepos.templates.forEach((template, index) => {
+    const column = index % 4;
+    const row = Math.ceil(SITE_TEMPLATES.length / 4) + Math.floor(index / 4);
+    const position: [number, number, number] = [(column - 1.5) * 12, 20 + row * 10, -ARM_RADIUS - 26 - row * 6];
+    nodes.push({
+      id: `template-${template.id}`,
+      kind: "template",
+      district: "projects",
+      label: `${template.repo}`,
+      line: template.line,
+      detail: `Read off \`${template.repo}\` on the account: ${template.sections.length} sections as its author built them, ${template.pages.length} pages those sections imply${template.phone ? `, the number it publishes (${template.phone})` : ""}.\n\nThe sections: ${template.sections.join(", ")}.`,
+      bullets: [
+        `${template.sections.length} sections read from the source`,
+        `${template.pages.length} pages implied by them`,
+        ...(template.phone ? [`Phone it publishes: ${template.phone}`] : []),
+        `Repository: connorbdigital/${template.repo}`,
+      ],
+      parts: template.pages.map((page) => ({ group: "Pages", label: page.title, note: page.because })),
+      sections: [
+        { title: "Sections, as built", lines: template.sections },
+        { title: "Pages that follow", lines: template.pages.map((page) => `${page.title} (${page.path}) — ${page.because}`) },
+        { title: "What the source site cares about", lines: template.cares },
+        { title: "Still needed before it can trade", lines: template.needs },
+        ...(template.services.length ? [{ title: "Services in its data file", lines: template.services }] : []),
+      ],
+      href: `https://github.com/connorbdigital/${template.repo}`,
+      position: [round(position[0]), round(position[1]), round(position[2])],
+      size: SIZE.medium,
+      date: latestDate(["studio/src/repoTemplates.json"]),
     });
   });
 

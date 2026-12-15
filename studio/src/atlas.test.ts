@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { BRIEFS, briefsByService, briefsMarkdown } from "./atlasBriefs";
 import { SITE_TEMPLATES } from "./siteTemplates";
+import { templatesFromRepos } from "./templatesFromRepos";
 import { STUDIO_PAGES } from "./studioPages";
 import { SITE_PACKS } from "./sitePacks";
 import {
@@ -53,7 +54,11 @@ describe("the space", () => {
     expect(atlas.nodes.filter((node) => node.kind === "link")).toHaveLength(LINKS.length);
     expect(atlas.nodes.filter((node) => node.kind === "built")).toHaveLength(BUILT.length);
     expect(atlas.nodes.filter((node) => node.kind === "component")).toHaveLength(STUDIO_COMPONENTS.length);
-    expect(atlas.nodes.filter((node) => node.kind === "template")).toHaveLength(SITE_TEMPLATES.length);
+    /* The eight written templates, plus the ones read off the account's own
+       repositories — a template is a template whichever way it was arrived at. */
+    expect(atlas.nodes.filter((node) => node.kind === "template")).toHaveLength(
+      SITE_TEMPLATES.length + templatesFromRepos().templates.length,
+    );
     expect(atlas.nodes.filter((node) => node.kind === "page")).toHaveLength(STUDIO_PAGES.length);
     expect(atlas.nodes.length).toBe(
       CAPABILITIES.length +
@@ -68,6 +73,7 @@ describe("the space", () => {
         BUILT.length +
         STUDIO_COMPONENTS.length +
         SITE_TEMPLATES.length +
+        templatesFromRepos().templates.length +
         STUDIO_PAGES.length
     );
   });
