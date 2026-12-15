@@ -90,9 +90,26 @@ jobs:
             docs/LINKS.md
           if-no-files-found: warn
 
-      # The run is green when nothing is broken. When something is, an issue is opened
-      # once and updated on subsequent runs rather than a new one every Monday: an
-      # issue per week is a folder, not a queue.
+      # The run is green when nothing is broken. When something is, the names go in the
+      # issue itself: an issue that says "a link is broken" and leaves the reader to
+      # download a zip is an issue nobody reads.
+      - name: Gather what broke
+        if: steps.live.outputs.code != '0'
+        id: broken
+        run: |
+          set -e
+          {
+            grep -m1 'links outside the repository' ../docs/LINKS-LIVE.md || true
+            echo
+            awk '/^## Broken/{flag=1;next} flag && /^[|]/{flag=0} flag' ../docs/LINKS-LIVE.md
+          } > "$RUNNER_TEMP/broken.md"
+          count=$(grep -c '^- ' "$RUNNER_TEMP/broken.md" || true)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/broken.md"
+
+      # Opened once, commented on afterwards: one link breaking should not produce a
+      # new issue every Monday. `--force` is how `gh` says "create the label, or leave
+      # the one that exists alone".
       - name: Open or update the issue
         if: steps.live.outputs.code != '0'
         env:
@@ -100,27 +117,26 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -e
-          # The label has to exist before an issue can wear it; `--force` is how `gh`
-          # says "create it, or leave the existing one alone".
           gh label create link-audit --color B60205 --description "A link outside this repository is broken" --force >/dev/null 2>&1 || true
-          body=$(cat <<'EOF'
-          The weekly live link audit found links that are gone or erroring.
-
-          This issue is opened once and updated when it already exists — one link broke, it did not break again every week.
-
-          The full table is in `docs/LINKS-LIVE.md` (attached to the run as an artifact).
-
-          What counts as broken: 404/410 (gone), 5xx, DNS, refused, timeout. A 403 is **not** broken — that is a server refusing a program, not a person.
-          EOF
-          )
-          existing=$(gh issue list --label link-audit --state open --json number --jq '.[0].number' || true)
+          {
+            cat "$RUNNER_TEMP/broken.md"
+            echo
+            echo "---"
+            echo
+            echo "What counts as broken: **404/410** (gone), **5xx**, DNS, refused, timeout. A **403 is not broken** — that is a server refusing a program, not a person, and most of them do it to every program."
+            echo
+            echo "The full table — including the links that redirect and where they go — is in \`docs/LINKS-LIVE.md\`, attached to this run as an artifact."
+            echo
+            echo "Run: $RUN_URL"
+          } > "$RUNNER_TEMP/issue.md"
+          existing=$(gh issue list --label link-audit --state open --json number --jq '.[0].number' 2>/dev/null || true)
           if [ -n "$existing" ] && [ "$existing" != "null" ]; then
-            gh issue comment "$existing" --body "$body"$'\n\n'"Run: $RUN_URL"
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/issue.md"
           else
             gh issue create \
-              --title "A link outside this repository is broken" \
+              --title "${{ steps.broken.outputs.count || 'One or more' }} link(s) outside this repository are broken" \
               --label link-audit \
-              --body "$body"$'\n\n'"Run: $RUN_URL" || true
+              --body-file "$RUNNER_TEMP/issue.md"
           fi
 
       - name: Fail the run
