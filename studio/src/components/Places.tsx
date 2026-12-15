@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { PLACES, STUDIO_DISTRICTS, placeHref, placesByDistrict, studioAtlasLine, type Place } from "../studioAtlas";
 import { projectStates, whereLine } from "../buildState";
 import { studioTour, tourLine } from "../studioTour";
+import { partsOf } from "../studioParts";
 
 /**
  * The Atlas of the Studio.
@@ -175,6 +176,7 @@ export function Places() {
 }
 
 function PlaceRow({ place }: { place: Place }) {
+  const parts = partsOf(place.id);
   return (
     <li>
       <a href={placeHref(place.id)} className="places-row">
@@ -188,6 +190,12 @@ function PlaceRow({ place }: { place: Place }) {
             ))}
           </span>
         </span>
+      </a>
+      {/* The plan and the sky are two views of one building, so they point at each
+          other: the row opens the tab, and the second link opens the room as a star
+          you can fly to, with its parts around it. */}
+      <a className="places-atlas-link" href={`#atlas/room-${place.id}`} title={`${parts.length} parts, in the Atlas`}>
+        {parts.length} parts · in the Atlas
       </a>
     </li>
   );

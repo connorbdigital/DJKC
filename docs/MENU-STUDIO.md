@@ -1,6 +1,6 @@
 # Everything in the Studio
 
-67 things: 26 tabs, 26 places, 3 projects, 12 documents.
+157 things: 26 tabs, 26 places, 3 projects, 89 nodes, 13 documents.
 
 ## Tabs
 
@@ -66,11 +66,119 @@
 - **Studio — the builder** — Inventory, feature library, agent drafts, pull requests, merge gate. Open in the Atlas: #atlas/project-studio (`#atlas/project-studio`)
 - **Commerce — the shop** — Hearth & Grain: a full catalogue, a static build and the commission maths. Open in the Atlas: #atlas/project-commerce (`#atlas/project-commerce`)
 
+## The Studio — The Gallery
+
+- **Every tab as a link** — index — Every tab as a link (`#tab=index`)
+- **Every document** — index — Every document (`#tab=index`)
+- **What the Atlas and the Studio are** — index — What the Atlas and the Studio are (`#tab=index`)
+- **The categories** — index — Every tab, every document and every live site, filed under Build, Ask and read, and Look around, with plain explanations of the Atlas and the Studio. (`#tab=index`)
+- **A room per district** — city — A room per district (`#tab=city`)
+- **A project's own room behind it** — city — A project's own room behind it (`#tab=city`)
+- **Everything at the scale of a person** — city — Everything at the scale of a person (`#tab=city`)
+- **A project's own room** — city — Behind every plinth: the project's room, holding every page and the links read off them. (`#tab=city`)
+- **Now, Next and Later** — board — Now, Next and Later (`#tab=board`)
+- **Notes you can drag** — board — Notes you can drag (`#tab=board`)
+- **The registry untouched** — board — The registry untouched (`#tab=board`)
+- **The notes** — board — Draggable notes between Now, Next and Later; the registry itself is never touched. (`#tab=board`)
+- **Every project, process and page at once** — atlas — Every project, process and page at once (`#tab=atlas`)
+- **Districts on measured arms** — atlas — Districts on measured arms (`#tab=atlas`)
+- **Fly it with the keyboard** — atlas — Fly it with the keyboard (`#tab=atlas`)
+- **A project's space** — atlas — Go in to any project and its pages stand on a ring around it, each one read live as the room opens — the project space, inside the sky rather than beside it. (`#atlas/stars`)
+- **The aim pad** — atlas — ▲ and ▼ tip your aim up to 76° and forward follows it; X switches between aim-flight and level flight, and the choice is remembered. (`#tab=atlas`)
+- **The tour** — atlas — One stop per district, one sentence each, flown for you — the way to see the shape of the space before steering it. (`#tab=atlas`)
+
+## The Studio — The Observatory
+
+- **One project at a time** — bench — One project at a time (`#tab=bench`)
+- **What is failing, worst first** — bench — What is failing, worst first (`#tab=bench`)
+- **The file that writes each page** — bench — The file that writes each page (`#tab=bench`)
+- **The queue** — bench — Every failing check on the chosen project, worst first, each one naming the file that writes the page. (`#tab=bench`)
+- **The hand-off to the Agent** — bench — One button puts the fault, the fix, the pages and the file in front of the Agent tab — measured, then written, without retyping. (`#tab=bench`)
+- **Every project, searchable** — search — Every project, searchable (`#tab=search`)
+- **One public page, read live** — search — One public page, read live (`#tab=search`)
+- **Where a word is used** — search — Where a word is used (`#tab=search`)
+- **Everything a site should have** — standards — Everything a site should have (`#tab=standards`)
+- **Scored against shop and band** — standards — Scored against shop and band (`#tab=standards`)
+- **The gaps, named** — standards — The gaps, named (`#tab=standards`)
+- **Published projects ranked** — seo — Published projects ranked (`#tab=seo`)
+- **SEO, AEO, GEO side by side** — seo — SEO, AEO, GEO side by side (`#tab=seo`)
+- **What a page cannot tell you** — seo — What a page cannot tell you (`#tab=seo`)
+- **One address in** — audit — One address in (`#tab=audit`)
+- **Three readers' verdicts** — audit — Three readers' verdicts (`#tab=audit`)
+- **The evidence and the fix** — audit — The evidence and the fix (`#tab=audit`)
+- **What every site has, learned from sites read** — universal — What every site has, learned from sites read (`#tab=universal`)
+- **An audit against it** — universal — An audit against it (`#tab=universal`)
+- **The page that proves each line** — universal — The page that proves each line (`#tab=universal`)
+- **The AEO and GEO bench** — answers — The AEO and GEO bench (`#tab=answers`)
+- **The ranking of every built page** — answers — The ranking of every built page (`#tab=answers`)
+- **The SEO lane beside it, same run** — answers — The SEO lane beside it, same run (`#tab=answers`)
+- **The shell reading** — answers — A page that renders in the browser is measured on the words its payload carries, and the no-JavaScript count is printed beside the score. (`#tab=answers`)
+
+## The Studio — The Entrance
+
+- **Every repository on the account** — projects — Every repository on the account (`#tab=projects`)
+- **Its history, newest first** — projects — Its history, newest first (`#tab=projects`)
+- **What is actually in the tree** — projects — What is actually in the tree (`#tab=projects`)
+- **Every tab as a place** — places — Every tab as a place (`#tab=places`)
+- **Six districts, rooms around them** — places — Six districts, rooms around them (`#tab=places`)
+- **What is inside each room** — places — What is inside each room (`#tab=places`)
+- **The plan** — places — Six districts on a 0–100 plan, every room placed, every room a link — the Studio as a building you can read. (`#tab=places`)
+- **Six stages per property** — where — Six stages per property (`#tab=where`)
+- **What proves each one** — where — What proves each one (`#tab=where`)
+- **The queue of next actions** — where — The queue of next actions (`#tab=where`)
+
+## The Studio — The Workshop
+
+- **Whole setups, one pull request each** — packs — Whole setups, one pull request each (`#tab=packs`)
+- **Dependencies included** — packs — Dependencies included (`#tab=packs`)
+- **What a pack installs** — packs — What a pack installs (`#tab=packs`)
+- **What already ships** — features — What already ships (`#tab=features`)
+- **What each saves you** — features — What each saves you (`#tab=features`)
+- **Copy it into another project** — features — Copy it into another project (`#tab=features`)
+- **A page from blocks** — builder — A page from blocks (`#tab=builder`)
+- **The whole page, live** — builder — The whole page, live (`#tab=builder`)
+- **HTML or a brief to take away** — builder — HTML or a brief to take away (`#tab=builder`)
+- **A page as its parts** — anatomy — A page as its parts (`#tab=anatomy`)
+- **Header, sidebar, hero, content** — anatomy — Header, sidebar, hero, content (`#tab=anatomy`)
+- **Read from the HTML, not a photo** — anatomy — Read from the HTML, not a photo (`#tab=anatomy`)
+
+## The Studio — The Library
+
+- **Describe a change** — draft — Describe a change (`#tab=draft`)
+- **The agent drafts files** — draft — The agent drafts files (`#tab=draft`)
+- **You review and open the pull request** — draft — You review and open the pull request (`#tab=draft`)
+- **The review** — draft — The agent's files are shown before anything is written; the pull request is yours to open. (`#tab=draft`)
+- **Apps built on anything.com** — anything — Apps built on anything.com (`#tab=anything`)
+- **The modules inside them** — anything — The modules inside them (`#tab=anything`)
+- **Read only, never changed** — anything — Read only, never changed (`#tab=anything`)
+- **The records mail needs** — webmail — The records mail needs (`#tab=webmail`)
+- **The order to add them** — webmail — The order to add them (`#tab=webmail`)
+- **What the domain actually publishes** — webmail — What the domain actually publishes (`#tab=webmail`)
+- **The todo lane** — resources — The todo lane (`#tab=resources`)
+- **Sourcing links** — resources — Sourcing links (`#tab=resources`)
+- **Every key the deployments read** — resources — Every key the deployments read (`#tab=resources`)
+- **What is serving, and from which commit** — deploys — What is serving, and from which commit (`#tab=deploys`)
+- **A build in flight** — deploys — A build in flight (`#tab=deploys`)
+- **A failed build, said separately** — deploys — A failed build, said separately (`#tab=deploys`)
+
+## The Studio — The Counting House
+
+- **A URL in, a one-page audit out** — pitch — A URL in, a one-page audit out (`#tab=pitch`)
+- **Five faults and what they cost** — pitch — Five faults and what they cost (`#tab=pitch`)
+- **The email to send** — pitch — The email to send (`#tab=pitch`)
+- **Eight ways to be paid** — payments — Eight ways to be paid (`#tab=payments`)
+- **What each one needs** — payments — What each one needs (`#tab=payments`)
+- **What is already in the code** — payments — What is already in the code (`#tab=payments`)
+- **A distributor's three questions** — supplier — A distributor's three questions (`#tab=supplier`)
+- **Four commitments, in plain words** — supplier — Four commitments, in plain words (`#tab=supplier`)
+- **The checklist the shop must pass** — supplier — The checklist the shop must pass (`#tab=supplier`)
+
 ## Written down
 
 - **The chalkboard** — CHALKBOARD-3D.md — Every lane on the board, and what was held back (`docs/CHALKBOARD-3D.md`)
 - **The blueprint** — BLUEPRINT.md — The projects as a schedule: pages, contents, sheet number (`docs/BLUEPRINT.md`)
-- **The building** — STUDIO-ATLAS.md — 24 places in six districts, and what is in each (`docs/STUDIO-ATLAS.md`)
+- **The building** — STUDIO-ATLAS.md — A place for every tab, in six districts, and what is in each (`docs/STUDIO-ATLAS.md`)
+- **The parts** — STUDIO-PARTS.md — Every part of every room, filed by category (`docs/STUDIO-PARTS.md`)
 - **Where each is** — WHERE-EACH-IS.md — The three sites, their stage and their next action (`docs/WHERE-EACH-IS.md`)
 - **The answers sweep** — ANSWERS.md — The AEO and GEO scores, with the checks behind them (`docs/ANSWERS.md`)
 - **The SEO sweep** — SEO-SWEEP.md — The same sweep for search: titles, descriptions, schema (`docs/SEO-SWEEP.md`)

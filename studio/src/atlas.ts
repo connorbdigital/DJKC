@@ -14,6 +14,8 @@ import { BRIEFS } from "./atlasBriefs";
 import { SITE_TEMPLATES, templateSections } from "./siteTemplates";
 import { templatesFromRepos } from "./templatesFromRepos";
 import { STUDIO_PAGES, pageAddress } from "./studioPages";
+import { PLACES, STUDIO_DISTRICTS } from "./studioAtlas";
+import { partsOf } from "./studioParts";
 import { SITE_PACKS, SEVERITY_LABEL, STUDIO_ORIGIN } from "./sitePacks";
 import { wallLayout } from "./rooms";
 import type { AnythingApp } from "./anythingClient";
@@ -32,7 +34,11 @@ export type NodeKind =
   | "built"
   | "component"
   | "template"
-  | "page";
+  | "page"
+  /* The Studio's own rooms and their parts: every tab is a room, and what is in
+     it is a part, so neither is only reachable by knowing the tab already. */
+  | "room"
+  | "part";
 export type District =
   | "library"
   | "pages"
@@ -77,6 +83,14 @@ export interface AtlasNode {
   size: number;
   /** Where clicking "open" should go, if anywhere. */
   href?: string;
+  /** The node this one is a part of, so the panel can fly back up to it. */
+  parent?: string;
+  /**
+   * The category a node belongs to, in words: the Studio district for a room or a
+   * part, the district label for anything else that has one. The panel shows it and
+   * the menu lists by it, so a part is never just a shape with a name.
+   */
+  category?: string;
 }
 
 /* --------------------------------------------------------------- the lane */
@@ -1229,6 +1243,75 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     });
   });
 
+  /* ------------------------------------------------- the Studio, room by room */
+  /* Six categories — the Studio's own districts — laid out around the arm, a ring
+     of rooms inside each, and a ring of parts inside every room. So the arm is not
+     a ring of suns any more: it is a map of the Studio, and every part of every tab
+     is a thing in the sky that can be found, flown to and clicked rather than a
+     bullet that only exists after you have already found the room. */
+  const CATEGORY_RADIUS = 30;
+  STUDIO_DISTRICTS.forEach((district, index) => {
+    const angle = (index / STUDIO_DISTRICTS.length) * Math.PI * 2 - Math.PI / 2;
+    const centre: [number, number, number] = [
+      studioArm.centre[0] + Math.cos(angle) * CATEGORY_RADIUS,
+      studioArm.centre[1] + Math.sin(index * 1.7) * 5,
+      studioArm.centre[2] + Math.sin(angle) * CATEGORY_RADIUS,
+    ];
+    const rooms = PLACES.filter((place) => place.district === district.id);
+    rooms.forEach((place, roomIndex) => {
+      const roomAngle = (roomIndex / Math.max(rooms.length, 1)) * Math.PI * 2;
+      const spread = rooms.length > 1 ? 10 : 0;
+      const at: [number, number, number] = [
+        centre[0] + Math.cos(roomAngle) * spread,
+        centre[1] + 1.5,
+        centre[2] + Math.sin(roomAngle) * spread,
+      ];
+      const groupWord = place.group === "build" ? "Build" : place.group === "ask" ? "Ask and read" : "Look around";
+      nodes.push({
+        id: `room-${place.id}`,
+        kind: "room",
+        district: "studio",
+        category: district.label,
+        label: place.room,
+        line: `${place.label} — ${district.label} · ${groupWord}`,
+        detail: `${place.blurb}\n\nThe room is called ${place.room}, and it is where the ${place.label} tab stands. ${
+          place.holds.length ? `Inside: ${place.holds.join("; ")}.` : ""
+        }`,
+        bullets: [place.href, `Category: ${district.label}`, `Group: ${groupWord}`, ...place.holds],
+        position: [round(at[0]), round(at[1]), round(at[2])],
+        size: SIZE.medium,
+        href: place.href,
+        pages: [{ label: `Open ${place.label}`, href: place.href }],
+        parts: partsOf(place.id).map((part) => ({ group: part.categoryLabel, label: part.label, note: part.id })),
+      });
+
+      /* Its parts: small suns, close enough to the room to read as its contents. */
+      const parts = partsOf(place.id);
+      parts.forEach((part, partIndex) => {
+        const partAngle = (partIndex / Math.max(parts.length, 1)) * Math.PI * 2 + 0.6;
+        const radius = 3.6 + Math.floor(partIndex / 8) * 1.6;
+        nodes.push({
+          id: part.id,
+          kind: "part",
+          district: "studio",
+          category: part.categoryLabel,
+          label: part.label,
+          parent: `room-${place.id}`,
+          line: `${part.label} — part of ${place.room}`,
+          detail: `${part.what}\n\nIt is a part of ${place.room}, the room for ${place.label.toLowerCase()}, filed under ${part.categoryLabel}.`,
+          bullets: [part.opens, `Room: ${place.room}`, `Category: ${part.categoryLabel}`],
+          position: [
+            round(at[0] + Math.cos(partAngle) * radius),
+            round(at[1] + Math.sin(partIndex * 0.9) * 1.4),
+            round(at[2] + Math.sin(partAngle) * radius),
+          ],
+          size: SIZE.small * 0.8,
+          href: part.opens,
+        });
+      });
+    });
+  });
+
   /* --------------------------------------------------------------- shelf */
   /* Five rings, smallest first: what has shipped sits at the middle because it
      is the ground you stand on; the work waiting on you wraps around it; the
@@ -1422,6 +1505,28 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     });
   });
 
+  /* ------------------------------------------------------- the project space */
+  /* A project is not only a plinth: going in to it is a room of its own, with the
+     pages standing on a ring. That room had no star of its own, which is exactly
+     the gap the ask names — so every project gets one, beside it, opening the space. */
+  for (const project of nodes.filter((node) => node.kind === "project")) {
+    nodes.push({
+      id: `space-${project.id}`,
+      kind: "part",
+      district: "projects",
+      category: "The space inside a project",
+      label: `The space inside ${project.label}`,
+      parent: project.id,
+      line: `The project space — ${project.label}'s pages, standing on a ring`,
+      detail: `${project.label}'s own room. Every page it has stands on a ring around it and is read live when the room opens; a page that refuses to be read keeps its place and says so.\n\nThis is the space, not the site: what is inside the project as the Studio knows it.`,
+      bullets: [`#atlas/${project.id}`, "Pages on a ring, read when the room opens", "Unreadable pages keep their place and say so"],
+      position: [round(project.position[0] + 5), round(project.position[1] + 6), round(project.position[2] - 5)],
+      size: SIZE.small * 0.9,
+      href: `#atlas/${project.id}`,
+    });
+    project.parts = [...(project.parts ?? []), { group: "Inside it", label: "The space inside it", note: `#atlas/${project.id}` }];
+  }
+
   for (const node of nodes) {
     node.position = [round(node.position[0] * WORLD_SCALE), round(node.position[1] * WORLD_SCALE), round(node.position[2] * WORLD_SCALE)];
   }
@@ -1488,6 +1593,8 @@ export const kindColour: Record<NodeKind, string> = {
   site: "#fb923c",
   template: "#22d3ee",
   page: "#fda4af",
+  room: "#60a5fa",
+  part: "#93c5fd",
 };
 
 export const shelfOf = (capabilityId: string) => {

@@ -17,6 +17,7 @@
 import type { Atlas, AtlasNode, District } from "./atlas";
 import { PLACES, STUDIO_DISTRICTS, type Place } from "./studioAtlas";
 import { TABS, type Tab } from "./tabs";
+import { studioParts } from "./studioParts";
 
 export type EntryKind = "tab" | "place" | "project" | "node" | "document" | "control";
 
@@ -40,7 +41,8 @@ export interface Entry {
 export const STUDIO_DOCUMENTS: { file: string; label: string; hint: string }[] = [
   { file: "CHALKBOARD-3D.md", label: "The chalkboard", hint: "Every lane on the board, and what was held back" },
   { file: "BLUEPRINT.md", label: "The blueprint", hint: "The projects as a schedule: pages, contents, sheet number" },
-  { file: "STUDIO-ATLAS.md", label: "The building", hint: "24 places in six districts, and what is in each" },
+  { file: "STUDIO-ATLAS.md", label: "The building", hint: "A place for every tab, in six districts, and what is in each" },
+  { file: "STUDIO-PARTS.md", label: "The parts", hint: "Every part of every room, filed by category" },
   { file: "WHERE-EACH-IS.md", label: "Where each is", hint: "The three sites, their stage and their next action" },
   { file: "ANSWERS.md", label: "The answers sweep", hint: "The AEO and GEO scores, with the checks behind them" },
   { file: "SEO-SWEEP.md", label: "The SEO sweep", hint: "The same sweep for search: titles, descriptions, schema" },
@@ -94,11 +96,33 @@ const documentEntries = (): Entry[] =>
 const districtOf = (atlas: Atlas, id: District): string =>
   atlas.districts?.find?.((entry) => entry.id === id)?.label ?? id;
 
+/**
+ * The Studio's parts, filed by category.
+ *
+ * A part is a thing in a room, so it is grouped by the category the room stands in
+ * rather than by the district of the sky — "The Observatory" is how somebody finds
+ * the audit's checks, and "The Studio itself" is not.
+ */
+export const partEntries = (): Entry[] =>
+  studioParts().map((part) => ({
+    id: `part-${part.id}`,
+    kind: "node" as const,
+    group: `The Studio — ${part.categoryLabel}`,
+    label: part.label,
+    hint: `${part.room} — ${part.what}`,
+    href: part.opens,
+  }));
+
 const nodeEntries = (atlas: Atlas): Entry[] =>
   atlas.nodes.map((node: AtlasNode) => ({
     id: `node-${node.id}`,
     kind: node.kind === "project" ? ("project" as const) : ("node" as const),
-    group: node.kind === "project" ? "Projects" : `In the sky — ${districtOf(atlas, node.district)}`,
+    group:
+      node.kind === "project"
+        ? "Projects"
+        : node.kind === "room" || node.kind === "part"
+          ? `In the sky — ${node.category ?? districtOf(atlas, node.district)}`
+          : `In the sky — ${districtOf(atlas, node.district)}`,
     label: node.label,
     hint: node.line,
     href: `#atlas/${node.id}`,
@@ -128,6 +152,9 @@ export function atlasMenu(atlas: Atlas): Entry[] {
     })),
     /* Every node that is not a project, filed by the district it hangs in. */
     ...nodeEntries(atlas).filter((entry) => entry.kind === "node"),
+    /* Every part of the Studio, by category: they are in the sky, so they are in
+       the menu of the sky. */
+    ...partEntries(),
     /* The Studio's own doors are in the Atlas menu too: the space is one way into
        the same building, and a menu that pretends otherwise is a dead end. */
     ...tabEntries(),
@@ -149,6 +176,7 @@ export function studioEverything(atlas: Atlas): Entry[] {
         hint: `${node.line} Open in the Atlas: #atlas/${node.id}`,
         href: `#atlas/${node.id}`,
       })),
+    ...partEntries(),
     ...documentEntries(),
   ];
 }

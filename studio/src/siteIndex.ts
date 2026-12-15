@@ -57,6 +57,7 @@ export const DOCS: { file: string; what: string }[] = [
   { file: "TODO.md", what: "The open lane, and what is finished, with the proof of each." },
   { file: "AUDIT-TODOS.md", what: "How an audit becomes a todo instead of a paragraph." },
   { file: "STUDIO-ATLAS.md", what: "Every tab as a place: six districts, the rooms around them, what is inside each." },
+  { file: "STUDIO-PARTS.md", what: "Every part of every room, filed by category — the same list the Atlas draws in the sky." },
   { file: "STUDIO-WALK.md", what: "The route through the rooms, in the order they are worth visiting." },
   { file: "MENU-ATLAS.md", what: "Everything in the Atlas as a list, with a destination beside each entry." },
   { file: "MENU-STUDIO.md", what: "The same for the Studio." },
@@ -91,6 +92,7 @@ export const STUDIO_EXPLAINER: string[] = [
   "It reads GitHub with a token you paste in, and keeps the token in this browser only. Half the tabs need no token at all — the audits work on pasted or saved HTML, and the workbench reads a file the build already wrote.",
   "Everything measured comes from files in this repository: the sweeps in `public/`, the saved copies of the three live sites, the generated documents. So the numbers are the same on a laptop with the network unplugged, and two tabs cannot disagree about the same page.",
   "The tabs are grouped by what you are doing — Build, Ask and read, Look around — and the Atlas's Studio district has one room per tab, so the same list is available as a place to stand.",
+  "Every room has its parts in the sky with it, in the same six categories, and every one of them opens something: 26 rooms and 89 parts, counted by `studioParts.ts` rather than typed into the renderer.",
   "The walk (`docs/STUDIO-WALK.md`) is the suggested order: the three properties, the board, the money, the two readers, the workbench, and then the building and the looking.",
 ];
 

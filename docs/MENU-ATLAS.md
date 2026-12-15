@@ -1,6 +1,6 @@
 # Everything in the Atlas
 
-242 things: 26 tabs, 26 places, 3 projects, 182 nodes, 5 controls.
+449 things: 26 tabs, 26 places, 3 projects, 389 nodes, 5 controls.
 
 ## Projects
 
@@ -166,6 +166,139 @@
 - **Agent** — Describe the change; it drafts the files; you read them and open the pull request. (`#atlas/ui-agent`)
 - **Repository search** — Look inside every project's files, and at one public page outside them. (`#atlas/ui-search-tab`)
 
+## In the sky — The Entrance
+
+- **The registry** — Projects — The Entrance · Build (`#atlas/room-projects`)
+- **Every repository on the account** — Every repository on the account — part of The registry (`#atlas/part-projects-every-repository-on-the-account`)
+- **Its history, newest first** — Its history, newest first — part of The registry (`#atlas/part-projects-its-history-newest-first`)
+- **What is actually in the tree** — What is actually in the tree — part of The registry (`#atlas/part-projects-what-is-actually-in-the-tree`)
+- **The map table** — Places — The Entrance · Look around (`#atlas/room-places`)
+- **Every tab as a place** — Every tab as a place — part of The map table (`#atlas/part-places-every-tab-as-a-place`)
+- **Six districts, rooms around them** — Six districts, rooms around them — part of The map table (`#atlas/part-places-six-districts-rooms-around-them`)
+- **What is inside each room** — What is inside each room — part of The map table (`#atlas/part-places-what-is-inside-each-room`)
+- **The plan** — The plan — part of The map table (`#atlas/part-places-plan`)
+- **The map room** — Where each is — The Entrance · Build (`#atlas/room-where`)
+- **Six stages per property** — Six stages per property — part of The map room (`#atlas/part-where-six-stages-per-property`)
+- **What proves each one** — What proves each one — part of The map room (`#atlas/part-where-what-proves-each-one`)
+- **The queue of next actions** — The queue of next actions — part of The map room (`#atlas/part-where-the-queue-of-next-actions`)
+
+## In the sky — The Workshop
+
+- **The setup bench** — Packs — The Workshop · Build (`#atlas/room-packs`)
+- **Whole setups, one pull request each** — Whole setups, one pull request each — part of The setup bench (`#atlas/part-packs-whole-setups-one-pull-request-each`)
+- **Dependencies included** — Dependencies included — part of The setup bench (`#atlas/part-packs-dependencies-included`)
+- **What a pack installs** — What a pack installs — part of The setup bench (`#atlas/part-packs-what-a-pack-installs`)
+- **The parts drawers** — Feature library — The Workshop · Build (`#atlas/room-features`)
+- **What already ships** — What already ships — part of The parts drawers (`#atlas/part-features-what-already-ships`)
+- **What each saves you** — What each saves you — part of The parts drawers (`#atlas/part-features-what-each-saves-you`)
+- **Copy it into another project** — Copy it into another project — part of The parts drawers (`#atlas/part-features-copy-it-into-another-project`)
+- **The assembly floor** — Builder — The Workshop · Build (`#atlas/room-builder`)
+- **A page from blocks** — A page from blocks — part of The assembly floor (`#atlas/part-builder-a-page-from-blocks`)
+- **The whole page, live** — The whole page, live — part of The assembly floor (`#atlas/part-builder-the-whole-page-live`)
+- **HTML or a brief to take away** — HTML or a brief to take away — part of The assembly floor (`#atlas/part-builder-html-or-a-brief-to-take-away`)
+- **The cutting room** — Anatomy (3D) — The Workshop · Look around (`#atlas/room-anatomy`)
+- **A page as its parts** — A page as its parts — part of The cutting room (`#atlas/part-anatomy-a-page-as-its-parts`)
+- **Header, sidebar, hero, content** — Header, sidebar, hero, content — part of The cutting room (`#atlas/part-anatomy-header-sidebar-hero-content`)
+- **Read from the HTML, not a photo** — Read from the HTML, not a photo — part of The cutting room (`#atlas/part-anatomy-read-from-the-html-not-a-photo`)
+
+## In the sky — The Observatory
+
+- **The workbench** — Workbench — The Observatory · Build (`#atlas/room-bench`)
+- **One project at a time** — One project at a time — part of The workbench (`#atlas/part-bench-one-project-at-a-time`)
+- **What is failing, worst first** — What is failing, worst first — part of The workbench (`#atlas/part-bench-what-is-failing-worst-first`)
+- **The file that writes each page** — The file that writes each page — part of The workbench (`#atlas/part-bench-the-file-that-writes-each-page`)
+- **The queue** — The queue — part of The workbench (`#atlas/part-bench-queue`)
+- **The hand-off to the Agent** — The hand-off to the Agent — part of The workbench (`#atlas/part-bench-hand-off`)
+- **The index desk** — Search — The Observatory · Ask and read (`#atlas/room-search`)
+- **Every project, searchable** — Every project, searchable — part of The index desk (`#atlas/part-search-every-project-searchable`)
+- **One public page, read live** — One public page, read live — part of The index desk (`#atlas/part-search-one-public-page-read-live`)
+- **Where a word is used** — Where a word is used — part of The index desk (`#atlas/part-search-where-a-word-is-used`)
+- **The standards wall** — Standards — The Observatory · Build (`#atlas/room-standards`)
+- **Everything a site should have** — Everything a site should have — part of The standards wall (`#atlas/part-standards-everything-a-site-should-have`)
+- **Scored against shop and band** — Scored against shop and band — part of The standards wall (`#atlas/part-standards-scored-against-shop-and-band`)
+- **The gaps, named** — The gaps, named — part of The standards wall (`#atlas/part-standards-the-gaps-named`)
+- **The three readers** — SEO & AEO — The Observatory · Ask and read (`#atlas/room-seo`)
+- **Published projects ranked** — Published projects ranked — part of The three readers (`#atlas/part-seo-published-projects-ranked`)
+- **SEO, AEO, GEO side by side** — SEO, AEO, GEO side by side — part of The three readers (`#atlas/part-seo-seo-aeo-geo-side-by-side`)
+- **What a page cannot tell you** — What a page cannot tell you — part of The three readers (`#atlas/part-seo-what-a-page-cannot-tell-you`)
+- **The inspection bench** — Page audit — The Observatory · Ask and read (`#atlas/room-audit`)
+- **One address in** — One address in — part of The inspection bench (`#atlas/part-audit-one-address-in`)
+- **Three readers' verdicts** — Three readers' verdicts — part of The inspection bench (`#atlas/part-audit-three-readers-verdicts`)
+- **The evidence and the fix** — The evidence and the fix — part of The inspection bench (`#atlas/part-audit-the-evidence-and-the-fix`)
+- **The common form** — Universal — The Observatory · Ask and read (`#atlas/room-universal`)
+- **What every site has, learned from sites read** — What every site has, learned from sites read — part of The common form (`#atlas/part-universal-what-every-site-has-learned-from-sites-read`)
+- **An audit against it** — An audit against it — part of The common form (`#atlas/part-universal-an-audit-against-it`)
+- **The page that proves each line** — The page that proves each line — part of The common form (`#atlas/part-universal-the-page-that-proves-each-line`)
+- **The answering room** — AEO & GEO — The Observatory · Ask and read (`#atlas/room-answers`)
+- **The AEO and GEO bench** — The AEO and GEO bench — part of The answering room (`#atlas/part-answers-the-aeo-and-geo-bench`)
+- **The ranking of every built page** — The ranking of every built page — part of The answering room (`#atlas/part-answers-the-ranking-of-every-built-page`)
+- **The SEO lane beside it, same run** — The SEO lane beside it, same run — part of The answering room (`#atlas/part-answers-the-seo-lane-beside-it-same-run`)
+- **The shell reading** — The shell reading — part of The answering room (`#atlas/part-answers-shell-reading`)
+
+## In the sky — The Counting House
+
+- **The prospect desk** — Pitch sheet — The Counting House · Ask and read (`#atlas/room-pitch`)
+- **A URL in, a one-page audit out** — A URL in, a one-page audit out — part of The prospect desk (`#atlas/part-pitch-a-url-in-a-one-page-audit-out`)
+- **Five faults and what they cost** — Five faults and what they cost — part of The prospect desk (`#atlas/part-pitch-five-faults-and-what-they-cost`)
+- **The email to send** — The email to send — part of The prospect desk (`#atlas/part-pitch-the-email-to-send`)
+- **The counting room** — Money — The Counting House · Build (`#atlas/room-payments`)
+- **Eight ways to be paid** — Eight ways to be paid — part of The counting room (`#atlas/part-payments-eight-ways-to-be-paid`)
+- **What each one needs** — What each one needs — part of The counting room (`#atlas/part-payments-what-each-one-needs`)
+- **What is already in the code** — What is already in the code — part of The counting room (`#atlas/part-payments-what-is-already-in-the-code`)
+- **The trade desk** — Supplier — The Counting House · Ask and read (`#atlas/room-supplier`)
+- **A distributor's three questions** — A distributor's three questions — part of The trade desk (`#atlas/part-supplier-a-distributor-s-three-questions`)
+- **Four commitments, in plain words** — Four commitments, in plain words — part of The trade desk (`#atlas/part-supplier-four-commitments-in-plain-words`)
+- **The checklist the shop must pass** — The checklist the shop must pass — part of The trade desk (`#atlas/part-supplier-the-checklist-the-shop-must-pass`)
+
+## In the sky — The Library
+
+- **The writing desk** — Agent — The Library · Ask and read (`#atlas/room-draft`)
+- **Describe a change** — Describe a change — part of The writing desk (`#atlas/part-draft-describe-a-change`)
+- **The agent drafts files** — The agent drafts files — part of The writing desk (`#atlas/part-draft-the-agent-drafts-files`)
+- **You review and open the pull request** — You review and open the pull request — part of The writing desk (`#atlas/part-draft-you-review-and-open-the-pull-request`)
+- **The review** — The review — part of The writing desk (`#atlas/part-draft-review`)
+- **The borrowed workshop** — Anything — The Library · Ask and read (`#atlas/room-anything`)
+- **Apps built on anything.com** — Apps built on anything.com — part of The borrowed workshop (`#atlas/part-anything-apps-built-on-anything-com`)
+- **The modules inside them** — The modules inside them — part of The borrowed workshop (`#atlas/part-anything-the-modules-inside-them`)
+- **Read only, never changed** — Read only, never changed — part of The borrowed workshop (`#atlas/part-anything-read-only-never-changed`)
+- **The post room** — Webmail — The Library · Look around (`#atlas/room-webmail`)
+- **The records mail needs** — The records mail needs — part of The post room (`#atlas/part-webmail-the-records-mail-needs`)
+- **The order to add them** — The order to add them — part of The post room (`#atlas/part-webmail-the-order-to-add-them`)
+- **What the domain actually publishes** — What the domain actually publishes — part of The post room (`#atlas/part-webmail-what-the-domain-actually-publishes`)
+- **The shelf** — Shelf — The Library · Look around (`#atlas/room-resources`)
+- **The todo lane** — The todo lane — part of The shelf (`#atlas/part-resources-the-todo-lane`)
+- **Sourcing links** — Sourcing links — part of The shelf (`#atlas/part-resources-sourcing-links`)
+- **Every key the deployments read** — Every key the deployments read — part of The shelf (`#atlas/part-resources-every-key-the-deployments-read`)
+- **The signal tower** — Deploys — The Library · Look around (`#atlas/room-deploys`)
+- **What is serving, and from which commit** — What is serving, and from which commit — part of The signal tower (`#atlas/part-deploys-what-is-serving-and-from-which-commit`)
+- **A build in flight** — A build in flight — part of The signal tower (`#atlas/part-deploys-a-build-in-flight`)
+- **A failed build, said separately** — A failed build, said separately — part of The signal tower (`#atlas/part-deploys-a-failed-build-said-separately`)
+
+## In the sky — The Gallery
+
+- **The catalogue** — Index — The Gallery · Look around (`#atlas/room-index`)
+- **Every tab as a link** — Every tab as a link — part of The catalogue (`#atlas/part-index-every-tab-as-a-link`)
+- **Every document** — Every document — part of The catalogue (`#atlas/part-index-every-document`)
+- **What the Atlas and the Studio are** — What the Atlas and the Studio are — part of The catalogue (`#atlas/part-index-what-the-atlas-and-the-studio-are`)
+- **The categories** — The categories — part of The catalogue (`#atlas/part-index-categories`)
+- **The corridor** — City — The Gallery · Look around (`#atlas/room-city`)
+- **A room per district** — A room per district — part of The corridor (`#atlas/part-city-a-room-per-district`)
+- **A project's own room behind it** — A project's own room behind it — part of The corridor (`#atlas/part-city-a-project-s-own-room-behind-it`)
+- **Everything at the scale of a person** — Everything at the scale of a person — part of The corridor (`#atlas/part-city-everything-at-the-scale-of-a-person`)
+- **A project's own room** — A project's own room — part of The corridor (`#atlas/part-city-project-room`)
+- **The chalkboard room** — Board — The Gallery · Look around (`#atlas/room-board`)
+- **Now, Next and Later** — Now, Next and Later — part of The chalkboard room (`#atlas/part-board-now-next-and-later`)
+- **Notes you can drag** — Notes you can drag — part of The chalkboard room (`#atlas/part-board-notes-you-can-drag`)
+- **The registry untouched** — The registry untouched — part of The chalkboard room (`#atlas/part-board-the-registry-untouched`)
+- **The notes** — The notes — part of The chalkboard room (`#atlas/part-board-notes`)
+- **The sky** — Atlas (3D) — The Gallery · Look around (`#atlas/room-atlas`)
+- **Every project, process and page at once** — Every project, process and page at once — part of The sky (`#atlas/part-atlas-every-project-process-and-page-at-once`)
+- **Districts on measured arms** — Districts on measured arms — part of The sky (`#atlas/part-atlas-districts-on-measured-arms`)
+- **Fly it with the keyboard** — Fly it with the keyboard — part of The sky (`#atlas/part-atlas-fly-it-with-the-keyboard`)
+- **A project's space** — A project's space — part of The sky (`#atlas/part-atlas-project-space`)
+- **The aim pad** — The aim pad — part of The sky (`#atlas/part-atlas-aim-pad`)
+- **The tour** — The tour — part of The sky (`#atlas/part-atlas-tour`)
+
 ## In the sky — The shelf
 
 - **The Studio** — Inventory, a feature library, agent drafts, pull requests and a merge gate that will not merge its own work. (`#atlas/built-studio`)
@@ -268,6 +401,119 @@
 - **wayfair.co.uk** — Reference: catalogue — A catalogue where the product is impossible to photograph well, so the filters do the selling. (`#atlas/site-wayfair`)
 - **ikea.com/gb** — Reference: navigation — Navigation as the product: a catalogue organised the way a room is, not the way a warehouse is. (`#atlas/site-ikea`)
 - **therange.co.uk** — Reference: taxonomy — The discounter's catalogue: thousands of cheap things, arranged so a price-led shopper can find them. (`#atlas/site-therange`)
+
+## In the sky — The space inside a project
+
+- **The space inside DJKC — the site** — The project space — DJKC — the site's pages, standing on a ring (`#atlas/space-project-djkc`)
+- **The space inside Studio — the builder** — The project space — Studio — the builder's pages, standing on a ring (`#atlas/space-project-studio`)
+- **The space inside Commerce — the shop** — The project space — Commerce — the shop's pages, standing on a ring (`#atlas/space-project-commerce`)
+
+## The Studio — The Gallery
+
+- **Every tab as a link** — index — Every tab as a link (`#tab=index`)
+- **Every document** — index — Every document (`#tab=index`)
+- **What the Atlas and the Studio are** — index — What the Atlas and the Studio are (`#tab=index`)
+- **The categories** — index — Every tab, every document and every live site, filed under Build, Ask and read, and Look around, with plain explanations of the Atlas and the Studio. (`#tab=index`)
+- **A room per district** — city — A room per district (`#tab=city`)
+- **A project's own room behind it** — city — A project's own room behind it (`#tab=city`)
+- **Everything at the scale of a person** — city — Everything at the scale of a person (`#tab=city`)
+- **A project's own room** — city — Behind every plinth: the project's room, holding every page and the links read off them. (`#tab=city`)
+- **Now, Next and Later** — board — Now, Next and Later (`#tab=board`)
+- **Notes you can drag** — board — Notes you can drag (`#tab=board`)
+- **The registry untouched** — board — The registry untouched (`#tab=board`)
+- **The notes** — board — Draggable notes between Now, Next and Later; the registry itself is never touched. (`#tab=board`)
+- **Every project, process and page at once** — atlas — Every project, process and page at once (`#tab=atlas`)
+- **Districts on measured arms** — atlas — Districts on measured arms (`#tab=atlas`)
+- **Fly it with the keyboard** — atlas — Fly it with the keyboard (`#tab=atlas`)
+- **A project's space** — atlas — Go in to any project and its pages stand on a ring around it, each one read live as the room opens — the project space, inside the sky rather than beside it. (`#atlas/stars`)
+- **The aim pad** — atlas — ▲ and ▼ tip your aim up to 76° and forward follows it; X switches between aim-flight and level flight, and the choice is remembered. (`#tab=atlas`)
+- **The tour** — atlas — One stop per district, one sentence each, flown for you — the way to see the shape of the space before steering it. (`#tab=atlas`)
+
+## The Studio — The Observatory
+
+- **One project at a time** — bench — One project at a time (`#tab=bench`)
+- **What is failing, worst first** — bench — What is failing, worst first (`#tab=bench`)
+- **The file that writes each page** — bench — The file that writes each page (`#tab=bench`)
+- **The queue** — bench — Every failing check on the chosen project, worst first, each one naming the file that writes the page. (`#tab=bench`)
+- **The hand-off to the Agent** — bench — One button puts the fault, the fix, the pages and the file in front of the Agent tab — measured, then written, without retyping. (`#tab=bench`)
+- **Every project, searchable** — search — Every project, searchable (`#tab=search`)
+- **One public page, read live** — search — One public page, read live (`#tab=search`)
+- **Where a word is used** — search — Where a word is used (`#tab=search`)
+- **Everything a site should have** — standards — Everything a site should have (`#tab=standards`)
+- **Scored against shop and band** — standards — Scored against shop and band (`#tab=standards`)
+- **The gaps, named** — standards — The gaps, named (`#tab=standards`)
+- **Published projects ranked** — seo — Published projects ranked (`#tab=seo`)
+- **SEO, AEO, GEO side by side** — seo — SEO, AEO, GEO side by side (`#tab=seo`)
+- **What a page cannot tell you** — seo — What a page cannot tell you (`#tab=seo`)
+- **One address in** — audit — One address in (`#tab=audit`)
+- **Three readers' verdicts** — audit — Three readers' verdicts (`#tab=audit`)
+- **The evidence and the fix** — audit — The evidence and the fix (`#tab=audit`)
+- **What every site has, learned from sites read** — universal — What every site has, learned from sites read (`#tab=universal`)
+- **An audit against it** — universal — An audit against it (`#tab=universal`)
+- **The page that proves each line** — universal — The page that proves each line (`#tab=universal`)
+- **The AEO and GEO bench** — answers — The AEO and GEO bench (`#tab=answers`)
+- **The ranking of every built page** — answers — The ranking of every built page (`#tab=answers`)
+- **The SEO lane beside it, same run** — answers — The SEO lane beside it, same run (`#tab=answers`)
+- **The shell reading** — answers — A page that renders in the browser is measured on the words its payload carries, and the no-JavaScript count is printed beside the score. (`#tab=answers`)
+
+## The Studio — The Entrance
+
+- **Every repository on the account** — projects — Every repository on the account (`#tab=projects`)
+- **Its history, newest first** — projects — Its history, newest first (`#tab=projects`)
+- **What is actually in the tree** — projects — What is actually in the tree (`#tab=projects`)
+- **Every tab as a place** — places — Every tab as a place (`#tab=places`)
+- **Six districts, rooms around them** — places — Six districts, rooms around them (`#tab=places`)
+- **What is inside each room** — places — What is inside each room (`#tab=places`)
+- **The plan** — places — Six districts on a 0–100 plan, every room placed, every room a link — the Studio as a building you can read. (`#tab=places`)
+- **Six stages per property** — where — Six stages per property (`#tab=where`)
+- **What proves each one** — where — What proves each one (`#tab=where`)
+- **The queue of next actions** — where — The queue of next actions (`#tab=where`)
+
+## The Studio — The Workshop
+
+- **Whole setups, one pull request each** — packs — Whole setups, one pull request each (`#tab=packs`)
+- **Dependencies included** — packs — Dependencies included (`#tab=packs`)
+- **What a pack installs** — packs — What a pack installs (`#tab=packs`)
+- **What already ships** — features — What already ships (`#tab=features`)
+- **What each saves you** — features — What each saves you (`#tab=features`)
+- **Copy it into another project** — features — Copy it into another project (`#tab=features`)
+- **A page from blocks** — builder — A page from blocks (`#tab=builder`)
+- **The whole page, live** — builder — The whole page, live (`#tab=builder`)
+- **HTML or a brief to take away** — builder — HTML or a brief to take away (`#tab=builder`)
+- **A page as its parts** — anatomy — A page as its parts (`#tab=anatomy`)
+- **Header, sidebar, hero, content** — anatomy — Header, sidebar, hero, content (`#tab=anatomy`)
+- **Read from the HTML, not a photo** — anatomy — Read from the HTML, not a photo (`#tab=anatomy`)
+
+## The Studio — The Library
+
+- **Describe a change** — draft — Describe a change (`#tab=draft`)
+- **The agent drafts files** — draft — The agent drafts files (`#tab=draft`)
+- **You review and open the pull request** — draft — You review and open the pull request (`#tab=draft`)
+- **The review** — draft — The agent's files are shown before anything is written; the pull request is yours to open. (`#tab=draft`)
+- **Apps built on anything.com** — anything — Apps built on anything.com (`#tab=anything`)
+- **The modules inside them** — anything — The modules inside them (`#tab=anything`)
+- **Read only, never changed** — anything — Read only, never changed (`#tab=anything`)
+- **The records mail needs** — webmail — The records mail needs (`#tab=webmail`)
+- **The order to add them** — webmail — The order to add them (`#tab=webmail`)
+- **What the domain actually publishes** — webmail — What the domain actually publishes (`#tab=webmail`)
+- **The todo lane** — resources — The todo lane (`#tab=resources`)
+- **Sourcing links** — resources — Sourcing links (`#tab=resources`)
+- **Every key the deployments read** — resources — Every key the deployments read (`#tab=resources`)
+- **What is serving, and from which commit** — deploys — What is serving, and from which commit (`#tab=deploys`)
+- **A build in flight** — deploys — A build in flight (`#tab=deploys`)
+- **A failed build, said separately** — deploys — A failed build, said separately (`#tab=deploys`)
+
+## The Studio — The Counting House
+
+- **A URL in, a one-page audit out** — pitch — A URL in, a one-page audit out (`#tab=pitch`)
+- **Five faults and what they cost** — pitch — Five faults and what they cost (`#tab=pitch`)
+- **The email to send** — pitch — The email to send (`#tab=pitch`)
+- **Eight ways to be paid** — payments — Eight ways to be paid (`#tab=payments`)
+- **What each one needs** — payments — What each one needs (`#tab=payments`)
+- **What is already in the code** — payments — What is already in the code (`#tab=payments`)
+- **A distributor's three questions** — supplier — A distributor's three questions (`#tab=supplier`)
+- **Four commitments, in plain words** — supplier — Four commitments, in plain words (`#tab=supplier`)
+- **The checklist the shop must pass** — supplier — The checklist the shop must pass (`#tab=supplier`)
 
 ## Tabs
 

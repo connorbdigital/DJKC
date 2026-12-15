@@ -99,7 +99,7 @@ const DISTRICT_OF: Record<Tab, StudioDistrictId> = {
 };
 
 /** Every place needs a room name and what is inside it, in the tab's own terms. */
-const ROOMS: Record<Tab, { room: string; holds: string[] }> = {
+export const ROOMS: Record<Tab, { room: string; holds: string[] }> = {
   index: {
     room: "The catalogue",
     holds: ["Every tab as a link", "Every document", "What the Atlas and the Studio are"],

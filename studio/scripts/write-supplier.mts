@@ -24,6 +24,7 @@ import { tourAsMarkdown } from "../src/studioTour.ts";
 import { repoTemplateLine, repoTemplatesAsMarkdown } from "../src/templatesFromRepos.ts";
 import { flightAsMarkdown } from "../src/flight.ts";
 import { indexAsMarkdown, indexLine } from "../src/siteIndex.ts";
+import { studioPartsAsMarkdown, studioPartsLine } from "../src/studioParts.ts";
 import { buildAtlas as blueprintAtlas } from "../src/atlas.ts";
 import { TODOS } from "../src/resources.ts";
 
@@ -54,6 +55,8 @@ writeFileSync(join(docs, "SUPPLIER-AOSOM.md"), markdown);
 writeFileSync(join(docs, "WHERE-EACH-IS.md"), `${buildStateAsMarkdown()}\n`);
 writeFileSync(join(docs, "PAYMENTS-SITEBUILDUP.md"), `${paymentsAsMarkdown()}\n`);
 writeFileSync(join(docs, "STUDIO-ATLAS.md"), `${studioAtlasAsMarkdown()}\n`);
+/* Every part of the Studio, by category: the same list the Atlas draws as suns. */
+writeFileSync(join(docs, "STUDIO-PARTS.md"), `${studioPartsAsMarkdown()}\n`);
 
 /* The board as it stands in the room, held-back counts included: the same layout
    the engine paints, written down so a board with eleven notes held back is a
@@ -85,5 +88,6 @@ console.log(`docs/SUPPLIER-AOSOM.md — ${markdown.split("\n").length} lines, ${
 console.log(`docs/WHERE-EACH-IS.md — ${whereLine()}`);
 console.log(`docs/PAYMENTS-SITEBUILDUP.md — ${paymentLine()}`);
 console.log(`docs/STUDIO-ATLAS.md — ${studioAtlasLine()}`);
+console.log(`docs/STUDIO-PARTS.md — ${studioPartsLine()}`);
 console.log(`docs/CHALKBOARD-3D.md — ${board.line}`);
 console.log(`  ${projectStates().length} properties placed, ${projectStates().reduce((total, state) => total + state.needs.length, 0)} next actions`);

@@ -1750,7 +1750,10 @@ export class AtlasEngine {
         },
       });
 
-      const showLabel = node.kind === "project" || node.kind === "capability" || node.kind === "pack";
+      /* A room keeps its name: the Studio's rooms are the one layer of the sky a
+         person navigates by, and an unlabelled ring of doors is a maze. Parts stay
+         quiet — they are labels when you get close, not signs from a distance. */
+      const showLabel = node.kind === "project" || node.kind === "capability" || node.kind === "pack" || node.kind === "room";
       if (showLabel) {
         const sprite = labelSprite(node.label, { size: 26, max: 40 });
         sprite.position.y = node.size + 2.2;

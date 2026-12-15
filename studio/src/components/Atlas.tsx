@@ -76,6 +76,8 @@ const KIND_DISTRICT: Record<NodeKind, District> = {
   built: "shelf",
   component: "studio",
   page: "pages",
+  room: "studio",
+  part: "studio",
 };
 
 const FILTERS: { id: NodeKind | "all"; label: string }[] = [
@@ -90,7 +92,9 @@ const FILTERS: { id: NodeKind | "all"; label: string }[] = [
   { id: "built", label: "Shipped" },
   { id: "todo", label: "To do" },
   { id: "link", label: "Links" },
-  { id: "component", label: "Studio parts" },
+  { id: "room", label: "Studio rooms" },
+  { id: "part", label: "Studio parts" },
+  { id: "component", label: "Studio pieces" },
   { id: "page", label: "Pages" },
   { id: "template", label: "Templates" },
 ];
@@ -293,6 +297,12 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   const [wide, setWide] = useState(() => (typeof window === "undefined" ? true : window.innerWidth >= 900));
   const engine = useRef<AtlasEngine | null>(null);
   const [selected, setSelected] = useState<AtlasNode | null>(null);
+  /* The node a part belongs to, so a part can say where it is filed and fly back up
+     to the room it is inside — a part with no way back is a dead end. */
+  const parentNode = useMemo(
+    () => (selected?.parent ? atlas.nodes.find((node) => node.id === selected.parent) ?? null : null),
+    [selected, atlas],
+  );
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   /* The node whose insides are open *in the space*, if any. */
@@ -1834,6 +1844,19 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             </button>
           </div>
           <h2>{selected.label}</h2>
+          {selected.category && (
+            <p className="atlas-detail-category">
+              <span>Filed under</span> {selected.category}
+              {parentNode && (
+                <>
+                  {" · "}
+                  <button type="button" className="atlas-linkish" onClick={() => flyTo(parentNode.id)}>
+                    part of {parentNode.label}
+                  </button>
+                </>
+              )}
+            </p>
+          )}
           <p className="atlas-detail-line">{selected.line}</p>
           {selected.kind === "page" && selected.href && (
             <button
@@ -1917,8 +1940,13 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
                           <span className={`atlas-part-shape is-${partShape(part)}`} title={PART_SHAPE_LABEL[partShape(part)]}>
                             {PART_SHAPE_GLYPH[partShape(part)]}
                           </span>{" "}
-                          <strong>{part.label}</strong>
-                          {part.note ? <span className="muted"> — {part.note}</span> : null}
+                          {part.note && atlas.nodes.some((node) => node.id === part.note) ? (
+                            <button type="button" className="atlas-linkish" onClick={() => flyTo(part.note!)}>
+                              <strong>{part.label}</strong>
+                            </button>
+                          ) : (
+                            <strong>{part.label}</strong>
+                          )}
                         </li>
                       ))}
                   </ul>
@@ -2035,11 +2063,25 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             <button className="btn ghost" type="button" onClick={() => void copyLink(selected)}>
               {copied ? "Copied" : "Copy link"}
             </button>
-            {selected.href && (
-              <a className="btn ghost" href={selected.href} target="_blank" rel="noopener noreferrer">
-                Open
-              </a>
-            )}
+            {selected.href &&
+              /* A hash opens something in this Studio, so it opens here, in this
+                 window: a new tab for `#tab=bench` is a copy of the app to close
+                 again. Anything with an address gets the new tab it needs. */
+              (selected.href.startsWith("#") ? (
+                <button
+                  className="btn ghost"
+                  type="button"
+                  onClick={() => {
+                    window.location.hash = selected.href!.slice(1);
+                  }}
+                >
+                  Open
+                </button>
+              ) : (
+                <a className="btn ghost" href={selected.href} target="_blank" rel="noopener noreferrer">
+                  Open
+                </a>
+              ))}
           </div>
         </aside>
       )}
