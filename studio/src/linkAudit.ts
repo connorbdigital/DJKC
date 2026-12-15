@@ -244,6 +244,8 @@ export function linksAsMarkdown(report: LinkReport): string {
     "",
     report.line,
     "",
+    "The links that leave this repository cannot be resolved from here — no network, and no business guessing about somebody else's server. `docs/LINKS-LIVE.md` is that half: `.github/workflows/links.yml` fetches each one every Monday and fails the run when one is gone.",
+    "",
     "A link is a promise. This document is the audit of every one the Studio and the Atlas emit, gathered from the modules that own them rather than from the buttons that render them — plus the literals typed into components by hand.",
     "",
     "**ok** means it resolves to something that exists: a tab the router knows, a node in the space, a file in this repository, or the Studio's front page. **External** means somebody else's server, which this audit does not check because it runs without a network. **Broken** means the promise is not kept.",

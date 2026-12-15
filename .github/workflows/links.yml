@@ -90,6 +90,25 @@ jobs:
             docs/LINKS.md
           if-no-files-found: warn
 
+      # A report that only exists inside a zip nobody opens is a report nobody reads.
+      # The artefact is downloaded by nobody, so the file goes back into the branch:
+      # dated, diffable, and readable in a browser without a login.
+      - name: Keep the report in the repository
+        if: always() && github.ref_type == 'branch'
+        run: |
+          set -e
+          cd ..
+          [ -f docs/LINKS-LIVE.md ] || exit 0
+          git config user.name "link audit"
+          git config user.email "link-audit@users.noreply.github.com"
+          git add docs/LINKS-LIVE.md
+          if git diff --cached --quiet; then
+            echo "The report is unchanged: nothing moved this week."
+          else
+            git commit -m "The live link audit, $(date -u +%Y-%m-%d) [skip ci]"
+            git push origin "HEAD:${GITHUB_REF#refs/heads/}"
+          fi
+
       # The run is green when nothing is broken. When something is, the names go in the
       # issue itself: an issue that says "a link is broken" and leaves the reader to
       # download a zip is an issue nobody reads.
