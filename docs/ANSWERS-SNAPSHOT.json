@@ -1,5 +1,5 @@
 {
-  "taken": "2026-12-14T18:53:27.369Z",
+  "taken": "2026-12-15T03:19:35.816Z",
   "kind": "site",
   "source": "the pages this repository builds",
   "pages": [
@@ -1004,6 +1004,146 @@
         "geo:publisher",
         "geo:schema-types",
         "geo:table"
+      ]
+    },
+    {
+      "url": "https://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html",
+      "score": 78,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://kaysie.sitebuildup.co.uk/prices.html",
+      "score": 60,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://kaysie.sitebuildup.co.uk/faq.html",
+      "score": 74,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://kaysie.sitebuildup.co.uk/wedding-dj.html",
+      "score": 78,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://kaysie.sitebuildup.co.uk/",
+      "score": 42,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:sources",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://www.sitebuildup.co.uk/pricing",
+      "score": 0,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:definition",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://www.sitebuildup.co.uk/services/website-design",
+      "score": 0,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:definition",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://www.sitebuildup.co.uk/about",
+      "score": 0,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:definition",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://www.sitebuildup.co.uk/",
+      "score": 0,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:definition",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://ecommerce-two-psi-13.vercel.app/",
+      "score": 63,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources"
       ]
     }
   ]
