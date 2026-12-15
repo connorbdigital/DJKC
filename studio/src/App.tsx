@@ -22,6 +22,7 @@ import { Builder } from "./components/Builder";
 import { ProjectSeo } from "./components/ProjectSeo";
 import { Anatomy } from "./components/Anatomy";
 import { Answers } from "./components/Answers";
+import { Workbench } from "./components/Workbench";
 import { Chalkboard } from "./components/Chalkboard";
 import { Supplier } from "./components/Supplier";
 import { Payments } from "./components/Payments";
@@ -538,6 +539,8 @@ export function App() {
       {repos && tab === "features" && <Features token={token} repos={repos} />}
       {/* The builder needs no token and no repository: it is a page and a string. */}
       {tab === "builder" && <Builder />}
+      {/* The workbench reads its own finished sweep, so it needs no token either. */}
+      {tab === "bench" && <Workbench />}
       {/* Neither does any of these three: HTML in, shapes and judgements out. */}
       {tab === "anatomy" && <Anatomy />}
       {tab === "answers" && <Answers />}

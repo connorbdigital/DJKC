@@ -8,6 +8,7 @@
  */
 
 export type Tab =
+  | "bench"
   | "projects"
   | "packs"
   | "features"
@@ -56,6 +57,14 @@ export const GROUPS: { id: Group; label: string }[] = [
 ];
 
 export const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string }[] = [
+  {
+    id: "bench",
+    label: "Workbench",
+    group: "build",
+    glyph: "⚒",
+    blurb:
+      "One project at a time: what is failing on its pages, worst first, and the file in this repository that writes each one — with the work order you can copy or open as an issue.",
+  },
   { id: "projects", label: "Projects", group: "build", glyph: "▦", blurb: "Everything on the account, newest first, with its history." },
   { id: "packs", label: "Packs", group: "build", glyph: "▤", blurb: "Whole setups — a working site in one pull request, dependencies included." },
   { id: "features", label: "Feature library", group: "build", glyph: "◈", blurb: "What already ships, ready to copy into another project." },

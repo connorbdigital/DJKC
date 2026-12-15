@@ -1,6 +1,6 @@
 # Everything in the Atlas
 
-238 things: 24 tabs, 24 places, 3 projects, 182 nodes, 5 controls.
+240 things: 25 tabs, 25 places, 3 projects, 182 nodes, 5 controls.
 
 ## Projects
 
@@ -16,6 +16,16 @@
 - **Calm sky** — Fewer names and holograms; click again for balanced, then dense
 - **The tour** — One stop per district, one sentence each
 
+## Rooms — The Observatory
+
+- **Workbench** — The workbench — One project at a time: what is failing on its pages, worst first, and the file in this repository that writes each one — with the work order you can copy or open as an issue. (`#tab=bench`)
+- **Search** — The index desk — Look inside every project, and at one public page outside them. (`#tab=search`)
+- **Standards** — The standards wall — Everything a website should have, scored against the shop and the band — with the gaps named and the two best examples of each line. (`#tab=standards`)
+- **SEO & AEO** — The three readers — Every published project against the three readers: what a search engine indexes, what an answer engine quotes, what a model can check. (`#tab=seo`)
+- **Page audit** — The inspection bench — One address in: the page and the three files beside it, judged for a search engine, an answer engine and a generative engine — with the evidence and the fix. (`#tab=audit`)
+- **Universal** — The common form — What every site should have, worked out from the sites the Studio has actually read — and an audit of one site against it: what it has, what it does not, and the page that proves each one. (`#tab=universal`)
+- **AEO & GEO** — The answering room — The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network. (`#tab=answers`)
+
 ## Rooms — The Entrance
 
 - **Projects** — The registry — Everything on the account, newest first, with its history. (`#tab=projects`)
@@ -28,15 +38,6 @@
 - **Feature library** — The parts drawers — What already ships, ready to copy into another project. (`#tab=features`)
 - **Builder** — The assembly floor — Assemble a page out of parts, see it whole, and take it away as HTML or as a brief. (`#tab=builder`)
 - **Anatomy (3D)** — The cutting room — A page as the parts it is made of, standing in the room: the header as a band, the sidebar beside the content, the hero above it. Read from the HTML, not photographed, so you can turn it and see the proportions. (`#tab=anatomy`)
-
-## Rooms — The Observatory
-
-- **Search** — The index desk — Look inside every project, and at one public page outside them. (`#tab=search`)
-- **Standards** — The standards wall — Everything a website should have, scored against the shop and the band — with the gaps named and the two best examples of each line. (`#tab=standards`)
-- **SEO & AEO** — The three readers — Every published project against the three readers: what a search engine indexes, what an answer engine quotes, what a model can check. (`#tab=seo`)
-- **Page audit** — The inspection bench — One address in: the page and the three files beside it, judged for a search engine, an answer engine and a generative engine — with the evidence and the fix. (`#tab=audit`)
-- **Universal** — The common form — What every site should have, worked out from the sites the Studio has actually read — and an audit of one site against it: what it has, what it does not, and the page that proves each one. (`#tab=universal`)
-- **AEO & GEO** — The answering room — The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network. (`#tab=answers`)
 
 ## Rooms — The Library
 
@@ -269,6 +270,7 @@
 
 ## Tabs
 
+- **Workbench** — One project at a time: what is failing on its pages, worst first, and the file in this repository that writes each one — with the work order you can copy or open as an issue. (`#tab=bench`)
 - **Projects** — Everything on the account, newest first, with its history. (`#tab=projects`)
 - **Packs** — Whole setups — a working site in one pull request, dependencies included. (`#tab=packs`)
 - **Feature library** — What already ships, ready to copy into another project. (`#tab=features`)

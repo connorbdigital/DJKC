@@ -11,11 +11,36 @@
  * the same diff the site audit uses rather than a second kind of memory.
  */
 import { answerAudit, scoreOf, type AnswerCheck, type AnswerReport } from "./aeoGeo";
+import { shellReport, type ShellReport } from "./pageShell";
 import { diffSnapshots, type AuditDiff, type AuditSnapshot } from "./auditDiff";
 
 export interface SweptPage {
   url: string;
   title: string;
+  /**
+   * What a reader without JavaScript gets, when the page is a shell. Present here
+   * because a score of zero on a client-rendered page is not a measurement of the
+   * copy — it is a measurement of the framework, and the difference has to travel
+   * with the number or every reader of the table will misread it.
+   */
+  shell?: {
+    verdict: ShellReport["verdict"];
+    /** Words in the authored page, scripts and fallback removed. */
+    visibleWords: number;
+    /** Words in the page's `<noscript>` block, which a non-JS reader does get. */
+    noscriptWords: number;
+    payloadWords: number;
+    framework: string | null;
+    /** Which text the audit read: the payload, the fallback, or the document. */
+    source: ShellReport["source"];
+  };
+  /** True when the audit ran on text other than the document itself. */
+  recovered?: boolean;
+  /**
+   * The page asks not to be indexed. It is still measured, but it is not work: a
+   * noindex page cannot fail a check about being found.
+   */
+  private?: boolean;
   aeo: number | null;
   geo: number | null;
   failed: number;
@@ -52,11 +77,27 @@ const score = (page: SweptPage): number => {
   return (page.aeo ?? 0) + (page.geo ?? 0);
 };
 
+/**
+ * The text to audit, and what the page is.
+ *
+ * A shell is audited on the text its own payload carries, because otherwise every
+ * finding is about an empty document. The crawler's view is kept beside it: a page
+ * that scores well here and shows one word to a crawler is exactly the page this
+ * whole detour exists to make visible.
+ */
+export function textForAudit(page: { url: string; html: string }): { html: string; shell: ShellReport; recovered: boolean } {
+  const shell = shellReport(page.html);
+  const recovered = shell.verdict === "shell" && shell.source !== "document" && shell.recoveredHtml.length > 0;
+  return { html: recovered ? shell.recoveredHtml : page.html, shell, recovered };
+}
+
 export function sweepAnswers(pages: { url: string; html: string }[], taken = new Date().toISOString()): AnswerSweep {
+  const counted = new Map<string, { name: string; count: number }>();
   const swept: SweptPage[] = pages.map((page) => {
-    const report = answerAudit({ url: page.url, html: page.html });
+    const judged = textForAudit(page);
+    const report = answerAudit({ url: page.url, html: judged.html });
     const failures = report.checks.filter((check) => check.verdict === "fail");
-    return {
+    const entry: SweptPage = {
       url: page.url,
       title: report.title || page.url,
       aeo: report.answers.aeo.score,
@@ -65,10 +106,18 @@ export function sweepAnswers(pages: { url: string; html: string }[], taken = new
       worst: failures[0]?.name ?? "nothing failing",
       checks: failures.map((check) => `${check.engine}:${check.id}`),
     };
-  });
-  const counted = new Map<string, { name: string; count: number }>();
-  for (const page of pages) {
-    const report = answerAudit({ url: page.url, html: page.html });
+    if (/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(page.html)) entry.private = true;
+    if (judged.shell.verdict === "shell") {
+      entry.shell = {
+        verdict: judged.shell.verdict,
+        visibleWords: judged.shell.visibleWords,
+        noscriptWords: judged.shell.noscriptWords,
+        payloadWords: judged.shell.payloadWords,
+        framework: judged.shell.framework,
+        source: judged.shell.source,
+      };
+      entry.recovered = judged.recovered;
+    }
     for (const check of report.checks) {
       if (check.verdict !== "fail") continue;
       const key = `${check.engine}:${check.id}`;
@@ -76,7 +125,8 @@ export function sweepAnswers(pages: { url: string; html: string }[], taken = new
       entry.count += 1;
       counted.set(key, entry);
     }
-  }
+    return entry;
+  });
   const common = [...counted.entries()]
     .map(([id, entry]) => ({ id, name: entry.name, count: entry.count }))
     .sort((a, b) => b.count - a.count)

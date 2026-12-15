@@ -1,9 +1,10 @@
 # Everything in the Studio
 
-63 things: 24 tabs, 24 places, 3 projects, 12 documents.
+65 things: 25 tabs, 25 places, 3 projects, 12 documents.
 
 ## Tabs
 
+- **Workbench** — One project at a time: what is failing on its pages, worst first, and the file in this repository that writes each one — with the work order you can copy or open as an issue. (`#tab=bench`)
 - **Projects** — Everything on the account, newest first, with its history. (`#tab=projects`)
 - **Packs** — Whole setups — a working site in one pull request, dependencies included. (`#tab=packs`)
 - **Feature library** — What already ships, ready to copy into another project. (`#tab=features`)
@@ -31,6 +32,7 @@
 
 ## Rooms
 
+- **Workbench** — The workbench — One project at a time: what is failing on its pages, worst first, and the file in this repository that writes each one — with the work order you can copy or open as an issue. (`#tab=bench`)
 - **Projects** — The registry — Everything on the account, newest first, with its history. (`#tab=projects`)
 - **Packs** — The setup bench — Whole setups — a working site in one pull request, dependencies included. (`#tab=packs`)
 - **Feature library** — The parts drawers — What already ships, ready to copy into another project. (`#tab=features`)

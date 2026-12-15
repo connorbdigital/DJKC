@@ -37,6 +37,9 @@ export const STUDIO_ROUTE: Tab[] = [
   "answers",
   "seo",
   "audit",
+  /* After the three readers have had their say, the workbench is where the findings
+     turn into something to open and do. */
+  "bench",
   "projects",
   "builder",
   "anatomy",

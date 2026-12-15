@@ -22,6 +22,7 @@ import { todosFromAnswer } from "../src/answerTodos.ts";
 import { freshTodos, todosAsMarkdown } from "../src/auditTodos.ts";
 import { diffAsMarkdown, parseSnapshot } from "../src/auditDiff.ts";
 import { seoAsMarkdown, sweepSeo } from "../src/seoParity.ts";
+import { buildWorkbench, workbenchAsMarkdown } from "../src/workbench.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -115,8 +116,18 @@ writeFileSync(new URL("../public/seo.json", import.meta.url), seoJson);
 if (existsSync(join(root, "dist"))) writeFileSync(join(root, "dist", "seo.json"), seoJson);
 writeFileSync(new URL("../../docs/SEO-SWEEP.md", import.meta.url), `${seoAsMarkdown(seo)}\n`);
 
+/* And the workbench, which is the sweep turned into work: every failure filed
+   against the file that writes the page. Written here so the tab reads a finished
+   reading of this build rather than fetching 90 pages in a browser. */
+const bench = buildWorkbench(sweep, seo);
+const benchJson = `${JSON.stringify(bench, null, 2)}\n`;
+writeFileSync(new URL("../public/workbench.json", import.meta.url), benchJson);
+if (existsSync(join(root, "dist"))) writeFileSync(join(root, "dist", "workbench.json"), benchJson);
+writeFileSync(new URL("../../docs/WORKBENCH.md", import.meta.url), `${workbenchAsMarkdown(bench)}\n`);
+
 console.log(sweep.line);
 console.log(seo.line);
+console.log(bench.line);
 console.log("");
 for (const page of sweep.ranked.slice(0, 10)) {
   console.log(`${String(page.aeo ?? "—").padStart(3)}% AEO ${String(page.geo ?? "—").padStart(3)}% GEO  ${page.url.replace(origin, "") || "/"}`);
@@ -131,4 +142,4 @@ if (diff) {
   console.log(diffAsMarkdown(diff, `Compared with the run on ${previous?.taken.slice(0, 10) || "an earlier date"}`));
 }
 console.log("");
-console.log(`wrote public/answers.json, public/seo.json, docs/ANSWERS-SNAPSHOT.json, docs/ANSWERS.md and docs/SEO-SWEEP.md — ${fresh.length} todos${known ? `, ${known} repeats collapsed` : ""}`);
+console.log(`wrote public/answers.json, public/seo.json, public/workbench.json, docs/ANSWERS-SNAPSHOT.json, docs/ANSWERS.md, docs/SEO-SWEEP.md and docs/WORKBENCH.md — ${fresh.length} todos${known ? `, ${known} repeats collapsed` : ""}`);

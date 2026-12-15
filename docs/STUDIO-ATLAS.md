@@ -1,6 +1,6 @@
 # The Atlas of the Studio
 
-24 places in 6 districts — every tab the Studio has, with what is inside it.
+25 places in 6 districts — every tab the Studio has, with what is inside it.
 
 ## The Entrance
 
@@ -83,6 +83,16 @@ A page as the parts it is made of, standing in the room: the header as a band, t
 ## The Observatory
 
 Where the sites are measured: three readers, one verdict each, worst first.
+
+### The workbench — Workbench
+
+[Open it](#tab=bench)
+
+One project at a time: what is failing on its pages, worst first, and the file in this repository that writes each one — with the work order you can copy or open as an issue.
+
+- One project at a time
+- What is failing, worst first
+- The file that writes each page
 
 ### The index desk — Search
 
