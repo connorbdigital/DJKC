@@ -1,9 +1,10 @@
 # Everything in the Studio
 
-65 things: 25 tabs, 25 places, 3 projects, 12 documents.
+67 things: 26 tabs, 26 places, 3 projects, 12 documents.
 
 ## Tabs
 
+- **Index** — One page with everything in the Studio: every tab as a link, every document, and plain explanations of the Atlas and of the Studio itself. (`#tab=index`)
 - **Workbench** — One project at a time: what is failing on its pages, worst first, and the file in this repository that writes each one — with the work order you can copy or open as an issue. (`#tab=bench`)
 - **Projects** — Everything on the account, newest first, with its history. (`#tab=projects`)
 - **Packs** — Whole setups — a working site in one pull request, dependencies included. (`#tab=packs`)
@@ -32,6 +33,7 @@
 
 ## Rooms
 
+- **Index** — The catalogue — One page with everything in the Studio: every tab as a link, every document, and plain explanations of the Atlas and of the Studio itself. (`#tab=index`)
 - **Workbench** — The workbench — One project at a time: what is failing on its pages, worst first, and the file in this repository that writes each one — with the work order you can copy or open as an issue. (`#tab=bench`)
 - **Projects** — The registry — Everything on the account, newest first, with its history. (`#tab=projects`)
 - **Packs** — The setup bench — Whole setups — a working site in one pull request, dependencies included. (`#tab=packs`)

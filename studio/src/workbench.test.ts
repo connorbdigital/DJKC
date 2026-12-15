@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { sweepAnswers } from "./answerSweep";
 import { sweepSeo } from "./seoParity";
 import {
+  workItemBrief,
   buildWorkbench,
   fixCatalogue,
   ownerOf,
@@ -155,6 +156,31 @@ describe("a page that asks not to be found", () => {
     expect(privatePage.private).toBe(true);
     expect(djkc.queue.every((item) => !item.pages.includes(privatePage.url))).toBe(true);
     expect(djkc.line).toContain("noindex");
+  });
+});
+
+describe("the hand-off to the Agent", () => {
+  it("writes a brief with the fault, the fix, the file and the pages, in that order", () => {
+    const built = bench();
+    const djkc = built.projects.find((project) => project.project === "DJKC")!;
+    const item = djkc.queue[0]!;
+    const brief = workItemBrief(djkc, item, built);
+    expect(brief).toContain(item.name);
+    expect(brief).toContain(item.fix);
+    expect(brief).toContain("scripts/build-static-pages.mts");
+    expect(brief.indexOf(item.name)).toBeLessThan(brief.indexOf(item.fix));
+    expect(brief).toContain("Pages affected:");
+    expect(brief).toContain(built.taken.slice(0, 10));
+    expect(brief.split("\n").length).toBeGreaterThan(6);
+  });
+
+  it("says so rather than inventing a file when the page is not ours", () => {
+    const built = bench();
+    const other = built.projects.find((project) => project.project === "SiteBuildup");
+    if (!other) return;
+    const item = other.queue[0]!;
+    const brief = workItemBrief(other, item, built);
+    expect(brief).toContain("No file in this repository writes these pages");
   });
 });
 

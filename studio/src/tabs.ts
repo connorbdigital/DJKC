@@ -8,6 +8,7 @@
  */
 
 export type Tab =
+  | "index"
   | "bench"
   | "projects"
   | "packs"
@@ -57,6 +58,14 @@ export const GROUPS: { id: Group; label: string }[] = [
 ];
 
 export const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph: string }[] = [
+  {
+    id: "index",
+    label: "Index",
+    group: "look",
+    glyph: "≡",
+    blurb:
+      "One page with everything in the Studio: every tab as a link, every document, and plain explanations of the Atlas and of the Studio itself.",
+  },
   {
     id: "bench",
     label: "Workbench",

@@ -23,6 +23,7 @@ import { ProjectSeo } from "./components/ProjectSeo";
 import { Anatomy } from "./components/Anatomy";
 import { Answers } from "./components/Answers";
 import { Workbench } from "./components/Workbench";
+import { IndexPage } from "./components/IndexPage";
 import { Chalkboard } from "./components/Chalkboard";
 import { Supplier } from "./components/Supplier";
 import { Payments } from "./components/Payments";
@@ -541,6 +542,7 @@ export function App() {
       {tab === "builder" && <Builder />}
       {/* The workbench reads its own finished sweep, so it needs no token either. */}
       {tab === "bench" && <Workbench />}
+      {tab === "index" && <IndexPage />}
       {/* Neither does any of these three: HTML in, shapes and judgements out. */}
       {tab === "anatomy" && <Anatomy />}
       {tab === "answers" && <Answers />}

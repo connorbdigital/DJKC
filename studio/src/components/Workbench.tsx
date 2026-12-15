@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
+import { SEED_KEY } from "../todoLane";
 import {
+  workItemBrief,
   workOrderIssue,
   type WorkItem,
   type WorkPage,
@@ -86,8 +88,19 @@ function PageRow({ page }: { page: WorkPage }) {
   );
 }
 
-function QueueItem({ item, project }: { item: WorkItem; project: WorkbenchProject }) {
+function QueueItem({ item, project, bench }: { item: WorkItem; project: WorkbenchProject; bench: Workbench }) {
   const [open, setOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copyHere = async () => {
+    try {
+      await navigator.clipboard.writeText(workItemBrief(project, item, bench));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
   return (
     <li className={`bench-item${open ? " is-open" : ""}`}>
       <button type="button" className="bench-item-head" onClick={() => setOpen(!open)}>
@@ -113,6 +126,22 @@ function QueueItem({ item, project }: { item: WorkItem; project: WorkbenchProjec
           ) : (
             <p className="bench-where none">{project.pages[0]?.owner.note ?? "No file in this repository writes this page."}</p>
           )}
+          <div className="bench-item-actions">
+            <button
+              type="button"
+              onClick={() => {
+                window.localStorage.setItem(SEED_KEY, workItemBrief(project, item, bench));
+                setSent(true);
+                window.location.hash = "draft";
+              }}
+              title="Hand this to the Agent tab, brief and all"
+            >
+              {sent ? "Sent to the Agent" : "Send to the Agent"}
+            </button>
+            <button type="button" onClick={copyHere}>
+              {copied ? "Brief copied" : "Copy the brief"}
+            </button>
+          </div>
           <details className="bench-pages">
             <summary>{item.pages.length} page{item.pages.length === 1 ? "" : "s"}</summary>
             <ul>
@@ -192,7 +221,9 @@ export function Workbench() {
       <header className="bench-head">
         <h2>The workbench</h2>
         <p className="bench-said">{said}</p>
-        <p className="bench-when">Measured {bench.taken.slice(0, 10)}</p>
+        <p className="bench-when">
+          Measured {bench.taken.slice(0, 10)} · <a className="bench-index" href="#tab=index">everything in the Studio →</a>
+        </p>
       </header>
 
       <nav className="bench-projects" aria-label="Projects">
@@ -238,7 +269,7 @@ export function Workbench() {
           {project.queue.length ? (
             <ol className="bench-queue">
               {project.queue.map((item) => (
-                <QueueItem key={item.id} item={item} project={project} />
+                <QueueItem key={item.id} item={item} project={project} bench={bench} />
               ))}
             </ol>
           ) : (

@@ -70,6 +70,7 @@ export const STUDIO_DISTRICTS: StudioDistrict[] = [
 ];
 
 const DISTRICT_OF: Record<Tab, StudioDistrictId> = {
+  index: "gallery",
   bench: "observatory",
   projects: "entrance",
   where: "entrance",
@@ -99,6 +100,10 @@ const DISTRICT_OF: Record<Tab, StudioDistrictId> = {
 
 /** Every place needs a room name and what is inside it, in the tab's own terms. */
 const ROOMS: Record<Tab, { room: string; holds: string[] }> = {
+  index: {
+    room: "The catalogue",
+    holds: ["Every tab as a link", "Every document", "What the Atlas and the Studio are"],
+  },
   bench: {
     room: "The workbench",
     holds: ["One project at a time", "What is failing, worst first", "The file that writes each page"],

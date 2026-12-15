@@ -1,6 +1,6 @@
 # Everything in the Atlas
 
-240 things: 25 tabs, 25 places, 3 projects, 182 nodes, 5 controls.
+242 things: 26 tabs, 26 places, 3 projects, 182 nodes, 5 controls.
 
 ## Projects
 
@@ -15,6 +15,13 @@
 - **Blueprint** — The projects as a drawing: frames, schedule, title block
 - **Calm sky** — Fewer names and holograms; click again for balanced, then dense
 - **The tour** — One stop per district, one sentence each
+
+## Rooms — The Gallery
+
+- **Index** — The catalogue — One page with everything in the Studio: every tab as a link, every document, and plain explanations of the Atlas and of the Studio itself. (`#tab=index`)
+- **City** — The corridor — Walk the building: a corridor with a room for every district. Stand in the Projects room and open one, and its own room holds every page and the links between them. Everything in the Atlas, at the scale of a person. (`#tab=city`)
+- **Board** — The chalkboard room — The todo lane on a chalkboard: drag a note between Now, Next and Later, pick up the chalk, and leave the registry itself untouched. (`#tab=board`)
+- **Atlas (3D)** — The sky — Fly through every project, process, pathway and blog post at once. Works with the keyboard, and in a headset where one is attached. (`#tab=atlas`)
 
 ## Rooms — The Observatory
 
@@ -52,12 +59,6 @@
 - **Pitch sheet** — The prospect desk — A prospect's URL in, a one-page audit out: five faults, what each costs, what to do first, and the package that fits — kept in a list you can reopen, with the email to send and a link to the site. (`#tab=pitch`)
 - **Money** — The counting room — The ways SiteBuildup can be paid: a deposit, an invoice, a monthly care plan, a card reader — what each is for, what it needs, and what is already in the code. (`#tab=payments`)
 - **Supplier** — The trade desk — A distributor's email, and the website it is really asking about: the three answers to send, the four commitments in plain words, and the checklist the shop has to pass. (`#tab=supplier`)
-
-## Rooms — The Gallery
-
-- **City** — The corridor — Walk the building: a corridor with a room for every district. Stand in the Projects room and open one, and its own room holds every page and the links between them. Everything in the Atlas, at the scale of a person. (`#tab=city`)
-- **Board** — The chalkboard room — The todo lane on a chalkboard: drag a note between Now, Next and Later, pick up the chalk, and leave the registry itself untouched. (`#tab=board`)
-- **Atlas (3D)** — The sky — Fly through every project, process, pathway and blog post at once. Works with the keyboard, and in a headset where one is attached. (`#tab=atlas`)
 
 ## In the sky — The library
 
@@ -270,6 +271,7 @@
 
 ## Tabs
 
+- **Index** — One page with everything in the Studio: every tab as a link, every document, and plain explanations of the Atlas and of the Studio itself. (`#tab=index`)
 - **Workbench** — One project at a time: what is failing on its pages, worst first, and the file in this repository that writes each one — with the work order you can copy or open as an issue. (`#tab=bench`)
 - **Projects** — Everything on the account, newest first, with its history. (`#tab=projects`)
 - **Packs** — Whole setups — a working site in one pull request, dependencies included. (`#tab=packs`)

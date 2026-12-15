@@ -23,6 +23,8 @@ import { freshTodos, todosAsMarkdown } from "../src/auditTodos.ts";
 import { diffAsMarkdown, parseSnapshot } from "../src/auditDiff.ts";
 import { seoAsMarkdown, sweepSeo } from "../src/seoParity.ts";
 import { buildWorkbench, workbenchAsMarkdown } from "../src/workbench.ts";
+import { shellReport } from "../src/pageShell.ts";
+import { whyZeroAsMarkdown, zeroLine, zeroRows } from "../src/whyZero.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -125,9 +127,28 @@ writeFileSync(new URL("../public/workbench.json", import.meta.url), benchJson);
 if (existsSync(join(root, "dist"))) writeFileSync(join(root, "dist", "workbench.json"), benchJson);
 writeFileSync(new URL("../../docs/WORKBENCH.md", import.meta.url), `${workbenchAsMarkdown(bench)}\n`);
 
+/* And the explanation for the numbers that read like a verdict on the writing:
+   every page that renders in the browser, what a crawler gets, and which text the
+   score was actually measured on. */
+const zero = zeroRows(
+  pages.map((page) => {
+    const swept = sweep.pages.find((entry) => entry.url === page.url);
+    const seoPage = seo.pages.find((entry) => entry.url === page.url);
+    return {
+      url: page.url,
+      report: shellReport(page.html),
+      aeo: swept?.aeo ?? null,
+      geo: swept?.geo ?? null,
+      seo: seoPage?.score ?? null,
+    };
+  }),
+);
+writeFileSync(new URL("../../docs/WHY-ZERO.md", import.meta.url), `${whyZeroAsMarkdown(zero)}\n`);
+
 console.log(sweep.line);
 console.log(seo.line);
 console.log(bench.line);
+console.log(zeroLine(zero));
 console.log("");
 for (const page of sweep.ranked.slice(0, 10)) {
   console.log(`${String(page.aeo ?? "—").padStart(3)}% AEO ${String(page.geo ?? "—").padStart(3)}% GEO  ${page.url.replace(origin, "") || "/"}`);
@@ -142,4 +163,4 @@ if (diff) {
   console.log(diffAsMarkdown(diff, `Compared with the run on ${previous?.taken.slice(0, 10) || "an earlier date"}`));
 }
 console.log("");
-console.log(`wrote public/answers.json, public/seo.json, public/workbench.json, docs/ANSWERS-SNAPSHOT.json, docs/ANSWERS.md, docs/SEO-SWEEP.md and docs/WORKBENCH.md — ${fresh.length} todos${known ? `, ${known} repeats collapsed` : ""}`);
+console.log(`wrote public/answers.json, public/seo.json, public/workbench.json, docs/ANSWERS-SNAPSHOT.json, docs/ANSWERS.md, docs/SEO-SWEEP.md, docs/WORKBENCH.md and docs/WHY-ZERO.md — ${fresh.length} todos${known ? `, ${known} repeats collapsed` : ""}`);

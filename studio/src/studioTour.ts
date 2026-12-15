@@ -56,6 +56,7 @@ export const STUDIO_ROUTE: Tab[] = [
   "universal",
   "anything",
   "places",
+  "index",
   "city",
   "atlas",
 ];

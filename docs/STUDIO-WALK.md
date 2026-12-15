@@ -1,6 +1,6 @@
 # The walk through the Studio
 
-25 rooms, in the order they are worth visiting. Each sentence is the room's own words.
+26 rooms, in the order they are worth visiting. Each sentence is the room's own words.
 
 1. **Where each is** — The map room. Every property against the same six stages — brief, built, published, measured, answerable, earning — with what proves each one, what needs doing next, and a hologram of what is actually inside it. (`#tab=where`)
 2. **Board** — The chalkboard room. The todo lane on a chalkboard: drag a note between Now, Next and Later, pick up the chalk, and leave the registry itself untouched. (`#tab=board`)
@@ -25,7 +25,8 @@
 21. **Universal** — The common form. What every site should have, worked out from the sites the Studio has actually read — and an audit of one site against it: what it has, what it does not, and the page that proves each one. (`#tab=universal`)
 22. **Anything** — The borrowed workshop. The projects you built on anything.com, read with this deployment's key — listed, never changed. (`#tab=anything`)
 23. **Places** — The map table. The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it. (`#tab=places`)
-24. **City** — The corridor. Walk the building: a corridor with a room for every district. Stand in the Projects room and open one, and its own room holds every page and the links between them. Everything in the Atlas, at the scale of a person. (`#tab=city`)
-25. **Atlas (3D)** — The sky. Fly through every project, process, pathway and blog post at once. Works with the keyboard, and in a headset where one is attached. (`#tab=atlas`)
+24. **Index** — The catalogue. One page with everything in the Studio: every tab as a link, every document, and plain explanations of the Atlas and of the Studio itself. (`#tab=index`)
+25. **City** — The corridor. Walk the building: a corridor with a room for every district. Stand in the Projects room and open one, and its own room holds every page and the links between them. Everything in the Atlas, at the scale of a person. (`#tab=city`)
+26. **Atlas (3D)** — The sky. Fly through every project, process, pathway and blog post at once. Works with the keyboard, and in a headset where one is attached. (`#tab=atlas`)
 
 Every room is on the walk.

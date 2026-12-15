@@ -1,6 +1,6 @@
 # The Atlas of the Studio
 
-25 places in 6 districts — every tab the Studio has, with what is inside it.
+26 places in 6 districts — every tab the Studio has, with what is inside it.
 
 ## The Entrance
 
@@ -245,6 +245,16 @@ What is serving, and from which commit: the three projects this repository deplo
 ## The Gallery
 
 The building itself: the Atlas, the City, the spaces a project stands in, and the board.
+
+### The catalogue — Index
+
+[Open it](#tab=index)
+
+One page with everything in the Studio: every tab as a link, every document, and plain explanations of the Atlas and of the Studio itself.
+
+- Every tab as a link
+- Every document
+- What the Atlas and the Studio are
 
 ### The corridor — City
 

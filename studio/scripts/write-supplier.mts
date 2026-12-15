@@ -23,6 +23,7 @@ import { atlasMenu, menuAsMarkdown, studioEverything } from "../src/everything.t
 import { tourAsMarkdown } from "../src/studioTour.ts";
 import { repoTemplateLine, repoTemplatesAsMarkdown } from "../src/templatesFromRepos.ts";
 import { flightAsMarkdown } from "../src/flight.ts";
+import { indexAsMarkdown, indexLine } from "../src/siteIndex.ts";
 import { buildAtlas as blueprintAtlas } from "../src/atlas.ts";
 import { TODOS } from "../src/resources.ts";
 
@@ -75,7 +76,11 @@ writeFileSync(join(docs, "STUDIO-WALK.md"), tourAsMarkdown());
 writeFileSync(join(docs, "TEMPLATES-FROM-REPOS.md"), repoTemplatesAsMarkdown());
 /* The flying controls, so the axes are written down as well as drawn. */
 writeFileSync(join(docs, "FLIGHT.md"), flightAsMarkdown());
+/* The index: the one page that links to every part, and explains the Atlas and the
+   Studio in words a newcomer can use. Same data as the Index tab. */
+writeFileSync(join(docs, "INDEX.md"), `${indexAsMarkdown()}\n`);
 
+console.log(`docs/INDEX.md — ${indexLine()}`);
 console.log(`docs/SUPPLIER-AOSOM.md — ${markdown.split("\n").length} lines, ${readinessOf().line.toLowerCase()}`);
 console.log(`docs/WHERE-EACH-IS.md — ${whereLine()}`);
 console.log(`docs/PAYMENTS-SITEBUILDUP.md — ${paymentLine()}`);

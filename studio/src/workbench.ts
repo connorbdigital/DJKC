@@ -381,3 +381,28 @@ export function workOrderIssue(project: WorkbenchProject, bench: Workbench): { t
   ].join("\n");
   return { title: `${project.project}: ${project.queue.length} fixes from the workbench`, body };
 }
+
+/**
+ * One queue item as a brief the Agent can act on.
+ *
+ * The workbench can name the file; the Agent can write it. This is the sentence that
+ * crosses between them — the fault, the fix, the pages and the file, in the order a
+ * person would say them — so nobody has to retype the finding into the Agent tab.
+ */
+export function workItemBrief(project: WorkbenchProject, item: WorkItem, bench: Workbench): string {
+  const files = item.files.map((file) => file.file);
+  const pages = item.pages.slice(0, 6).map((url) => url.replace(/^https?:\/\//, ""));
+  return [
+    `Fix "${item.name}" on ${project.project} — ${item.count} page${item.count === 1 ? "" : "s"}.`,
+    "",
+    item.fix,
+    "",
+    files.length ? `The pages are written by ${files.join(", ")}.` : "No file in this repository writes these pages — say so rather than inventing one.",
+    "",
+    "Pages affected:",
+    ...pages.map((page) => `- ${page}`),
+    ...(item.pages.length > pages.length ? [`- and ${item.pages.length - pages.length} more`] : []),
+    "",
+    `From the workbench, built from the sweeps taken ${bench.taken.slice(0, 10)}. ${project.line}`,
+  ].join("\n");
+}

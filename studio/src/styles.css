@@ -2982,3 +2982,67 @@ button.menu-toggle { display: none; }
 .bench-file.none { color: #fca5a5; }
 .bench-empty { color: var(--dim); font-size: 0.84rem; }
 .bench-foot p { margin: 0; color: var(--dim); font-size: 0.76rem; line-height: 1.5; max-width: 70ch; }
+
+/* The index: one page, every part of the Studio, and the words to explain the two
+   shapes. It is a reader, so the links are the loudest thing on it. */
+.index-page { display: grid; gap: 1.2rem; }
+.index-head h2 { margin: 0; font-size: 1.15rem; }
+.index-line { margin: 0.3rem 0 0; color: #a3e635; font: 500 0.74rem/1.3 ui-monospace, monospace; letter-spacing: 0.04em; }
+.index-said { margin: 0.35rem 0 0; color: var(--dim); font-size: 0.8rem; max-width: 70ch; }
+
+.index-controls { display: grid; gap: 0.5rem; }
+.index-controls input {
+  width: 100%; background: #0d0718; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 0.86rem;
+}
+.index-kinds { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.index-kind-btn {
+  font: 500 0.72rem/1 ui-monospace, monospace; letter-spacing: 0.04em;
+  background: #ffffff08; border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.42rem 0.7rem; color: var(--dim); cursor: pointer;
+}
+.index-kind-btn.is-on { color: var(--ink); border-color: #a3e63588; background: #a3e63512; }
+
+.index-explain { display: grid; gap: 1rem; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 1000px) { .index-explain { grid-template-columns: 1fr 1fr; } }
+.index-explain article { border: 1px solid var(--line); border-radius: 14px; padding: 0.85rem 0.95rem; background: #ffffff05; }
+.index-explain h3 { margin: 0 0 0.5rem; font-size: 0.9rem; }
+.index-explain ul { margin: 0; padding-left: 1rem; display: grid; gap: 0.4rem; }
+.index-explain li { color: var(--dim); font-size: 0.8rem; line-height: 1.5; }
+.index-explain li strong, .index-explain li b { color: var(--ink); }
+
+.index-section h3 { margin: 0 0 0.2rem; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim); }
+.index-section h3 span { color: var(--ink); margin-left: 0.4rem; font: 500 0.72rem/1 ui-monospace, monospace; }
+.index-intro { margin: 0 0 0.6rem; color: var(--dim); font-size: 0.8rem; max-width: 70ch; }
+.index-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .index-list { grid-template-columns: 1fr 1fr; } }
+.index-entry { border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem 0.7rem; background: #ffffff05; display: grid; gap: 0.3rem; }
+.index-entry a { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; text-decoration: none; color: var(--ink); }
+.index-entry a b { font-size: 0.86rem; }
+.index-entry a:hover b { color: #7dd3fc; }
+.index-kind { font: 500 0.6rem/1 ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); white-space: nowrap; }
+.index-entry p { margin: 0; color: var(--dim); font-size: 0.78rem; line-height: 1.45; }
+.index-entry code { font: 500 0.68rem/1.3 ui-monospace, monospace; color: #7dd3fc88; word-break: break-all; }
+.index-entry.is-room { border-left: 2px solid #ff2bd6aa; }
+.index-entry.is-doc { border-left: 2px solid #7dd3fcaa; }
+.index-entry.is-site { border-left: 2px solid #a3e635aa; }
+.index-empty { color: var(--dim); }
+.index-words-toggle {
+  font: 500 0.74rem/1 ui-monospace, monospace; background: #ffffff08; border: 1px solid var(--line);
+  border-radius: 999px; padding: 0.5rem 0.8rem; color: var(--ink); cursor: pointer;
+}
+.index-words-text {
+  width: 100%; margin-top: 0.5rem; background: #0d0718; color: var(--dim); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.6rem 0.7rem; font: 500 0.72rem/1.5 ui-monospace, monospace;
+}
+
+/* The queue's two hand-offs: to the clipboard, and to the Agent. */
+.bench-item-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.bench-item-actions button {
+  font: 500 0.72rem/1 ui-monospace, monospace; background: #ffffff08; border: 1px solid var(--line);
+  border-radius: 999px; padding: 0.42rem 0.68rem; color: var(--ink); cursor: pointer;
+}
+.bench-item-actions button:hover { border-color: #a3e635aa; }
+.bench-item-actions button:first-child { border-color: #ff2bd666; }
+.bench-index { color: #7dd3fc; text-decoration: none; }
+.bench-index:hover { text-decoration: underline; }
