@@ -55,6 +55,7 @@ import type { PartShape } from "../atlas";
 import { DENSITY_LABEL, legibilityPlan, type Density } from "../atlasLegibility";
 import { holoFor } from "../projectHologram";
 import { chalkboard } from "../atlasBoard";
+import { blueprintSheet } from "../blueprint";
 import { CAR } from "../car";
 import { TODOS } from "../resources";
 
@@ -1500,11 +1501,25 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
               type="button"
               className={`atlas-feel-chip${theme === id ? " is-on" : ""}`}
               aria-pressed={theme === id}
-              title={`The room in the ${THEMES[id].label.toLowerCase()} look`}
+              title={
+                id === "blueprint"
+                  ? "The projects as a drawing: frames, dimensions, schedule and title block, hung in front of you"
+                  : `The room in the ${THEMES[id].label.toLowerCase()} look`
+              }
               onClick={() => {
                 setTheme(id);
                 engine.current?.setTheme(id);
                 writeFeel({ theme: id });
+                /* Blueprint is not a look, it is a sheet: clicking it replaces what
+                   is in front of you with the drawing of the projects, and leaving
+                   takes it down again. */
+                if (id === "blueprint") {
+                  const sheet = blueprintSheet(atlas);
+                  engine.current?.setBlueprint(sheet);
+                  setStatus(`The sheet is up: ${sheet.line}`);
+                } else {
+                  engine.current?.clearBlueprint();
+                }
               }}
             >
               {THEMES[id].label}

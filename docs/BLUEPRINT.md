@@ -1,0 +1,18 @@
+# Blueprint — the projects, in plan
+
+The projects, in plan. Every project in the Atlas, its contents and its depth. Sheet A-101.
+
+| project | district | in the sky |
+| --- | --- | --- |
+| DJKC — the site | projects | 7 |
+| Studio — the builder | projects | 7 |
+| Commerce — the shop | projects | 7 |
+
+- scale: 1:200 at the sheet
+- sheets: 1 of 1
+- drawn: 2026-12-15
+- nodes: 181
+
+Dimension lines are the numbers, not decoration: a project's frame is the same size for every project, and
+the count beside it is how many nodes hang off it in the sky. Nothing on this sheet is a shape standing in
+for a thing — every label is a project you can open.

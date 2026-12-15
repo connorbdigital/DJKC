@@ -14,6 +14,7 @@
 import * as THREE from "three";
 import type { Chalkboard } from "./atlasBoard";
 import { CAR, CAR_PLACEMENT } from "./car";
+import { DISTRICT_INK, type BlueprintSheet } from "./blueprint";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
   buildSunField,
@@ -306,6 +307,145 @@ const EYE_HEIGHT = 1.7;
  * `atlasBoard.ts`, including the count of notes that did not fit — a board that
  * hides the size of the pile is a board that lies politely.
  */
+
+/**
+ * The blueprint sheet, drawn.
+ *
+ * A canvas is the right medium for this because a drawing is 2D: the paper, the
+ * frames, the dimension lines, the schedule and the title block are all strokes and
+ * type, and the thing that makes it a blueprint rather than a picture is that every
+ * number on it is a number the sheet was built from.
+ */
+function blueprintTexture(sheet: BlueprintSheet) {
+  const size = { width: 2048, height: 2896 };
+  const canvas = document.createElement("canvas");
+  canvas.width = size.width;
+  canvas.height = size.height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return new THREE.CanvasTexture(canvas);
+  const px = (unit: number) => unit * size.width;
+
+  /* Paper: the deep cyan of a real print, with a faint grid under it. */
+  const paper = ctx.createLinearGradient(0, 0, size.width, size.height);
+  paper.addColorStop(0, "#062038");
+  paper.addColorStop(0.55, "#082a48");
+  paper.addColorStop(1, "#051a2e");
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, size.width, size.height);
+
+  ctx.strokeStyle = "rgba(127, 212, 255, 0.07)";
+  ctx.lineWidth = 1;
+  const cell = px(0.02);
+  for (let x = 0; x < size.width; x += cell) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, size.height);
+    ctx.stroke();
+  }
+  for (let y = 0; y < size.height; y += cell) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(size.width, y);
+    ctx.stroke();
+  }
+
+  /* The border, and the paper's own registration marks. */
+  ctx.strokeStyle = "rgba(150, 226, 255, 0.55)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(px(0.022), px(0.022), px(0.956), px(sheet.height / sheet.width) - px(0.044));
+
+  const font = (weight: number, size2: number) =>
+    `${weight} ${Math.round(size2)}px "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace`;
+  const text = (
+    value: string,
+    x: number,
+    y: number,
+    { size: fontSize = 26, ink = "rgba(198, 236, 255, 0.92)", weight = 500, align = "left" as CanvasTextAlign } = {},
+  ) => {
+    ctx.font = font(weight, fontSize);
+    ctx.fillStyle = ink;
+    ctx.textAlign = align;
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(value, x, y);
+  };
+
+  /* Frames, with a corner tick on each so they read as drawings rather than cards. */
+  for (const frame of sheet.frames) {
+    const x = px(frame.x);
+    const y = px(frame.y);
+    const w = px(frame.width);
+    const h = px(frame.height);
+    const ink = DISTRICT_INK[frame.district] ?? "#7fd4ff";
+    ctx.strokeStyle = "rgba(150, 226, 255, 0.7)";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x, y, w, h);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 6;
+    const tick = Math.min(w, h) * 0.09;
+    for (const [cx, cy, dx, dy] of [
+      [x, y, 1, 1],
+      [x + w, y, -1, 1],
+      [x, y + h, 1, -1],
+      [x + w, y + h, -1, -1],
+    ] as [number, number, number, number][]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + dx * tick, cy);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx, cy + dy * tick);
+      ctx.stroke();
+    }
+
+    text(frame.label.toUpperCase(), x + 22, y + 52, { size: 34, weight: 700, ink: "#eaf7ff" });
+    text(frame.district.toUpperCase(), x + 22, y + 92, { size: 22, ink });
+    frame.dimensions.forEach((dimension, index) => {
+      text(`${dimension.label.toUpperCase()} ${dimension.value}`, x + 22 + index * (w / 3), y + h - 26, {
+        size: 24,
+        ink: "rgba(198, 236, 255, 0.78)",
+      });
+    });
+
+    /* A dimension line along the bottom edge: the drawing's own grammar. */
+    ctx.strokeStyle = "rgba(150, 226, 255, 0.5)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, y + h + 12);
+    ctx.lineTo(x + w, y + h + 12);
+    ctx.moveTo(x, y + h + 4);
+    ctx.lineTo(x, y + h + 20);
+    ctx.moveTo(x + w, y + h + 4);
+    ctx.lineTo(x + w, y + h + 20);
+    ctx.stroke();
+  }
+
+  /* The title block: what the sheet is, at what scale, drawn when. */
+  const title = sheet.title;
+  const tx = px(title.x);
+  const ty = px(title.y);
+  const tw = px(title.width);
+  const th = px(title.height);
+  ctx.strokeStyle = "rgba(150, 226, 255, 0.8)";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(tx, ty, tw, th);
+  ctx.beginPath();
+  ctx.moveTo(tx + tw * 0.58, ty);
+  ctx.lineTo(tx + tw * 0.58, ty + th);
+  ctx.moveTo(tx, ty + th * 0.42);
+  ctx.lineTo(tx + tw * 0.58, ty + th * 0.42);
+  ctx.stroke();
+
+  text(title.sheet, tx + tw * 0.62, ty + th * 0.3, { size: 44, weight: 700, ink: "#eaf7ff" });
+  text(title.title.toUpperCase(), tx + tx * 0 + 22, ty + th * 0.74, { size: 34, weight: 700 });
+  text(title.subtitle, tx + 22, ty + th * 0.74 + 38, { size: 22, ink: "rgba(198, 236, 255, 0.72)" });
+  title.rows.forEach((row, index) => {
+    text(`${row.label.toUpperCase()}  ${row.value}`, tx + tw * 0.62, ty + th * 0.55 + index * 40, { size: 22 });
+  });
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
+}
+
 function chalkboardTexture(board: Chalkboard) {
   const width = 2048;
   const height = 1152;
@@ -801,6 +941,7 @@ export class AtlasEngine {
   /** The board in the sky: one plane, stood where the visitor was standing. */
   private chalkboard: THREE.Mesh | null = null;
   private carModel: THREE.Object3D | null = null;
+  private blueprint: THREE.Mesh | null = null;
   private shots: THREE.Sprite[] = [];
   private partObjects: { object: THREE.Object3D; base: THREE.Vector3; phase: number }[] = [];
   private highlight = new Set<string>();
@@ -2252,6 +2393,49 @@ export class AtlasEngine {
   /** Where the board stands, so a control can fly to it. */
   chalkboardAt(): THREE.Vector3 | null {
     return this.chalkboard ? this.chalkboard.position.clone() : null;
+  }
+
+  /**
+   * Hang the blueprint.
+   *
+   * The Blueprint chip used to be a light: cyan grid, same stars. This is the other
+   * thing — the sheet from `blueprint.ts`, printed at 2048×2896 and hung 26 m ahead
+   * of you at the A-series proportion, with the sky's own labels switched off so the
+   * drawing is what there is to read. Coming out of Blueprint takes the sheet down
+   * and puts the labels back, so the two looks are two rooms rather than a filter.
+   */
+  setBlueprint(sheet: BlueprintSheet) {
+    this.clearBlueprint();
+    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
+    forward.y = 0;
+    if (forward.lengthSq() < 0.0001) forward.set(0, 0, -1);
+    forward.normalize();
+    const height = 30;
+    const width = height * (sheet.width / sheet.height);
+    const at = this.rig.position.clone().addScaledVector(forward, 26);
+    at.y = Math.max(height / 2 + 4, this.rig.position.y + 1);
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(width, height),
+      new THREE.MeshBasicMaterial({ map: blueprintTexture(sheet), side: THREE.DoubleSide }),
+    );
+    mesh.position.copy(at);
+    mesh.lookAt(this.rig.position.x, at.y, this.rig.position.z);
+    this.scene.add(mesh);
+    this.blueprint = mesh;
+  }
+
+  clearBlueprint() {
+    if (!this.blueprint) return;
+    this.scene.remove(this.blueprint);
+    const material = this.blueprint.material as THREE.MeshBasicMaterial;
+    material.map?.dispose();
+    material.dispose();
+    this.blueprint.geometry.dispose();
+    this.blueprint = null;
+  }
+
+  blueprintAt(): THREE.Vector3 | null {
+    return this.blueprint ? this.blueprint.position.clone() : null;
   }
 
   /**

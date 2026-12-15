@@ -18,6 +18,8 @@ import { paymentsAsMarkdown, paymentLine } from "../src/paymentOptions.ts";
 import { studioAtlasAsMarkdown, studioAtlasLine } from "../src/studioAtlas.ts";
 import { chalkboard, chalkboardAsMarkdown } from "../src/atlasBoard.ts";
 import { carAsMarkdown } from "../src/car.ts";
+import { blueprintAsMarkdown, blueprintSheet } from "../src/blueprint.ts";
+import { buildAtlas as blueprintAtlas } from "../src/atlas.ts";
 import { TODOS } from "../src/resources.ts";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -55,6 +57,9 @@ const board = chalkboard(TODOS);
 writeFileSync(join(docs, "CHALKBOARD-3D.md"), `${chalkboardAsMarkdown(board)}\n`);
 /* The car's credit, written by the build so the licence cannot drift from the file. */
 writeFileSync(join(docs, "CAR.md"), carAsMarkdown());
+/* The blueprint, as the table a person can read rather than the sheet they can fly. */
+const sheet = blueprintSheet(blueprintAtlas());
+writeFileSync(join(docs, "BLUEPRINT.md"), blueprintAsMarkdown(sheet));
 
 console.log(`docs/SUPPLIER-AOSOM.md — ${markdown.split("\n").length} lines, ${readinessOf().line.toLowerCase()}`);
 console.log(`docs/WHERE-EACH-IS.md — ${whereLine()}`);
