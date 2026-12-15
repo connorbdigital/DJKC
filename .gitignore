@@ -23,3 +23,6 @@ studio/public/seo.json
 # Screenshots are ours and belong in the repo: taken in CI, dated by the manifest.
 !studio/public/shots/
 !studio/public/shots/**
+
+# The shop owner's company details: filled in locally, never committed.
+commerce/seller.json
