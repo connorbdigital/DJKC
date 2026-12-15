@@ -59,6 +59,37 @@ jobs:
             npx tsx scripts/fetch-snapshots.mts
           fi
 
+      # The sweep, on the copies just taken. This is the point of the workflow:
+      # the Studio can read a saved page with no network, so the reading happens
+      # here — on a runner, against the three live sites — and the scores travel
+      # back in the same branch as the pages they were measured from.
+      - name: Read the three sites
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run answers 2>&1 | tee /tmp/answers.txt
+          {
+            echo "## The sweep"
+            echo ""
+            grep -E "Appeared in|average|would quote|unparseable|wrote " /tmp/answers.txt | head -20
+            echo ""
+            node -e '
+              /* The per-site lines, straight off the sweep the Studio renders. */
+              const sweep = require("./public/answers.json").sweep;
+              console.log(sweep.line);
+              /* Grouped by host, because that is what the page list knows. */
+              const bySite = {};
+              for (const page of sweep.pages) {
+                const site = new URL(page.url).host;
+                bySite[site] = bySite[site] ?? { aeo: 0, geo: 0, pages: 0 };
+                bySite[site].aeo += page.aeo; bySite[site].geo += page.geo; bySite[site].pages += 1;
+              }
+              for (const [site, totals] of Object.entries(bySite)) {
+                console.log(`${site}: AEO ${Math.round(totals.aeo / totals.pages)}, GEO ${Math.round(totals.geo / totals.pages)} over ${totals.pages} pages`);
+              }
+            ' >> "$GITHUB_STEP_SUMMARY" || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # The copies as an artifact as well as a commit: if opening the pull request
       # ever fails (a token without pull-request rights, a protected base branch),
       # the reading is still recoverable from the run rather than lost with the
@@ -78,7 +109,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/snapshots
+          git add public/snapshots public/answers.json public/seo.json docs/ANSWERS.md docs/ANSWERS-SNAPSHOT.json docs/SEO-SWEEP.md 2>/dev/null || git add public/snapshots
           if git diff --cached --quiet; then
             echo "nothing changed since the last snapshot" >> "$GITHUB_STEP_SUMMARY"
             exit 0
