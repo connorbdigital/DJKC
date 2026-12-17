@@ -217,6 +217,12 @@ export const LINKS: StudioLink[] = [
   },
   {
     group: "this-project",
+    label: "The CRM",
+    href: "https://crm-navy-nine-69.vercel.app",
+    note: "The CRM sub-app in this repository (crm/). Private: Vercel Authentication is on for every URL.",
+  },
+  {
+    group: "this-project",
     label: "The repository",
     href: "https://github.com/connorbdigital/DJKC",
     note: "Everything here, including the documents below.",
