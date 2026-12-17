@@ -14,6 +14,11 @@ name: Receive a zip
 # machine in a datacentre that only listens to what the URL says.
 
 on:
+  # GitHub only hands a workflow to `workflow_dispatch` once it has seen it run, so a
+  # commit to this file registers it. The job itself does nothing on that push: the
+  # guard below is what keeps a push from being mistaken for an upload.
+  push:
+    paths: [".github/workflows/receive.yml"]
   workflow_dispatch:
     inputs:
       url:
@@ -35,6 +40,7 @@ permissions:
 jobs:
   receive:
     name: Fetch it, say what it is, commit it
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
