@@ -1,0 +1,63 @@
+name: Guard
+
+# Two things must never be committed again: the CRM's lead data, and anything shaped
+# like it. This job is the reason to believe the README.
+#
+# It runs on every push and every pull request, takes a fraction of a second, and fails
+# with the file names rather than a shrug. A check that is slow gets skipped; a check
+# that is wrong gets deleted; this one is neither.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  no-lead-data:
+    name: Nothing that looks like the lead list
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: The six data files are not tracked
+        run: |
+          set -e
+          found=$(git ls-files | grep -E '^crm/data[0-9]+\.js$' || true)
+          if [ -n "$found" ]; then
+            echo "::error::The CRM's data files are tracked again:"
+            echo "$found"
+            echo "They are 118 real names and phone numbers in a public repository."
+            echo "See crm/README.md for where they belong instead."
+            exit 1
+          fi
+          echo "No crm/dataN.js is tracked."
+
+      - name: No file carries an embedded data part
+        run: |
+          set -e
+          # A gzipped base64 payload assigned to a window global: the shape of the
+          # leak, wherever it is pasted. Short literals are examples and are allowed.
+          hits=$(git grep -lE "__DATA_PART[0-9]__[[:space:]]*=[[:space:]]*'[A-Za-z0-9+/=]{200,}'" -- . ':(exclude)crm/.gitignore' || true)
+          if [ -n "$hits" ]; then
+            echo "::error::A file contains an embedded data payload:"
+            echo "$hits"
+            exit 1
+          fi
+          echo "No embedded data payloads."
+
+      - name: Nothing large and incompressible slipped in
+        run: |
+          set -e
+          # 200 KB of a single line, no spaces, mostly base64: a blob by any other name.
+          suspect=$(git ls-files -z 'crm/*' | xargs -0 -r awk 'length($0) > 200000 && $0 ~ /^[A-Za-z0-9+\/=]+$/ { print FILENAME; nextfile }' 2>/dev/null || true)
+          if [ -n "$suspect" ]; then
+            echo "::error::These files look like an encoded blob, not code:"
+            echo "$suspect"
+            exit 1
+          fi
+          echo "No obvious encoded blobs under crm/."

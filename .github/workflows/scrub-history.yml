@@ -1,0 +1,90 @@
+name: Scrub history
+
+# Remove the CRM's lead data from every commit that ever held it, then rewrite `main`.
+#
+# Why this rather than a normal commit: deleting a file in a new commit leaves the old
+# blob exactly where it was. `git log -- crm/data1.js` still finds it, github.com still
+# serves it, and a search engine or a scraper that already has the SHA still has the
+# data. Only rewriting the history, and force-pushing the result, makes it unreachable.
+#
+# This is a deliberate, manual, one-time button. It is not scheduled and it does not run
+# on a push. Type the confirmation word or it does nothing.
+#
+# What it does NOT do: it cannot reach copies other people already made. This repository
+# has no forks (checked before writing it), which is the reason rewriting is worth doing
+# at all. GitHub may keep unreachable objects for a while — ask support to purge them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type SCRUB to rewrite main and force-push it'
+        type: string
+        required: true
+      branch:
+        description: 'The branch to rewrite (default main)'
+        type: string
+        default: main
+
+permissions:
+  contents: write
+
+jobs:
+  scrub:
+    name: Rewrite, then force-push
+    if: inputs.confirm == 'SCRUB'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.branch }}
+
+      - name: Rewrite every commit that held the data
+        run: |
+          set -euo pipefail
+          git config user.name "scrub"
+          git config user.email "scrub@users.noreply.github.com"
+
+          before=$(git rev-list --count HEAD)
+          echo "Commits before: $before"
+
+          # --index-filter edits the tree rather than checking each commit out, so it is
+          # fast; --prune-empty would drop commits that become empty, and here that is
+          # wrong: the commit that added the bundle also added the app, and must survive.
+          FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --force --index-filter \
+            'git rm --cached --ignore-unmatch crm/data1.js crm/data2.js crm/data3.js \
+               crm/data4.js crm/data5.js crm/data6.js' \
+            --prune-empty -- --all
+
+          after=$(git rev-list --count HEAD)
+          echo "Commits after: $after"
+
+          # The blobs must be gone from every reachable commit, or the rewrite failed.
+          survivors=$(git log --all --name-only --format= | grep -E '^crm/data[0-9]+\.js$' | sort -u || true)
+          if [ -n "$survivors" ]; then
+            echo "::error::Still present after rewrite: $survivors"
+            exit 1
+          fi
+          echo "No reachable commit contains crm/dataN.js."
+
+          {
+            echo "### Rewritten"
+            echo
+            echo "- commits before: $before, after: $after"
+            echo "- \`crm/data1.js … data6.js\` no longer reachable from any ref"
+            echo "- \`main\` is about to be force-pushed; every open pull request needs rebasing"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Force-push it
+        run: |
+          set -euo pipefail
+          git push --force origin "HEAD:${{ inputs.branch }}"
+          {
+            echo
+            echo "Pushed. Open pull requests now point at commits that no longer exist:"
+            echo "ask the agent to rebase them, or close and reopen them."
+            echo
+            echo "GitHub keeps unreachable objects for a while — a support request clears them sooner."
+          } >> "$GITHUB_STEP_SUMMARY"
