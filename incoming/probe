@@ -1,0 +1,24 @@
+node_modules/
+dist/
+coverage/
+.env*
+!.env.example
+
+# Supplier feeds are account data, not source
+commerce/feeds/*
+!commerce/feeds/README.md
+
+# Written by the build (scripts/scan-anything.mts), never committed.
+studio/src/generated/*.json
+# Except the dates: they are read from git (npm run dates) and the Atlas needs
+# them at build time, on every machine, or the space forgets how old it is.
+!studio/src/generated/dates.json
+!studio/src/generated/shots.json
+
+# Generated at build time from siteTemplates.ts (npm run pages:templates).
+studio/public/templates/
+studio/public/answers.json
+
+# Screenshots are ours and belong in the repo: taken in CI, dated by the manifest.
+!studio/public/shots/
+!studio/public/shots/**
