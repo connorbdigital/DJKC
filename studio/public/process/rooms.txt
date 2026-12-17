@@ -17,7 +17,7 @@ The library — 16
   · A page checker for SEO, AEO and GEO
   · Product catalogue from a supplier CSV
 
-Projects — 18
+Projects — 20
   The repositories this Studio has read, and what is in them.
   · Emergency-Locksmiths
   · wigan-grab-hire
@@ -34,9 +34,11 @@ Projects — 18
   · DJKC — the site
   · Studio — the builder
   · Commerce — the shop
+  · The CRM — Wigan Leads
   · The space inside DJKC — the site
   · The space inside Studio — the builder
   · The space inside Commerce — the shop
+  · The space inside The CRM — Wigan Leads
 
 How the builder works — 8
   The eight steps between a brief and a pull request.
@@ -88,7 +90,7 @@ The gallery — 8
   · ikea.com/gb
   · therange.co.uk
 
-The shelf — 61
+The shelf — 62
   What to do next, where everything lives, and what has already shipped.
   · The Studio
   · The storefront framework
@@ -147,6 +149,7 @@ The shelf — 61
   · OpenAI platform
   · The site
   · The Studio
+  · The CRM
   · The repository
   · commerce/GAPS.md
   · commerce/SUPPLIERS.md
@@ -186,7 +189,7 @@ The pages — 31
   · llms.txt
   · llms-full.txt
 
-The Studio itself — 139
+The Studio itself — 147
   Every component of this interface — the header, the tabs, the gate, the cards — each one a star you can open.
   · The header
   · The tab row
@@ -305,6 +308,14 @@ The Studio itself — 139
   · What is serving, and from which commit
   · A build in flight
   · A failed build, said separately
+  · The corridor of dates
+  · Every commit in the window
+  · The incidents, pinned
+  · Which folder changed when
+  · The strong room
+  · What is public and what is not
+  · The four guards, by file
+  · The incidents behind them
   · The catalogue
   · Every tab as a link
   · Every document

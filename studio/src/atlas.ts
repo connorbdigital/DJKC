@@ -413,6 +413,39 @@ export const PROJECTS = [
       { label: "The todo", href: `${REPO_DOCS}/docs/TODO.md`, group: "The record" },
     ],
   },
+  {
+    id: "project-crm",
+    label: "The CRM — Wigan Leads",
+    line: "A small CRM for ringing businesses: leads, notes, site audits and market data, with a call-result webhook for an automated agent to post outcomes into.",
+    detail:
+      "Built for outreach, not for show: a lead list, a place to write what was said, the audits already done on each prospect, and the market data behind the pitch. The data is not in this repository — 118 real names and phone numbers were committed once, in public, and taken out again; it now arrives at deploy time from a private store, and a guard fails any push that tries to put it back.",
+    bullets: ["Static page, no framework", "Data injected at deploy time", "Lead data never committed", "Owner: connorbdigital"],
+    paths: ["crm/"],
+    parts: [
+      { group: "The desk", label: "index.html", note: "Dashboard, Leads & Notes, Site Audits, Market Data" },
+      { group: "The desk", label: "app.b64.js", note: "The app, packed into one file" },
+      { group: "The desk", label: "shim.b64.js", note: "Joins the six data parts and inflates them" },
+      { group: "The desk", label: "style.css", note: "The look, in one sheet" },
+      { group: "The line", label: "/api/call-result", note: "Where an agent posts what was said on a call" },
+      { group: "The line", label: "TPS/CTPS screening", note: "Applied before every campaign, not after" },
+      { group: "The boundary", label: "crm/data1–6.js", note: "Not in the repository: private store, injected at build" },
+      { group: "The boundary", label: "crm/README.md", note: "Why the data is not here, and where it belongs" },
+      { group: "The boundary", label: ".github/workflows/guard.yml", note: "Fails a push that puts it back" },
+    ],
+    facts: [
+      { label: "Leads", value: "118 records, private" },
+      { label: "Deploys from", value: "crm/ in this repository" },
+      { label: "Data", value: "injected, never committed" },
+    ],
+    href: "https://crm-connorbdigital.vercel.app",
+    pages: [
+      { group: "The desk", label: "The app", href: "https://crm-connorbdigital.vercel.app", note: "Behind Vercel's own login, not a password of ours" },
+      { group: "The desk", label: "The folder", href: "https://github.com/connorbdigital/DJKC/tree/main/crm", note: "What is in the repository, and what is not" },
+      { group: "The boundary", label: "Why the data is not here", href: "https://github.com/connorbdigital/DJKC/blob/main/crm/README.md", note: "The private store, and how the data gets in" },
+      { group: "The boundary", label: "The guard", href: "https://github.com/connorbdigital/DJKC/blob/main/.github/workflows/guard.yml", note: "The check that fails a push which puts the data back" },
+      { group: "The boundary", label: "The guard's runs", href: "https://github.com/connorbdigital/DJKC/actions/workflows/guard.yml", note: "Every push it has looked at" },
+    ],
+  },
 ] as const;
 
 /** What a page has on it, what it costs to copy, and whether it will be framed. */

@@ -1,12 +1,13 @@
 # Everything in the Atlas
 
-449 things: 26 tabs, 26 places, 3 projects, 389 nodes, 5 controls.
+470 things: 28 tabs, 28 places, 4 projects, 405 nodes, 5 controls.
 
 ## Projects
 
 - **DJKC — the site** — The DJKC artist site on kaysie.sitebuildup.co.uk: a house DJ, live vocalist and producer in the North West. Prices, availability, a priced enquiry and a Stripe deposit. (`#atlas/project-djkc`)
 - **Studio — the builder** — Inventory, feature library, agent drafts, pull requests, merge gate. (`#atlas/project-studio`)
 - **Commerce — the shop** — Hearth & Grain: a full catalogue, a static build and the commission maths. (`#atlas/project-commerce`)
+- **The CRM — Wigan Leads** — A small CRM for ringing businesses: leads, notes, site audits and market data, with a call-result webhook for an automated agent to post outcomes into. (`#atlas/project-crm`)
 
 ## In the space
 
@@ -53,6 +54,8 @@
 - **Webmail** — The post room — Your mail lives at Zoho, not here — but the records that make it work, the order to add them in, and a read-back of what the domain actually publishes are all here, because that is the part that goes wrong. (`#tab=webmail`)
 - **Shelf** — The shelf — The todo, the sourcing links, and every key the two deployed projects read. (`#tab=resources`)
 - **Deploys** — The signal tower — What is serving, and from which commit: the three projects this repository deploys, read from Vercel — with a build in flight and a failed build reported separately from the commit that is live. (`#tab=deploys`)
+- **History** — The corridor of dates — Every commit in the window, grouped by month, with the incidents pinned to the commit that caused them. Read from git, so the mistakes are still on the rail. (`#tab=history`)
+- **Data** — The strong room — What is public, what is private and what is secret, each with the file that enforces it — and the incidents that put the guards there. The repository is public: this is what that costs, and what it must never cost again. (`#tab=data`)
 
 ## Rooms — The Counting House
 
@@ -273,6 +276,14 @@
 - **What is serving, and from which commit** — What is serving, and from which commit — part of The signal tower (`#atlas/part-deploys-what-is-serving-and-from-which-commit`)
 - **A build in flight** — A build in flight — part of The signal tower (`#atlas/part-deploys-a-build-in-flight`)
 - **A failed build, said separately** — A failed build, said separately — part of The signal tower (`#atlas/part-deploys-a-failed-build-said-separately`)
+- **The corridor of dates** — History — The Library · Look around (`#atlas/room-history`)
+- **Every commit in the window** — Every commit in the window — part of The corridor of dates (`#atlas/part-history-every-commit-in-the-window`)
+- **The incidents, pinned** — The incidents, pinned — part of The corridor of dates (`#atlas/part-history-the-incidents-pinned`)
+- **Which folder changed when** — Which folder changed when — part of The corridor of dates (`#atlas/part-history-which-folder-changed-when`)
+- **The strong room** — Data — The Library · Look around (`#atlas/room-data`)
+- **What is public and what is not** — What is public and what is not — part of The strong room (`#atlas/part-data-what-is-public-and-what-is-not`)
+- **The four guards, by file** — The four guards, by file — part of The strong room (`#atlas/part-data-the-four-guards-by-file`)
+- **The incidents behind them** — The incidents behind them — part of The strong room (`#atlas/part-data-the-incidents-behind-them`)
 
 ## In the sky — The Gallery
 
@@ -358,6 +369,7 @@
 - **OpenAI platform** — The site's chat widget. Vercel holds it as OPEN_AI_KEY and api/chat.ts now accepts both spellings, so it works without re-pasting a secret Vercel will not show again. (`#atlas/link-openai-platform`)
 - **The site** — The live single-page site: priced enquiry form, booking desk, static pages generated for search. (`#atlas/link-the-site`)
 - **The Studio** — This app in production. Private: Vercel Authentication is on for every URL. (`#atlas/link-the-studio`)
+- **The CRM** — The CRM sub-app in this repository (crm/). Private: Vercel Authentication is on for every URL. (`#atlas/link-the-crm`)
 - **The repository** — Everything here, including the documents below. (`#atlas/link-the-repository`)
 - **commerce/GAPS.md** — What a real store has that this one does not, with an effort estimate for each gap. (`#atlas/link-commerce-gaps-md`)
 - **commerce/SUPPLIERS.md** — The sourcing write-up these links come from: formats, rough costs, and where each one hurts. (`#atlas/link-commerce-suppliers-md`)
@@ -407,6 +419,7 @@
 - **The space inside DJKC — the site** — The project space — DJKC — the site's pages, standing on a ring (`#atlas/space-project-djkc`)
 - **The space inside Studio — the builder** — The project space — Studio — the builder's pages, standing on a ring (`#atlas/space-project-studio`)
 - **The space inside Commerce — the shop** — The project space — Commerce — the shop's pages, standing on a ring (`#atlas/space-project-commerce`)
+- **The space inside The CRM — Wigan Leads** — The project space — The CRM — Wigan Leads's pages, standing on a ring (`#atlas/space-project-crm`)
 
 ## The Studio — The Gallery
 
@@ -502,6 +515,12 @@
 - **What is serving, and from which commit** — deploys — What is serving, and from which commit (`#tab=deploys`)
 - **A build in flight** — deploys — A build in flight (`#tab=deploys`)
 - **A failed build, said separately** — deploys — A failed build, said separately (`#tab=deploys`)
+- **Every commit in the window** — history — Every commit in the window (`#tab=history`)
+- **The incidents, pinned** — history — The incidents, pinned (`#tab=history`)
+- **Which folder changed when** — history — Which folder changed when (`#tab=history`)
+- **What is public and what is not** — data — What is public and what is not (`#tab=data`)
+- **The four guards, by file** — data — The four guards, by file (`#tab=data`)
+- **The incidents behind them** — data — The incidents behind them (`#tab=data`)
 
 ## The Studio — The Counting House
 
@@ -538,6 +557,8 @@
 - **Anatomy (3D)** — A page as the parts it is made of, standing in the room: the header as a band, the sidebar beside the content, the hero above it. Read from the HTML, not photographed, so you can turn it and see the proportions. (`#tab=anatomy`)
 - **AEO & GEO** — The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network. (`#tab=answers`)
 - **Places** — The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it. (`#tab=places`)
+- **History** — Every commit in the window, grouped by month, with the incidents pinned to the commit that caused them. Read from git, so the mistakes are still on the rail. (`#tab=history`)
+- **Data** — What is public, what is private and what is secret, each with the file that enforces it — and the incidents that put the guards there. The repository is public: this is what that costs, and what it must never cost again. (`#tab=data`)
 - **Where each is** — Every property against the same six stages — brief, built, published, measured, answerable, earning — with what proves each one, what needs doing next, and a hologram of what is actually inside it. (`#tab=where`)
 - **Money** — The ways SiteBuildup can be paid: a deposit, an invoice, a monthly care plan, a card reader — what each is for, what it needs, and what is already in the code. (`#tab=payments`)
 - **Supplier** — A distributor's email, and the website it is really asking about: the three answers to send, the four commitments in plain words, and the checklist the shop has to pass. (`#tab=supplier`)

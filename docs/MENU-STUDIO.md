@@ -1,6 +1,6 @@
 # Everything in the Studio
 
-159 things: 26 tabs, 26 places, 3 projects, 89 nodes, 15 documents.
+170 things: 28 tabs, 28 places, 4 projects, 95 nodes, 15 documents.
 
 ## Tabs
 
@@ -25,6 +25,8 @@
 - **Anatomy (3D)** — A page as the parts it is made of, standing in the room: the header as a band, the sidebar beside the content, the hero above it. Read from the HTML, not photographed, so you can turn it and see the proportions. (`#tab=anatomy`)
 - **AEO & GEO** — The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network. (`#tab=answers`)
 - **Places** — The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it. (`#tab=places`)
+- **History** — Every commit in the window, grouped by month, with the incidents pinned to the commit that caused them. Read from git, so the mistakes are still on the rail. (`#tab=history`)
+- **Data** — What is public, what is private and what is secret, each with the file that enforces it — and the incidents that put the guards there. The repository is public: this is what that costs, and what it must never cost again. (`#tab=data`)
 - **Where each is** — Every property against the same six stages — brief, built, published, measured, answerable, earning — with what proves each one, what needs doing next, and a hologram of what is actually inside it. (`#tab=where`)
 - **Money** — The ways SiteBuildup can be paid: a deposit, an invoice, a monthly care plan, a card reader — what each is for, what it needs, and what is already in the code. (`#tab=payments`)
 - **Supplier** — A distributor's email, and the website it is really asking about: the three answers to send, the four commitments in plain words, and the checklist the shop has to pass. (`#tab=supplier`)
@@ -54,6 +56,8 @@
 - **Anatomy (3D)** — The cutting room — A page as the parts it is made of, standing in the room: the header as a band, the sidebar beside the content, the hero above it. Read from the HTML, not photographed, so you can turn it and see the proportions. (`#tab=anatomy`)
 - **AEO & GEO** — The answering room — The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network. (`#tab=answers`)
 - **Places** — The map table — The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it. (`#tab=places`)
+- **History** — The corridor of dates — Every commit in the window, grouped by month, with the incidents pinned to the commit that caused them. Read from git, so the mistakes are still on the rail. (`#tab=history`)
+- **Data** — The strong room — What is public, what is private and what is secret, each with the file that enforces it — and the incidents that put the guards there. The repository is public: this is what that costs, and what it must never cost again. (`#tab=data`)
 - **Where each is** — The map room — Every property against the same six stages — brief, built, published, measured, answerable, earning — with what proves each one, what needs doing next, and a hologram of what is actually inside it. (`#tab=where`)
 - **Money** — The counting room — The ways SiteBuildup can be paid: a deposit, an invoice, a monthly care plan, a card reader — what each is for, what it needs, and what is already in the code. (`#tab=payments`)
 - **Supplier** — The trade desk — A distributor's email, and the website it is really asking about: the three answers to send, the four commitments in plain words, and the checklist the shop has to pass. (`#tab=supplier`)
@@ -65,6 +69,7 @@
 - **DJKC — the site** — The DJKC artist site on kaysie.sitebuildup.co.uk: a house DJ, live vocalist and producer in the North West. Prices, availability, a priced enquiry and a Stripe deposit. Open in the Atlas: #atlas/project-djkc (`#atlas/project-djkc`)
 - **Studio — the builder** — Inventory, feature library, agent drafts, pull requests, merge gate. Open in the Atlas: #atlas/project-studio (`#atlas/project-studio`)
 - **Commerce — the shop** — Hearth & Grain: a full catalogue, a static build and the commission maths. Open in the Atlas: #atlas/project-commerce (`#atlas/project-commerce`)
+- **The CRM — Wigan Leads** — A small CRM for ringing businesses: leads, notes, site audits and market data, with a call-result webhook for an automated agent to post outcomes into. Open in the Atlas: #atlas/project-crm (`#atlas/project-crm`)
 
 ## The Studio — The Gallery
 
@@ -160,6 +165,12 @@
 - **What is serving, and from which commit** — deploys — What is serving, and from which commit (`#tab=deploys`)
 - **A build in flight** — deploys — A build in flight (`#tab=deploys`)
 - **A failed build, said separately** — deploys — A failed build, said separately (`#tab=deploys`)
+- **Every commit in the window** — history — Every commit in the window (`#tab=history`)
+- **The incidents, pinned** — history — The incidents, pinned (`#tab=history`)
+- **Which folder changed when** — history — Which folder changed when (`#tab=history`)
+- **What is public and what is not** — data — What is public and what is not (`#tab=data`)
+- **The four guards, by file** — data — The four guards, by file (`#tab=data`)
+- **The incidents behind them** — data — The incidents behind them (`#tab=data`)
 
 ## The Studio — The Counting House
 

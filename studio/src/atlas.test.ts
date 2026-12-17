@@ -576,7 +576,7 @@ describe("the pages a project opens", () => {
   const projects = atlas.nodes.filter((node) => node.kind === "project");
 
   it("gives every project somewhere to go", () => {
-    expect(projects.map((node) => node.id)).toEqual(["project-djkc", "project-studio", "project-commerce"]);
+    expect(projects.map((node) => node.id)).toEqual(["project-djkc", "project-studio", "project-commerce", "project-crm"]);
     for (const node of projects) {
       expect(node.href).toMatch(/^https:\/\//);
       expect(node.pages!.length).toBeGreaterThan(4);

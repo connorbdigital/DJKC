@@ -33,7 +33,9 @@ export type Tab =
   | "supplier"
   | "payments"
   | "where"
-  | "places";
+  | "places"
+  | "data"
+  | "history";
 
 /** `#tab=shelf` opens that tab, and `#atlas/<node>` has to open the space.
  *  A link you cannot share is a link you have to describe instead. */
@@ -184,6 +186,22 @@ export const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph:
     glyph: "⌗",
     blurb:
       "The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it.",
+  },
+  {
+    id: "history",
+    label: "History",
+    group: "look",
+    glyph: "≡",
+    blurb:
+      "Every commit in the window, grouped by month, with the incidents pinned to the commit that caused them. Read from git, so the mistakes are still on the rail.",
+  },
+  {
+    id: "data",
+    label: "Data",
+    group: "look",
+    glyph: "▩",
+    blurb:
+      "What is public, what is private and what is secret, each with the file that enforces it — and the incidents that put the guards there. The repository is public: this is what that costs, and what it must never cost again.",
   },
   {
     id: "where",

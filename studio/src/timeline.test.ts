@@ -1,0 +1,134 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { INCIDENTS } from "./dataBoundary";
+import {
+  COMMITS,
+  TIMELINE,
+  anchors,
+  commitHref,
+  dayLabel,
+  folderCounts,
+  inFolder,
+  monthLabel,
+  months,
+  timelineLine,
+} from "./timeline";
+
+/**
+ * The history page is the one page that could quietly become fiction: it shows a
+ * snapshot, and a snapshot that is not checked reads exactly like one that is.
+ *
+ * So the file is held to its own claims — the counts are the counts, the window is
+ * ordered newest first, the months are contiguous, and a sha the page prints links
+ * to a commit page. Nothing here re-runs git: the point of the checked-in file is
+ * that the build reads it rather than asking a server.
+ */
+
+const studio = join(import.meta.dirname, "..");
+
+describe("the generated history", () => {
+  it("was read into the build at all", () => {
+    expect(existsSync(join(studio, "src/generated/timeline.json"))).toBe(true);
+    expect(TIMELINE.kept).toBeGreaterThan(0);
+    expect(COMMITS).toHaveLength(TIMELINE.kept);
+  });
+
+  it("says which ref it read, when, and at what commit", () => {
+    expect(TIMELINE.ref.length).toBeGreaterThan(0);
+    expect(TIMELINE.readAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(TIMELINE.head).toMatch(/^[0-9a-f]{7,40}$/);
+    expect(timelineLine()).toContain(`${TIMELINE.kept} of ${TIMELINE.total}`);
+    expect(timelineLine()).toContain(dayLabel(TIMELINE.readAt));
+  });
+
+  it("keeps no more than the repository has, and says what it left out", () => {
+    expect(TIMELINE.kept).toBeLessThanOrEqual(TIMELINE.total);
+    /* When the window is short of the whole history, the window's own edges have to
+       match the file: first is the oldest kept, last the newest. */
+    const dates = COMMITS.map((commit) => commit.date).sort();
+    expect(TIMELINE.first).toBe(dates[0]);
+    expect(TIMELINE.last).toBe(dates.at(-1));
+  });
+
+  it("is newest first, with a real sha and a subject on every line", () => {
+    for (let i = 1; i < COMMITS.length; i += 1) {
+      const previous = COMMITS[i - 1]!;
+      const current = COMMITS[i]!;
+      expect(previous.date >= current.date, `${previous.sha} is older than ${current.sha} but listed first`).toBe(true);
+    }
+    for (const commit of COMMITS) {
+      expect(commit.sha).toMatch(/^[0-9a-f]{7,40}$/);
+      expect(commit.subject.trim().length).toBeGreaterThan(2);
+      expect(commit.subject.length).toBeLessThanOrEqual(150);
+      expect(commit.files).toBeGreaterThanOrEqual(0);
+      expect(commit.folders.length).toBeLessThanOrEqual(5);
+    }
+  });
+
+  it("links every line to a commit page somebody can open", () => {
+    const href = commitHref("3d2fd0f");
+    expect(href).toBe("https://github.com/connorbdigital/DJKC/commit/3d2fd0f");
+    expect(commitHref(TIMELINE.head)).toContain(TIMELINE.head);
+  });
+});
+
+describe("the rail", () => {
+  it("groups by month without losing or reordering a commit", () => {
+    const groups = months();
+    expect(groups.flatMap((group) => group.commits.map((commit) => commit.sha))).toEqual(
+      COMMITS.map((commit) => commit.sha)
+    );
+    expect(groups.length).toBeGreaterThan(0);
+    expect(new Set(groups.map((group) => group.month)).size).toBe(groups.length);
+    for (const group of groups) {
+      expect(group.label).toBe(monthLabel(group.month));
+      for (const commit of group.commits) expect(commit.date.startsWith(group.month)).toBe(true);
+    }
+  });
+
+  it("counts the folders it offers to filter by", () => {
+    const folders = folderCounts();
+    expect(folders.length).toBeGreaterThan(0);
+    const measured = new Set<string>();
+    for (const commit of COMMITS) for (const folder of commit.folders) measured.add(folder);
+    expect(new Set(folders.map((entry) => entry.folder))).toEqual(measured);
+    /* A filter that returns everything is not a filter. */
+    const star = folders[0]!;
+    expect(inFolder(star.folder).length).toBe(star.count);
+    expect(inFolder(star.folder).length).toBeLessThanOrEqual(COMMITS.length);
+  });
+
+  it("orders the folders by how much they changed, busiest first", () => {
+    const counts = folderCounts().map((entry) => entry.count);
+    expect([...counts].sort((a, b) => b - a)).toEqual(counts);
+  });
+});
+
+describe("the incidents on the rail", () => {
+  it("joins each incident to the commits this window really holds", () => {
+    const pinned = anchors();
+    expect(pinned).toHaveLength(INCIDENTS.length);
+    for (const anchor of pinned) {
+      const named = anchor.incident.commits ?? [];
+      expect(anchor.commits.length + anchor.missing.length).toBe(named.length);
+      for (const commit of anchor.commits) expect(COMMITS.map((entry) => entry.sha)).toContain(commit.sha);
+      for (const sha of anchor.missing) expect(anchor.commits.map((entry) => entry.sha)).not.toContain(sha);
+    }
+  });
+
+  it("pins the leak to the commit that made it, in this window", () => {
+    const leak = anchors().find((anchor) => anchor.incident.commits?.includes("3d2fd0f"));
+    expect(leak, "the leak incident is not pinned to 3d2fd0f").toBeTruthy();
+    /* 3d2fd0f is recent enough to be inside the window; if a future regeneration
+       pushes it out, this fails and the page has to say so rather than silently
+       dropping the mark. */
+    expect(leak!.commits.map((commit) => commit.sha)).toContain("3d2fd0f");
+    expect(leak!.missing).toEqual([]);
+  });
+
+  it("never invents an incident", () => {
+    const known = new Set(INCIDENTS.map((incident) => incident.iso));
+    for (const anchor of anchors()) expect(known.has(anchor.incident.iso)).toBe(true);
+  });
+});

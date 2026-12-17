@@ -29,6 +29,8 @@ import { Supplier } from "./components/Supplier";
 import { Payments } from "./components/Payments";
 import { Where } from "./components/Where";
 import { Places } from "./components/Places";
+import { Data } from "./components/Data";
+import { History } from "./components/History";
 import { Palette } from "./components/Palette";
 import type { Command } from "./palette";
 import { buildAtlas, PROJECTS } from "./atlas";
@@ -550,6 +552,8 @@ export function App() {
       {tab === "supplier" && <Supplier />}
       {tab === "payments" && <Payments />}
       {tab === "where" && <Where />}
+      {tab === "history" && <History />}
+      {tab === "data" && <Data />}
       {tab === "places" && <Places />}
       {repos && tab === "search" && <Search token={token} repos={repos} login={login} />}
       {repos && tab === "draft" && <Draft token={token} repos={repos} />}

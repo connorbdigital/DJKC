@@ -1,6 +1,6 @@
 # The Atlas of the Studio
 
-26 places in 6 districts — every tab the Studio has, with what is inside it.
+28 places in 6 districts — every tab the Studio has, with what is inside it.
 
 ## The Entrance
 
@@ -241,6 +241,26 @@ What is serving, and from which commit: the three projects this repository deplo
 - What is serving, and from which commit
 - A build in flight
 - A failed build, said separately
+
+### The corridor of dates — History
+
+[Open it](#tab=history)
+
+Every commit in the window, grouped by month, with the incidents pinned to the commit that caused them. Read from git, so the mistakes are still on the rail.
+
+- Every commit in the window
+- The incidents, pinned
+- Which folder changed when
+
+### The strong room — Data
+
+[Open it](#tab=data)
+
+What is public, what is private and what is secret, each with the file that enforces it — and the incidents that put the guards there. The repository is public: this is what that costs, and what it must never cost again.
+
+- What is public and what is not
+- The four guards, by file
+- The incidents behind them
 
 ## The Gallery
 

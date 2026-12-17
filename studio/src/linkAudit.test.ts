@@ -22,7 +22,10 @@ const repo = join(studio, "..");
 const walk = (dir: string, base: string, out: Set<string>, skip: (file: string) => boolean) => {
   if (!existsSync(dir)) return;
   for (const entry of readdirSync(dir)) {
-    if (entry.startsWith(".") || entry === "node_modules") continue;
+    /* `.github` is part of the repository even though it hides behind a dot: the
+       workflows are the guards this Studio points at, so an audit that cannot see
+       them would call a working link broken. */
+    if ((entry.startsWith(".") && entry !== ".github") || entry === "node_modules") continue;
     const full = join(dir, entry);
     const relative = base ? `${base}/${entry}` : entry;
     if (statSync(full).isDirectory()) walk(full, relative, out, skip);

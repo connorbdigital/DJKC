@@ -70,6 +70,8 @@ export const STUDIO_DISTRICTS: StudioDistrict[] = [
 ];
 
 const DISTRICT_OF: Record<Tab, StudioDistrictId> = {
+  data: "library",
+  history: "library",
   index: "gallery",
   bench: "observatory",
   projects: "entrance",
@@ -131,6 +133,8 @@ export const ROOMS: Record<Tab, { room: string; holds: string[] }> = {
   deploys: { room: "The signal tower", holds: ["What is serving, and from which commit", "A build in flight", "A failed build, said separately"] },
   atlas: { room: "The sky", holds: ["Every project, process and page at once", "Districts on measured arms", "Fly it with the keyboard"] },
   city: { room: "The corridor", holds: ["A room per district", "A project's own room behind it", "Everything at the scale of a person"] },
+  history: { room: "The corridor of dates", holds: ["Every commit in the window", "The incidents, pinned", "Which folder changed when"] },
+  data: { room: "The strong room", holds: ["What is public and what is not", "The four guards, by file", "The incidents behind them"] },
   board: { room: "The chalkboard room", holds: ["Now, Next and Later", "Notes you can drag", "The registry untouched"] },
 };
 

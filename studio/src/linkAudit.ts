@@ -123,7 +123,12 @@ export function checkLink(link: LinkCheckable, world: LinkWorld): LinkFinding {
     case "repo-file": {
       const path = target.replace(/^repo:/, "").replace(/[?#].*$/, "");
       if (!path) return finding("broken", "A GitHub link to the repository's root is not a file.");
-      return world.repoFiles.has(path) ? finding("ok", path) : finding("broken", `${path} is not in the repository.`);
+      /* `tree/main/crm` names a folder. A folder is in the repository when a file
+         inside it is, which is the only sense in which git tracks one. */
+      const folder = [...world.repoFiles].some((file) => file.startsWith(`${path}/`));
+      return world.repoFiles.has(path) || folder
+        ? finding("ok", path)
+        : finding("broken", `${path} is not in the repository.`);
     }
     case "public-file": {
       const path = target.replace(/^\/+/, "").replace(/[?#].*$/, "");

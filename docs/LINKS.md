@@ -1,6 +1,6 @@
 # Every link, checked
 
-1301 links · 1123 resolve · 160 outside the repository · 18 inside pages the Studio writes · 0 broken.
+1367 links · 1184 resolve · 165 outside the repository · 18 inside pages the Studio writes · 0 broken.
 
 The links that leave this repository cannot be resolved from here — no network, and no business guessing about somebody else's server. `docs/LINKS-LIVE.md` is that half: `.github/workflows/links.yml` fetches each one every Monday and fails the run when one is gone.
 
@@ -12,13 +12,13 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 | kind | links | resolves | outside | broken |
 | --- | --- | --- | --- | --- |
-| atlas | 319 | 319 | 0 | 0 |
+| atlas | 332 | 332 | 0 | 0 |
 | city | 3 | 3 | 0 | 0 |
 | content | 18 | 0 | 0 | 0 |
-| external | 159 | 0 | 159 | 0 |
+| external | 164 | 0 | 164 | 0 |
 | public-file | 58 | 57 | 1 | 0 |
-| repo-file | 112 | 112 | 0 | 0 |
-| tab | 632 | 632 | 0 | 0 |
+| repo-file | 115 | 115 | 0 | 0 |
+| tab | 677 | 677 | 0 | 0 |
 
 ## Every link, by source
 
@@ -105,6 +105,14 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### tabs.ts · Places
 
 - `#tab=places` — ok
+
+### tabs.ts · History
+
+- `#tab=history` — ok
+
+### tabs.ts · Data
+
+- `#tab=data` — ok
 
 ### tabs.ts · Where each is
 
@@ -209,6 +217,14 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### studioAtlas.ts · The map table
 
 - `#tab=places` — ok
+
+### studioAtlas.ts · The corridor of dates
+
+- `#tab=history` — ok
+
+### studioAtlas.ts · The strong room
+
+- `#tab=data` — ok
 
 ### studioAtlas.ts · The map room
 
@@ -509,6 +525,30 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### studioParts.ts · The plan
 
 - `#tab=places` — ok
+
+### studioParts.ts · Every commit in the window
+
+- `#tab=history` — ok
+
+### studioParts.ts · The incidents, pinned
+
+- `#tab=history` — ok
+
+### studioParts.ts · Which folder changed when
+
+- `#tab=history` — ok
+
+### studioParts.ts · What is public and what is not
+
+- `#tab=data` — ok
+
+### studioParts.ts · The four guards, by file
+
+- `#tab=data` — ok
+
+### studioParts.ts · The incidents behind them
+
+- `#tab=data` — ok
 
 ### studioParts.ts · Six stages per property
 
@@ -1022,6 +1062,30 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### atlas.ts · Commerce — the shop → The todo
 
 - `https://github.com/connorbdigital/DJKC/blob/main/docs/TODO.md` — ok
+
+### atlas.ts · The CRM — Wigan Leads
+
+- `https://crm-connorbdigital.vercel.app` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · The CRM — Wigan Leads → The app
+
+- `https://crm-connorbdigital.vercel.app` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · The CRM — Wigan Leads → The folder
+
+- `https://github.com/connorbdigital/DJKC/tree/main/crm` — ok
+
+### atlas.ts · The CRM — Wigan Leads → Why the data is not here
+
+- `https://github.com/connorbdigital/DJKC/blob/main/crm/README.md` — ok
+
+### atlas.ts · The CRM — Wigan Leads → The guard
+
+- `https://github.com/connorbdigital/DJKC/blob/main/.github/workflows/guard.yml` — ok
+
+### atlas.ts · The CRM — Wigan Leads → The guard's runs
+
+- `https://github.com/connorbdigital/DJKC/actions/workflows/guard.yml` — external: On somebody else's server: not checked without a network.
 
 ### atlas.ts · The header
 
@@ -1815,6 +1879,46 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=deploys` — ok
 
+### atlas.ts · The corridor of dates
+
+- `#tab=history` — ok
+
+### atlas.ts · The corridor of dates → Open History
+
+- `#tab=history` — ok
+
+### atlas.ts · Every commit in the window
+
+- `#tab=history` — ok
+
+### atlas.ts · The incidents, pinned
+
+- `#tab=history` — ok
+
+### atlas.ts · Which folder changed when
+
+- `#tab=history` — ok
+
+### atlas.ts · The strong room
+
+- `#tab=data` — ok
+
+### atlas.ts · The strong room → Open Data
+
+- `#tab=data` — ok
+
+### atlas.ts · What is public and what is not
+
+- `#tab=data` — ok
+
+### atlas.ts · The four guards, by file
+
+- `#tab=data` — ok
+
+### atlas.ts · The incidents behind them
+
+- `#tab=data` — ok
+
 ### atlas.ts · The catalogue
 
 - `#tab=index` — ok
@@ -2011,6 +2115,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `https://kaysie.sitebuildup.co.uk` — external: On somebody else's server: not checked without a network.
 
+### atlas.ts · The CRM
+
+- `https://crm-navy-nine-69.vercel.app` — external: On somebody else's server: not checked without a network.
+
 ### atlas.ts · The repository
 
 - `https://github.com/connorbdigital/DJKC` — external: On somebody else's server: not checked without a network.
@@ -2131,6 +2239,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#atlas/project-commerce` — ok
 
+### atlas.ts · The space inside The CRM — Wigan Leads
+
+- `#atlas/project-crm` — ok
+
 ### everything.ts · Atlas menu · DJKC — the site
 
 - `#atlas/project-djkc` — ok
@@ -2142,6 +2254,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### everything.ts · Atlas menu · Commerce — the shop
 
 - `#atlas/project-commerce` — ok
+
+### everything.ts · Atlas menu · The CRM — Wigan Leads
+
+- `#atlas/project-crm` — ok
 
 ### everything.ts · Atlas menu · Index
 
@@ -2231,6 +2347,14 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### everything.ts · Atlas menu · Places
 
 - `#tab=places` — ok
+
+### everything.ts · Atlas menu · History
+
+- `#tab=history` — ok
+
+### everything.ts · Atlas menu · Data
+
+- `#tab=data` — ok
 
 ### everything.ts · Atlas menu · Where each is
 
@@ -2978,6 +3102,44 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 - `#atlas/part-deploys-a-failed-build-said-separately` — ok
 - `#tab=deploys` — ok
 
+### everything.ts · Atlas menu · The corridor of dates
+
+- `#atlas/room-history` — ok
+
+### everything.ts · Atlas menu · Every commit in the window
+
+- `#atlas/part-history-every-commit-in-the-window` — ok
+- `#tab=history` — ok
+
+### everything.ts · Atlas menu · The incidents, pinned
+
+- `#atlas/part-history-the-incidents-pinned` — ok
+- `#tab=history` — ok
+
+### everything.ts · Atlas menu · Which folder changed when
+
+- `#atlas/part-history-which-folder-changed-when` — ok
+- `#tab=history` — ok
+
+### everything.ts · Atlas menu · The strong room
+
+- `#atlas/room-data` — ok
+
+### everything.ts · Atlas menu · What is public and what is not
+
+- `#atlas/part-data-what-is-public-and-what-is-not` — ok
+- `#tab=data` — ok
+
+### everything.ts · Atlas menu · The four guards, by file
+
+- `#atlas/part-data-the-four-guards-by-file` — ok
+- `#tab=data` — ok
+
+### everything.ts · Atlas menu · The incidents behind them
+
+- `#atlas/part-data-the-incidents-behind-them` — ok
+- `#tab=data` — ok
+
 ### everything.ts · Atlas menu · The catalogue
 
 - `#atlas/room-index` — ok
@@ -3304,6 +3466,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#atlas/link-the-site` — ok
 
+### everything.ts · Atlas menu · The CRM
+
+- `#atlas/link-the-crm` — ok
+
 ### everything.ts · Atlas menu · The repository
 
 - `#atlas/link-the-repository` — ok
@@ -3464,6 +3630,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#atlas/space-project-commerce` — ok
 
+### everything.ts · Atlas menu · The space inside The CRM — Wigan Leads
+
+- `#atlas/space-project-crm` — ok
+
 ### everything.ts · Studio menu · Index
 
 - `#tab=index` — ok
@@ -3548,6 +3718,14 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=places` — ok
 
+### everything.ts · Studio menu · History
+
+- `#tab=history` — ok
+
+### everything.ts · Studio menu · Data
+
+- `#tab=data` — ok
+
 ### everything.ts · Studio menu · Where each is
 
 - `#tab=where` — ok
@@ -3580,6 +3758,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### everything.ts · Studio menu · Commerce — the shop
 
 - `#atlas/project-commerce` — ok
+
+### everything.ts · Studio menu · The CRM — Wigan Leads
+
+- `#atlas/project-crm` — ok
 
 ### everything.ts · Studio menu · Every tab as a link
 
@@ -3860,6 +4042,30 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### everything.ts · Studio menu · The plan
 
 - `#tab=places` — ok
+
+### everything.ts · Studio menu · Every commit in the window
+
+- `#tab=history` — ok
+
+### everything.ts · Studio menu · The incidents, pinned
+
+- `#tab=history` — ok
+
+### everything.ts · Studio menu · Which folder changed when
+
+- `#tab=history` — ok
+
+### everything.ts · Studio menu · What is public and what is not
+
+- `#tab=data` — ok
+
+### everything.ts · Studio menu · The four guards, by file
+
+- `#tab=data` — ok
+
+### everything.ts · Studio menu · The incidents behind them
+
+- `#tab=data` — ok
 
 ### everything.ts · Studio menu · Six stages per property
 
@@ -4273,6 +4479,30 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=places` — ok
 
+### everything.ts · parts · Every commit in the window
+
+- `#tab=history` — ok
+
+### everything.ts · parts · The incidents, pinned
+
+- `#tab=history` — ok
+
+### everything.ts · parts · Which folder changed when
+
+- `#tab=history` — ok
+
+### everything.ts · parts · What is public and what is not
+
+- `#tab=data` — ok
+
+### everything.ts · parts · The four guards, by file
+
+- `#tab=data` — ok
+
+### everything.ts · parts · The incidents behind them
+
+- `#tab=data` — ok
+
 ### everything.ts · parts · Six stages per property
 
 - `#tab=where` — ok
@@ -4450,6 +4680,14 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### siteIndex.ts · Anatomy (3D)
 
 - `#tab=anatomy` — ok
+
+### siteIndex.ts · History
+
+- `#tab=history` — ok
+
+### siteIndex.ts · Data
+
+- `#tab=data` — ok
 
 ### siteIndex.ts · Board
 
@@ -4711,6 +4949,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `https://studio-connorbdigital.vercel.app` — external: On somebody else's server: not checked without a network.
 
+### resources.ts · The CRM
+
+- `https://crm-navy-nine-69.vercel.app` — external: On somebody else's server: not checked without a network.
+
 ### resources.ts · The repository
 
 - `https://github.com/connorbdigital/DJKC` — external: On somebody else's server: not checked without a network.
@@ -4727,11 +4969,11 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `https://github.com/connorbdigital/DJKC/blob/main/commerce/COMMISSION.md` — ok
 
-### studio/src/App.tsx:387
+### studio/src/App.tsx:389
 
 - `#atlas` — ok
 
-### studio/src/App.tsx:522
+### studio/src/App.tsx:524
 
 - `#tab=places` — ok
 
@@ -4794,6 +5036,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### studio/src/components/Gate.tsx:59
 
 - `#city` — ok
+
+### studio/src/components/History.tsx:156
+
+- `#tab=data` — ok
 
 ### studio/src/components/Pitch.tsx:362
 

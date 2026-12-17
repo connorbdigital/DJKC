@@ -19,6 +19,7 @@
     "test": "vitest run",
     "todos": "tsx scripts/write-todos.mts",
     "dates": "tsx scripts/write-dates.mts",
+    "timeline": "tsx scripts/write-timeline.mts",
     "audit:self": "tsx scripts/audit-self.mts",
     "audit:url": "tsx scripts/audit-url.mts",
     "typecheck:scripts": "tsc -p tsconfig.scripts.json",

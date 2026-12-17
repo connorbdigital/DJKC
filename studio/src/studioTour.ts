@@ -52,6 +52,10 @@ export const STUDIO_ROUTE: Tab[] = [
   "webmail",
   "resources",
   "standards",
+  /* The data room sits beside the standards, because they answer the same kind of
+     question: what is allowed, and what stops it happening anyway. */
+  "data",
+  "history",
   "pitch",
   "universal",
   "anything",

@@ -1,6 +1,6 @@
 # Every part of the Studio
 
-26 rooms · 89 parts in 6 categories — every part of the Studio, each one a thing you can open.
+28 rooms · 95 parts in 6 categories — every part of the Studio, each one a thing you can open.
 
 ## The Entrance
 
@@ -192,6 +192,22 @@
 - **What is serving, and from which commit** — in The signal tower, The Library (`#tab=deploys`)
 - **A build in flight** — in The signal tower, The Library (`#tab=deploys`)
 - **A failed build, said separately** — in The signal tower, The Library (`#tab=deploys`)
+
+### The corridor of dates — History
+
+[Open it](#tab=history)
+
+- **Every commit in the window** — in The corridor of dates, The Library (`#tab=history`)
+- **The incidents, pinned** — in The corridor of dates, The Library (`#tab=history`)
+- **Which folder changed when** — in The corridor of dates, The Library (`#tab=history`)
+
+### The strong room — Data
+
+[Open it](#tab=data)
+
+- **What is public and what is not** — in The strong room, The Library (`#tab=data`)
+- **The four guards, by file** — in The strong room, The Library (`#tab=data`)
+- **The incidents behind them** — in The strong room, The Library (`#tab=data`)
 
 ## The Gallery
 
