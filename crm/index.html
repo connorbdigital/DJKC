@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wigan Leads &amp; Client Calling CRM</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">📞 <strong>Wigan Leads CRM</strong><span class="sub">web &amp; SEO outreach · client notes · market data</span></div>
+  <nav class="tabs">
+    <button class="tab active" data-view="dashboard">Dashboard</button>
+    <button class="tab" data-view="leads">Leads &amp; Notes</button>
+    <button class="tab" data-view="audits">Site Audits</button>
+    <button class="tab" data-view="market">Market Data</button>
+    <button class="tab" data-view="agent">Ringing Agent</button>
+  </nav>
+</header>
+
+
+<main id="view-dashboard" class="view active">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid-2">
+    <section class="card">
+      <h2>Pipeline</h2>
+      <div id="pipeline" class="bars"></div>
+    </section>
+    <section class="card">
+      <h2>Follow-ups due</h2>
+      <div id="followups" class="list"></div>
+    </section>
+    <section class="card">
+      <h2>Leads by trade</h2>
+      <div id="by-trade" class="bars"></div>
+    </section>
+    <section class="card">
+      <h2>Leads by area</h2>
+      <div id="by-area" class="bars"></div>
+    </section>
+    <section class="card">
+      <h2>Website need (why they're a lead)</h2>
+      <div id="by-needs" class="bars"></div>
+    </section>
+    <section class="card">
+      <h2>Recent calls</h2>
+      <div id="recent-calls" class="list"></div>
+    </section>
+  </div>
+  <p class="footnote">Lead data compiled from public directories (Yell, 192.com, Fresha, FMB, Wigan Council, JustWigan, BigRedDirectory and others). Verify details on first contact and always TPS/CTPS-screen before marketing calls — see <b>Ringing Agent</b> tab.</p>
+</main>
+
+
+<main id="view-leads" class="view">
+  <div class="filterbar">
+    <input id="f-search" type="search" placeholder="Search name, phone, area, postcode…">
+    <select id="f-area"><option value="">All areas</option></select>
+    <select id="f-trade"><option value="">All trades</option></select>
+    <select id="f-status"><option value="">All statuses</option></select>
+    <select id="f-needs"><option value="">All website needs</option></select>
+    <select id="f-sort">
+      <option value="updated_at DESC">Recently updated</option>
+      <option value="name ASC">Name A–Z</option>
+      <option value="next_follow_up ASC">Next follow-up</option>
+      <option value="created_at DESC">Newest first</option>
+    </select>
+    <button class="btn ghost" id="btn-export">⬇ Export CSV</button>
+    <button class="btn" id="btn-add">＋ Add lead</button>
+  </div>
+  <div class="table-wrap">
+    <table id="leads-table">
+      <thead>
+        <tr>
+          <th>Business</th><th>Trade</th><th>Area</th><th>Phone</th>
+          <th>Website need</th><th>Status</th><th>Next follow-up</th><th>Last called</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="footnote" id="leads-count"></div>
+</main>
+
+
+<main id="view-audits" class="view">
+  <div class="kpis" id="audit-kpis"></div>
+  <div class="filterbar">
+    <input id="a-search" type="search" placeholder="Search business, trade, issue…">
+    <select id="a-band">
+      <option value="">All results</option>
+      <option value="down">❌ Website down (prime targets)</option>
+      <option value="blocked">🤖 Blocks bots (verify manually)</option>
+      <option value="rebuild">🔧 Needs rebuild (score &lt;50)</option>
+      <option value="seo">📈 Needs SEO work (50–74)</option>
+      <option value="healthy">✅ Healthy (75+)</option>
+    </select>
+    <button class="btn ghost" id="a-export">⬇ Export audit CSV</button>
+  </div>
+  <div class="table-wrap">
+    <table id="audit-table">
+      <thead><tr>
+        <th>Score</th><th>Business</th><th>Trade</th><th>Website</th>
+        <th>Tech</th><th>Top issues found</th><th>Trading signal</th><th>Phone</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="footnote" id="audit-count"></div>
+  <section class="card" style="margin-top:14px">
+    <h2>🔍 How to check a business is still trading (online activity signals)</h2>
+    <div class="grid-2" style="gap:12px">
+      <div>
+        <p class="muted">Already computed for you (see "Trading signal" column):</p>
+        <ul class="checklist">
+          <li><b>Wayback Machine archive date</b> — when the site was last crawled/online. 2026 = active, pre-2024 = likely abandoned</li>
+          <li><b>© year on the site</b> — a 2021 copyright date on a live site means nobody's touched it in years</li>
+          <li><b>Site down / domain dead</b> — business may have closed <i>or</i> let it lapse (either way: call and find out)</li>
+        </ul>
+      </div>
+      <div>
+        <p class="muted">Do these on the phone / before you dial:</p>
+        <ul class="checklist">
+          <li><b>Companies House</b> — free: check accounts filed recently for Ltd companies (companieshouse.gov.uk)</li>
+          <li><b>Google reviews</b> — newest review date &amp; review velocity = current trade. No reviews in 2+ years = warning</li>
+          <li><b>Facebook/Instagram last post</b> — active socials = active business</li>
+          <li><b>Just ring it</b> — a 30-second call confirming hours/trading is the strongest signal, and it doubles as your first contact</li>
+          <li><b>Google Business Profile</b> — photos, posts, and "temporarily closed" status tell you a lot</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="card" style="margin-top:14px">
+    <h2>What the audit checks</h2>
+    <p class="muted">Every website is fetched live and scored out of 100: HTTPS security, title &amp; meta description quality, mobile viewport, content depth (word count), H1 headings, image alt text, canonical tags, structured data (schema.org), response speed, and technology detection (WordPress/Wix/Shopify…). Score bands: <b>90+</b> healthy · <b>75–89</b> decent · <b>50–74</b> needs SEO work · <b>below 50</b> needs rebuilding · <b>down</b> = domain dead or site offline (your best "your website is broken" pitch). Sites returning 403/429 are bot-protected — open them in your browser to verify. Re-run audits anytime with <code>python3 audit.py --all</code>.</p>
+  </section>
+</main>
+
+
+<main id="view-market" class="view">
+  <div class="kpis" id="market-kpis"></div>
+  <section class="card">
+    <h2>Who's investing? UK digital ad spend by sector</h2>
+    <p class="muted">Share of UK digital advertising spend, plus what each sector pays for clicks and why they spend. Sell web/SEO where CPCs are high and intent is strong.</p>
+    <div class="table-wrap">
+      <table id="sectors-table">
+        <thead><tr>
+          <th>Sector</th><th>Share</th><th>Spend &amp; trend</th><th>Growth</th>
+          <th>Google Ads CPC</th><th>Conv.</th><th>Min budget</th><th>Why they invest</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Keywords advertisers are paying for</h2>
+    <p class="muted">Indicative UK CPC ranges per click (2025–26 benchmarks). Use these in pitches: <em>"your competitor pays £X per click for 'plumber near me' — ranking organically pays for itself."</em></p>
+    <div class="table-wrap">
+      <table id="keywords-table">
+        <thead><tr><th>Sector</th><th>Keyword</th><th>CPC range</th><th>Intent</th><th>Note</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Sources</h2>
+    <ul class="sources" id="sources"></ul>
+  </section>
+</main>
+
+
+<main id="view-agent" class="view">
+  <section class="card">
+    <h2>How do I make an agent that rings clients?</h2>
+    <p>Three realistic routes, cheapest first. <b>UK law is the hard part, not the tech</b> — read the compliance box before you dial.</p>
+    <div class="options">
+      <div class="option">
+        <h3>A · This CRM + your phone <span class="tag free">Free</span></h3>
+        <p>Click a phone number in <b>Leads</b> → your phone dials it. Log every call with outcome + notes + next follow-up. Manually check TPS/CTPS. Best for &lt;30 calls/day and the most compliant route.</p>
+      </div>
+      <div class="option">
+        <h3>B · AI voice agent platform <span class="tag paid">From ~$0.05–0.14/min</span></h3>
+        <p>Platforms (Vapi, Retell, Bland, ElevenLabs) connect an AI voice to the phone network. The agent dials from a list, talks to the prospect, qualifies them, then logs the result back into this CRM via the <code>/api/call-result</code> webhook. <b>But:</b> an AI calling consumers without their prior consent breaks PECR (see below).</p>
+      </div>
+      <div class="option">
+        <h3>C · Human-in-the-loop dialer <span class="tag paid">~$50–200/mo</span></h3>
+        <p>A power dialer calls down your list; when someone picks up, <b>you</b> speak (or an AI joins as your assistant on live, consented calls). This keeps you inside PECR's live-call rules while automating the dead air. Recommended middle ground.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card warn">
+      <h2>⚠️ UK compliance — get this wrong and it's serious</h2>
+      <ul class="checklist">
+        <li><b>Live marketing calls</b> (you or a human-in-loop agent speaking): screen every number against <b>TPS + CTPS</b> within the last <b>28 days</b>. No exceptions, no small-volume exemption. Publicly listed numbers are NOT exempt.</li>
+        <li><b>Automated / recorded / AI-only calls</b> (no human on the line): need the person's <b>specific prior consent</b> to automated calls (PECR reg. 19). General consent or consent to live calls is not enough. Cold AI calls without consent = illegal.</li>
+        <li><b>Fines:</b> since 5 Feb 2026 (Data (Use and Access) Act 2025) PECR breaches can cost up to <b>£17.5m or 4% of global turnover</b>. The ICO fined one company for 2.4m unlawful automated calls.</li>
+        <li><b>Every marketing call must:</b> show your number (no withheld CLI), say who's calling, give a way to opt out, and keep your own do-not-call list forever.</li>
+        <li><b>Ofcom dialer rules:</b> abandoned calls ≤3% per campaign, info message within 2 seconds of answer, no re-dial of a dropped number within 72 hours.</li>
+        <li><b>GDPR:</b> document a lawful basis (legitimate interests for B2B), keep call notes secure, delete when asked.</li>
+        <li><b>Practical safe path:</b> human dials TPS/CTPS-screened business numbers (option A or C), or run AI only on leads who consented (e.g. "click to have us call you" forms, inbound callers, referrals).</li>
+      </ul>
+      <p class="muted">Sources: ICO direct marketing guidance, Ofcom CLI/ACS guidance, PECR regs 19 & 21, Data (Use and Access) Act 2025. This is a summary, not legal advice.</p>
+    </section>
+
+    <section class="card">
+      <h2>AI voice platform pricing (2026)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Price</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><b>Vapi</b></td><td>$0.05/min hosting + models at cost<br>~$82–129 per 1,000 min</td><td>DIY favourite; $29/mo Core plan, telephony ~$0.014/min extra</td></tr>
+            <tr><td><b>Retell AI</b></td><td>$0.07–0.31/min all-in</td><td>$0 platform fee, 20 concurrent calls free</td></tr>
+            <tr><td><b>Bland AI</b></td><td>$0.14/min (Start, $0 fee)<br>$0.12/min + $299/mo (Build)</td><td>All-in rate incl. LLM; 100 calls/day cap on Start</td></tr>
+            <tr><td><b>ElevenLabs Agents</b></td><td>$0.08/min API or $6–990/mo plans</td><td>Best voice quality; free 15 min trial</td></tr>
+            <tr><td><b>Autocalls.ai</b></td><td>$34/mo (120 min) → $129/mo (700 min)</td><td>Turnkey cold-calling oriented — but PECR still applies to you</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Realistic pilot: ~500 talk minutes/month ≈ <b>$70–150</b> plus a UK number (~£1–2/mo) and TPS-screening API. Sources: vendor pricing pages, Nov–Dec 2026.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Build it: architecture</h2>
+    <svg viewBox="0 0 900 260" class="diagram" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6" fill="none" stroke="#64748b" stroke-width="1.5"/>
+        </marker>
+      </defs>
+      <g font-size="13" font-family="Segoe UI, sans-serif">
+        <rect x="10" y="90" width="150" height="70" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+        <text x="85" y="118" text-anchor="middle" font-weight="600">Your lead list</text>
+        <text x="85" y="140" text-anchor="middle" font-size="11" fill="#475569">CSV export from this CRM</text>
+
+        <rect x="210" y="90" width="150" height="70" rx="10" fill="#fff7ed" stroke="#f59e0b"/>
+        <text x="285" y="118" text-anchor="middle" font-weight="600">TPS/CTPS screen</text>
+        <text x="285" y="140" text-anchor="middle" font-size="11" fill="#475569">within 28 days · mandatory</text>
+
+        <rect x="410" y="90" width="150" height="70" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+        <text x="485" y="118" text-anchor="middle" font-weight="600">Dialer / AI agent</text>
+        <text x="485" y="140" text-anchor="middle" font-size="11" fill="#475569">Twilio + Vapi/Retell/Bland</text>
+
+        <rect x="610" y="90" width="150" height="70" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+        <text x="685" y="118" text-anchor="middle" font-weight="600">Outcome webhook</text>
+        <text x="685" y="140" text-anchor="middle" font-size="11" fill="#475569">POST /api/call-result</text>
+
+        <rect x="810" y="90" width="80" height="70" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+        <text x="850" y="122" text-anchor="middle" font-weight="600">CRM</text>
+        <text x="850" y="142" text-anchor="middle" font-size="11" fill="#475569">notes</text>
+
+        <line x1="160" y1="125" x2="205" y2="125" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="360" y1="125" x2="405" y2="125" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="560" y1="125" x2="605" y2="125" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="760" y1="125" x2="805" y2="125" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <text x="450" y="40" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Outbound calling pipeline (human or AI)</text>
+        <text x="450" y="62" text-anchor="middle" font-size="12" fill="#64748b">Script → dial → talk → log outcome → follow-up date set automatically</text>
+        <text x="485" y="200" text-anchor="middle" font-size="12" fill="#b91c1c">⚠ AI with no human on the line = automated call → PECR consent required</text>
+        <text x="285" y="220" text-anchor="middle" font-size="12" fill="#475569">Human speaking = live call → TPS/CTPS screening is enough</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="card">
+    <h2>Step-by-step: launch your first agent</h2>
+    <ol class="steps">
+      <li><b>Start with this CRM.</b> Work the Leads tab manually for a week — you'll learn the objections and write a better script.</li>
+      <li><b>Screen your list.</b> Use a TPS/CTPS screening service or API (paid, cheap per lookup) before every campaign; keep the screening log.</li>
+      <li><b>Buy a UK calling number</b> (Twilio/Telnyx, ~£1–2/mo) with CLI enabled and an inbound route so people can call back.</li>
+      <li><b>Pick a platform.</b> For a first AI pilot: <b>Vapi</b> (flexible, ~$82–129/1,000 min) or <b>Bland</b> (simplest, $0.14/min). Write a short script: who you are, why you're calling, one qualifying question, offer, opt-out.</li>
+      <li><b>Wire it to this CRM.</b> Configure the agent to POST each outcome to <code>/api/call-result</code> with the phone number, outcome, summary and a next-follow-up date. Notes then appear on the contact automatically.</li>
+      <li><b>Stay legal:</b> run AI only where consent exists, or keep a human on the call. Log consent source & date for every automated-callable lead.</li>
+      <li><b>Measure:</b> connect rate → conversation rate → meeting rate. Kill scripts that don't convert after ~50 calls.</li>
+    </ol>
+    <h3>Example webhook payload</h3>
+    <pre>{
+  "phone": "01942 314039",
+  "outcome": "Spoke - interested",
+  "notes": "Wants a quote for a new site + Google Business Profile work. Owner is Dave.",
+  "duration_mins": 4,
+  "next_follow_up": "2026-12-16"
+}</pre>
+  </section>
+</main>
+
+
+<div id="modal-backdrop" class="hidden">
+  
+  <div id="modal-detail" class="modal hidden">
+    <div class="modal-head">
+      <h2 id="d-name">Lead</h2>
+      <button class="btn ghost" id="d-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid">
+        <div class="field"><label>Business name</label><input id="d-f-name"></div>
+        <div class="field"><label>Contact person</label><input id="d-f-contact" placeholder="Who you spoke to"></div>
+        <div class="field"><label>Trade</label><input id="d-f-trade" list="trade-list"></div>
+        <div class="field"><label>Area</label><input id="d-f-area" list="area-list"></div>
+        <div class="field"><label>Address / notes</label><input id="d-f-address"></div>
+        <div class="field"><label>Postcode</label><input id="d-f-postcode"></div>
+        <div class="field"><label>Phone</label><input id="d-f-phone"></div>
+        <div class="field"><label>Phone 2</label><input id="d-f-phone2"></div>
+        <div class="field"><label>Email</label><input id="d-f-email"></div>
+        <div class="field"><label>Website</label><input id="d-f-website"></div>
+        <div class="field"><label>Source</label><input id="d-f-source"></div>
+        <div class="field"><label>Website need</label><input id="d-f-needs" list="needs-list"></div>
+        <div class="field"><label>Status</label><select id="d-f-status"></select></div>
+        <div class="field"><label>Priority</label><select id="d-f-priority"><option>Hot</option><option>Warm</option><option>Cold</option></select></div>
+        <div class="field"><label>Next follow-up</label><input id="d-f-next" type="date"></div>
+        <div class="field"><label>Summary notes</label><input id="d-f-summary" placeholder="Anything about the account"></div>
+      </div>
+      <div class="detail-actions">
+        <a class="btn" id="d-dial" href="#">📱 Dial</a>
+        <button class="btn" id="d-save">💾 Save details</button>
+        <button class="btn danger" id="d-delete">🗑 Delete</button>
+      </div>
+
+      <div class="pitch-box" id="d-pitch"></div>
+
+      <h3>Call log</h3>
+      <div id="d-notes" class="timeline"></div>
+
+      <h3>➕ Log a call</h3>
+      <div class="note-form">
+        <div class="note-row">
+          <select id="n-outcome">
+            <option>Spoke - interested</option>
+            <option>Callback requested</option>
+            <option>Left voicemail</option>
+            <option>No answer</option>
+            <option>Gatekeeper - details taken</option>
+            <option>Spoke - not interested</option>
+            <option>Booked meeting</option>
+            <option>Wrong number</option>
+          </select>
+          <input id="n-duration" type="number" min="0" placeholder="Mins" style="width:80px">
+          <input id="n-next" type="date">
+          <button class="btn" id="n-save">Save call note</button>
+        </div>
+        <textarea id="n-notes" rows="3" placeholder="What was said? Objections, decision maker, budget, what you promised…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-add" class="modal hidden">
+    <div class="modal-head">
+      <h2>Add lead</h2>
+      <button class="btn ghost" id="a-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid">
+        <div class="field"><label>Business name *</label><input id="a-name"></div>
+        <div class="field"><label>Contact person</label><input id="a-contact"></div>
+        <div class="field"><label>Trade</label><input id="a-trade" list="trade-list"></div>
+        <div class="field"><label>Area</label><input id="a-area" list="area-list"></div>
+        <div class="field"><label>Phone</label><input id="a-phone"></div>
+        <div class="field"><label>Website</label><input id="a-website"></div>
+        <div class="field"><label>Website need</label><input id="a-needs" list="needs-list"></div>
+        <div class="field"><label>Address</label><input id="a-address"></div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn" id="a-save">➕ Add lead</button>
+        <button class="btn ghost" id="a-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<datalist id="trade-list"></datalist>
+<datalist id="area-list"></datalist>
+<datalist id="needs-list"></datalist>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="data5.js"></script>
+<script src="data6.js"></script>
+<script src="static/shim.b64.js"></script>
+<script src="static/app.b64.js"></script>
+<script>
+(function () {
+  function concatData() {
+    var blob = new Uint8Array(0);
+    for (var i = 1; i <= 6; i++) {
+      var b64 = window["__DATA_PART" + i + "__"];
+      if (!b64) throw new Error("data chunk " + i + " missing");
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+      var next = new Uint8Array(blob.length + bytes.length);
+      next.set(blob); next.set(bytes, blob.length);
+      blob = next;
+    }
+    return blob;
+  }
+  function decode(b64) {
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Response(bytes.stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  }
+  function injectScript(code) {
+    var s = document.createElement("script");
+    s.textContent = code;
+    document.body.appendChild(s);
+    return Promise.resolve();
+  }
+  function fail(msg) {
+    document.getElementById("view-dashboard").innerHTML =
+      "<div class='card'><h2>" + msg + "</h2><p>Try refreshing the page. If the error persists, contact the site owner.</p></div>";
+  }
+  try {
+    var bytes = concatData();
+    new Response(bytes.stream().pipeThrough(new DecompressionStream("gzip"))).text()
+      .then(function (t) {
+        window.__CRM_DATA__ = JSON.parse(t);
+        if (!window.__SHIM_B64__) return Promise.reject(new Error("shim bundle missing"));
+        return decode(window.__SHIM_B64__);
+      })
+      .then(function (shimCode) { return injectScript(shimCode); })
+      .then(function () {
+        if (!window.__APP_B64__) return Promise.reject(new Error("app bundle missing"));
+        return decode(window.__APP_B64__);
+      })
+      .then(function (appCode) { return injectScript(appCode); })
+      .catch(function (e) {
+        fail("Data failed to load: " + (e && e.message ? e.message : e));
+      });
+  } catch (e) {
+    fail("Data failed to load: " + (e && e.message ? e.message : e));
+  }
+})();
+</script>
+</body>
+</html>
