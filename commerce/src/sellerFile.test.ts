@@ -40,7 +40,10 @@ describe("the seller file", () => {
   });
 
   it("reports a typo rather than silently dropping it", () => {
-    expect(mergeSeller(SELLER, { companyNmuber: "123" }).unknown).toEqual(["companyNmuber"]);
+    /* The typo has to survive the type system to be tested at all: a file written by
+       hand is not type-checked, and this is the shape of one that is not. */
+    const typo = { companyNmuber: "123" } as unknown as Partial<Record<keyof typeof SELLER, unknown>>;
+    expect(mergeSeller(SELLER, typo).unknown).toEqual(["companyNmuber"]);
   });
 
   it("describes a file it cannot read", () => {
