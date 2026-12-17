@@ -84,10 +84,9 @@ for (const line of raw.split("\n")) {
   if (!current.folders.includes(folder)) current.folders.push(folder);
 }
 
-for (const commit of commits) {
-  commit.folders.sort((a, b) => a.localeCompare(b));
-  if (commit.folders.length > 5) commit.folders = [...commit.folders.slice(0, 4), "…"];
-}
+/* Every folder, not the first five: a filter built from a truncated list would
+   quietly lose a folder, and a commit that touched nine things has nine. */
+for (const commit of commits) commit.folders.sort((a, b) => a.localeCompare(b));
 
 const total = Number(git(["rev-list", "--count", ref]).trim());
 const head = git(["rev-parse", "--short", ref]).trim();

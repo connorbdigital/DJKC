@@ -7,6 +7,7 @@ import {
   INCIDENTS,
   QUESTIONS,
   boundaryLine,
+  guardHref,
   type Exposure,
 } from "../dataBoundary";
 
@@ -86,7 +87,9 @@ export function Data() {
         {GUARDS.map((guard) => (
           <article key={guard.id} className="data-guard">
             <h3>{guard.name}</h3>
-            <code>{guard.where}</code>
+            <a href={guardHref(guard.where)} title="Open the file that does this">
+              <code>{guard.where}</code>
+            </a>
             <p>{guard.checks}</p>
             <p className="muted small">
               <strong>Catches.</strong> {guard.catches}

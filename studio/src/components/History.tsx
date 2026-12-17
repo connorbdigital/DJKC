@@ -124,7 +124,7 @@ export function History() {
             className={folder === entry.folder ? "chip is-on" : "chip"}
             onClick={() => setFolder(entry.folder)}
           >
-            {entry.folder} {entry.count}
+            {entry.folder === "root" ? "top level" : entry.folder} {entry.count}
           </button>
         ))}
       </div>

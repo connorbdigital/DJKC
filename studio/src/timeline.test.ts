@@ -62,7 +62,7 @@ describe("the generated history", () => {
       expect(commit.subject.trim().length).toBeGreaterThan(2);
       expect(commit.subject.length).toBeLessThanOrEqual(150);
       expect(commit.files).toBeGreaterThanOrEqual(0);
-      expect(commit.folders.length).toBeLessThanOrEqual(5);
+      expect(commit.folders.every((folder) => folder.length > 0)).toBe(true);
     }
   });
 

@@ -87,6 +87,11 @@ export const BOUNDARY: BoundaryEntry[] = [
   },
 ];
 
+/** The guard's file, on GitHub, so the claim can be opened instead of believed. */
+export function guardHref(where: string): string {
+  return `https://github.com/connorbdigital/DJKC/blob/main/${where}`;
+}
+
 export interface Guard {
   id: string;
   name: string;
