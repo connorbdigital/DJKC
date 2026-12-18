@@ -1,6 +1,6 @@
 # Every link, checked
 
-1368 links · 1185 resolve · 165 outside the repository · 18 inside pages the Studio writes · 0 broken.
+1420 links · 1237 resolve · 165 outside the repository · 18 inside pages the Studio writes · 0 broken.
 
 The links that leave this repository cannot be resolved from here — no network, and no business guessing about somebody else's server. `docs/LINKS-LIVE.md` is that half: `.github/workflows/links.yml` fetches each one every Monday and fails the run when one is gone.
 
@@ -12,13 +12,13 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 | kind | links | resolves | outside | broken |
 | --- | --- | --- | --- | --- |
-| atlas | 332 | 332 | 0 | 0 |
+| atlas | 340 | 340 | 0 | 0 |
 | city | 3 | 3 | 0 | 0 |
 | content | 18 | 0 | 0 | 0 |
 | external | 164 | 0 | 164 | 0 |
 | public-file | 58 | 57 | 1 | 0 |
 | repo-file | 115 | 115 | 0 | 0 |
-| tab | 678 | 678 | 0 | 0 |
+| tab | 722 | 722 | 0 | 0 |
 
 ## Every link, by source
 
@@ -105,6 +105,14 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### tabs.ts · Places
 
 - `#tab=places` — ok
+
+### tabs.ts · Templates
+
+- `#tab=templates` — ok
+
+### tabs.ts · The work
+
+- `#tab=showcase` — ok
 
 ### tabs.ts · History
 
@@ -217,6 +225,14 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### studioAtlas.ts · The map table
 
 - `#tab=places` — ok
+
+### studioAtlas.ts · The pattern room
+
+- `#tab=templates` — ok
+
+### studioAtlas.ts · The wall of work
+
+- `#tab=showcase` — ok
 
 ### studioAtlas.ts · The corridor of dates
 
@@ -525,6 +541,30 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### studioParts.ts · The plan
 
 - `#tab=places` — ok
+
+### studioParts.ts · Seven business templates
+
+- `#tab=templates` — ok
+
+### studioParts.ts · The pages, schema and integrations of each
+
+- `#tab=templates` — ok
+
+### studioParts.ts · The demo the build writes
+
+- `#tab=templates` — ok
+
+### studioParts.ts · Every property, with our picture
+
+- `#tab=showcase` — ok
+
+### studioParts.ts · What each one is for
+
+- `#tab=showcase` — ok
+
+### studioParts.ts · The sites we learn from, kept apart
+
+- `#tab=showcase` — ok
 
 ### studioParts.ts · Every commit in the window
 
@@ -2023,6 +2063,46 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=atlas` — ok
 
+### atlas.ts · The pattern room
+
+- `#tab=templates` — ok
+
+### atlas.ts · The pattern room → Open Templates
+
+- `#tab=templates` — ok
+
+### atlas.ts · Seven business templates
+
+- `#tab=templates` — ok
+
+### atlas.ts · The pages, schema and integrations of each
+
+- `#tab=templates` — ok
+
+### atlas.ts · The demo the build writes
+
+- `#tab=templates` — ok
+
+### atlas.ts · The wall of work
+
+- `#tab=showcase` — ok
+
+### atlas.ts · The wall of work → Open The work
+
+- `#tab=showcase` — ok
+
+### atlas.ts · Every property, with our picture
+
+- `#tab=showcase` — ok
+
+### atlas.ts · What each one is for
+
+- `#tab=showcase` — ok
+
+### atlas.ts · The sites we learn from, kept apart
+
+- `#tab=showcase` — ok
+
 ### atlas.ts · Aosom B2B
 
 - `https://www.aosom.co.uk/page/business` — external: On somebody else's server: not checked without a network.
@@ -2347,6 +2427,14 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### everything.ts · Atlas menu · Places
 
 - `#tab=places` — ok
+
+### everything.ts · Atlas menu · Templates
+
+- `#tab=templates` — ok
+
+### everything.ts · Atlas menu · The work
+
+- `#tab=showcase` — ok
 
 ### everything.ts · Atlas menu · History
 
@@ -3246,6 +3334,44 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 - `#atlas/part-atlas-tour` — ok
 - `#tab=atlas` — ok
 
+### everything.ts · Atlas menu · The pattern room
+
+- `#atlas/room-templates` — ok
+
+### everything.ts · Atlas menu · Seven business templates
+
+- `#atlas/part-templates-seven-business-templates` — ok
+- `#tab=templates` — ok
+
+### everything.ts · Atlas menu · The pages, schema and integrations of each
+
+- `#atlas/part-templates-the-pages-schema-and-integrations-of-each` — ok
+- `#tab=templates` — ok
+
+### everything.ts · Atlas menu · The demo the build writes
+
+- `#atlas/part-templates-the-demo-the-build-writes` — ok
+- `#tab=templates` — ok
+
+### everything.ts · Atlas menu · The wall of work
+
+- `#atlas/room-showcase` — ok
+
+### everything.ts · Atlas menu · Every property, with our picture
+
+- `#atlas/part-showcase-every-property-with-our-picture` — ok
+- `#tab=showcase` — ok
+
+### everything.ts · Atlas menu · What each one is for
+
+- `#atlas/part-showcase-what-each-one-is-for` — ok
+- `#tab=showcase` — ok
+
+### everything.ts · Atlas menu · The sites we learn from, kept apart
+
+- `#atlas/part-showcase-the-sites-we-learn-from-kept-apart` — ok
+- `#tab=showcase` — ok
+
 ### everything.ts · Atlas menu · The storefront framework
 
 - `#atlas/built-storefront` — ok
@@ -3718,6 +3844,14 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=places` — ok
 
+### everything.ts · Studio menu · Templates
+
+- `#tab=templates` — ok
+
+### everything.ts · Studio menu · The work
+
+- `#tab=showcase` — ok
+
 ### everything.ts · Studio menu · History
 
 - `#tab=history` — ok
@@ -4042,6 +4176,30 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### everything.ts · Studio menu · The plan
 
 - `#tab=places` — ok
+
+### everything.ts · Studio menu · Seven business templates
+
+- `#tab=templates` — ok
+
+### everything.ts · Studio menu · The pages, schema and integrations of each
+
+- `#tab=templates` — ok
+
+### everything.ts · Studio menu · The demo the build writes
+
+- `#tab=templates` — ok
+
+### everything.ts · Studio menu · Every property, with our picture
+
+- `#tab=showcase` — ok
+
+### everything.ts · Studio menu · What each one is for
+
+- `#tab=showcase` — ok
+
+### everything.ts · Studio menu · The sites we learn from, kept apart
+
+- `#tab=showcase` — ok
 
 ### everything.ts · Studio menu · Every commit in the window
 
@@ -4479,6 +4637,30 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=places` — ok
 
+### everything.ts · parts · Seven business templates
+
+- `#tab=templates` — ok
+
+### everything.ts · parts · The pages, schema and integrations of each
+
+- `#tab=templates` — ok
+
+### everything.ts · parts · The demo the build writes
+
+- `#tab=templates` — ok
+
+### everything.ts · parts · Every property, with our picture
+
+- `#tab=showcase` — ok
+
+### everything.ts · parts · What each one is for
+
+- `#tab=showcase` — ok
+
+### everything.ts · parts · The sites we learn from, kept apart
+
+- `#tab=showcase` — ok
+
 ### everything.ts · parts · Every commit in the window
 
 - `#tab=history` — ok
@@ -4617,6 +4799,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=standards` — ok
 
+### siteIndex.ts · Templates
+
+- `#tab=templates` — ok
+
 ### siteIndex.ts · Where each is
 
 - `#tab=where` — ok
@@ -4680,6 +4866,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### siteIndex.ts · Anatomy (3D)
 
 - `#tab=anatomy` — ok
+
+### siteIndex.ts · The work
+
+- `#tab=showcase` — ok
 
 ### siteIndex.ts · History
 
@@ -4969,11 +5159,11 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `https://github.com/connorbdigital/DJKC/blob/main/commerce/COMMISSION.md` — ok
 
-### studio/src/App.tsx:389
+### studio/src/App.tsx:391
 
 - `#atlas` — ok
 
-### studio/src/App.tsx:524
+### studio/src/App.tsx:526
 
 - `#tab=places` — ok
 

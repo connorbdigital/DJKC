@@ -3569,3 +3569,267 @@ button.menu-toggle { display: none; }
   border-left: 2px solid var(--line, rgba(255, 255, 255, 0.16));
   padding-left: 0.7rem;
 }
+
+/* --------------------------------------------------- the templates, as cards */
+
+.template-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.template-card {
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff06;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.template-card.is-open {
+  border-color: #ff2bd655;
+  box-shadow: 0 0 0 1px #ff2bd644;
+}
+
+.template-card:hover {
+  transform: translateY(-1px);
+}
+
+.template-card-open {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.template-shot,
+.showcase-shot {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #0b0b0f;
+}
+
+.shot-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.shot-plate {
+  width: 100%;
+  height: 100%;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  background:
+    repeating-linear-gradient(135deg, #ffffff08 0 12px, transparent 12px 24px),
+    #0f0f14;
+  border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+}
+
+.shot-plate-address {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  opacity: 0.85;
+  word-break: break-all;
+}
+
+.shot-plate-note {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.5;
+}
+
+.template-card-body {
+  padding: 0.7rem 0.85rem 0.85rem;
+}
+
+.template-card-body h3 {
+  margin: 0.1rem 0 0.3rem;
+  font-size: 1rem;
+}
+
+.template-detail {
+  border: 1px solid #ff2bd644;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  background: #ffffff05;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.template-detail header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.template-detail h3 {
+  margin: 0.1rem 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.template-demo {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.2));
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+}
+
+.template-detail-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.template-detail-grid h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+.template-detail-grid ul {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.85rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.template-detail-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  border-top: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+  padding-top: 0.6rem;
+}
+
+.template-common {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.template-page-groups {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin: 0.6rem 0;
+}
+
+.template-page-groups h3 {
+  font-size: 0.95rem;
+  margin: 0 0 0.3rem;
+}
+
+.template-page-groups ul {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.85rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+/* --------------------------------------------------------- the wall of work */
+
+.showcase-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.showcase-card {
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff06;
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase-shot {
+  border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+}
+
+.showcase-body {
+  padding: 0.8rem 0.9rem 1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.showcase-body h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.showcase-facts {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.showcase-facts div {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: space-between;
+  border-bottom: 1px dotted var(--line, rgba(255, 255, 255, 0.12));
+  padding-bottom: 0.15rem;
+}
+
+.showcase-facts dt {
+  opacity: 0.65;
+}
+
+.showcase-facts dd {
+  margin: 0;
+  text-align: right;
+}
+
+.showcase-links {
+  margin: 0.2rem 0 0;
+}
+
+.showcase-references {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.showcase-reference {
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+  background: #ffffff05;
+}
+
+.showcase-reference > div {
+  padding: 0.55rem 0.7rem 0.7rem;
+}
+
+.showcase-reference h3 {
+  margin: 0 0 0.2rem;
+  font-size: 0.9rem;
+}

@@ -1,6 +1,6 @@
 # DJKC Studio
 
-> 314 things in one space: 7 business templates, 8 packs of processes, 31 pages the build writes, 26 todos and 50 shipped changes. The same data drives the 3D Atlas and this file.
+> 322 things in one space: 7 business templates, 8 packs of processes, 31 pages the build writes, 26 todos and 50 shipped changes. The same data drives the 3D Atlas and this file.
 
 ## What it is
 
@@ -214,4 +214,4 @@ A page checker for SEO, AEO and GEO — /process/page-audit.html
 Product catalogue from a supplier CSV — /process/supplier-catalogue.html
 ```
 
-Measured: 314 nodes, 45 edges, 9 districts.
+Measured: 322 nodes, 45 edges, 9 districts.

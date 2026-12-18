@@ -13,7 +13,7 @@
  */
 import { TABS, type Group, type Tab } from "./tabs";
 
-export type StudioDistrictId = "entrance" | "workshop" | "observatory" | "counting" | "library" | "gallery";
+export type StudioDistrictId = "entrance" | "workshop" | "observatory" | "counting" | "library" | "gallery" | "showroom";
 
 export interface StudioDistrict {
   id: StudioDistrictId;
@@ -67,11 +67,21 @@ export const STUDIO_DISTRICTS: StudioDistrict[] = [
     colour: "#7dd3fc",
     at: [84, 12],
   },
+  {
+    id: "showroom",
+    label: "The Showroom",
+    blurb:
+      "What a site can start as and what it looks like when it lands: the seven business templates, and every property with its picture on the wall.",
+    colour: "#f9a8d4",
+    at: [50, 8],
+  },
 ];
 
 const DISTRICT_OF: Record<Tab, StudioDistrictId> = {
   data: "library",
   history: "library",
+  templates: "showroom",
+  showcase: "showroom",
   index: "gallery",
   bench: "observatory",
   projects: "entrance",
@@ -133,6 +143,14 @@ export const ROOMS: Record<Tab, { room: string; holds: string[] }> = {
   deploys: { room: "The signal tower", holds: ["What is serving, and from which commit", "A build in flight", "A failed build, said separately"] },
   atlas: { room: "The sky", holds: ["Every project, process and page at once", "Districts on measured arms", "Fly it with the keyboard"] },
   city: { room: "The corridor", holds: ["A room per district", "A project's own room behind it", "Everything at the scale of a person"] },
+  templates: {
+    room: "The pattern room",
+    holds: ["Seven business templates", "The pages, schema and integrations of each", "The demo the build writes"],
+  },
+  showcase: {
+    room: "The wall of work",
+    holds: ["Every property, with our picture", "What each one is for", "The sites we learn from, kept apart"],
+  },
   history: { room: "The corridor of dates", holds: ["Every commit in the window", "The incidents, pinned", "Which folder changed when"] },
   data: { room: "The strong room", holds: ["What is public and what is not", "The four guards, by file", "The incidents behind them"] },
   board: { room: "The chalkboard room", holds: ["Now, Next and Later", "Notes you can drag", "The registry untouched"] },

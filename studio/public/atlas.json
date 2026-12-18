@@ -2,7 +2,7 @@
   "name": "DJKC Studio",
   "what": "A studio of sites and the processes they are made of, a shop, an artist site, and a space that draws all of it.",
   "measured": {
-    "nodes": 314,
+    "nodes": 322,
     "edges": 45,
     "districts": 9,
     "byKind": {
@@ -12,8 +12,8 @@
       "page": 31,
       "project": 4,
       "component": 24,
-      "room": 28,
-      "part": 99,
+      "room": 30,
+      "part": 105,
       "built": 7,
       "todo": 26,
       "link": 29,
@@ -80,7 +80,7 @@
       "id": "studio",
       "label": "The Studio itself",
       "blurb": "Every component of this interface — the header, the tabs, the gate, the cards — each one a star you can open.",
-      "holds": 147
+      "holds": 155
     }
   ],
   "pages": [

@@ -1,6 +1,6 @@
 # Everything in the Atlas
 
-470 things: 28 tabs, 28 places, 4 projects, 405 nodes, 5 controls.
+488 things: 30 tabs, 30 places, 4 projects, 419 nodes, 5 controls.
 
 ## Projects
 
@@ -62,6 +62,11 @@
 - **Pitch sheet** — The prospect desk — A prospect's URL in, a one-page audit out: five faults, what each costs, what to do first, and the package that fits — kept in a list you can reopen, with the email to send and a link to the site. (`#tab=pitch`)
 - **Money** — The counting room — The ways SiteBuildup can be paid: a deposit, an invoice, a monthly care plan, a card reader — what each is for, what it needs, and what is already in the code. (`#tab=payments`)
 - **Supplier** — The trade desk — A distributor's email, and the website it is really asking about: the three answers to send, the four commitments in plain words, and the checklist the shop has to pass. (`#tab=supplier`)
+
+## Rooms — The Showroom
+
+- **Templates** — The pattern room — The seven business templates as cards: the picture of each demo, the pages it ships, the schema those pages carry, and what the business still needs before it can trade — with every page the Studio has written underneath. (`#tab=templates`)
+- **The work** — The wall of work — Every property with the picture we took of it: the band, the shop, the Studio, the CRM — and the sites worth looking at kept on the same wall. (`#tab=showcase`)
 
 ## In the sky — The library
 
@@ -310,6 +315,17 @@
 - **The aim pad** — The aim pad — part of The sky (`#atlas/part-atlas-aim-pad`)
 - **The tour** — The tour — part of The sky (`#atlas/part-atlas-tour`)
 
+## In the sky — The Showroom
+
+- **The pattern room** — Templates — The Showroom · Build (`#atlas/room-templates`)
+- **Seven business templates** — Seven business templates — part of The pattern room (`#atlas/part-templates-seven-business-templates`)
+- **The pages, schema and integrations of each** — The pages, schema and integrations of each — part of The pattern room (`#atlas/part-templates-the-pages-schema-and-integrations-of-each`)
+- **The demo the build writes** — The demo the build writes — part of The pattern room (`#atlas/part-templates-the-demo-the-build-writes`)
+- **The wall of work** — The work — The Showroom · Look around (`#atlas/room-showcase`)
+- **Every property, with our picture** — Every property, with our picture — part of The wall of work (`#atlas/part-showcase-every-property-with-our-picture`)
+- **What each one is for** — What each one is for — part of The wall of work (`#atlas/part-showcase-what-each-one-is-for`)
+- **The sites we learn from, kept apart** — The sites we learn from, kept apart — part of The wall of work (`#atlas/part-showcase-the-sites-we-learn-from-kept-apart`)
+
 ## In the sky — The shelf
 
 - **The Studio** — Inventory, a feature library, agent drafts, pull requests and a merge gate that will not merge its own work. (`#atlas/built-studio`)
@@ -534,6 +550,15 @@
 - **Four commitments, in plain words** — supplier — Four commitments, in plain words (`#tab=supplier`)
 - **The checklist the shop must pass** — supplier — The checklist the shop must pass (`#tab=supplier`)
 
+## The Studio — The Showroom
+
+- **Seven business templates** — templates — Seven business templates (`#tab=templates`)
+- **The pages, schema and integrations of each** — templates — The pages, schema and integrations of each (`#tab=templates`)
+- **The demo the build writes** — templates — The demo the build writes (`#tab=templates`)
+- **Every property, with our picture** — showcase — Every property, with our picture (`#tab=showcase`)
+- **What each one is for** — showcase — What each one is for (`#tab=showcase`)
+- **The sites we learn from, kept apart** — showcase — The sites we learn from, kept apart (`#tab=showcase`)
+
 ## Tabs
 
 - **Index** — One page with everything in the Studio: every tab as a link, every document, and plain explanations of the Atlas and of the Studio itself. (`#tab=index`)
@@ -557,6 +582,8 @@
 - **Anatomy (3D)** — A page as the parts it is made of, standing in the room: the header as a band, the sidebar beside the content, the hero above it. Read from the HTML, not photographed, so you can turn it and see the proportions. (`#tab=anatomy`)
 - **AEO & GEO** — The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network. (`#tab=answers`)
 - **Places** — The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it. (`#tab=places`)
+- **Templates** — The seven business templates as cards: the picture of each demo, the pages it ships, the schema those pages carry, and what the business still needs before it can trade — with every page the Studio has written underneath. (`#tab=templates`)
+- **The work** — Every property with the picture we took of it: the band, the shop, the Studio, the CRM — and the sites worth looking at kept on the same wall. (`#tab=showcase`)
 - **History** — Every commit in the window, grouped by month, with the incidents pinned to the commit that caused them. Read from git, so the mistakes are still on the rail. (`#tab=history`)
 - **Data** — What is public, what is private and what is secret, each with the file that enforces it — and the incidents that put the guards there. The repository is public: this is what that costs, and what it must never cost again. (`#tab=data`)
 - **Where each is** — Every property against the same six stages — brief, built, published, measured, answerable, earning — with what proves each one, what needs doing next, and a hologram of what is actually inside it. (`#tab=where`)

@@ -1,6 +1,6 @@
 # The Atlas of the Studio
 
-28 places in 6 districts — every tab the Studio has, with what is inside it.
+30 places in 7 districts — every tab the Studio has, with what is inside it.
 
 ## The Entrance
 
@@ -305,4 +305,28 @@ Fly through every project, process, pathway and blog post at once. Works with th
 - Every project, process and page at once
 - Districts on measured arms
 - Fly it with the keyboard
+
+## The Showroom
+
+What a site can start as and what it looks like when it lands: the seven business templates, and every property with its picture on the wall.
+
+### The pattern room — Templates
+
+[Open it](#tab=templates)
+
+The seven business templates as cards: the picture of each demo, the pages it ships, the schema those pages carry, and what the business still needs before it can trade — with every page the Studio has written underneath.
+
+- Seven business templates
+- The pages, schema and integrations of each
+- The demo the build writes
+
+### The wall of work — The work
+
+[Open it](#tab=showcase)
+
+Every property with the picture we took of it: the band, the shop, the Studio, the CRM — and the sites worth looking at kept on the same wall.
+
+- Every property, with our picture
+- What each one is for
+- The sites we learn from, kept apart
 

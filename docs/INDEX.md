@@ -1,6 +1,6 @@
 # Everything in the Studio
 
-28 tabs · 3 ways into the Atlas · 23 documents · 3 live sites.
+30 tabs · 3 ways into the Atlas · 23 documents · 3 live sites.
 
 The links in this document are of two kinds: `#tab=…` and `#atlas` open something in the Studio, and `docs/…` is a generated document in this repository.
 
@@ -24,6 +24,7 @@ Making things: pages, parts, setups, and the changes themselves.
 - **Feature library** — `#tab=features` — What already ships, ready to copy into another project.
 - **Builder** — `#tab=builder` — Assemble a page out of parts, see it whole, and take it away as HTML or as a brief.
 - **Standards** — `#tab=standards` — Everything a website should have, scored against the shop and the band — with the gaps named and the two best examples of each line.
+- **Templates** — `#tab=templates` — The seven business templates as cards: the picture of each demo, the pages it ships, the schema those pages carry, and what the business still needs before it can trade — with every page the Studio has written underneath.
 - **Where each is** — `#tab=where` — Every property against the same six stages — brief, built, published, measured, answerable, earning — with what proves each one, what needs doing next, and a hologram of what is actually inside it.
 - **Money** — `#tab=payments` — The ways SiteBuildup can be paid: a deposit, an invoice, a monthly care plan, a card reader — what each is for, what it needs, and what is already in the code.
 
@@ -52,6 +53,7 @@ Seeing things: the estate from above, the board, the money, and the places every
 - **City** — `#tab=city` — Walk the building: a corridor with a room for every district. Stand in the Projects room and open one, and its own room holds every page and the links between them. Everything in the Atlas, at the scale of a person.
 - **Anatomy (3D)** — `#tab=anatomy` — A page as the parts it is made of, standing in the room: the header as a band, the sidebar beside the content, the hero above it. Read from the HTML, not photographed, so you can turn it and see the proportions.
 - **Places** — `#tab=places` — The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it.
+- **The work** — `#tab=showcase` — Every property with the picture we took of it: the band, the shop, the Studio, the CRM — and the sites worth looking at kept on the same wall.
 - **History** — `#tab=history` — Every commit in the window, grouped by month, with the incidents pinned to the commit that caused them. Read from git, so the mistakes are still on the rail.
 - **Data** — `#tab=data` — What is public, what is private and what is secret, each with the file that enforces it — and the incidents that put the guards there. The repository is public: this is what that costs, and what it must never cost again.
 - **Board** — `#tab=board` — The todo lane on a chalkboard: drag a note between Now, Next and Later, pick up the chalk, and leave the registry itself untouched.

@@ -1,6 +1,6 @@
 # Everything in the Studio
 
-170 things: 28 tabs, 28 places, 4 projects, 95 nodes, 15 documents.
+180 things: 30 tabs, 30 places, 4 projects, 101 nodes, 15 documents.
 
 ## Tabs
 
@@ -25,6 +25,8 @@
 - **Anatomy (3D)** — A page as the parts it is made of, standing in the room: the header as a band, the sidebar beside the content, the hero above it. Read from the HTML, not photographed, so you can turn it and see the proportions. (`#tab=anatomy`)
 - **AEO & GEO** — The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network. (`#tab=answers`)
 - **Places** — The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it. (`#tab=places`)
+- **Templates** — The seven business templates as cards: the picture of each demo, the pages it ships, the schema those pages carry, and what the business still needs before it can trade — with every page the Studio has written underneath. (`#tab=templates`)
+- **The work** — Every property with the picture we took of it: the band, the shop, the Studio, the CRM — and the sites worth looking at kept on the same wall. (`#tab=showcase`)
 - **History** — Every commit in the window, grouped by month, with the incidents pinned to the commit that caused them. Read from git, so the mistakes are still on the rail. (`#tab=history`)
 - **Data** — What is public, what is private and what is secret, each with the file that enforces it — and the incidents that put the guards there. The repository is public: this is what that costs, and what it must never cost again. (`#tab=data`)
 - **Where each is** — Every property against the same six stages — brief, built, published, measured, answerable, earning — with what proves each one, what needs doing next, and a hologram of what is actually inside it. (`#tab=where`)
@@ -56,6 +58,8 @@
 - **Anatomy (3D)** — The cutting room — A page as the parts it is made of, standing in the room: the header as a band, the sidebar beside the content, the hero above it. Read from the HTML, not photographed, so you can turn it and see the proportions. (`#tab=anatomy`)
 - **AEO & GEO** — The answering room — The two engines that quote: what an answer engine can lift from a page, and whether a generative engine can check its facts. Works on pasted or saved HTML, with no key and no network. (`#tab=answers`)
 - **Places** — The map table — The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it. (`#tab=places`)
+- **Templates** — The pattern room — The seven business templates as cards: the picture of each demo, the pages it ships, the schema those pages carry, and what the business still needs before it can trade — with every page the Studio has written underneath. (`#tab=templates`)
+- **The work** — The wall of work — Every property with the picture we took of it: the band, the shop, the Studio, the CRM — and the sites worth looking at kept on the same wall. (`#tab=showcase`)
 - **History** — The corridor of dates — Every commit in the window, grouped by month, with the incidents pinned to the commit that caused them. Read from git, so the mistakes are still on the rail. (`#tab=history`)
 - **Data** — The strong room — What is public, what is private and what is secret, each with the file that enforces it — and the incidents that put the guards there. The repository is public: this is what that costs, and what it must never cost again. (`#tab=data`)
 - **Where each is** — The map room — Every property against the same six stages — brief, built, published, measured, answerable, earning — with what proves each one, what needs doing next, and a hologram of what is actually inside it. (`#tab=where`)
@@ -183,6 +187,15 @@
 - **A distributor's three questions** — supplier — A distributor's three questions (`#tab=supplier`)
 - **Four commitments, in plain words** — supplier — Four commitments, in plain words (`#tab=supplier`)
 - **The checklist the shop must pass** — supplier — The checklist the shop must pass (`#tab=supplier`)
+
+## The Studio — The Showroom
+
+- **Seven business templates** — templates — Seven business templates (`#tab=templates`)
+- **The pages, schema and integrations of each** — templates — The pages, schema and integrations of each (`#tab=templates`)
+- **The demo the build writes** — templates — The demo the build writes (`#tab=templates`)
+- **Every property, with our picture** — showcase — Every property, with our picture (`#tab=showcase`)
+- **What each one is for** — showcase — What each one is for (`#tab=showcase`)
+- **The sites we learn from, kept apart** — showcase — The sites we learn from, kept apart (`#tab=showcase`)
 
 ## Written down
 

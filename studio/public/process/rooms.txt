@@ -189,7 +189,7 @@ The pages — 31
   · llms.txt
   · llms-full.txt
 
-The Studio itself — 147
+The Studio itself — 155
   Every component of this interface — the header, the tabs, the gate, the cards — each one a star you can open.
   · The header
   · The tab row
@@ -338,3 +338,11 @@ The Studio itself — 147
   · A project's space
   · The aim pad
   · The tour
+  · The pattern room
+  · Seven business templates
+  · The pages, schema and integrations of each
+  · The demo the build writes
+  · The wall of work
+  · Every property, with our picture
+  · What each one is for
+  · The sites we learn from, kept apart

@@ -1,6 +1,6 @@
 # Every part of the Studio
 
-28 rooms · 95 parts in 6 categories — every part of the Studio, each one a thing you can open.
+30 rooms · 101 parts in 7 categories — every part of the Studio, each one a thing you can open.
 
 ## The Entrance
 
@@ -248,4 +248,22 @@
 - **A project's space** — Go in to any project and its pages stand on a ring around it, each one read live as the room opens — the project space, inside the sky rather than beside it. (`#atlas/stars`)
 - **The aim pad** — ▲ and ▼ tip your aim up to 76° and forward follows it; X switches between aim-flight and level flight, and the choice is remembered. (`#tab=atlas`)
 - **The tour** — One stop per district, one sentence each, flown for you — the way to see the shape of the space before steering it. (`#tab=atlas`)
+
+## The Showroom
+
+### The pattern room — Templates
+
+[Open it](#tab=templates)
+
+- **Seven business templates** — in The pattern room, The Showroom (`#tab=templates`)
+- **The pages, schema and integrations of each** — in The pattern room, The Showroom (`#tab=templates`)
+- **The demo the build writes** — in The pattern room, The Showroom (`#tab=templates`)
+
+### The wall of work — The work
+
+[Open it](#tab=showcase)
+
+- **Every property, with our picture** — in The wall of work, The Showroom (`#tab=showcase`)
+- **What each one is for** — in The wall of work, The Showroom (`#tab=showcase`)
+- **The sites we learn from, kept apart** — in The wall of work, The Showroom (`#tab=showcase`)
 

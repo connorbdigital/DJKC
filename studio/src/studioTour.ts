@@ -44,6 +44,9 @@ export const STUDIO_ROUTE: Tab[] = [
   "builder",
   "anatomy",
   "packs",
+  /* Start from a pattern, then look at what it became: the two showroom rooms are
+     worth walking even when nothing is being built. */
+  "templates",
   "features",
   "draft",
   "search",
@@ -59,6 +62,7 @@ export const STUDIO_ROUTE: Tab[] = [
   "pitch",
   "universal",
   "anything",
+  "showcase",
   "places",
   "index",
   "city",

@@ -139,7 +139,7 @@ describe("the categories, written down", () => {
 
   it("says how many rooms and parts there are", () => {
     expect(markdown).toContain(studioPartsLine());
-    expect(studioPartsLine()).toMatch(/^\d+ rooms · \d+ parts in 6 categories/);
+    expect(studioPartsLine()).toMatch(new RegExp(`^\\d+ rooms · \\d+ parts in ${STUDIO_DISTRICTS.length} categories`));
   });
 
   it("lists every room under its category, with every part inside it", () => {

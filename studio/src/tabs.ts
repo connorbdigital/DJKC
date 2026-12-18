@@ -35,7 +35,9 @@ export type Tab =
   | "where"
   | "places"
   | "data"
-  | "history";
+  | "history"
+  | "templates"
+  | "showcase";
 
 /** `#tab=shelf` opens that tab, and `#atlas/<node>` has to open the space.
  *  A link you cannot share is a link you have to describe instead. */
@@ -186,6 +188,22 @@ export const TABS: { id: Tab; label: string; blurb: string; group: Group; glyph:
     glyph: "⌗",
     blurb:
       "The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it.",
+  },
+  {
+    id: "templates",
+    label: "Templates",
+    group: "build",
+    glyph: "▦",
+    blurb:
+      "The seven business templates as cards: the picture of each demo, the pages it ships, the schema those pages carry, and what the business still needs before it can trade — with every page the Studio has written underneath.",
+  },
+  {
+    id: "showcase",
+    label: "The work",
+    group: "look",
+    glyph: "◫",
+    blurb:
+      "Every property with the picture we took of it: the band, the shop, the Studio, the CRM — and the sites worth looking at kept on the same wall.",
   },
   {
     id: "history",

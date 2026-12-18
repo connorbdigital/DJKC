@@ -1277,7 +1277,7 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
   });
 
   /* ------------------------------------------------- the Studio, room by room */
-  /* Six categories — the Studio's own districts — laid out around the arm, a ring
+  /* One category per Studio district — laid out around the arm, a ring
      of rooms inside each, and a ring of parts inside every room. So the arm is not
      a ring of suns any more: it is a map of the Studio, and every part of every tab
      is a thing in the sky that can be found, flown to and clicked rather than a
