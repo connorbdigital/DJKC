@@ -124,15 +124,18 @@ it('lets the desk remove a subscriber on request', async () => {
 });
 
 it('offers a Stripe deposit when configured and records the payment on return', async () => {
+  vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_123');
   vi.stubEnv('KV_REST_API_URL', 'https://store.test');
   vi.stubEnv('KV_REST_API_TOKEN', 'token');
   vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_123');
   vi.stubEnv('SITE_URL', 'https://kaysie.sitebuildup.co.uk');
-  const booking = { ...valid, id: 'BK-ABC123', status: 'requested', createdAt: '2026-11-20T10:00:00.000Z' };
-  const fetch = vi.fn(async (url: string, _init?: RequestInit) => {
+  const booking = { ...valid, id: 'BK-ABC123', quotedAmount: 1100, status: 'requested', createdAt: '2026-11-20T10:00:00.000Z' };
+  const fetch = vi.fn(async (url: string, init?: RequestInit) => {
     if (String(url).endsWith('/v1/checkout/sessions')) return { ok: true, json: async () => ({ url: 'https://checkout.stripe.com/c/pay/cs_test_1' }) };
-    if (String(url).includes('/v1/checkout/sessions/cs_test_1')) return { ok: true, json: async () => ({ payment_status: 'paid', client_reference_id: 'BK-ABC123', amount_total: 55000, metadata: { bookingId: 'BK-ABC123' } }) };
+    if (String(url).includes('/v1/checkout/sessions/cs_test_1')) return { ok: true, json: async () => ({ payment_status: 'paid', currency: 'gbp', client_reference_id: 'BK-ABC123', amount_total: 55000, metadata: { bookingId: 'BK-ABC123', mode: 'deposit', quotedAmount: '1100' } }) };
     if (String(url).includes('/v1/checkout/sessions/cs_test_2')) return { ok: true, json: async () => ({ payment_status: 'unpaid', client_reference_id: 'BK-ABC123' }) };
+    const command = JSON.parse(String(init?.body ?? '[]'));
+    if (command[0] === 'HSETNX') return { ok: true, json: async () => ({ result: 1 }) };
     return { ok: true, json: async () => ({ result: JSON.stringify(booking) }) };
   });
   vi.stubGlobal('fetch', fetch);

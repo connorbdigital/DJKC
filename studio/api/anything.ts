@@ -1,4 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { clientKey, createLimiter, retryAfterSeconds } from "../src/rateLimit.js";
+import { actionAuthorized } from "./actionAuth.js";
 import {
   ANYTHING_KEYS,
   ME_PATH,
@@ -32,6 +34,8 @@ import {
 
 const TIMEOUT_MS = 12_000;
 const MAX_BYTES = 2_000_000;
+const MAX_POST_BYTES = 32_000;
+const generateLimiter = createLimiter({ limit: 5, windowMs: 60_000 });
 
 const json = (res: ServerResponse, status: number, body: unknown) => {
   res.statusCode = status;
@@ -399,7 +403,16 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   }
 
   const chunks: Buffer[] = [];
-  for await (const chunk of req) chunks.push(Buffer.from(chunk));
+  let size = 0;
+  for await (const chunk of req) {
+    const buffer = Buffer.from(chunk);
+    size += buffer.byteLength;
+    if (size > MAX_POST_BYTES) {
+      json(res, 413, { ok: false, error: "That request is too large." });
+      return;
+    }
+    chunks.push(buffer);
+  }
 
   let payload: { path?: unknown; generate?: unknown };
   try {
@@ -412,6 +425,16 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   /* The one write. Checked before the path rules, because it is a rule of its
      own: the read allowlist has no way to express "and this one POST". */
   if (payload.generate !== undefined) {
+    if (!actionAuthorized(req)) {
+      json(res, 401, { ok: false, error: "A valid Studio action token is required to start a build." });
+      return;
+    }
+    const limit = generateLimiter.check(clientKey(req.headers));
+    if (!limit.allowed) {
+      res.setHeader("Retry-After", retryAfterSeconds(limit));
+      json(res, 429, { ok: false, error: "Build request limit reached. Wait a minute before starting another." });
+      return;
+    }
     await generate(payload.generate, candidates, res);
     return;
   }

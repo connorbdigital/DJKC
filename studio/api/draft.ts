@@ -1,4 +1,9 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { clientKey, createLimiter, retryAfterSeconds } from "../src/rateLimit.js";
+import { actionAuthorized } from "./actionAuth.js";
+
+const draftLimiter = createLimiter({ limit: 3, windowMs: 60_000 });
+const MAX_REQUEST_BYTES = 32_000;
 
 /**
  * Drafts a change proposal. It does NOT touch GitHub — the browser shows the
@@ -77,10 +82,23 @@ export default async function draft(req: IncomingMessage & { body?: unknown }, r
     return send(405, { error: "POST required" });
   }
 
+  if (!actionAuthorized(req)) return send(401, { error: "A valid Studio action token is required for paid drafting." });
+  const limit = draftLimiter.check(clientKey(req.headers));
+  if (!limit.allowed) {
+    res.setHeader("Retry-After", retryAfterSeconds(limit));
+    return send(429, { error: "Draft limit reached. Wait a minute before asking again." });
+  }
   let body = (req.body ?? null) as DraftRequest | null;
+  if (body && Buffer.byteLength(JSON.stringify(body)) > MAX_REQUEST_BYTES) return send(413, { error: "That draft request is too large." });
   if (!body && typeof req.on === "function") {
     const chunks: Buffer[] = [];
-    for await (const chunk of req) chunks.push(chunk as Buffer);
+    let size = 0;
+    for await (const chunk of req) {
+      const buffer = Buffer.from(chunk as Buffer);
+      size += buffer.byteLength;
+      if (size > MAX_REQUEST_BYTES) return send(413, { error: "That draft request is too large." });
+      chunks.push(buffer);
+    }
     const text = Buffer.concat(chunks).toString("utf8");
     if (text) {
       try {

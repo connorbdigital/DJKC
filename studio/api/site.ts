@@ -109,17 +109,30 @@ async function readPage(target: URL, signal: AbortSignal): Promise<PageResult> {
 async function readSitemap(target: URL, signal: AbortSignal): Promise<string | null> {
   try {
     const response = await fetch(new URL("/sitemap.xml", target).toString(), {
-      redirect: "follow",
+      redirect: "manual",
       signal,
       headers: {
         "User-Agent": "KC-Studio site check (+https://github.com/connorbdigital/DJKC)",
         Accept: "application/xml,text/xml",
       },
     });
-    if (!response.ok) return null;
-    const text = await response.text();
-    if (text.length > MAX_BYTES) return null;
-    return text;
+    if (!response.ok || (response.status >= 300 && response.status < 400)) return null;
+    const reader = response.body?.getReader();
+    if (!reader) return null;
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      size += value.byteLength;
+      if (size > MAX_BYTES) {
+        await reader.cancel().catch(() => {});
+        return null;
+      }
+      chunks.push(value);
+    }
+    return new TextDecoder().decode(Buffer.concat(chunks.map((chunk) => Buffer.from(chunk))));
   } catch {
     return null;
   }
@@ -169,24 +182,39 @@ type ImageResult = { ok: true; body: Buffer; type: string } | { ok: false; statu
  */
 async function readImage(target: URL, signal: AbortSignal): Promise<ImageResult> {
   const response = await fetch(target.toString(), {
+    redirect: "manual",
     signal,
     headers: {
       "User-Agent": "KC-Studio plate (+https://github.com/connorbdigital/DJKC)",
       Accept: "image/avif,image/webp,image/png,image/jpeg,image/svg+xml,image/*;q=0.8",
     },
   });
+  if (response.status >= 300 && response.status < 400) return { ok: false, status: 400, error: "That picture redirects; only a direct public image address is accepted." };
   if (!response.ok) return { ok: false, status: 404, error: `That picture answered ${response.status}.` };
 
   const type = (response.headers.get("content-type") ?? "").split(";")[0]!.trim().toLowerCase();
-  if (!type.startsWith("image/")) {
-    return { ok: false, status: 415, error: `That address is ${type || "not an image"}, so it cannot be a picture.` };
+  if (!["image/avif", "image/webp", "image/png", "image/jpeg", "image/gif"].includes(type)) {
+    return { ok: false, status: 415, error: `That address is ${type || "not a supported raster image"}; only AVIF, WebP, PNG, JPEG and GIF are accepted.` };
   }
   const declared = Number(response.headers.get("content-length") ?? "0");
   if (declared > MAX_IMAGE_BYTES) return { ok: false, status: 413, error: "That picture is too large to draw." };
 
-  const body = Buffer.from(await response.arrayBuffer());
-  if (body.byteLength > MAX_IMAGE_BYTES) return { ok: false, status: 413, error: "That picture is too large to draw." };
-  return { ok: true, body, type };
+  const reader = response.body?.getReader();
+  if (!reader) return { ok: false, status: 404, error: "That picture had no content." };
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (!value) continue;
+    size += value.byteLength;
+    if (size > MAX_IMAGE_BYTES) {
+      await reader.cancel().catch(() => {});
+      return { ok: false, status: 413, error: "That picture is too large to draw." };
+    }
+    chunks.push(value);
+  }
+  return { ok: true, body: Buffer.concat(chunks.map((chunk) => Buffer.from(chunk))), type };
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {

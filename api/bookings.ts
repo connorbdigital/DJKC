@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { clientKey, createSharedLimiter } from '../src/rateLimit.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { AREA_GROUPS, MAX_OFFER, MIN_OFFER, TIERS, priceValue } from '../src/data.js';
 import { command, pairsFromHash, sameToken, store } from './store.js';
@@ -41,9 +42,6 @@ const clean = (value: unknown, max: number) => (typeof value === 'string' ? valu
 const isoDate = (value: unknown) => (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '');
 const csvCell = (value: string) => `"${value.replace(/"/g, '""')}"`;
 
-let windowStart = 0;
-let requests = 0;
-
 async function read(client: ReturnType<typeof store> & object, id: string) {
   const { result } = await command(client, ['HGET', BOOKINGS_KEY, id]);
   return typeof result === 'string' ? (JSON.parse(result) as Booking) : null;
@@ -60,13 +58,6 @@ export default async function bookings(req: IncomingMessage & { body?: unknown }
 
   if (req.method === 'POST') {
     if (!req.headers['content-type']?.startsWith('application/json')) return send(415, { error: 'Expected JSON' });
-    if (Date.now() - windowStart >= 3_600_000) {
-      windowStart = Date.now();
-      requests = 0;
-    }
-    if (requests >= 12) return send(429, { error: 'Too many requests' });
-    requests++;
-
     const body = (req.body ?? {}) as Record<string, unknown>;
     const name = clean(body.name, 80);
     const email = clean(body.email, 254).toLowerCase();
@@ -101,8 +92,21 @@ export default async function bookings(req: IncomingMessage & { body?: unknown }
       return send(status, body);
     }
 
+    /* Count only valid enquiries, and use Redis so all serverless instances share
+       one hourly allowance per visitor instead of resetting on cold starts. */
+    const decision = await createSharedLimiter(
+      { limit: 12, windowMs: 3_600_000, prefix: 'bookings:post' },
+      { command: (args) => command(client, args) },
+    ).check(clientKey(req.headers));
+    if (!decision.allowed) {
+      res.setHeader('Retry-After', String(Math.max(1, Math.ceil(decision.retryAfterMs / 1000))));
+      res.setHeader('X-RateLimit-Limit', '12');
+      res.setHeader('X-RateLimit-Remaining', '0');
+      return send(429, { error: 'Too many requests' });
+    }
+
     const booking: Booking = {
-      id: `BK-${randomUUID().slice(0, 6).toUpperCase()}`,
+      id: `BK-${randomUUID().replace(/-/g, '').slice(0, 20).toUpperCase()}`,
       name, email, venue, area, date, package: pkg, message,
       status: 'requested',
       createdAt: new Date().toISOString(),
@@ -111,8 +115,8 @@ export default async function bookings(req: IncomingMessage & { body?: unknown }
       ...(pay !== 'none' ? { paymentMode: pay } : {}),
     };
     try {
-      const settled = await command(client, ['HSET', BOOKINGS_KEY, booking.id, JSON.stringify(booking)]);
-      if (settled.result === undefined && !('result' in settled)) throw new Error('not stored');
+      const settled = await command(client, ['HSETNX', BOOKINGS_KEY, booking.id, JSON.stringify(booking)]);
+      if (Number(settled.result) !== 1) throw new Error('booking reference collision');
       const notified = await notifyDesk(booking);
       /* Always mint a deposit link when a price is known, so the desk can still
          ask for it later — paying up front is the enquirer's choice, not a gate. */
