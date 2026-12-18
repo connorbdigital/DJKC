@@ -1,12 +1,16 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   COMMITS,
   TIMELINE,
+  activity,
   anchors,
   commitHref,
   dayLabel,
   folderCounts,
+  folderSpan,
   months,
+  pinnedShas,
+  searchCommits,
   timelineLine,
   type Commit,
 } from "../timeline";
@@ -14,16 +18,16 @@ import {
 /**
  * The repository's history, with the mistakes left in it.
  *
- * Three things, in the order a person needs them when something has gone wrong:
- * **the incidents first** — what happened, pinned to the commit that did it; then
- * **the rail** — every commit in the window, grouped by the month somebody lived
- * through; then **the folders**, so "when did the CRM last change?" is one click.
+ * The whole page is one idea: a commit and an incident are the same event seen
+ * twice, and nobody keeps them next to each other. So the rail is the page, the
+ * incidents are marks on it, and everything else — the search, the folder chips,
+ * the bars — is a way of getting to a particular line rather than a dashboard.
  *
- * The rail is a snapshot read from `git log`, not a live feed: the file it reads
- * records the day it was read, and the page says that day out loud. A history page
- * that pretended to be current would be the one page you could not trust about
- * whether something was current.
+ * The snapshot is read from `git log` at build time and records the day it was read.
+ * This page says that day out loud, because a history that pretended to be live
+ * would be the one page you could not use to check whether something was current.
  */
+
 const LINK = (sha: string) => commitHref(sha);
 
 function Row({ commit, marked }: { commit: Commit; marked: string[] }) {
@@ -47,12 +51,44 @@ function Row({ commit, marked }: { commit: Commit; marked: string[] }) {
   );
 }
 
+function Bars({ folded }: { folded: boolean }) {
+  const weeks = useMemo(() => activity(), []);
+  const most = Math.max(...weeks.map((entry) => entry.commits), 1);
+  if (folded) return null;
+  return (
+    <div className="history-bars" role="img" aria-label="Commits per month">
+      {weeks.map((entry) => (
+        <div key={entry.month} className="history-bar" title={`${entry.label}: ${entry.commits} commits, ${entry.files} files`}>
+          <div
+            className="history-bar-fill"
+            style={{ height: `${Math.max(4, Math.round((entry.commits / most) * 100))}%` }}
+          />
+          <span className="history-bar-label">{entry.label.slice(0, 3)}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function History() {
   const [folder, setFolder] = useState<string>("all");
-  const folders = folderCounts();
-  const shown = folder === "all" ? COMMITS : COMMITS.filter((commit) => commit.folders.includes(folder));
+  const [query, setQuery] = useState("");
+  const [onlyPinned, setOnlyPinned] = useState(false);
+  const [bars, setBars] = useState(true);
+
+  const folders = useMemo(() => folderCounts(), []);
+  const pinned = useMemo(() => anchors(), []);
+  const pins = useMemo(() => pinnedShas(), []);
+
+  const shown = useMemo(() => {
+    let list = folder === "all" ? COMMITS : COMMITS.filter((commit) => commit.folders.includes(folder));
+    list = searchCommits(query, list);
+    if (onlyPinned) list = list.filter((commit) => pins.has(commit.sha));
+    return list;
+  }, [folder, query, onlyPinned, pins]);
+
   const groups = months(shown);
-  const pinned = anchors();
+  const span = folder === "all" ? null : folderSpan(folder);
 
   /* Which commit is named by which incident, so the rail can mark it rather than
      leaving the reader to match dates by eye. */
@@ -78,6 +114,16 @@ export function History() {
           The window is the recent history, not all of it. Older commits stay in git and are reachable through the sha
           link on any commit here; what is missing is said rather than quietly dropped.
         </p>
+      </div>
+
+      <div className="history-activity">
+        <div className="history-activity-head">
+          <p className="eyebrow">When the work happened</p>
+          <button type="button" className="chip" onClick={() => setBars((open) => !open)}>
+            {bars ? "hide the bars" : "show the bars"}
+          </button>
+        </div>
+        <Bars folded={!bars} />
       </div>
 
       <div>
@@ -108,10 +154,49 @@ export function History() {
               ))}
             </ul>
             <p className={incident.open.startsWith("Nothing") ? "muted small" : "small data-open"}>
-              {incident.open}
+              {incident.open}{" "}
+              {incident.commits?.length ? (
+                <a href="#tab=data" className="small">
+                  The boundary this produced
+                </a>
+              ) : null}
             </p>
           </article>
         ))}
+      </div>
+
+      <div className="history-controls">
+        <label className="history-search">
+          <span className="sr-only">Search the history</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search a subject, a sha, or a folder"
+            spellCheck={false}
+          />
+        </label>
+        <button
+          type="button"
+          className={onlyPinned ? "chip is-on" : "chip"}
+          aria-pressed={onlyPinned}
+          onClick={() => setOnlyPinned((on) => !on)}
+        >
+          only the pinned ones {pins.size}
+        </button>
+        {(query || folder !== "all" || onlyPinned) && (
+          <button
+            type="button"
+            className="chip"
+            onClick={() => {
+              setQuery("");
+              setFolder("all");
+              setOnlyPinned(false);
+            }}
+          >
+            clear
+          </button>
+        )}
       </div>
 
       <div className="history-filters" role="group" aria-label="Show commits that touched">
@@ -129,8 +214,35 @@ export function History() {
         ))}
       </div>
 
+      {span ? (
+        <p className="muted small history-span">
+          <strong>{span.folder === "root" ? "top level" : span.folder}</strong> — {span.count} commit
+          {span.count === 1 ? "" : "s"}, {span.files} file{span.files === 1 ? "" : "s"}. Last touched{" "}
+          {span.latest ? dayLabel(span.latest.date) : "never"} in{" "}
+          {span.latest ? (
+            <a href={LINK(span.latest.sha)}>
+              <code>{span.latest.sha}</code>
+            </a>
+          ) : null}
+          ; the oldest in this window is{" "}
+          {span.earliest ? (
+            <a href={LINK(span.earliest.sha)}>
+              <code>{span.earliest.sha}</code>
+            </a>
+          ) : null}{" "}
+          ({span.earliest ? dayLabel(span.earliest.date) : "—"}).
+        </p>
+      ) : null}
+
+      <p className="muted small">
+        {shown.length} of {COMMITS.length} commits shown
+        {query ? ` matching “${query}”` : ""}.
+      </p>
+
       {groups.length === 0 ? (
-        <p className="muted">Nothing in this folder in the window that was read.</p>
+        <p className="muted">
+          Nothing in this folder in the window that was read{query ? ` matches “${query}”` : ""}.
+        </p>
       ) : (
         groups.map((group) => (
           <div key={group.month} className="history-month">

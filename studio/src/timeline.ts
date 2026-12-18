@@ -142,3 +142,68 @@ export function anchors(incidents: Incident[] = INCIDENTS, commits: Commit[] = C
 export function inFolder(folder: string, commits: Commit[] = COMMITS): Commit[] {
   return commits.filter((commit) => commit.folders.includes(folder));
 }
+
+/**
+ * Search the window.
+ *
+ * Three ways in, because there are three ways a person remembers a commit: by what
+ * it said, by its sha (somebody pasted it to them), or by which folder it was in.
+ * Case is ignored and nothing is fuzzed — a search that guesses finds the wrong
+ * commit in the same tone as the right one.
+ */
+export function searchCommits(query: string, commits: Commit[] = COMMITS): Commit[] {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return commits;
+  return commits.filter(
+    (commit) =>
+      commit.subject.toLowerCase().includes(needle) ||
+      commit.sha.toLowerCase().startsWith(needle) ||
+      commit.folders.some((folder) => folder.toLowerCase().includes(needle))
+  );
+}
+
+export interface MonthActivity {
+  month: string;
+  label: string;
+  commits: number;
+  files: number;
+}
+
+/** Commits per month, oldest first — a bar chart reads left to right. */
+export function activity(commits: Commit[] = COMMITS): MonthActivity[] {
+  const seen = new Map<string, MonthActivity>();
+  for (const commit of commits) {
+    const month = commit.date.slice(0, 7);
+    const entry = seen.get(month) ?? { month, label: monthLabel(month), commits: 0, files: 0 };
+    entry.commits += 1;
+    entry.files += commit.files;
+    seen.set(month, entry);
+  }
+  return [...seen.values()].sort((a, b) => a.month.localeCompare(b.month));
+}
+
+export interface FolderSpan {
+  folder: string;
+  count: number;
+  files: number;
+  /** The newest commit in the folder, and the oldest one this window holds. */
+  latest?: Commit;
+  earliest?: Commit;
+}
+
+/** When a folder was last touched, and how far back this window can see. */
+export function folderSpan(folder: string, commits: Commit[] = COMMITS): FolderSpan {
+  const found = inFolder(folder, commits);
+  return {
+    folder,
+    count: found.length,
+    files: found.reduce((total, commit) => total + commit.files, 0),
+    latest: found[0],
+    earliest: found.at(-1),
+  };
+}
+
+/** Every sha an incident pins, so the rail can mark them without a second join. */
+export function pinnedShas(incidents: Incident[] = INCIDENTS): Set<string> {
+  return new Set(incidents.flatMap((incident) => incident.commits ?? []));
+}

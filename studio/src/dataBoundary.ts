@@ -31,6 +31,32 @@ export const EXPOSURE_NOTE: Record<Exposure, string> = {
   secret: "A credential. Never in the repository, never in a page, never in a screenshot.",
 };
 
+/** The four places a piece of data can end up. The distinction that matters is
+ *  between the first (public for good) and the last (private, and only for as long
+ *  as the key is). */
+export type Surface = "repo" | "build" | "browser" | "store";
+
+export const SURFACES: { id: Surface; label: string; who: string }[] = [
+  { id: "repo", label: "This repository", who: "anyone with the URL — and its history, forever" },
+  { id: "build", label: "Build logs and deploy output", who: "Vercel, and everyone on the team" },
+  { id: "browser", label: "A page in a browser", who: "whoever can open the page" },
+  { id: "store", label: "A private store", who: "the deployment, holding a key" },
+];
+
+export type Verdict = "fine" | "care" | "never";
+
+export const VERDICT_LABEL: Record<Verdict, string> = {
+  fine: "Belongs here",
+  care: "Only with care",
+  never: "Never",
+};
+
+export const VERDICT_NOTE: Record<Verdict, string> = {
+  fine: "This is what the surface is for.",
+  care: "Allowable in some form, and the form is the whole argument.",
+  never: "Not in any form, not even briefly, not even packed.",
+};
+
 export interface BoundaryEntry {
   what: string;
   /** Where it lives, or where it deliberately does not. */
@@ -40,6 +66,9 @@ export interface BoundaryEntry {
   holds: string;
   /** Why it sits where it sits. */
   why: string;
+  /** The same answer surface by surface: the question people actually ask is not
+   *  "is this private" but "may it go *here*". */
+  surfaces: Record<Surface, { verdict: Verdict; note: string }>;
 }
 
 export const BOUNDARY: BoundaryEntry[] = [
@@ -49,42 +78,78 @@ export const BOUNDARY: BoundaryEntry[] = [
     exposure: "private",
     holds: "118 records: business names, contact names and phone numbers of people we ring.",
     why: "It is other people's personal data. Gzipped and split six ways is an inconvenience for a reader, not a protection — `gunzip` undoes it in one line. It belongs in a private store: Vercel KV, a private repository, or an encrypted file the page opens with a passphrase.",
-  },
+
+    surfaces: {
+      repo: { verdict: "never", note: "118 names and numbers went in this way once, in 3d2fd0f. History is not a place that forgets." },
+      build: { verdict: "never", note: "A build that prints the data to prove it loaded has published it, with a timestamp." },
+      browser: { verdict: "care", note: "Only inside the CRM, behind its login. Never in this Studio, and never in a screenshot." },
+      store: { verdict: "fine", note: "This is what the store is for: the page asks for it at load, and the answer is not cached anywhere public." },
+    },  },
   {
     what: "Supplier feeds",
     where: "commerce/feeds/* — git-ignored, keep the README",
     exposure: "private",
     holds: "Supplier price lists and stock files, normally keyed to an account email.",
     why: "Commercial terms under an account, and a feed URL with an email in it is a credential in disguise. The manifest records a redacted URL and a SHA-256, which is enough to prove what was imported without republishing it.",
-  },
+
+    surfaces: {
+      repo: { verdict: "never", note: "A feed URL carries the account email in it: the address is the credential." },
+      build: { verdict: "care", note: "A redacted URL and a SHA-256 prove what was imported without republishing it." },
+      browser: { verdict: "care", note: "Prices are the commercial terms. The catalogue page shows the shop's prices, not the supplier's." },
+      store: { verdict: "fine", note: "The raw file lives with the key that reads it, and the manifest records only its hash." },
+    },  },
   {
     what: "Keys and tokens",
     where: ".env* — git-ignored, verified in Vercel's environment settings",
     exposure: "secret",
     holds: "Stripe, Resend, KV, the Vercel token, the admin and chat tokens.",
     why: "A committed key is a key that has to be rotated, not deleted. The Studio lists the *names* it reads and never the values — a page that showed a value would be the leak.",
-  },
+
+    surfaces: {
+      repo: { verdict: "never", note: "A key in git is a key in every clone and every fork, and rotation is the only repair." },
+      build: { verdict: "never", note: "Vercel's environment settings, not a printed line. A key in a log is a key in a log's archive." },
+      browser: { verdict: "never", note: "Anything shipped to a browser is public the moment somebody opens the network tab." },
+      store: { verdict: "fine", note: "Encrypted at rest, scoped to the project, rotated when a person leaves." },
+    },  },
   {
     what: "The Studio and the sites",
     where: "studio/, commerce/, src/, api/, docs/",
     exposure: "public",
     holds: "Source, generated documents, and the pages the sites serve.",
     why: "This is the work. Public is the point: the documents argue for themselves, and a link audit you cannot read is a link audit you cannot check.",
-  },
+
+    surfaces: {
+      repo: { verdict: "fine", note: "The repository is the portfolio: the documents argue for themselves." },
+      build: { verdict: "fine", note: "The build log of public code is public code with timings." },
+      browser: { verdict: "fine", note: "Every page here is meant to be read by a stranger." },
+      store: { verdict: "care", note: "Nothing to store — and a copy taken 'just in case' is a copy to keep an eye on." },
+    },  },
   {
     what: "Screenshots and snapshots",
     where: "studio/public/shots/, studio/public/snapshots/",
     exposure: "public",
     holds: "Rendered pages of the projects, taken by a scheduled job.",
     why: "Pictures of public pages. The only rule is the one above it: a snapshot of a page showing private data is private data.",
-  },
+
+    surfaces: {
+      repo: { verdict: "fine", note: "Pictures of public pages, taken by a scheduled job that only visits public URLs." },
+      build: { verdict: "care", note: "A screenshot of a page showing private data is private data with a border." },
+      browser: { verdict: "fine", note: "They illustrate the Studio, which is the point of taking them." },
+      store: { verdict: "care", note: "Kept only long enough to be committed or discarded; an old shot of a private page is still that page." },
+    },  },
   {
     what: "The customer data in the shop",
     where: "Vercel KV, at runtime — never in a file",
     exposure: "private",
     holds: "Orders, enquiries, subscribers, mailing records.",
     why: "It arrives after the build and belongs to the person who sent it. The repository can hold the schema and the tests; it cannot hold the rows.",
-  },
+
+    surfaces: {
+      repo: { verdict: "never", note: "The repository holds the schema and the tests; it cannot hold the rows." },
+      build: { verdict: "never", note: "An order in a log line is an order, and build logs are kept for a year." },
+      browser: { verdict: "care", note: "Shown to the person who sent it, and to the owner behind a login. Not in a URL." },
+      store: { verdict: "fine", note: "Vercel KV, written once, read by the page that needs it, with a retention answer." },
+    },  },
 ];
 
 /** The guard's file, on GitHub, so the claim can be opened instead of believed. */
@@ -177,6 +242,19 @@ export const INCIDENTS: Incident[] = [
 export function boundaryLine(): string {
   const count = (exposure: Exposure) => BOUNDARY.filter((entry) => entry.exposure === exposure).length;
   return `${BOUNDARY.length} kinds of thing · ${count("public")} public · ${count("private")} private · ${count("secret")} secret · ${GUARDS.length} guards, each one a file that exists.`;
+}
+
+/** How one column reads: how many kinds of thing belong there, and how many never do. */
+export function columnCounts(surface: Surface): { fine: number; care: number; never: number } {
+  const counts = { fine: 0, care: 0, never: 0 };
+  for (const entry of BOUNDARY) counts[entry.surfaces[surface].verdict] += 1;
+  return counts;
+}
+
+/** One line about the column that matters most, because it is the one that cannot be undone. */
+export function matrixLine(): string {
+  const repo = columnCounts("repo");
+  return `${BOUNDARY.length} kinds of thing × 4 surfaces: ${repo.never} of them may never touch the repository, ${repo.care} with care, ${repo.fine} because that is what it is for.`;
 }
 
 /** A question somebody would actually ask, with the answer taken from the entries. */

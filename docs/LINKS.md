@@ -1,6 +1,6 @@
 # Every link, checked
 
-1367 links · 1184 resolve · 165 outside the repository · 18 inside pages the Studio writes · 0 broken.
+1368 links · 1185 resolve · 165 outside the repository · 18 inside pages the Studio writes · 0 broken.
 
 The links that leave this repository cannot be resolved from here — no network, and no business guessing about somebody else's server. `docs/LINKS-LIVE.md` is that half: `.github/workflows/links.yml` fetches each one every Monday and fails the run when one is gone.
 
@@ -18,7 +18,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 | external | 164 | 0 | 164 | 0 |
 | public-file | 58 | 57 | 1 | 0 |
 | repo-file | 115 | 115 | 0 | 0 |
-| tab | 677 | 677 | 0 | 0 |
+| tab | 678 | 678 | 0 | 0 |
 
 ## Every link, by source
 
@@ -5037,7 +5037,11 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#city` — ok
 
-### studio/src/components/History.tsx:156
+### studio/src/components/History.tsx:159
+
+- `#tab=data` — ok
+
+### studio/src/components/History.tsx:268
 
 - `#tab=data` — ok
 

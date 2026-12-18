@@ -5,13 +5,17 @@ import { INCIDENTS } from "./dataBoundary";
 import {
   COMMITS,
   TIMELINE,
+  activity,
   anchors,
   commitHref,
   dayLabel,
   folderCounts,
+  folderSpan,
   inFolder,
   monthLabel,
   months,
+  pinnedShas,
+  searchCommits,
   timelineLine,
 } from "./timeline";
 
@@ -130,5 +134,75 @@ describe("the incidents on the rail", () => {
   it("never invents an incident", () => {
     const known = new Set(INCIDENTS.map((incident) => incident.iso));
     for (const anchor of anchors()) expect(known.has(anchor.incident.iso)).toBe(true);
+  });
+});
+
+describe("finding one commit among the many", () => {
+  it("searches what a person remembers: a word, a sha, a folder", () => {
+    expect(searchCommits("crm").every((commit) => commit.folders.includes("crm") || commit.subject.toLowerCase().includes("crm"))).toBe(true);
+    expect(searchCommits("CRM").length).toBe(searchCommits("crm").length);
+    const bySha = searchCommits("3d2fd0f");
+    expect(bySha.map((commit) => commit.sha)).toContain("3d2fd0f");
+    expect(searchCommits("  ").length).toBe(COMMITS.length);
+    expect(searchCommits("nothing was ever called this")).toEqual([]);
+  });
+
+  it("does not fuzzy-match, because a guess reads like an answer", () => {
+    /* A single letter that is not in a subject must not return the whole window. */
+    const found = searchCommits("zzzz");
+    expect(found).toEqual([]);
+  });
+
+  it("keeps the order it was given", () => {
+    const found = searchCommits("the");
+    const order = found.map((commit) => commit.sha);
+    const expected = COMMITS.filter((commit) => order.includes(commit.sha)).map((commit) => commit.sha);
+    expect(order).toEqual(expected);
+  });
+
+  it("pins the shas the incidents name, and says which are not in the window", () => {
+    const pins = pinnedShas();
+    /* The one that made the leak is on main, so it is on the rail. */
+    expect(pins.has("3d2fd0f")).toBe(true);
+    expect(COMMITS.some((commit) => commit.sha === "3d2fd0f")).toBe(true);
+    /* A pin that is not in the window is honest — it is work that has not reached
+       main yet — but it must never be silently dropped. */
+    for (const anchor of anchors()) {
+      for (const sha of anchor.incident.commits ?? []) {
+        const inWindow = COMMITS.some((commit) => commit.sha === sha);
+        const reported = anchor.commits.some((commit) => commit.sha === sha) || anchor.missing.includes(sha);
+        expect(reported, `${sha} went missing from the anchor`).toBe(true);
+        if (!inWindow) expect(anchor.missing).toContain(sha);
+      }
+    }
+  });
+});
+
+describe("the shape of the work", () => {
+  it("counts commits per month, oldest first, adding up to the window", () => {
+    const monthsWalked = activity();
+    expect(monthsWalked.length).toBeGreaterThan(0);
+    const order = monthsWalked.map((entry) => entry.month);
+    expect([...order].sort()).toEqual(order);
+    expect(monthsWalked.reduce((total, entry) => total + entry.commits, 0)).toBe(COMMITS.length);
+    expect(monthsWalked.reduce((total, entry) => total + entry.files, 0)).toBe(
+      COMMITS.reduce((total, commit) => total + commit.files, 0)
+    );
+  });
+
+  it("says when a folder was last touched, and how far back it can see", () => {
+    const span = folderSpan("crm");
+    expect(span.count).toBeGreaterThan(0);
+    expect(span.count).toBe(inFolder("crm").length);
+    expect(span.latest?.sha).toBe(inFolder("crm")[0]!.sha);
+    expect(span.earliest?.sha).toBe(inFolder("crm").at(-1)!.sha);
+    expect(span.files).toBe(inFolder("crm").reduce((total, commit) => total + commit.files, 0));
+  });
+
+  it("answers about a folder that is not there without inventing one", () => {
+    const span = folderSpan("a-folder-that-never-existed");
+    expect(span).toMatchObject({ count: 0, files: 0 });
+    expect(span.latest).toBeUndefined();
+    expect(span.earliest).toBeUndefined();
   });
 });

@@ -1,7 +1,20 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BOUNDARY, EXPOSURE_LABEL, EXPOSURE_NOTE, GUARDS, INCIDENTS, QUESTIONS, boundaryLine } from "./dataBoundary";
+import {
+  BOUNDARY,
+  EXPOSURE_LABEL,
+  EXPOSURE_NOTE,
+  GUARDS,
+  INCIDENTS,
+  QUESTIONS,
+  SURFACES,
+  VERDICT_LABEL,
+  VERDICT_NOTE,
+  boundaryLine,
+  columnCounts,
+  matrixLine,
+} from "./dataBoundary";
 import { dayLabel } from "./timeline";
 
 /**
@@ -124,5 +137,36 @@ describe("the questions", () => {
     const all = QUESTIONS.map((entry) => entry.answer).join(" ");
     expect(all).toMatch(/gzip|base64/i);
     expect(all).toMatch(/history|rewrite/i);
+  });
+});
+
+describe("the matrix", () => {
+  it("answers for all four surfaces, every time", () => {
+    for (const entry of BOUNDARY) {
+      for (const surface of SURFACES) {
+        const cell = entry.surfaces[surface.id];
+        expect(Object.keys(VERDICT_LABEL), `${entry.what} on ${surface.id}`).toContain(cell.verdict);
+        expect(VERDICT_NOTE[cell.verdict].length).toBeGreaterThan(10);
+        /* A cell with no reason is a colour, not an answer. */
+        expect(cell.note.length, `${entry.what} on ${surface.id}`).toBeGreaterThan(40);
+      }
+    }
+  });
+
+  it("counts each column, and the counts add up", () => {
+    for (const surface of SURFACES) {
+      const counts = columnCounts(surface.id);
+      expect(counts.fine + counts.care + counts.never).toBe(BOUNDARY.length);
+    }
+  });
+
+  it("says the two things the repository column has to say at once", () => {
+    const repo = columnCounts("repo");
+    /* The page's argument is that the repository is fine for some things and never
+       for others. A column that is all one verdict is a slogan. */
+    expect(repo.never).toBeGreaterThan(0);
+    expect(repo.fine).toBeGreaterThan(0);
+    expect(matrixLine()).toContain(`${repo.never} of them may never touch the repository`);
+    expect(matrixLine()).toContain("4 surfaces");
   });
 });
