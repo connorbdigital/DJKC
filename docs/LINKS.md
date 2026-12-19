@@ -5207,7 +5207,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `/api/anything?probe=1` — external: A serverless function, which exists only when deployed.
 
-### studio/src/components/Atlas.tsx:2077
+### studio/src/components/Atlas.tsx:2225
 
 - `#tab=projects` — ok
 

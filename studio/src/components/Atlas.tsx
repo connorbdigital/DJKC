@@ -54,6 +54,7 @@ import {
 import type { PartShape } from "../atlas";
 import { DENSITY_LABEL, legibilityPlan, type Density } from "../atlasLegibility";
 import { holoFor } from "../projectHologram";
+import { destinationOf, formsInUse, readPaths, roomLine, structureLine } from "../atlasStructure";
 import { chalkboard } from "../atlasBoard";
 import { blueprintSheet } from "../blueprint";
 import { atlasMenu } from "../everything";
@@ -78,6 +79,13 @@ const KIND_DISTRICT: Record<NodeKind, District> = {
   page: "pages",
   room: "studio",
   part: "studio",
+};
+
+/** What each kind of path means, in the space and in the list. */
+const PATH_NOTE: Record<"installs" | "proves" | "contains", string> = {
+  installs: "What a thing does to another thing: the pack wires this in.",
+  proves: "What holds a claim up: this is the evidence, not another page.",
+  contains: "What is inside: the same place, one level down.",
 };
 
 const FILTERS: { id: NodeKind | "all"; label: string }[] = [
@@ -352,6 +360,11 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
      rather than under a number that was true at one width with no note. */
   const headRef = useRef<HTMLDivElement>(null);
   /* `#atlas/stars` is a link you can send someone straight to the list. */
+  /* The paths: every wire in the space, as a sentence and a way in. `null` is shut,
+     a string is the filter, and the sheet is the same one the stars use. */
+  const [paths, setPaths] = useState<string | null>(() =>
+    ["atlas/paths", "paths"].includes(window.location.hash.replace(/^#/, "")) ? "" : null
+  );
   const [stars, setStars] = useState<string | null>(() =>
     ["atlas/stars", "stars"].includes(window.location.hash.replace(/^#/, "")) ? "" : null
   );
@@ -828,6 +841,9 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   /* A page link clicked while the space is already open has to open that node. */
   useEffect(() => {
     const sync = () => {
+      /* The two sheets are addresses too: `#atlas/paths` is a link to the list of
+         every wire, and `#atlas/stars` to every project. */
+      if (["atlas/paths", "paths"].includes(window.location.hash.replace(/^#/, ""))) setPaths("");
       const node = nodeFromHash(window.location.hash, atlas);
       if (node) {
         engine.current?.flyToId(node.id);
@@ -1203,6 +1219,19 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
               ◎ Open in the space
             </button>
           ) : null}
+          <button
+            className="btn ghost paths-open"
+            type="button"
+            onClick={() => {
+              setPaths("");
+              setStars(null);
+              setSpace(null);
+            }}
+            aria-expanded={paths !== null}
+            title="Every path in the space: what it joins, and a way into both ends"
+          >
+            ⇄ Paths
+          </button>
           <button
             className="btn stars-open"
             type="button"
@@ -1652,8 +1681,9 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             </button>
           </div>
           <p className="muted small">
-            Every project in the space. <strong>Go in</strong> opens its own room: all its pages, and
-            the links read off them.
+            Every project in the space. <strong>Go in</strong> opens it here, in the space: its pages
+            as planets round it and its links running as streams. <strong>Room</strong> opens the same
+            project as its own room cut into the City.
           </p>
           <ul className="atlas-star-list">
             {atlas.nodes
@@ -1680,6 +1710,20 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
                       <button
                         className="btn"
                         type="button"
+                        title="Open it here, in the space"
+                        onClick={() => {
+                          flyTo(node.id);
+                          setSelected(node);
+                          remember(node);
+                          engine.current?.openInside(node.id);
+                        }}
+                      >
+                        Go in
+                      </button>
+                      <button
+                        className="btn ghost"
+                        type="button"
+                        title={roomLine(node)}
                         onClick={() => {
                           flyTo(node.id);
                           setSelected(node);
@@ -1687,8 +1731,112 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
                           setSpace(node);
                         }}
                       >
-                        Go in
+                        Room
                       </button>
+                    </span>
+                  </li>
+                );
+              })}
+          </ul>
+        </section>
+      )}
+
+      {paths !== null && (
+        <section className="atlas-hud atlas-panel-sheet atlas-paths" aria-label="The paths — every wire in the space">
+          <div className="atlas-sheet-head">
+            <h2>The paths</h2>
+            <input
+              value={paths}
+              onChange={(event) => setPaths(event.target.value)}
+              placeholder="Filter the paths…"
+              aria-label="Filter the paths"
+            />
+            <button className="btn ghost" type="button" onClick={() => setPaths(null)}>
+              Close
+            </button>
+          </div>
+          <p className="muted small">
+            Every wire in the space, said out loud. Each one is drawn all the time, in its own
+            colour and with a bead that points the way it runs. <strong>From</strong> and{" "}
+            <strong>To</strong> fly to the ends; <strong>Go in</strong> opens a room in the space
+            itself; the last button opens the page the path ends on.
+          </p>
+          <p className="atlas-path-key muted small">{structureLine(atlas.nodes)}</p>
+          <ul className="atlas-path-forms">
+            {formsInUse(atlas.nodes).map((form) => (
+              <li key={form.family}>
+                <span className={`atlas-form-dot is-${form.family}`} aria-hidden="true" />
+                {form.count} {form.what}
+              </li>
+            ))}
+          </ul>
+          <ul className="atlas-path-list">
+            {readPaths(atlas)
+              .filter((path) => {
+                const needle = paths.trim().toLowerCase();
+                return !needle || path.sentence.toLowerCase().includes(needle) || path.kind.includes(needle);
+              })
+              .map((path) => {
+                const from = atlas.nodes.find((node) => node.id === path.from);
+                const dest = destinationOf(path.target);
+                return (
+                  <li key={`${path.from}->${path.to}`} className={`atlas-path is-${path.kind}`}>
+                    <span className="atlas-path-what">
+                      <strong>{path.sentence}</strong>
+                      <em>{PATH_NOTE[path.kind]}</em>
+                    </span>
+                    <span className="atlas-star-actions">
+                      {from ? (
+                        <button className="btn ghost" type="button" onClick={() => jump(from)}>
+                          From
+                        </button>
+                      ) : null}
+                      <button className="btn ghost" type="button" onClick={() => jump(path.target)}>
+                        To
+                      </button>
+                      {path.target.pages?.length ? (
+                        <button
+                          className="btn"
+                          type="button"
+                          title="Open it here, in the space: its landing page, its other pages, and its links running between them"
+                          onClick={() => {
+                            flyTo(path.target.id);
+                            setSelected(path.target);
+                            remember(path.target);
+                            engine.current?.openInside(path.target.id);
+                          }}
+                        >
+                          Go in
+                        </button>
+                      ) : null}
+                      {hasRoom(path.target) ? (
+                        <button
+                          className="btn ghost"
+                          type="button"
+                          title={path.target.kind === "project" ? roomLine(path.target) : "Its own room, cut into the City"}
+                          onClick={() => {
+                            flyTo(path.target.id);
+                            setSelected(path.target);
+                            remember(path.target);
+                            setSpace(path.target);
+                          }}
+                        >
+                          Room
+                        </button>
+                      ) : null}
+                      {dest.kind === "none" ? (
+                        <span className="muted small">no address yet</span>
+                      ) : (
+                        <a
+                          className="btn ghost"
+                          href={dest.href}
+                          target={dest.kind === "site" ? "_blank" : undefined}
+                          rel={dest.kind === "site" ? "noreferrer" : undefined}
+                          title={`${path.target.label} — ${dest.href}`}
+                        >
+                          {dest.label}
+                        </a>
+                      )}
                     </span>
                   </li>
                 );

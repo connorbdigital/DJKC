@@ -48,6 +48,7 @@ import {
 import { CSS3DObject, CSS3DRenderer } from "three/examples/jsm/renderers/CSS3DRenderer.js";
 import type { Atlas, AtlasNode, District, NodeKind } from "./atlas";
 import { compass, kindColour, nearestDistrict, nearestNode, partShape, responsiveFov } from "./atlas";
+import { formFor } from "./atlasStructure";
 import type { PartShape } from "./atlas";
 
 export interface EngineHandlers {
@@ -969,6 +970,8 @@ export class AtlasEngine {
   private highlightUntil = 0;
   private readonly panels = new Map<string, HTMLElement>();
   private readonly velocity = new THREE.Vector3();
+  /** Reused for the per-structure distance test: no allocation in the frame loop. */
+  private readonly scratch = new THREE.Vector3();
   /** Look speed: 1 is the house rate, and the house rate is slow on purpose. */
   private lookSpeed = 1;
   /**
@@ -1001,6 +1004,24 @@ export class AtlasEngine {
     line: THREE.LineSegments;
     midpoint: THREE.Vector3;
     curve: THREE.QuadraticBezierCurve3;
+    /** The bead that says which way the path runs. */
+    arrow: THREE.Mesh;
+  }[] = [];
+  /**
+   * The parts of the space that are not suns: plinths, columns, cages and the
+   * holograms standing over the things that are made of parts. They carry the small
+   * motion each form needs — a cage turning, a hologram breathing — because a
+   * structure that is nailed down reads as scenery.
+   */
+  private readonly structures: {
+    object: THREE.Object3D;
+    spin: number;
+    bob: number;
+    baseY: number;
+    phase: number;
+    /** How far away it is still worth drawing. A part on the far side of the space
+        is a few pixels; drawing 129 holograms for it is how a space stops moving. */
+    within: number;
   }[] = [];
   /* What the selected node is wired to: page cards in the space, and particles
      running along the wires. Both are rebuilt whenever the selection changes. */
@@ -1365,7 +1386,12 @@ export class AtlasEngine {
   private buildEdges() {
     const byId = new Map(this.atlas.nodes.map((node) => [node.id, node]));
     const colours: Record<string, number> = { installs: 0xffd166, proves: 0x7dd3fc, contains: 0x6ee7b7 };
-    const opacity: Record<string, number> = { installs: 0.42, proves: 0.2, contains: 0.3 };
+    /* A path is the shape of the space, not a decoration on a selection: it is drawn
+       at every distance, and the three families are told apart by weight as well as
+       colour. `installs` is what a pack does, `proves` is what holds a claim up, and
+       `contains` is what is inside a thing — so `proves`, the busiest and least
+       spatial of the three, is the faintest rather than invisible. */
+    const opacity: Record<string, number> = { installs: 0.6, proves: 0.34, contains: 0.46 };
     for (const edge of this.atlas.edges) {
       const from = byId.get(edge.from);
       const to = byId.get(edge.to);
@@ -1385,13 +1411,37 @@ export class AtlasEngine {
       geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
       const line = new THREE.LineSegments(
         geometry,
-        new THREE.LineBasicMaterial({ color: colours[edge.kind] ?? 0xffffff, transparent: true, opacity: opacity[edge.kind] ?? 0.2 })
+        new THREE.LineBasicMaterial({ color: colours[edge.kind] ?? 0xffffff, transparent: true, opacity: opacity[edge.kind] ?? 0.3 })
       );
+      /* The bead: a cone on the wire, pointing the way the path runs, a little past
+         the middle so it is not hidden by either end. Without it a curve between two
+         stars says "these two are related" and not "this one leads to that one". */
+      const arrow = new THREE.Mesh(
+        new THREE.ConeGeometry(0.85, 2.6, 7),
+        new THREE.MeshBasicMaterial({
+          color: colours[edge.kind] ?? 0xffffff,
+          transparent: true,
+          opacity: 0.5,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      arrow.position.copy(curve.getPoint(0.68));
+      arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), curve.getTangent(0.68).normalize());
+      this.scene.add(arrow);
       /* Every wire is drawn, always: a space whose shape only appears when you
          press something is a space with no shape. The brief → process links are
          the busiest family, so they are drawn faintest rather than not at all. */
       line.visible = true;
-      this.edgeLines.push({ from: edge.from, to: edge.to, kind: edge.kind, line, midpoint: curve.getPoint(0.5), curve });
+      this.edgeLines.push({
+        from: edge.from,
+        to: edge.to,
+        kind: edge.kind,
+        line,
+        midpoint: curve.getPoint(0.5),
+        curve,
+        arrow,
+      });
       this.scene.add(line);
     }
   }
@@ -1577,7 +1627,36 @@ export class AtlasEngine {
   private updateEdges() {
     const shown = new Set(this.pickables.filter((entry) => entry.mesh.visible).map((entry) => entry.node.id));
     for (const edge of this.edgeLines) {
-      edge.line.visible = shown.has(edge.from) && shown.has(edge.to);
+      const on = shown.has(edge.from) && shown.has(edge.to);
+      edge.line.visible = on;
+      edge.arrow.visible = on;
+    }
+  }
+
+  /**
+   * Let go of the forms and the beads.
+   *
+   * Both are one geometry and one material each, built per node and per path rather
+   * than shared, so disposing them is a real thing and not a formality: a look that
+   * changes or a district that is rebuilt would otherwise leak a few hundred buffers
+   * a time.
+   */
+  private disposeForms() {
+    for (const structure of this.structures) {
+      structure.object.traverse((child) => {
+        const mesh = child as THREE.Mesh;
+        if (mesh.geometry) mesh.geometry.dispose();
+        const material = mesh.material as THREE.Material | THREE.Material[] | undefined;
+        if (Array.isArray(material)) material.forEach((entry) => entry.dispose());
+        else material?.dispose();
+      });
+      structure.object.removeFromParent();
+    }
+    this.structures.length = 0;
+    for (const edge of this.edgeLines) {
+      edge.arrow.geometry.dispose();
+      (edge.arrow.material as THREE.Material).dispose();
+      edge.arrow.removeFromParent();
     }
   }
 
@@ -1750,6 +1829,14 @@ export class AtlasEngine {
         },
       });
 
+      /* The form: not everything is a ball. A project stands on a plinth you could
+         walk onto, a process is a column because it is read bottom to top, a room or
+         a page is a cage because it is a space with parts in it, and a part is drawn
+         as the thing it is — a coin, a diary, a blade, a crate — hanging over its own
+         star like a hologram of it. Everything here is a handful of triangles inside
+         the node's own group, so it moves, hides and is disposed with the node. */
+      this.buildForm(node, group, colour);
+
       /* A room keeps its name: the Studio's rooms are the one layer of the sky a
          person navigates by, and an unlabelled ring of doors is a maze. Parts stay
          quiet — they are labels when you get close, not signs from a distance. */
@@ -1804,6 +1891,116 @@ export class AtlasEngine {
       this.haloRing.rotation.x = Math.PI / 2;
       this.haloRing.visible = false;
       this.scene.add(this.haloRing);
+    }
+  }
+
+  /**
+   * The shape a node takes beyond its star.
+   *
+   * The grammar is in `atlasStructure.ts` and the testable half is there; this is
+   * only the drawing of it. Each form is deliberately cheap: one disc and a rim, one
+   * open cylinder, one wireframe, or one part. The space has 322 things in it and a
+   * form that costs a draw call per thing would be a form nobody could fly through.
+   */
+  private buildForm(node: AtlasNode, group: THREE.Group, colour: THREE.Color) {
+    const form = formFor(node.kind);
+    if (form.plinth) {
+      const radius = node.size * form.plinth;
+      const base = -node.size * 1.4;
+      const disc = new THREE.Mesh(
+        new THREE.CircleGeometry(radius, 38),
+        new THREE.MeshBasicMaterial({
+          color: colour,
+          transparent: true,
+          opacity: 0.07,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      disc.rotation.x = -Math.PI / 2;
+      disc.position.y = base;
+      group.add(disc);
+      const rim = new THREE.Mesh(
+        new THREE.TorusGeometry(radius, Math.max(0.05, radius * 0.02), 6, 44),
+        new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.5, depthWrite: false })
+      );
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = base;
+      group.add(rim);
+      /* Three spokes, so a plinth reads as somewhere you could land rather than a
+         plate the star happens to sit on. */
+      for (let index = 0; index < 3; index += 1) {
+        const spoke = new THREE.Mesh(
+          new THREE.BoxGeometry(radius * 0.92, Math.max(0.05, radius * 0.014), 0.18),
+          new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.26, depthWrite: false })
+        );
+        spoke.position.set(0, base, 0);
+        spoke.rotation.y = (index * Math.PI) / 3;
+        spoke.translateX(radius * 0.5);
+        group.add(spoke);
+      }
+    }
+    if (form.pillar) {
+      const height = node.size * form.pillar;
+      const pillar = new THREE.Mesh(
+        new THREE.CylinderGeometry(node.size * 0.1, node.size * 0.34, height, 12, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: colour,
+          transparent: true,
+          opacity: 0.13,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      pillar.position.y = -(node.size * 1.05 + height / 2);
+      group.add(pillar);
+    }
+    if (form.cage) {
+      const cage = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(node.size * form.cage, 0)),
+        new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.18 })
+      );
+      group.add(cage);
+      this.structures.push({
+        object: cage,
+        spin: 0.05 + (node.id.length % 4) * 0.02,
+        bob: 0,
+        baseY: 0,
+        phase: node.position[0],
+        within: 520,
+      });
+    }
+    if (form.family === "hologram") {
+      /* The part, as the thing it is. `partShape` reads the name, so a deposit is a
+         coin and a diary is a board wherever either of them lives. */
+      const hologram = partThing(partShape({ group: node.district, label: node.label, note: node.line }), colour);
+      hologram.scale.setScalar(node.size * 1.55);
+      hologram.position.y = node.size * 2.4;
+      group.add(hologram);
+      this.structures.push({
+        object: hologram,
+        spin: 0.2,
+        bob: node.size * 0.22,
+        baseY: hologram.position.y,
+        phase: node.position[2],
+        within: 300,
+      });
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(node.size * 0.18, node.size * 0.55, node.size * 2.4, 8, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: colour,
+          transparent: true,
+          opacity: 0.06,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      beam.position.y = node.size * 1.15;
+      group.add(beam);
+      this.structures.push({ object: beam, spin: 0, bob: 0, baseY: beam.position.y, phase: 0, within: 300 });
     }
   }
 
@@ -3493,10 +3690,27 @@ export class AtlasEngine {
       const material = edge.line.material as THREE.LineBasicMaterial;
       const away = edge.midpoint.distanceTo(this.rig.position);
       const focused = this.focusId !== null && (edge.from === this.focusId || edge.to === this.focusId);
+      /* Always visible, at any distance: the floor is what changed. A path used to
+         fade to a fifth of itself at the far side of the space, which made the sky
+         look like loose stars. Now the far field still shows the wiring, faintly, and
+         the near field shows the weight of it. */
       material.opacity =
         (focused
-          ? clamp(1 - away / 700, 0.45, 1)
-          : clamp(0.72 - away / 700, 0.2, 0.72) * (edge.kind === "proves" ? 0.55 : 1)) * this.edgeScale;
+          ? clamp(1 - away / 700, 0.55, 1)
+          : clamp(0.9 - away / 900, 0.34, 0.9) * (edge.kind === "proves" ? 0.7 : 1)) * this.edgeScale;
+      const arrowMaterial = edge.arrow.material as THREE.MeshBasicMaterial;
+      arrowMaterial.opacity = material.opacity * 0.85;
+      edge.arrow.scale.setScalar(clamp(1.4 - away / 420, 0.6, 1.4));
+    }
+    /* The structures keep their small motion: a cage turns, a hologram breathes on
+       its beam. Nothing here is load-bearing — it is the difference between a model
+       of the space and the space. */
+    for (const structure of this.structures) {
+      const away = structure.object.getWorldPosition(this.scratch).distanceTo(this.rig.position);
+      structure.object.visible = away < structure.within;
+      if (!structure.object.visible) continue;
+      if (structure.spin) structure.object.rotation.y = seconds * structure.spin + structure.phase;
+      if (structure.bob) structure.object.position.y = structure.baseY + Math.sin(seconds * 0.9 + structure.phase) * structure.bob;
     }
 
     /* The insides of an open node: its landing page turns to face you and its
@@ -3824,6 +4038,7 @@ export class AtlasEngine {
       this.torusField = null;
     }
     this.closeInside(false);
+    this.disposeForms();
     this.disposed = true;
     this.renderer.setAnimationLoop(null);
     this.clearHolograms();

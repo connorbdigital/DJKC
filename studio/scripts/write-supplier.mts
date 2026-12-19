@@ -20,6 +20,8 @@ import { chalkboard, chalkboardAsMarkdown } from "../src/atlasBoard.ts";
 import { carAsMarkdown } from "../src/car.ts";
 import { blueprintAsMarkdown, blueprintSheet } from "../src/blueprint.ts";
 import { atlasMenu, menuAsMarkdown, studioEverything } from "../src/everything.ts";
+import { spaceAsMarkdown } from "../src/atlasStructure.ts";
+import { buildAtlas } from "../src/atlas.ts";
 import { tourAsMarkdown } from "../src/studioTour.ts";
 import { repoTemplateLine, repoTemplatesAsMarkdown } from "../src/templatesFromRepos.ts";
 import { flightAsMarkdown } from "../src/flight.ts";
@@ -57,6 +59,9 @@ writeFileSync(join(docs, "PAYMENTS-SITEBUILDUP.md"), `${paymentsAsMarkdown()}\n`
 writeFileSync(join(docs, "STUDIO-ATLAS.md"), `${studioAtlasAsMarkdown()}\n`);
 /* Every part of the Studio, by category: the same list the Atlas draws as suns. */
 writeFileSync(join(docs, "STUDIO-PARTS.md"), `${studioPartsAsMarkdown()}\n`);
+/* The space itself: what the Atlas draws, in the order it draws it — the forms, the
+   paths and each project's room. Generated from the same grammar the engine uses. */
+writeFileSync(join(docs, "THE-SPACE.md"), `${spaceAsMarkdown(buildAtlas())}\n`);
 
 /* The board as it stands in the room, held-back counts included: the same layout
    the engine paints, written down so a board with eleven notes held back is a

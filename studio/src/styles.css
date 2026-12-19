@@ -1724,6 +1724,49 @@ button.menu-toggle { display: none; }
 .atlas-star-actions { display: flex; gap: .3rem; flex-shrink: 0; }
 .atlas-star-actions .btn { padding: .3rem .6rem; font-size: .78rem; }
 
+/* ── The paths: every wire in the space, in words ─────────────────────── */
+.atlas-path-key { margin: 0 0 .35rem; }
+.atlas-path-forms {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .7rem;
+  margin: 0 0 .5rem;
+  padding: 0;
+  font-size: .74rem;
+  color: var(--dim);
+}
+.atlas-path-forms li { display: flex; align-items: center; gap: .3rem; }
+.atlas-form-dot {
+  width: .5rem;
+  height: .5rem;
+  border-radius: 2px;
+  background: rgba(198, 236, 255, .5);
+  flex-shrink: 0;
+}
+.atlas-form-dot.is-platform { border-radius: 50%; background: rgba(255, 209, 102, .85); }
+.atlas-form-dot.is-pillar { width: .28rem; height: .62rem; background: rgba(125, 211, 252, .8); }
+.atlas-form-dot.is-cage { background: transparent; border: 1px solid rgba(110, 231, 183, .85); }
+.atlas-form-dot.is-hologram { background: rgba(255, 122, 182, .85); transform: rotate(45deg); }
+.atlas-form-dot.is-planet { border-radius: 50%; background: rgba(147, 197, 253, .9); box-shadow: 0 0 0 2px rgba(147, 197, 253, .22); }
+.atlas-path-list { list-style: none; margin: .2rem 0 0; padding: 0; max-height: min(46vh, 26rem); overflow: auto; }
+.atlas-path {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  justify-content: space-between;
+  padding: .4rem 0 .4rem .55rem;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid rgba(255, 255, 255, .18);
+}
+.atlas-path:last-child { border-bottom: 0; }
+.atlas-path.is-installs { border-left-color: #ffd166; }
+.atlas-path.is-proves { border-left-color: #7dd3fc; }
+.atlas-path.is-contains { border-left-color: #6ee7b7; }
+.atlas-path-what { display: flex; flex-direction: column; gap: .12rem; min-width: 0; }
+.atlas-path-what strong { font-weight: 600; font-size: .86rem; line-height: 1.25; }
+.atlas-path-what em { font-style: normal; font-size: .72rem; color: var(--dim); }
+
 /* ── A project's own space: a room cut into the City ────────────────── */
 .space {
   position: fixed;
