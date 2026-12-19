@@ -221,7 +221,7 @@ The Studio itself — 155
   · What is actually in the tree
   · The map table
   · Every tab as a place
-  · Six districts, rooms around them
+  · Every district, rooms around them
   · What is inside each room
   · The plan
   · The map room

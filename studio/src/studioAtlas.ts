@@ -121,7 +121,7 @@ export const ROOMS: Record<Tab, { room: string; holds: string[] }> = {
     holds: ["One project at a time", "What is failing, worst first", "The file that writes each page"],
   },
   projects: { room: "The registry", holds: ["Every repository on the account", "Its history, newest first", "What is actually in the tree"] },
-  places: { room: "The map table", holds: ["Every tab as a place", "Six districts, rooms around them", "What is inside each room"] },
+  places: { room: "The map table", holds: ["Every tab as a place", "Every district, rooms around them", "What is inside each room"] },
   where: { room: "The map room", holds: ["Six stages per property", "What proves each one", "The queue of next actions"] },
   packs: { room: "The setup bench", holds: ["Whole setups, one pull request each", "Dependencies included", "What a pack installs"] },
   features: { room: "The parts drawers", holds: ["What already ships", "What each saves you", "Copy it into another project"] },

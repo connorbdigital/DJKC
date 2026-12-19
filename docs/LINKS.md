@@ -530,7 +530,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=places` — ok
 
-### studioParts.ts · Six districts, rooms around them
+### studioParts.ts · Every district, rooms around them
 
 - `#tab=places` — ok
 
@@ -1491,7 +1491,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=places` — ok
 
-### atlas.ts · Six districts, rooms around them
+### atlas.ts · Every district, rooms around them
 
 - `#tab=places` — ok
 
@@ -2775,9 +2775,9 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 - `#atlas/part-places-every-tab-as-a-place` — ok
 - `#tab=places` — ok
 
-### everything.ts · Atlas menu · Six districts, rooms around them
+### everything.ts · Atlas menu · Every district, rooms around them
 
-- `#atlas/part-places-six-districts-rooms-around-them` — ok
+- `#atlas/part-places-every-district-rooms-around-them` — ok
 - `#tab=places` — ok
 
 ### everything.ts · Atlas menu · What is inside each room
@@ -4165,7 +4165,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=places` — ok
 
-### everything.ts · Studio menu · Six districts, rooms around them
+### everything.ts · Studio menu · Every district, rooms around them
 
 - `#tab=places` — ok
 
@@ -4625,7 +4625,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#tab=places` — ok
 
-### everything.ts · parts · Six districts, rooms around them
+### everything.ts · parts · Every district, rooms around them
 
 - `#tab=places` — ok
 

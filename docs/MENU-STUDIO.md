@@ -129,7 +129,7 @@
 - **Its history, newest first** — projects — Its history, newest first (`#tab=projects`)
 - **What is actually in the tree** — projects — What is actually in the tree (`#tab=projects`)
 - **Every tab as a place** — places — Every tab as a place (`#tab=places`)
-- **Six districts, rooms around them** — places — Six districts, rooms around them (`#tab=places`)
+- **Every district, rooms around them** — places — Every district, rooms around them (`#tab=places`)
 - **What is inside each room** — places — What is inside each room (`#tab=places`)
 - **The plan** — places — Six districts on a 0–100 plan, every room placed, every room a link — the Studio as a building you can read. (`#tab=places`)
 - **Six stages per property** — where — Six stages per property (`#tab=where`)

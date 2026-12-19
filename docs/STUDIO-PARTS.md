@@ -17,7 +17,7 @@
 [Open it](#tab=places)
 
 - **Every tab as a place** — in The map table, The Entrance (`#tab=places`)
-- **Six districts, rooms around them** — in The map table, The Entrance (`#tab=places`)
+- **Every district, rooms around them** — in The map table, The Entrance (`#tab=places`)
 - **What is inside each room** — in The map table, The Entrance (`#tab=places`)
 - **The plan** — Six districts on a 0–100 plan, every room placed, every room a link — the Studio as a building you can read. (`#tab=places`)
 

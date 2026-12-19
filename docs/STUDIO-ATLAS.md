@@ -23,7 +23,7 @@ Everything on the account, newest first, with its history.
 The Atlas of the Studio: every tab as a room in a plan, with what is inside it and a link that goes there — the Chalkboard is a room with a board in it.
 
 - Every tab as a place
-- Six districts, rooms around them
+- Every district, rooms around them
 - What is inside each room
 
 ### The map room — Where each is
