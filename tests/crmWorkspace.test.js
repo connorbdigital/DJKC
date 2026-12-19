@@ -7,9 +7,9 @@ import { describe, it } from "vitest";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const wait = (window, ms = 30) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
-function createDom() {
+function createDom(url = "https://crm.test/crm/index.html") {
   return new JSDOM(read("crm/index.html"), {
-    url: "https://crm.test/crm/index.html",
+    url,
     runScripts: "outside-only",
     pretendToBeVisual: true,
   });
@@ -47,6 +47,95 @@ describe("private CRM workspace", () => {
       assert.match(window.document.getElementById("crm-auth-gate").textContent, /Connect your CRM/);
       assert.match(window.document.getElementById("crm-auth-gate").textContent, /service-role|secret key/i);
       assert.equal(window.document.querySelector("#crm-signin-form"), null);
+      window.eval(read("crm/static/local-workspace.js"));
+      window.CRMLocalWorkspace.mount();
+      assert.match(window.document.getElementById("crm-auth-gate").textContent, /Use a local-only workspace/);
+      assert.ok(window.document.querySelector('[aria-label="Choose a private CRM migration JSON file"]'));
+    } finally {
+      window.close();
+    }
+  });
+
+  it("opens a full package in local-only mode without Supabase and preserves browser-local edits", async () => {
+    const dom = createDom("https://crm.test/crm/index.html?local=1");
+    const { window } = dom;
+    const localStoreKey = "wigan-crm-static-v1";
+    const localFeaturesKey = "wigan-crm-features-v1";
+    let networkRequests = 0;
+    const lead = {
+      id: 321,
+      name: "Local Fixture Plumbing",
+      trade: "Plumber",
+      area: "Wigan",
+      address: "1 Test Street, WN1 1AA",
+      postcode: "WN1 1AA",
+      phone: "01942 555321",
+      phone2: "",
+      email: "",
+      website: "",
+      needs: "No website",
+      status: "New",
+      priority: "Warm",
+      tps_status: "Unscreened",
+      created_at: "2026-01-01T00:00:00.000Z",
+      updated_at: "2026-01-01T00:00:00.000Z",
+    };
+    const packageData = {
+      version: 2,
+      contacts: [lead],
+      audits: [],
+      insights: { stats: [], sectors: [], keywords: [] },
+      store: { contacts: {}, notes: {}, added: [], deleted: {}, settings: {} },
+      features: {
+        version: 1,
+        savedLists: [],
+        verifications: [],
+        proposals: [],
+        prospects: [],
+        leadOffers: {},
+        campaigns: [],
+        importRuns: [],
+        preferences: {},
+      },
+    };
+
+    try {
+      window.fetch = async () => {
+        networkRequests++;
+        throw new Error("Local-only mode must not make network requests");
+      };
+      window.eval(read("crm/static/local-workspace.js"));
+      window.CRMLocalWorkspace.savePackage(packageData);
+      assert.equal(window.CRMLocalWorkspace.isRequested(), true);
+      const state = await window.CRMLocalWorkspace.start();
+      assert.equal(state.mode, "local");
+      assert.equal(state.data.contacts.length, 1);
+      assert.equal(state.data.contacts[0].id, 321);
+
+      window.__CRM_DATA__ = state.data;
+      window.eval(unpackBundle("shim"));
+      window.CRMLocalWorkspace.attach();
+      window.eval(unpackBundle("app"));
+      window.eval(read("crm/static/features.js"));
+      window.document.getElementById("crm-auth-gate").classList.add("hidden");
+      window.document.getElementById("crm-app").hidden = false;
+      window.CRMLocalWorkspace.onAppReady();
+      window.CRMFeatures.init();
+      await wait(window, 70);
+
+      window.document.querySelector('.tab[data-view="leads"]').click();
+      await wait(window, 60);
+      assert.ok(window.document.querySelector('#leads-table tbody tr[data-id="321"]'));
+      assert.match(window.document.getElementById("crm-local-label").textContent, /Local only/);
+      assert.match(window.document.getElementById("crm-local-banner").textContent, /not synced/i);
+      assert.match(window.document.getElementById("crm-backup-description").textContent, /not synced to Supabase/i);
+
+      await window.__staticApi("/api/contacts/321", { method: "PUT", body: JSON.stringify({ status: "Attempted" }) });
+      const savedLocalStore = JSON.parse(window.localStorage.getItem("wigan-crm-local-store-v1"));
+      assert.equal(savedLocalStore.contacts["321"].status, "Attempted");
+      assert.equal(networkRequests, 0, "local mode makes no network calls");
+      assert.equal(JSON.parse(window.localStorage.getItem(localStoreKey)).contacts["321"].status, "Attempted");
+      assert.ok(JSON.parse(window.localStorage.getItem(localFeaturesKey)));
     } finally {
       window.close();
     }

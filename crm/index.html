@@ -677,7 +677,7 @@
       </div>
       <hr class="sep">
       <h3>Backup &amp; transfer</h3>
-      <p class="muted small">Lead records and CRM activity sync to your authenticated Supabase workspace. Export a private JSON backup before account or data changes; keep the downloaded file secure.</p>
+      <p id="crm-backup-description" class="muted small">Lead records and CRM activity sync to your authenticated Supabase workspace. Export a private JSON backup before account or data changes; keep the downloaded file secure.</p>
       <div class="detail-actions">
         <button class="btn ghost sm" id="s-backup" type="button">Export JSON backup</button>
         <button class="btn ghost sm" id="s-restore-btn" type="button">Import JSON backup</button>
@@ -700,6 +700,7 @@
 
 <script src="static/config.js"></script>
 <script src="static/cloud-boot.js"></script>
+<script src="static/local-workspace.js"></script>
 <script src="static/features.js"></script>
 <script src="static/shim.b64.js"></script>
 <script src="static/app.b64.js"></script>
@@ -732,30 +733,50 @@
       var gate = document.getElementById("crm-auth-gate");
       if (gate) gate.textContent = "CRM startup failed: " + (error && error.message ? error.message : error);
     }
+    if (window.CRMLocalWorkspace && window.CRMLocalWorkspace.mount) {
+      window.CRMLocalWorkspace.mount(error && error.message ? error.message : String(error || "CRM startup failed."));
+    }
   }
-  Promise.resolve()
-    .then(function () { return window.CRMCloudBoot.start(); })
-    .then(function (state) {
-      if (!state) return null;
-      if (!window.__SHIM_B64__ || !window.__APP_B64__) throw new Error("CRM application bundle is missing.");
-      window.__CRM_DATA__ = state.data;
-      return gunzipText(b64ToBytes(window.__SHIM_B64__))
-        .then(injectScript)
-        .then(function () {
-          window.CRMCloudBoot.attachSync();
-          return gunzipText(b64ToBytes(window.__APP_B64__));
-        })
-        .then(injectScript)
-        .then(function () {
-          document.getElementById("crm-auth-gate").classList.add("hidden");
-          document.getElementById("crm-app").hidden = false;
-          setTimeout(function () {
-            window.CRMCloudBoot.onAppReady();
-            if (window.CRMFeatures) window.CRMFeatures.init();
-          }, 0);
-        });
-    })
-    .catch(fail);
+  function bootWorkspace(state) {
+    if (!state) return null;
+    if (!window.__SHIM_B64__ || !window.__APP_B64__) throw new Error("CRM application bundle is missing.");
+    var localMode = state.mode === "local";
+    window.__CRM_DATA__ = state.data;
+    return gunzipText(b64ToBytes(window.__SHIM_B64__))
+      .then(injectScript)
+      .then(function () {
+        if (localMode) window.CRMLocalWorkspace.attach();
+        else window.CRMCloudBoot.attachSync();
+        return gunzipText(b64ToBytes(window.__APP_B64__));
+      })
+      .then(injectScript)
+      .then(function () {
+        document.getElementById("crm-auth-gate").classList.add("hidden");
+        document.getElementById("crm-app").hidden = false;
+        setTimeout(function () {
+          if (localMode) window.CRMLocalWorkspace.onAppReady();
+          else window.CRMCloudBoot.onAppReady();
+          if (window.CRMFeatures) window.CRMFeatures.init();
+        }, 0);
+      });
+  }
+  if (window.CRMLocalWorkspace && window.CRMLocalWorkspace.isRequested()) {
+    Promise.resolve()
+      .then(function () { return window.CRMLocalWorkspace.start(); })
+      .then(bootWorkspace)
+      .catch(fail);
+  } else {
+    Promise.resolve()
+      .then(function () { return window.CRMCloudBoot.start(); })
+      .then(function (state) {
+        if (!state) {
+          if (window.CRMLocalWorkspace) window.CRMLocalWorkspace.mount();
+          return null;
+        }
+        return bootWorkspace(state);
+      })
+      .catch(fail);
+  }
 })();
 </script>
 </body>

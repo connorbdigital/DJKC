@@ -14,6 +14,13 @@
 .auth-message { min-height: 20px; margin-top: 13px; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
 .auth-message.error { color: var(--danger); }
 .auth-message.success { color: var(--mint); }
+.local-workspace-choice { margin-top: 23px; padding-top: 18px; border-top: 1px solid var(--line); }
+.local-workspace-choice h2 { margin: 0 0 8px; font-size: 15px; }
+.local-workspace-choice p { margin: 8px 0; font-size: 11px; line-height: 1.55; }
+.local-workspace-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.local-workspace-actions .btn { justify-content: center; min-height: 40px; }
+.crm-cloud-label.local { color: var(--amber); }
+.local-only-banner { width: min(100% - 36px, 1580px); margin: 14px auto 0; padding: 11px 14px; border: 1px solid rgba(255,178,36,.4); border-radius: 11px; color: var(--ink); background: var(--amber-soft); font-size: 11px; line-height: 1.5; }
 .crm-cloud-label { display: inline-flex; align-items: center; color: var(--mint); font: 600 10px var(--mono); white-space: nowrap; }
 .crm-cloud-label::before { content: ""; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: currentColor; }
 .crm-cloud-label.pending, .crm-cloud-label.syncing { color: var(--amber); }
@@ -107,7 +114,7 @@
 .crm-prospect-fields { color: var(--muted); font-size: 10px; line-height: 1.6; }
 .crm-prospect-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 @media (max-width: 800px) {
-  .cloud-banner { width: calc(100% - 24px); align-items: flex-start; flex-direction: column; }
+  .cloud-banner, .local-only-banner { width: calc(100% - 24px); align-items: flex-start; flex-direction: column; }
   .crm-two-col { grid-template-columns: 1fr; gap: 13px; }
   .crm-pipeline-board { grid-auto-columns: minmax(220px, 82vw); }
   .crm-form-grid { grid-template-columns: 1fr; }
