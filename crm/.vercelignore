@@ -1,0 +1,3 @@
+# Local-only legacy lead data and migration exports must never be deployed.
+private-data/
+legacy-migration.json

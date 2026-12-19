@@ -8,6 +8,10 @@ coverage/
 commerce/feeds/*
 !commerce/feeds/README.md
 
+# Private CRM legacy data and migration exports; never commit or deploy.
+crm/private-data/
+crm/legacy-migration.json
+
 # Written by the build (scripts/scan-anything.mts), never committed.
 studio/src/generated/*.json
 # Except the dates: they are read from git (npm run dates) and the Atlas needs
