@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -71,8 +71,11 @@ describe("the guards", () => {
     const workflow = readFileSync(join(repo, ".github/workflows/guard.yml"), "utf8");
     /* The page claims three things; the workflow has to do all three, or the page
        is describing a check that is not the one running. */
-    expect(workflow).toContain("crm/data");
     expect(workflow).toContain("__DATA_PART");
+    /* Matched by shape, not by the six names that leaked first: the second leak was
+       called static/data.js and a name list would have missed it. */
+    expect(workflow).toContain("crm/(.+/)?data");
+    expect(workflow).toContain("data\\.example");
     expect(workflow).toMatch(/git grep|grep -/);
   });
 
@@ -90,6 +93,24 @@ describe("the guards", () => {
     const ignore = readFileSync(join(repo, "crm/.gitignore"), "utf8");
     expect(ignore).toContain("data*.js");
     expect(ignore).toContain("!data.example.js");
+  });
+
+  it("no data file is sitting in the tree under any name", () => {
+    /* The guard runs in CI; this runs before a commit is even made. Two leaks, both
+       under different names, is enough to stop trusting a list of names. */
+    const found: string[] = [];
+    const walk = (dir: string) => {
+      if (!existsSync(dir)) return;
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/^data.*\.js$/.test(entry.name) && entry.name !== "data.example.js") {
+          found.push(full.replace(`${repo}/`, ""));
+        }
+      }
+    };
+    walk(join(repo, "crm"));
+    expect(found).toEqual([]);
   });
 });
 

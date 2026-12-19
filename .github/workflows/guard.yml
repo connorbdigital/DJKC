@@ -24,18 +24,21 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: The six data files are not tracked
+      - name: The lead data is not tracked, under any name
         run: |
           set -e
-          found=$(git ls-files | grep -E '^crm/data[0-9]+\.js$' || true)
+          # By shape, not by the six names that happened to leak first: the same data
+          # came back a second time as crm/static/data.js, which a list of names would
+          # have missed and this does not.
+          found=$(git ls-files | grep -E '^crm/(.+/)?data[^/]*\.js$' | grep -v 'data\.example\.js$' || true)
           if [ -n "$found" ]; then
-            echo "::error::The CRM's data files are tracked again:"
+            echo "::error::The CRM's lead data is tracked again:"
             echo "$found"
-            echo "They are 118 real names and phone numbers in a public repository."
-            echo "See crm/README.md for where they belong instead."
+            echo "It is 118 real names and phone numbers in a public repository."
+            echo "See crm/README.md for where it belongs instead."
             exit 1
           fi
-          echo "No crm/dataN.js is tracked."
+          echo "No lead data is tracked under crm/, under any name."
 
       - name: No file carries an embedded data part
         run: |

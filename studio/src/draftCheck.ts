@@ -75,7 +75,7 @@ const RULES: { what: string; severity: Severity; test: (text: string) => string 
     what: "A CRM data file, by name",
     severity: "refuse",
     guard: "guard",
-    instead: "The six parts are ignored by name in crm/.gitignore. If you need the shape, use crm/data.example.js.",
+    instead: "Every data file under crm/ is ignored by shape, and crm/data.example.js is the only exception. If you need the shape, use that.",
     test: (text) => {
       const match = text.match(/(?:^|[\s/"'])crm\/?data[0-9]+\.js\b|(?:^|[\s/"'])data[0-9]+\.js\b/m);
       return match ? `the name "${match[0].trim()}" is the exact one that was committed` : null;

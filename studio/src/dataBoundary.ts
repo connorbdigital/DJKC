@@ -74,13 +74,13 @@ export interface BoundaryEntry {
 export const BOUNDARY: BoundaryEntry[] = [
   {
     what: "The CRM's lead list",
-    where: "crm/data1–6.js — not committed; injected at deploy time",
+    where: "crm/**/data*.js — not committed; written into dist/ at deploy time",
     exposure: "private",
     holds: "118 records: business names, contact names and phone numbers of people we ring.",
-    why: "It is other people's personal data. Gzipped and split six ways is an inconvenience for a reader, not a protection — `gunzip` undoes it in one line. It belongs in a private store: Vercel KV, a private repository, or an encrypted file the page opens with a passphrase.",
+    why: "It is other people's personal data, and it has been committed to this public repository twice — as `crm/data1–6.js`, then again as `crm/static/data.js` after the first removal. Gzipped and split six ways is an inconvenience for a reader, not a protection: `gunzip` undoes it in one line. It belongs in a private store — Vercel KV, a private repository, or an encrypted file the page opens with a passphrase.",
 
     surfaces: {
-      repo: { verdict: "never", note: "118 names and numbers went in this way once, in 3d2fd0f. History is not a place that forgets." },
+      repo: { verdict: "never", note: "118 names and numbers went in this way twice: 3d2fd0f, then e821c60 under another name. History is not a place that forgets." },
       build: { verdict: "never", note: "A build that prints the data to prove it loaded has published it, with a timestamp." },
       browser: { verdict: "care", note: "Only inside the CRM, behind its login. Never in this Studio, and never in a screenshot." },
       store: { verdict: "fine", note: "This is what the store is for: the page asks for it at load, and the answer is not cached anywhere public." },
@@ -173,7 +173,7 @@ export const GUARDS: Guard[] = [
     name: "Nothing that looks like the lead list",
     where: ".github/workflows/guard.yml",
     checks:
-      "Every push and pull request: fails if crm/dataN.js is tracked, if any file carries an embedded base64 payload of 200 characters or more, or if a large incompressible blob appears under crm/.",
+      "Every push and pull request: fails if any data file is tracked anywhere under crm/ — matched by shape, not by name — if any file carries an embedded base64 payload of 200 characters or more, or if a large incompressible blob appears under crm/.",
     catches: "Exactly the mistake that put 118 names in a public repository, before it reaches main.",
   },
   {
@@ -226,6 +226,16 @@ export const INCIDENTS: Incident[] = [
       "By decoding what was committed: `base64 -d` then `gunzip` produced JSON with 118 name keys and 106 phone fields. It also showed the committed copy was truncated and could not inflate — the bundle was broken as well as exposed.",
     did: "Removed from the tree, ignored by name, added to the guard, and a rewrite workflow written behind a typed confirmation.",
     open: "The history rewrite itself: until `main` is rewritten and force-pushed, the old blobs are still reachable by anyone who knows the commit.",
+  },
+  {
+    iso: "2026-12-18",
+    date: "18 December 2026",
+    commits: ["e821c60"],
+    what: "The lead list came back under a second name: crm/static/data.js, days after being removed.",
+    found:
+      "By the guard failing a pull request. The payload step matched a base64 blob assigned to `window.__DATA_PART1__`; the first step, which only looked for `crm/dataN.js`, had never checked a file called `static/data.js`. The same six parts and the same 41,638 characters, packed again.",
+    did: "Removed again, and the check rewritten to match the shape: any `data*.js` anywhere under `crm/`, with `data.example.js` the only exception. The rewrite filter now matches by shape too.",
+    open: "Both copies are still in history until the rewrite runs; the button now strips both names.",
   },
   {
     iso: "2026-12-15",
