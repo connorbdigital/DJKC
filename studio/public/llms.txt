@@ -1,0 +1,65 @@
+# DJKC Studio
+
+> 322 things in one space: 7 business templates, 8 packs of processes, 31 pages the build writes, 26 todos and 50 shipped changes. The same data drives the 3D Atlas and this file.
+
+## What it is
+
+A studio that builds sites from processes: a booking form with a deposit, a token-gated desk, a calendar feed, a storefront, a page checker. Each process has a page. Each pack installs a set of them. Each business template starts from a pack.
+
+## Pages
+
+- [Booking form with Stripe deposits](/process/booking-form-deposits.html): A priced enquiry form: package selection, suggested budget, deposit or pay-in-full choice, Stripe Checkout, and a verified confirmation on return.
+- [Vercel KV storage layer](/process/storage-kv.html): Thin wrapper over the KV REST API used by every other data feature: command(), hash pairing and constant-time token comparison. Each storage feature needs this first.
+- [The WordPress bridge](/process/wordpress-bridge.html): A WordPress plugin that reads the catalogue this shop publishes: imports it into WooCommerce by SKU with a dry run first, counts page views without a cookie, and renders the catalogue with a shortcode.
+- [The deploy window](/process/deploy-window.html): Answers "is production live, and from which commit" from Vercel's deployment list: three named projects, a build in flight reported apart from the commit serving, and a failed build that does not pretend the site is down.
+- [Token-gated admin desk](/process/booking-desk.html): A private single-page desk for requests and sign-ups: unlock with a token, search, change status, export CSV, manage blocked dates.
+- [Database-backed mailing list](/process/mailing-list.html): Subscribe endpoint with validation and rate limiting, a read/export/delete endpoint for the desk, and a delayed sign-up card for the site.
+- [Booking chat](/process/booking-chat.html): A themed chat panel that answers booking questions and hands off to the enquiry form, with a serverless endpoint that rates-limits and fails safe.
+- [Blocked dates](/process/blocked-dates.html): Block holidays and holds so the public availability check steers enquiries elsewhere, managed from the desk.
+- [Email notifications](/process/notifications.html): Emails the desk when an enquiry lands, with reply-to set to the enquirer. Never blocks storage if mail fails.
+- [Public calendar feed](/process/calendar-feed.html): A read-only iCalendar feed of upcoming dates, so the owner can subscribe to their own gig list.
+- [Crawlable static pages](/process/static-seo-pages.html): Builds real HTML pages — prices, FAQs, dates, coverage — plus sitemap.xml and llms.txt from your data file, so search engines and answer bots can read the site without running JavaScript.
+- [Sticky booking bar](/process/sticky-cta-bar.html): Phone-only bottom bar that appears past the hero, steps aside at the form, and preselects the deposit on tap.
+- [Section-following browser colour](/process/theme-colour.html): Updates the address-bar colour to the section in view, without touching the logo or favicon.
+- [Storefront core: prices, catalogue, cart, checkout audit](/process/store-core.html): Integer-penny money, a product and variant model with a completeness validator, typo-tolerant search that never dead-ends, a cart that prices discounts and delivery deterministically, a guest-first checkout audit, and performance and accessibility budgets that fail a build.
+- [A page checker for SEO, AEO and GEO](/process/page-audit.html): One engine that reads a page and the three files beside it — robots.txt, sitemap.xml, llms.txt — and judges it for a search engine, an answer engine and a generative engine, with the evidence it found and the fix for each failure. Ships as a serverless endpoint and a page you can paste an address into.
+- [Product catalogue from a supplier CSV](/process/supplier-catalogue.html): A supplier CSV parser, column maps for four real feed shapes, per-row repair reporting, a Google Merchant feed exporter, and a build that turns the file into static product pages with structured data, llms.txt and a sitemap.
+- [The library as a tree](/process/index.html): Every shelf and every process under it, indented — the whole library in one page you can read without the 3D renderer.
+- [If it were started again](/process/start-again.html): The three properties and the Atlas, rebuilt on paper: what a price source, a page registry and one renderer would change, with an order of work for each.
+- [The seven templates](/templates/): One index for the seven business templates: what each one is, and a link into its own site.
+- [Emergency plumber — the demo](/templates/emergency-plumber/): One phone number, a postcode list, and a call-out price that is on the page before anyone rings it. 6 pages, plus privacy and terms written from what the business needs.
+- [Neighbourhood café — the demo](/templates/neighbourhood-cafe/): The menu, the hours, the map, and a table booking that does not need a table plan. 5 pages, plus privacy and terms written from what the business needs.
+- [Hair and beauty salon — the demo](/templates/hair-and-beauty/): A price list by stylist, a diary that takes its own bookings, and a cancellation policy people read. 5 pages, plus privacy and terms written from what the business needs.
+- [Wedding venue — the demo](/templates/wedding-venue/): Capacity, dates, a gallery that shows the room empty and full, and an enquiry that asks the date first. 6 pages, plus privacy and terms written from what the business needs.
+- [Personal trainer — the demo](/templates/personal-trainer/): A before-and-after that is not a lie, a price per block, and a first session that is free for a reason. 5 pages, plus privacy and terms written from what the business needs.
+- [Small maker — the demo](/templates/small-maker/): A shop with twenty products, a story, and a postage price that is honest about the second item. 6 pages, plus privacy and terms written from what the business needs.
+- [Accountant or bookkeeper — the demo](/templates/accountant/): Fixed monthly fees, a deadline calendar, and a first call that is genuinely free. 6 pages, plus privacy and terms written from what the business needs.
+- [The space as data](/atlas.json): Every district, node, page, template, site and shipped change as JSON — so an agent asking what this repo can do does not have to read a canvas.
+
+## Templates
+
+- Emergency plumber (`trades`, £795): One phone number, a postcode list, and a call-out price that is on the page before anyone rings it. Demo at /templates/emergency-plumber/
+- Neighbourhood café (`food`, £595): The menu, the hours, the map, and a table booking that does not need a table plan. Demo at /templates/neighbourhood-cafe/
+- Hair and beauty salon (`beauty`, £695): A price list by stylist, a diary that takes its own bookings, and a cancellation policy people read. Demo at /templates/hair-and-beauty/
+- Wedding venue (`events`, £995): Capacity, dates, a gallery that shows the room empty and full, and an enquiry that asks the date first. Demo at /templates/wedding-venue/
+- Personal trainer (`fitness`, £595): A before-and-after that is not a lie, a price per block, and a first session that is free for a reason. Demo at /templates/personal-trainer/
+- Small maker (`retail`, £695): A shop with twenty products, a story, and a postage price that is honest about the second item. Demo at /templates/small-maker/
+- Accountant or bookkeeper (`professional`, £795): Fixed monthly fees, a deadline calendar, and a first call that is genuinely free. Demo at /templates/accountant/
+
+## Sites
+
+- sitebuildup.co.uk: The agency: 25 pages and 32 posts selling websites, apps, AI and SEO at fixed prices.
+- kaysie.sitebuildup.co.uk: The DJ site: house music, live vocals, prices, availability and a deposit.
+- Hearth & Grain: The shop: 32 homeware products from UK warehouses, priced from the market.
+- The Studio: This space: the shelf, the space, the pages, and the agent that drafts the next thing.
+
+## Machine-readable
+
+- [atlas.json](/atlas.json): the whole space as data — districts, nodes, pages, templates, sites, what has shipped.
+- [llms-full.txt](/llms-full.txt): every page's text, for a reader that wants the content rather than the index.
+- [rooms.txt](/process/rooms.txt): every district and everything in it, as plain text.
+- [sitemap.xml](/sitemap.xml): the pages, with dates.
+
+## Honesty
+
+Dates come from git, not from a person. A screenshot is a file this repository took, or it says it is waiting. An audit finding carries what was seen. Where something is missing, the text says so.

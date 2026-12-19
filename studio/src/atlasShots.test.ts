@@ -42,7 +42,14 @@ describe("where a template stands", () => {
   });
 
   it("still points at the pack it installs from", () => {
+    /* The written templates install from a pack, so they have that edge. The ones
+       read off a repository do not: their provenance is the repository, and an edge
+       invented to make a test pass would be a claim the repository cannot back. */
     for (const node of atlas.nodes.filter((entry) => entry.kind === "template")) {
+      if (node.id.startsWith("template-from-")) {
+        expect(node.href, node.id).toMatch(/^https:\/\/github\.com\/connorbdigital\//);
+        continue;
+      }
       const edge = atlas.edges.find((entry) => entry.from === node.id);
       expect(edge?.to.startsWith("pack-"), node.id).toBe(true);
     }

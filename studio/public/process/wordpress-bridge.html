@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The WordPress bridge — a process in the Studio library</title>
+<meta name="description" content="A WordPress plugin that reads the catalogue this shop publishes: imports it into WooCommerce by SKU with a dry run first, counts page views without a cookie, and renders the c" />
+<link rel="canonical" href="https://studio-connorbdigital.vercel.app/process/wordpress-bridge.html" />
+<meta name="robots" content="noindex, follow" />
+<meta property="og:title" content="The WordPress bridge" />
+<meta property="og:description" content="A WordPress plugin that reads the catalogue this shop publishes: imports it into WooCommerce by SKU with a dry run first, counts page views without a cookie, and renders the c" />
+<meta property="og:url" content="https://studio-connorbdigital.vercel.app/process/wordpress-bridge.html" />
+<meta property="og:image" content="https://studio-connorbdigital.vercel.app/shots/project-commerce.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"The WordPress bridge","headline":"The WordPress bridge","description":"A WordPress plugin that reads the catalogue this shop publishes: imports it into WooCommerce by SKU with a dry run first, counts page views without a cookie, and renders the catalogue with a shortcode.","url":"https://studio-connorbdigital.vercel.app/process/wordpress-bridge.html","inLanguage":"en-GB","version":"1.0.0","dateModified":"2026-12-19","author":{"@type":"Organization","name":"The Studio"},"about":{"@type":"SoftwareApplication","name":"KC Studio","applicationCategory":"BusinessApplication","url":"https://studio-connorbdigital.vercel.app"},"isPartOf":{"@type":"WebSite","name":"KC Studio","url":"https://studio-connorbdigital.vercel.app"},"keywords":"store"}</script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#07040d;color:#f4efff;font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#8ef0d0;text-decoration:none}
+a:hover{color:#fff}
+.wrap{max-width:880px;margin:0 auto;padding:26px 20px 72px}
+.top{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff1f;padding-bottom:16px;margin-bottom:32px}
+.brand{font:700 13px/1 ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:#fff;border:1px solid #7c5cff;padding:9px 11px;border-radius:8px}
+nav{display:flex;flex-wrap:wrap;gap:16px;font:500 12px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+nav a{color:#a99cbd}
+.eyebrow{font:500 11px/1 ui-monospace,monospace;letter-spacing:.3em;text-transform:uppercase;color:#b9a5ff;margin:0 0 14px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:21px;line-height:1.25;margin:38px 0 10px}
+h3{font-size:16px;margin:22px 0 6px}
+p{color:#d9cdf0;margin:0 0 14px;max-width:70ch}
+ul,ol{color:#d9cdf0;padding-left:20px;max-width:70ch}
+li{margin:0 0 7px}
+.lede{font-size:18px;color:#f0e8fa}
+.card{border:1px solid #ffffff1f;border-radius:16px;padding:18px 20px;margin:16px 0;background:#ffffff08}
+.warn{border-color:#ff2bd655;background:#ff2bd612}
+table{width:100%;border-collapse:collapse;margin:10px 0 8px;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #ffffff1a;vertical-align:top}
+th{font:500 10px/1.7 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9b8ab0}
+code{font:13px/1.5 ui-monospace,monospace;color:#8ef0d0;background:#ffffff0d;padding:1px 5px;border-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid #ffffff24;border-radius:999px;padding:4px 11px;font:500 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#c9bbd8}
+.foot{margin-top:48px;border-top:1px solid #ffffff1f;padding-top:18px;font-size:13px;color:#9b8ab0}
+.muted{color:#9b8ab0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://studio-connorbdigital.vercel.app/#atlas">The Studio</a>
+    <nav aria-label="Processes">
+      <a href="https://studio-connorbdigital.vercel.app/#atlas">Atlas</a>
+      <a href="https://studio-connorbdigital.vercel.app/#tab=processes">Processes</a>
+      <a href="#" aria-current="page">Store &amp; catalogue</a>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">Store &amp; catalogue · v1.0.0</p>
+    <h1>The WordPress bridge</h1>
+    <p class="lede">A WordPress plugin that reads the catalogue this shop publishes: imports it into WooCommerce by SKU with a dry run first, counts page views without a cookie, and renders the catalogue with a shortcode.</p>
+
+    <h2>Why it exists</h2>
+    <p>Half the businesses this site is for already run WordPress. A shop that can only sell on its own stack loses those clients twice: once when they keep their WordPress, and again when they buy a plugin that writes back to a catalogue nobody owns.</p>
+
+    <div class="card warn">
+      <h3 style="margin-top:0">What goes wrong without it</h3>
+      <p style="margin:0">The catalogue exists only on the shop&#39;s own deployment. A WordPress client retypes thirty-two products, the prices drift within a month, and nobody can say which copy is right.</p>
+    </div>
+
+    <h2>The files it installs</h2>
+    <table>
+      <thead><tr><th>File</th><th>What it does</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><code>wordpress/djk-shop-bridge/djk-shop-bridge.php</code></td><td>Plugin header, boot order, the activation promise that imports nothing</td><td class="muted">copy</td></tr>
+        <tr><td><code>wordpress/djk-shop-bridge/includes/class-catalogue.php</code></td><td>The feed&#39;s rules: price, availability, duplicate SKUs — no WordPress calls</td><td class="muted">copy</td></tr>
+        <tr><td><code>wordpress/djk-shop-bridge/includes/class-importer.php</code></td><td>Plan and apply, matched on SKU, never deletes</td><td class="muted">copy</td></tr>
+        <tr><td><code>wordpress/djk-shop-bridge/includes/class-counter.php</code></td><td>One number per page per day, no cookie, DNT honoured</td><td class="muted">copy</td></tr>
+        <tr><td><code>wordpress/djk-shop-bridge/includes/class-rest.php</code></td><td>Three routes: catalogue, counter, import — with permissions</td><td class="muted">copy</td></tr>
+        <tr><td><code>wordpress/djk-shop-bridge/includes/class-admin.php</code></td><td>Tools → Shop bridge: the dry run, then the button</td><td class="muted">copy</td></tr>
+        <tr><td><code>wordpress/djk-shop-bridge/includes/class-shortcode.php</code></td><td>[djk_catalogue] with prices read from the feed</td><td class="muted">copy</td></tr>
+      </tbody>
+    </table>
+
+
+    <h2>What it needs</h2>
+    <p>Environment: nothing beyond the host. Installs after: nothing.</p>
+
+    <h2>What a human still has to do</h2>
+    <ol><li>Install and activate the plugin in wp-content/plugins</li><li>Set the catalogue URL on Tools → Shop bridge</li></ol>
+
+    <p class="muted">Copied from <code>connorbdigital/DJKC</code> · updated 2026-12-19 · <a href="https://github.com/connorbdigital/DJKC/blob/main/studio" rel="noreferrer">the source in the repository</a> · <a href="https://studio-connorbdigital.vercel.app/#atlas/cap-wordpress-bridge">see it in the Atlas</a></p>
+
+    <nav aria-label="Other processes" class="muted">
+      <p>Previous: <a href="storage-kv.html">Vercel KV storage layer</a> · Next: <a href="deploy-window.html">The deploy window</a></p>
+      <p>Shelves: Bookings &amp; enquiries (2) · Running the desk (5) · Marketing (2) · Store &amp; catalogue (3) · Design &amp; conversion (2) · Search &amp; AI answers (1) · Data &amp; storage (1)</p>
+    </nav>
+  </main>
+  <footer class="foot">
+    <p><strong>The Studio</strong> — every project, every shipped feature, and the processes that build them. This page is generated from <code>studio/src/features.ts</code>; nothing on it is written by hand.</p>
+  </footer>
+</div>
+</body>
+</html>

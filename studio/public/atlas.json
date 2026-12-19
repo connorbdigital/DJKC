@@ -1,0 +1,954 @@
+{
+  "name": "DJKC Studio",
+  "what": "A studio of sites and the processes they are made of, a shop, an artist site, and a space that draws all of it.",
+  "measured": {
+    "nodes": 322,
+    "edges": 45,
+    "districts": 9,
+    "byKind": {
+      "capability": 16,
+      "template": 12,
+      "pack": 8,
+      "page": 31,
+      "project": 4,
+      "component": 24,
+      "room": 30,
+      "part": 105,
+      "built": 7,
+      "todo": 26,
+      "link": 29,
+      "step": 8,
+      "brief": 14,
+      "site": 8
+    },
+    "pages": 31,
+    "templates": 7,
+    "packs": 8,
+    "todos": 26,
+    "shipped": 50
+  },
+  "districts": [
+    {
+      "id": "library",
+      "label": "The library",
+      "blurb": "13 processes on 7 shelves. The centre of the space: everything else refers to it.",
+      "holds": 16
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "blurb": "The repositories this Studio has read, and what is in them.",
+      "holds": 20
+    },
+    {
+      "id": "builder",
+      "label": "How the builder works",
+      "blurb": "The eight steps between a brief and a pull request.",
+      "holds": 8
+    },
+    {
+      "id": "packs",
+      "label": "Pathways",
+      "blurb": "Four packs: a set of processes that install together, with the routes between them.",
+      "holds": 8
+    },
+    {
+      "id": "content",
+      "label": "The blog plan",
+      "blurb": "Every post for sitebuildup.co.uk, with the number it argues from.",
+      "holds": 14
+    },
+    {
+      "id": "gallery",
+      "label": "The gallery",
+      "blurb": "Live sites you can fly up to. Some refuse to be framed; the card tells you so.",
+      "holds": 8
+    },
+    {
+      "id": "shelf",
+      "label": "The shelf",
+      "blurb": "What to do next, where everything lives, and what has already shipped.",
+      "holds": 62
+    },
+    {
+      "id": "pages",
+      "label": "The pages",
+      "blurb": "Every page the build writes: one per process, and the seven template sites. Click one and it opens at a size you can read — the space is for finding them, not for reading them.",
+      "holds": 31
+    },
+    {
+      "id": "studio",
+      "label": "The Studio itself",
+      "blurb": "Every component of this interface — the header, the tabs, the gate, the cards — each one a star you can open.",
+      "holds": 155
+    }
+  ],
+  "pages": [
+    {
+      "label": "Booking form with Stripe deposits",
+      "url": "/process/booking-form-deposits.html",
+      "group": "A page per process",
+      "line": "A priced enquiry form: package selection, suggested budget, deposit or pay-in-full choice, Stripe Checkout, and a verified confirmation on return."
+    },
+    {
+      "label": "Vercel KV storage layer",
+      "url": "/process/storage-kv.html",
+      "group": "A page per process",
+      "line": "Thin wrapper over the KV REST API used by every other data feature: command(), hash pairing and constant-time token comparison. Each storage feature needs this first."
+    },
+    {
+      "label": "The WordPress bridge",
+      "url": "/process/wordpress-bridge.html",
+      "group": "A page per process",
+      "line": "A WordPress plugin that reads the catalogue this shop publishes: imports it into WooCommerce by SKU with a dry run first, counts page views without a cookie, and renders the catalogue with a shortcode."
+    },
+    {
+      "label": "The deploy window",
+      "url": "/process/deploy-window.html",
+      "group": "A page per process",
+      "line": "Answers \"is production live, and from which commit\" from Vercel's deployment list: three named projects, a build in flight reported apart from the commit serving, and a failed build that does not pretend the site is down."
+    },
+    {
+      "label": "Token-gated admin desk",
+      "url": "/process/booking-desk.html",
+      "group": "A page per process",
+      "line": "A private single-page desk for requests and sign-ups: unlock with a token, search, change status, export CSV, manage blocked dates."
+    },
+    {
+      "label": "Database-backed mailing list",
+      "url": "/process/mailing-list.html",
+      "group": "A page per process",
+      "line": "Subscribe endpoint with validation and rate limiting, a read/export/delete endpoint for the desk, and a delayed sign-up card for the site."
+    },
+    {
+      "label": "Booking chat",
+      "url": "/process/booking-chat.html",
+      "group": "A page per process",
+      "line": "A themed chat panel that answers booking questions and hands off to the enquiry form, with a serverless endpoint that rates-limits and fails safe."
+    },
+    {
+      "label": "Blocked dates",
+      "url": "/process/blocked-dates.html",
+      "group": "A page per process",
+      "line": "Block holidays and holds so the public availability check steers enquiries elsewhere, managed from the desk."
+    },
+    {
+      "label": "Email notifications",
+      "url": "/process/notifications.html",
+      "group": "A page per process",
+      "line": "Emails the desk when an enquiry lands, with reply-to set to the enquirer. Never blocks storage if mail fails."
+    },
+    {
+      "label": "Public calendar feed",
+      "url": "/process/calendar-feed.html",
+      "group": "A page per process",
+      "line": "A read-only iCalendar feed of upcoming dates, so the owner can subscribe to their own gig list."
+    },
+    {
+      "label": "Crawlable static pages",
+      "url": "/process/static-seo-pages.html",
+      "group": "A page per process",
+      "line": "Builds real HTML pages — prices, FAQs, dates, coverage — plus sitemap.xml and llms.txt from your data file, so search engines and answer bots can read the site without running JavaScript."
+    },
+    {
+      "label": "Sticky booking bar",
+      "url": "/process/sticky-cta-bar.html",
+      "group": "A page per process",
+      "line": "Phone-only bottom bar that appears past the hero, steps aside at the form, and preselects the deposit on tap."
+    },
+    {
+      "label": "Section-following browser colour",
+      "url": "/process/theme-colour.html",
+      "group": "A page per process",
+      "line": "Updates the address-bar colour to the section in view, without touching the logo or favicon."
+    },
+    {
+      "label": "Storefront core: prices, catalogue, cart, checkout audit",
+      "url": "/process/store-core.html",
+      "group": "A page per process",
+      "line": "Integer-penny money, a product and variant model with a completeness validator, typo-tolerant search that never dead-ends, a cart that prices discounts and delivery deterministically, a guest-first checkout audit, and performance and accessibility budgets that fail a build."
+    },
+    {
+      "label": "A page checker for SEO, AEO and GEO",
+      "url": "/process/page-audit.html",
+      "group": "A page per process",
+      "line": "One engine that reads a page and the three files beside it — robots.txt, sitemap.xml, llms.txt — and judges it for a search engine, an answer engine and a generative engine, with the evidence it found and the fix for each failure. Ships as a serverless endpoint and a page you can paste an address into."
+    },
+    {
+      "label": "Product catalogue from a supplier CSV",
+      "url": "/process/supplier-catalogue.html",
+      "group": "A page per process",
+      "line": "A supplier CSV parser, column maps for four real feed shapes, per-row repair reporting, a Google Merchant feed exporter, and a build that turns the file into static product pages with structured data, llms.txt and a sitemap."
+    },
+    {
+      "label": "The library as a tree",
+      "url": "/process/index.html",
+      "group": "The library, written out",
+      "line": "Every shelf and every process under it, indented — the whole library in one page you can read without the 3D renderer."
+    },
+    {
+      "label": "Every room, as text",
+      "url": "/process/rooms.txt",
+      "group": "The library, written out",
+      "line": "All ten districts and everything in them, written out — the whole space readable without the 3D renderer."
+    },
+    {
+      "label": "The library as plain text",
+      "url": "/process/index.txt",
+      "group": "The library, written out",
+      "line": "The same tree with box-drawing characters: for a terminal, a paste, or a diff."
+    },
+    {
+      "label": "If it were started again",
+      "url": "/process/start-again.html",
+      "group": "The notes",
+      "line": "The three properties and the Atlas, rebuilt on paper: what a price source, a page registry and one renderer would change, with an order of work for each."
+    },
+    {
+      "label": "The seven templates",
+      "url": "/templates/",
+      "group": "The template sites",
+      "line": "One index for the seven business templates: what each one is, and a link into its own site."
+    },
+    {
+      "label": "Emergency plumber — the demo",
+      "url": "/templates/emergency-plumber/",
+      "group": "The template sites",
+      "line": "One phone number, a postcode list, and a call-out price that is on the page before anyone rings it. 6 pages, plus privacy and terms written from what the business needs."
+    },
+    {
+      "label": "Neighbourhood café — the demo",
+      "url": "/templates/neighbourhood-cafe/",
+      "group": "The template sites",
+      "line": "The menu, the hours, the map, and a table booking that does not need a table plan. 5 pages, plus privacy and terms written from what the business needs."
+    },
+    {
+      "label": "Hair and beauty salon — the demo",
+      "url": "/templates/hair-and-beauty/",
+      "group": "The template sites",
+      "line": "A price list by stylist, a diary that takes its own bookings, and a cancellation policy people read. 5 pages, plus privacy and terms written from what the business needs."
+    },
+    {
+      "label": "Wedding venue — the demo",
+      "url": "/templates/wedding-venue/",
+      "group": "The template sites",
+      "line": "Capacity, dates, a gallery that shows the room empty and full, and an enquiry that asks the date first. 6 pages, plus privacy and terms written from what the business needs."
+    },
+    {
+      "label": "Personal trainer — the demo",
+      "url": "/templates/personal-trainer/",
+      "group": "The template sites",
+      "line": "A before-and-after that is not a lie, a price per block, and a first session that is free for a reason. 5 pages, plus privacy and terms written from what the business needs."
+    },
+    {
+      "label": "Small maker — the demo",
+      "url": "/templates/small-maker/",
+      "group": "The template sites",
+      "line": "A shop with twenty products, a story, and a postage price that is honest about the second item. 6 pages, plus privacy and terms written from what the business needs."
+    },
+    {
+      "label": "Accountant or bookkeeper — the demo",
+      "url": "/templates/accountant/",
+      "group": "The template sites",
+      "line": "Fixed monthly fees, a deadline calendar, and a first call that is genuinely free. 6 pages, plus privacy and terms written from what the business needs."
+    },
+    {
+      "label": "The space as data",
+      "url": "/atlas.json",
+      "group": "For a machine",
+      "line": "Every district, node, page, template, site and shipped change as JSON — so an agent asking what this repo can do does not have to read a canvas."
+    },
+    {
+      "label": "llms.txt",
+      "url": "/llms.txt",
+      "group": "For a machine",
+      "line": "The short version, in the shape an answer engine expects: what this is, the pages, the templates, and where the data lives."
+    },
+    {
+      "label": "llms-full.txt",
+      "url": "/llms-full.txt",
+      "group": "For a machine",
+      "line": "The same, page by page, for a reader that wants the content rather than the index."
+    }
+  ],
+  "templates": [
+    {
+      "id": "emergency-plumber",
+      "name": "Emergency plumber",
+      "trade": "trades",
+      "line": "One phone number, a postcode list, and a call-out price that is on the page before anyone rings it.",
+      "pages": [
+        "/",
+        "/prices",
+        "/areas",
+        "/boiler-repair",
+        "/faq",
+        "/contact"
+      ],
+      "needs": [
+        "Gas Safe registration number on every page — it is the licence, not a badge",
+        "Public liability insurance figure, and who underwrites it",
+        "A service-area list written by postcode district, not by county",
+        "An out-of-hours answer: a voicemail that says when you will ring back",
+        "The four legal pages, and a complaints route that is not the contact form"
+      ],
+      "build": "£795",
+      "demo": "/templates/emergency-plumber/"
+    },
+    {
+      "id": "neighbourhood-cafe",
+      "name": "Neighbourhood café",
+      "trade": "food",
+      "line": "The menu, the hours, the map, and a table booking that does not need a table plan.",
+      "pages": [
+        "/",
+        "/menu",
+        "/visit",
+        "/private-hire",
+        "/about"
+      ],
+      "needs": [
+        "Food hygiene rating, with the date it was inspected",
+        "Allergen information for every item, in writing, not 'ask a member of staff'",
+        "Alcohol licence number if it sells wine, and the hours attached to it",
+        "A menu that can be changed without a developer — this is the page that rots first",
+        "The four legal pages, plus a privacy notice for the booking form"
+      ],
+      "build": "£595",
+      "demo": "/templates/neighbourhood-cafe/"
+    },
+    {
+      "id": "hair-and-beauty",
+      "name": "Hair and beauty salon",
+      "trade": "beauty",
+      "line": "A price list by stylist, a diary that takes its own bookings, and a cancellation policy people read.",
+      "pages": [
+        "/",
+        "/prices",
+        "/team",
+        "/gallery",
+        "/booking"
+      ],
+      "needs": [
+        "A cancellation and no-show policy that is on the booking page, not in the small print",
+        "Patch-test policy for colour, with a date recorded per client",
+        "Deposit terms — how much, and when it is kept",
+        "Insurance and qualifications for anything more than a cut and blow-dry",
+        "Photography you own: a salon's own gallery is the whole marketing"
+      ],
+      "build": "£695",
+      "demo": "/templates/hair-and-beauty/"
+    },
+    {
+      "id": "wedding-venue",
+      "name": "Wedding venue",
+      "trade": "events",
+      "line": "Capacity, dates, a gallery that shows the room empty and full, and an enquiry that asks the date first.",
+      "pages": [
+        "/",
+        "/pricing",
+        "/dates",
+        "/gallery",
+        "/venue-wedding-dj",
+        "/enquire"
+      ],
+      "needs": [
+        "Capacity in writing, seated and standing, and the number the fire officer agreed",
+        "Premises licence, and the hour the music has to stop",
+        "Marquee, parking and accessibility facts — the three questions every couple asks",
+        "Supplier terms: who is allowed in, and what the corkage is",
+        "A cancellation ladder, because a wedding moves more often than anyone admits"
+      ],
+      "build": "£995",
+      "demo": "/templates/wedding-venue/"
+    },
+    {
+      "id": "personal-trainer",
+      "name": "Personal trainer",
+      "trade": "fitness",
+      "line": "A before-and-after that is not a lie, a price per block, and a first session that is free for a reason.",
+      "pages": [
+        "/",
+        "/prices",
+        "/results",
+        "/online-coaching",
+        "/book"
+      ],
+      "needs": [
+        "Insurance and a REPs/CIMSPA-style registration, named",
+        "A PAR-Q or equivalent, and a rule about who you will not train",
+        "Photo consent for every before-and-after, in writing",
+        "A refund policy for unused sessions — this is where the chargebacks come from",
+        "The four legal pages, and a privacy notice for health data, which is special category"
+      ],
+      "build": "£595",
+      "demo": "/templates/personal-trainer/"
+    },
+    {
+      "id": "small-maker",
+      "name": "Small maker",
+      "trade": "retail",
+      "line": "A shop with twenty products, a story, and a postage price that is honest about the second item.",
+      "pages": [
+        "/",
+        "/shop",
+        "/product/{slug}",
+        "/making",
+        "/stockists",
+        "/shipping-returns"
+      ],
+      "needs": [
+        "Distance selling rules: 14 days to cancel, and who pays the return postage",
+        "A UK return address, even if it is a kitchen table",
+        "Product safety for candles and anything a child could reach (GPSR from December 2026)",
+        "Postage costs per weight band, not guessed at checkout",
+        "The four legal pages, and a VAT decision recorded even if it is 'not yet'"
+      ],
+      "build": "£695",
+      "demo": "/templates/small-maker/"
+    },
+    {
+      "id": "accountant",
+      "name": "Accountant or bookkeeper",
+      "trade": "professional",
+      "line": "Fixed monthly fees, a deadline calendar, and a first call that is genuinely free.",
+      "pages": [
+        "/",
+        "/prices",
+        "/services",
+        "/deadlines",
+        "/switching",
+        "/contact"
+      ],
+      "needs": [
+        "Professional body membership and the number, plus the AML supervision reference",
+        "Professional indemnity insurance",
+        "A written engagement letter template — the first thing a client will test",
+        "Client money handling: who is the agent, and where the records are",
+        "The four legal pages, and a privacy notice that names the lawful basis"
+      ],
+      "build": "£795",
+      "demo": "/templates/accountant/"
+    }
+  ],
+  "sites": [
+    {
+      "id": "sitebuildup",
+      "label": "sitebuildup.co.uk",
+      "url": "https://www.sitebuildup.co.uk/",
+      "line": "The agency: 25 pages and 32 posts selling websites, apps, AI and SEO at fixed prices.",
+      "findings": [
+        {
+          "severity": "now",
+          "title": "The homepage counters say “0+”"
+        },
+        {
+          "severity": "now",
+          "title": "The services strip still quotes different prices from the pricing page"
+        },
+        {
+          "severity": "now",
+          "title": "The claims still disagree with each other"
+        },
+        {
+          "severity": "next",
+          "title": "Review scores are printed, not loaded"
+        },
+        {
+          "severity": "next",
+          "title": "Still no /llms.txt, and the sitemap still has no lastmod"
+        }
+      ]
+    },
+    {
+      "id": "kaysie",
+      "label": "kaysie.sitebuildup.co.uk",
+      "url": "https://kaysie.sitebuildup.co.uk/",
+      "line": "The DJ site: house music, live vocals, prices, availability and a deposit.",
+      "findings": [
+        {
+          "severity": "next",
+          "title": "The photographs are inside the HTML"
+        },
+        {
+          "severity": "later",
+          "title": "The booking form has no price in its answer"
+        }
+      ]
+    },
+    {
+      "id": "hearth-and-grain",
+      "label": "Hearth & Grain",
+      "url": "https://ecommerce-two-psi-13.vercel.app/",
+      "line": "The shop: 32 homeware products from UK warehouses, priced from the market.",
+      "findings": [
+        {
+          "severity": "next",
+          "title": "Placeholder images on the homepage"
+        },
+        {
+          "severity": "later",
+          "title": "Delivery promises per product, not per banner"
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "label": "The Studio",
+      "url": "https://studio-connorbdigital.vercel.app/",
+      "line": "This space: the shelf, the space, the pages, and the agent that drafts the next thing.",
+      "findings": [
+        {
+          "severity": "next",
+          "title": "The screenshot job has a way through the login screen — when the secret exists"
+        }
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "id": "cap-booking-form-deposits",
+      "kind": "capability",
+      "label": "Booking form with Stripe deposits",
+      "line": "A priced enquiry form: package selection, suggested budget, deposit or pay-in-full choice, Stripe Checkout, and a verified confirmation on return."
+    },
+    {
+      "id": "cap-storage-kv",
+      "kind": "capability",
+      "label": "Vercel KV storage layer",
+      "line": "Thin wrapper over the KV REST API used by every other data feature: command(), hash pairing and constant-time token comparison. Each storage feature needs this first."
+    },
+    {
+      "id": "cap-wordpress-bridge",
+      "kind": "capability",
+      "label": "The WordPress bridge",
+      "line": "A WordPress plugin that reads the catalogue this shop publishes: imports it into WooCommerce by SKU with a dry run first, counts page views without a cookie, and renders the catalogue with a shortcode."
+    },
+    {
+      "id": "cap-deploy-window",
+      "kind": "capability",
+      "label": "The deploy window",
+      "line": "Answers \"is production live, and from which commit\" from Vercel's deployment list: three named projects, a build in flight reported apart from the commit serving, and a failed build that does not pretend the site is down."
+    },
+    {
+      "id": "cap-booking-desk",
+      "kind": "capability",
+      "label": "Token-gated admin desk",
+      "line": "A private single-page desk for requests and sign-ups: unlock with a token, search, change status, export CSV, manage blocked dates."
+    },
+    {
+      "id": "cap-mailing-list",
+      "kind": "capability",
+      "label": "Database-backed mailing list",
+      "line": "Subscribe endpoint with validation and rate limiting, a read/export/delete endpoint for the desk, and a delayed sign-up card for the site."
+    },
+    {
+      "id": "cap-booking-chat",
+      "kind": "capability",
+      "label": "Booking chat",
+      "line": "A themed chat panel that answers booking questions and hands off to the enquiry form, with a serverless endpoint that rates-limits and fails safe."
+    },
+    {
+      "id": "cap-blocked-dates",
+      "kind": "capability",
+      "label": "Blocked dates",
+      "line": "Block holidays and holds so the public availability check steers enquiries elsewhere, managed from the desk."
+    },
+    {
+      "id": "cap-notifications",
+      "kind": "capability",
+      "label": "Email notifications",
+      "line": "Emails the desk when an enquiry lands, with reply-to set to the enquirer. Never blocks storage if mail fails."
+    },
+    {
+      "id": "cap-calendar-feed",
+      "kind": "capability",
+      "label": "Public calendar feed",
+      "line": "A read-only iCalendar feed of upcoming dates, so the owner can subscribe to their own gig list."
+    },
+    {
+      "id": "cap-static-seo-pages",
+      "kind": "capability",
+      "label": "Crawlable static pages",
+      "line": "Builds real HTML pages — prices, FAQs, dates, coverage — plus sitemap.xml and llms.txt from your data file, so search engines and answer bots can read the site without running JavaScript."
+    },
+    {
+      "id": "cap-sticky-cta-bar",
+      "kind": "capability",
+      "label": "Sticky booking bar",
+      "line": "Phone-only bottom bar that appears past the hero, steps aside at the form, and preselects the deposit on tap."
+    },
+    {
+      "id": "cap-theme-colour",
+      "kind": "capability",
+      "label": "Section-following browser colour",
+      "line": "Updates the address-bar colour to the section in view, without touching the logo or favicon."
+    },
+    {
+      "id": "cap-store-core",
+      "kind": "capability",
+      "label": "Storefront core: prices, catalogue, cart, checkout audit",
+      "line": "Integer-penny money, a product and variant model with a completeness validator, typo-tolerant search that never dead-ends, a cart that prices discounts and delivery deterministically, a guest-first checkout audit, and performance and accessibility budgets that fail a build."
+    },
+    {
+      "id": "cap-page-audit",
+      "kind": "capability",
+      "label": "A page checker for SEO, AEO and GEO",
+      "line": "One engine that reads a page and the three files beside it — robots.txt, sitemap.xml, llms.txt — and judges it for a search engine, an answer engine and a generative engine, with the evidence it found and the fix for each failure. Ships as a serverless endpoint and a page you can paste an address into."
+    },
+    {
+      "id": "cap-supplier-catalogue",
+      "kind": "capability",
+      "label": "Product catalogue from a supplier CSV",
+      "line": "A supplier CSV parser, column maps for four real feed shapes, per-row repair reporting, a Google Merchant feed exporter, and a build that turns the file into static product pages with structured data, llms.txt and a sitemap."
+    },
+    {
+      "id": "sitepack-sitebuildup",
+      "kind": "pack",
+      "label": "sitebuildup.co.uk",
+      "line": "The agency: 25 pages and 32 posts selling websites, apps, AI and SEO at fixed prices."
+    },
+    {
+      "id": "sitepack-kaysie",
+      "kind": "pack",
+      "label": "kaysie.sitebuildup.co.uk",
+      "line": "The DJ site: house music, live vocals, prices, availability and a deposit."
+    },
+    {
+      "id": "sitepack-hearth-and-grain",
+      "kind": "pack",
+      "label": "Hearth & Grain",
+      "line": "The shop: 32 homeware products from UK warehouses, priced from the market."
+    },
+    {
+      "id": "sitepack-studio",
+      "kind": "pack",
+      "label": "The Studio",
+      "line": "This space: the shelf, the space, the pages, and the agent that drafts the next thing."
+    },
+    {
+      "id": "step-1",
+      "kind": "step",
+      "label": "1. Take inventory",
+      "line": "Reads a project's file tree, package.json, routes, tests and features.json, then reports what is actually in it."
+    },
+    {
+      "id": "step-2",
+      "kind": "step",
+      "label": "2. Preflight against the target",
+      "line": "Reads the target's current files, flags collisions, missing dependencies, missing expected files, and relative imports that would not resolve after the copy."
+    },
+    {
+      "id": "step-3",
+      "kind": "step",
+      "label": "3. Draft the files",
+      "line": "Copies the listed files byte-for-byte from the source project, rewriting relative imports for the destination folder."
+    },
+    {
+      "id": "step-4",
+      "kind": "step",
+      "label": "4. Open a pull request",
+      "line": "Creates a branch, commits the files, and opens a PR whose body lists what still needs editing by hand."
+    },
+    {
+      "id": "step-5",
+      "kind": "step",
+      "label": "5. Watch the checks",
+      "line": "Polls the PR's check runs and reports pass, fail or still running, with a link to the failing job."
+    },
+    {
+      "id": "step-6",
+      "kind": "step",
+      "label": "6. The gate",
+      "line": "Blocks the installer until a token with the right scopes is present, and refuses to touch a repository outside the account it is given."
+    },
+    {
+      "id": "step-7",
+      "kind": "step",
+      "label": "7. Site check",
+      "line": "Fetches a public page and reports title, description, headings, word count, images without alt text, structured data and robots/sitemap presence."
+    },
+    {
+      "id": "step-8",
+      "kind": "step",
+      "label": "8. Cross-project code search",
+      "line": "Runs GitHub code search scoped to one account or repository, groups hits by file, and highlights the matching fragment."
+    },
+    {
+      "id": "pack-new-site",
+      "kind": "pack",
+      "label": "Start a new site",
+      "line": "A site that can take bookings: storage, the priced enquiry form with Stripe deposits, email alerts, a booking chat, the phone-only booking bar and crawlable static pages."
+    },
+    {
+      "id": "pack-bookings-desk",
+      "kind": "pack",
+      "label": "Take bookings and run them",
+      "line": "The whole booking loop: priced form with deposits, email alerts, a token-gated desk, blocked dates and a subscribe-able calendar feed."
+    },
+    {
+      "id": "pack-product-store",
+      "kind": "pack",
+      "label": "Open a product store",
+      "line": "A working shop from a supplier spreadsheet: pricing and catalogue that cannot drift, a cart and checkout policy that can be audited, structured data and budgets, then the CSV importer, Merchant feed and static product pages built on top."
+    },
+    {
+      "id": "pack-list-and-desk",
+      "kind": "pack",
+      "label": "Mailing list and a desk",
+      "line": "A sign-up endpoint with rate limiting, CSV export and GDPR deletes, plus the token-gated desk to read, search and remove subscribers."
+    }
+  ],
+  "shipped": [
+    {
+      "ref": "branch",
+      "title": "The room shows the parts, and the two engines are measured across every page we build",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "The page as parts in three dimensions, a bench for the two engines that quote, and a chalkboard",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "A site's plate is our picture of it, not a stranger's",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "The audit reads the whole site, remembers what it found, and turns it into work",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "An audit pointed at itself: SEO and AEO per project, and the templates' own head fixed",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "The page, the room and the pane: the text off the picture, a door on every star, and a builder",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "The empty \"New project\"s are put aside, and the brief knows which project it is for",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "Both at once: the space docked beside whatever tab you are on",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "A car in the space you can recolour, walk round and drive",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "A moving torus field: one draw call of rings between the districts",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "The counters no longer need a script, and now a test says so",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "Full screen, then the menu goes too: H for the space alone",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "The sky's light is two batches too: four draw calls, whatever the number of stars",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "branch",
+      "title": "The sky is two draw calls: every sun and site is one instance",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#136",
+      "title": "Preview protection stays on; one job gets a secret, and only to our own hosts",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#135",
+      "title": "A category off AliExpress, in the nine columns the importer already reads",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#134",
+      "title": "Atlas projects that follow you between machines, without losing the browser copy",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#133",
+      "title": "Step by step: eleven steps, each with a check that takes ten seconds",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#132",
+      "title": "WordPress code: a shop bridge that reads the catalogue and writes nothing back",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#131",
+      "title": "Deploys: is production live, and from which commit",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#130",
+      "title": "May the Studio write to Anything? Yes — one prompt, and here is the list",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#129",
+      "title": "The page a customer is owed before paying for a parcel from abroad",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#128",
+      "title": "A count with no identifier: what the shop actually knows",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#127",
+      "title": "Twenty a minute means twenty a minute, on every instance",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#126",
+      "title": "The links behind a script, and two to-dos that were already built",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#125",
+      "title": "Who you are buying from, and what a basket weighs at the border",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#123",
+      "title": "Production is current again: the deploy cap reset and every merge is live",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#122",
+      "title": "A missing key now says its own name",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#121",
+      "title": "A basket is a parcel: the £135 rule, per consignment, at checkout",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#120",
+      "title": "A lane you can work in: tick it, copy the changelog line, draft it",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#119",
+      "title": "The numbers in the Atlas are counted, or they are not printed",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#118",
+      "title": "The estate, published: atlas.json, llms.txt, llms-full.txt, sitemap.xml",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#117",
+      "title": "The pictures out of the HTML, the price on the confirmation, and seven rules as tests",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#116",
+      "title": "A menu for nineteen pages, rooms as arithmetic, and the rules written down",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#115",
+      "title": "A note on every site, and what starting again would look like",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#114",
+      "title": "The re-audit, the DJ site's audit, and a menu holding every page",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#113",
+      "title": "A pack per live site, an audit of each, and the library as a tree",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#112",
+      "title": "The pages district: every page, readable",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#110",
+      "title": "Sixteen homepage screenshots, taken by a browser in CI",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#103",
+      "title": "Parts as things, seven template sites, and screenshots we take ourselves",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#102",
+      "title": "Homepage screenshots, templates beside the projects, Anything parts",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#101",
+      "title": "Project parts, seven business templates, and holograms",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#100",
+      "title": "The lane, a route between two nodes, and the clock",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#100",
+      "title": "Projects carry facts and grouped parts",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#98",
+      "title": "A bulk pull comes back as work, not failures",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#97",
+      "title": "Profit is bought at the source, not on the page",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#96",
+      "title": "The undercut is priced off a sweep",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#95",
+      "title": "Warehouse per product, AliExpress priced from the UK market",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#94",
+      "title": "What actually happens when you order from AliExpress after the sale",
+      "date": "2026-11-20"
+    },
+    {
+      "ref": "#93",
+      "title": "Where it ships from",
+      "date": "2026-11-20"
+    }
+  ]
+}

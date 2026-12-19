@@ -46,7 +46,9 @@ import {
   originOf,
 } from "../../src/siteModel";
 import { BRAND, DEPARTMENTS, SEARCH_SYNONYMS } from "../site";
-import { SELLER, sellerGaps, sellerLines, sellingGuard } from "../../src/seller";
+import { SELLER, sellerGaps, sellerLines, sellingGuard, type Seller } from "../../src/seller";
+import { mergeSeller, parseSellerFile } from "../../src/sellerFile";
+import { readFileSync, existsSync } from "node:fs";
 import { AUDIT_JS } from "../audit-client";
 import { iconSvg } from "../artwork";
 import { EDITORIAL } from "../editorial";
@@ -82,7 +84,23 @@ const formatDate = (iso: string): string => {
   if (!year || !name || !day) return iso;
   return `${Number(day)} ${name} ${year}`;
 };
-const abs = (url: string) => `${BRAND.url}/${url.replace(/^\/+/, "")}`;
+/* The seller's own facts come from a file, because they are the shop owner's to
+   fill in and not a developer's: `npm run seller -- --legal "…" --number …`
+   writes seller.json, and this reads it. A missing file means the built-in,
+   deliberately incomplete, demonstration seller. */
+const SELLER_FILE = new URL("../../seller.json", import.meta.url);
+/* The domain the shop answers on. Set SHOP_URL in the deploy and every canonical,
+   sitemap entry and feed URL follows it, so moving off vercel.app is one setting. */
+const SHOP_URL = (process.env.SHOP_URL ?? BRAND.url).replace(/\/+$/, "");
+
+const sellerSource = existsSync(SELLER_FILE) ? readFileSync(SELLER_FILE, "utf8") : "";
+const parsedSeller = sellerSource ? parseSellerFile(sellerSource) : { file: null, error: null };
+if (parsedSeller.error) console.warn(`seller.json ignored: ${parsedSeller.error}`);
+const merged = mergeSeller(SELLER, parsedSeller.file);
+const seller: Seller = merged.seller;
+export const SELLER_GAPS = sellerGaps(seller);
+
+const abs = (url: string) => `${SHOP_URL}/${url.replace(/^\/+/, "")}`;
 
 interface Ctx {
   nav: NavItem[];
@@ -103,6 +121,7 @@ const navFor = (groups: Ctx["groups"], activeHref?: string): NavItem[] => [
   { label: "Guides", href: "guides/index.html", current: activeHref === "guides/index.html" },
   { label: "Delivery & returns", href: "pages/delivery-returns.html", current: activeHref === "pages/delivery-returns.html" },
   { label: "Where it ships from", href: "pages/where-it-ships-from.html", current: activeHref === "pages/where-it-ships-from.html" },
+  { label: "Supplier commitments", href: "pages/supplier-commitments.html", current: activeHref === "pages/supplier-commitments.html" },
   { label: "Buying from abroad", href: "pages/imports.html", current: activeHref === "pages/imports.html" },
 ];
 
@@ -490,7 +509,7 @@ const organisation = () => ({
   "@type": "OnlineStore",
   name: BRAND.name,
   legalName: BRAND.legalName,
-  url: BRAND.url,
+  url: SHOP_URL,
   description: BRAND.description,
   email: BRAND.email,
   telephone: BRAND.phone,
@@ -512,12 +531,12 @@ const webSite = () => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: BRAND.name,
-  url: BRAND.url,
+  url: SHOP_URL,
   inLanguage: "en-GB",
-  publisher: { "@type": "Organization", name: BRAND.name, url: BRAND.url },
+  publisher: { "@type": "Organization", name: BRAND.name, url: SHOP_URL },
   potentialAction: {
     "@type": "SearchAction",
-    target: { "@type": "EntryPoint", urlTemplate: `${BRAND.url}/search.html?q={search_term_string}` },
+    target: { "@type": "EntryPoint", urlTemplate: `${SHOP_URL}/search.html?q={search_term_string}` },
     "query-input": "required name=search_term_string",
   },
 });
@@ -666,8 +685,8 @@ const run = async () => {
   };
 
   const sellerSection = (): string[] => {
-    const gaps = sellerGaps(SELLER);
-    const lines = sellerLines(SELLER).map((line) => `${line.label}: ${line.value}.`);
+    const gaps = sellerGaps(seller);
+    const lines = sellerLines(seller).map((line) => `${line.label}: ${line.value}.`);
     if (!gaps.length) {
       return [
         ...lines,
@@ -685,7 +704,7 @@ const run = async () => {
   /* "Renders" and "sells" are two different builds. Switching the second one on
      with a gap in the seller details is the mistake this stops. */
   const selling = (process.env.SELLING ?? "").trim().toLowerCase() === "on";
-  const guard = sellingGuard(SELLER, selling);
+  const guard = sellingGuard(seller, selling);
   if (!guard.ok) throw new Error(`${guard.headline} ${guard.detail}`);
 
   const pagesWritten: { url: string; priority: string; lastmod?: string }[] = [];
@@ -810,7 +829,7 @@ ${faqBlock(faqs)}
     renderPage({
       title: titleFor({}),
       description: descriptionFor({}),
-      canonical: `${BRAND.url}/`,
+      canonical: `${SHOP_URL}/`,
       body: homeBody,
       nav: ctx.nav,
       jsonLd: [organisation(), webSite(), itemList(deals.length ? deals : products, "On offer"), faqSchema(faqs)],
@@ -818,7 +837,7 @@ ${faqBlock(faqs)}
     }),
     "utf8"
   );
-  pagesWritten.push({ url: `${BRAND.url}/`, priority: "1.0" });
+  pagesWritten.push({ url: `${SHOP_URL}/`, priority: "1.0" });
 
   /* --------------------------------------------------------- departments */
   for (const group of groups) {
@@ -880,7 +899,7 @@ ${stocked ? faqBlock(departmentFaqList, `${department.label}: the short answers`
         /* An empty shelf is a real page, but it is not a page worth ranking:
            noindex until the supplier file fills it, then it joins the sitemap. */
         ...(stocked ? {} : { robots: "noindex,follow" }),
-        canonical: `${BRAND.url}/department/${department.id}.html`,
+        canonical: `${SHOP_URL}/department/${department.id}.html`,
         body,
         nav: navFor(groups, `department/${department.id}.html`),
         jsonLd: [
@@ -891,12 +910,12 @@ ${stocked ? faqBlock(departmentFaqList, `${department.label}: the short answers`
             name: `${department.label} — ${BRAND.name}`,
             url: abs(`department/${department.id}.html`),
             description: descriptionFor({ department: group }),
-            isPartOf: { "@type": "WebSite", name: BRAND.name, url: BRAND.url },
+            isPartOf: { "@type": "WebSite", name: BRAND.name, url: SHOP_URL },
             mainEntity: { "@type": "ItemList", numberOfItems: group.products.length },
           },
           itemList(group.products, `${department.label} products`),
           breadcrumbJsonLd([
-            { name: "Home", url: `${BRAND.url}/` },
+            { name: "Home", url: `${SHOP_URL}/` },
             { name: department.label, url: abs(`department/${department.id}.html`) },
           ]),
           ...(departmentFaqList.length ? [faqSchema(departmentFaqList)] : []),
@@ -1060,7 +1079,7 @@ ${breadcrumbs([
           organisation(),
           offerSchema(product),
           breadcrumbJsonLd([
-            { name: "Home", url: `${BRAND.url}/` },
+            { name: "Home", url: `${SHOP_URL}/` },
             { name: department.label, url: abs(`department/${department.id}.html`) },
             { name: product.title, url: abs(`product/${product.slug}.html`) },
           ]),
@@ -1112,7 +1131,7 @@ ${groups
       description: `Every product in the ${BRAND.name} catalogue — ${products.length} lines across ${
         groups.filter((group) => group.products.length).length
       } departments, prices in pounds including VAT, free delivery over £40.`.slice(0, 155),
-      canonical: `${BRAND.url}/shop.html`,
+      canonical: `${SHOP_URL}/shop.html`,
       body: shopBody,
       nav: navFor(groups, "shop.html"),
       jsonLd: [organisation(), itemList(products, "All products")],
@@ -1120,7 +1139,7 @@ ${groups
     }),
     "utf8"
   );
-  pagesWritten.push({ url: `${BRAND.url}/shop.html`, priority: "0.8" });
+  pagesWritten.push({ url: `${SHOP_URL}/shop.html`, priority: "0.8" });
 
   /* -------------------------------------------------------------- search */
   const searchBody = `
@@ -1140,7 +1159,7 @@ ${groups
     renderPage({
       title: `Search — ${BRAND.name}`,
       description: "Search the catalogue by product, brand or department.",
-      canonical: `${BRAND.url}/search.html`,
+      canonical: `${SHOP_URL}/search.html`,
       robots: "noindex,follow",
       body: searchBody,
       nav: navFor(groups),
@@ -1187,7 +1206,7 @@ ${groups
       title: `Check a page for SEO, AEO and GEO — ${BRAND.name}`,
       description:
         "Paste any address: see what a search engine, an answer engine and a generative engine each get from it — titles, markup, robots.txt and sources.",
-      canonical: `${BRAND.url}/audit.html`,
+      canonical: `${SHOP_URL}/audit.html`,
       body: auditBody,
       nav: navFor(groups),
       jsonLd: [
@@ -1227,7 +1246,7 @@ ${groups
     }),
     "utf8"
   );
-  pagesWritten.push({ url: `${BRAND.url}/audit.html`, priority: "0.6" });
+  pagesWritten.push({ url: `${SHOP_URL}/audit.html`, priority: "0.6" });
 
   /* -------------------------------------------------------------- pages */
   const policyBody = (title: string, lede: string, sections: { heading: string; body: string[] }[]) => `
@@ -1257,6 +1276,67 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: title }])}
      so that if the shop ever changes, the page it contradicts is obvious. */
 
   const legalPages: { slug: string; title: string; description: string; lede: string; sections: { heading: string; body: string[] }[] }[] = [
+    /* The page a distributor asks for and almost never gets: what this shop will
+       and will not do with a supplier's brand, in the shop's own words, dated. It
+       is deliberately narrower than a marketing page — each commitment is one a
+       customer or a supplier could check against a listing, and the ones this shop
+       cannot promise are named as not promised rather than quietly dropped. */
+    {
+      slug: "supplier-commitments",
+      title: "Supplier commitments",
+      description: `How ${BRAND.name} uses a supplier's brand, name and photographs: the four commitments, in plain words, dated.`,
+      lede: "Four commitments about how this shop uses a supplier's brand, name and photographs — written down because a sentence in an email is worth less than a page a listing can be pointed at.",
+      sections: [
+        {
+          heading: "Who this applies to",
+          body: [
+            `This page applies to every product ${BRAND.name} sells that is made or supplied by somebody else, whether it was bought for stock or shipped directly from the supplier. It is the shop's commitment, not the supplier's, and it does not replace their terms — where the two differ, the supplier's terms win and this page is wrong and should be corrected.`,
+            `It was last reviewed on ${UPDATED}. It is dated because a commitment without a date is an opinion.`,
+          ],
+        },
+        {
+          heading: "1. Not on Amazon",
+          body: [
+            "This shop does not list supplier products on Amazon, and does not authorise anybody else to list them on Amazon on its behalf.",
+            "If a listing that looks like this shop's appears there, it is not this shop's, and the finder is asked to report it to the address below so it can be disputed.",
+          ],
+        },
+        {
+          heading: "2. The brand belongs on our own site and in person",
+          body: [
+            "A supplier's name, logo and photographs are used on this shop's own pages, in its own product listings, and in physical retail where the shop is selling in person. They are not used to decorate anything unrelated to that supplier's products.",
+            "Product photographs are the supplier's. Where this shop has taken its own, it says so on the product page.",
+          ],
+        },
+        {
+          heading: "3. Marketplaces are white-label",
+          body: [
+            "Where this shop sells through a third-party marketplace, the listing is presented under this shop's own name. The supplier's brand is not used to win the listing, and their photographs are not the listing's only picture.",
+            "No marketplace listing is created for a product whose terms forbid it, whatever the commercial temptation — the terms are the constraint, and this page is where that is recorded.",
+          ],
+        },
+        {
+          heading: "4. No paid search on someone else's name",
+          body: [
+            "This shop does not bid on a supplier's brand names in any paid search system, and does not buy placements on price-comparison services that use those names to sell the click.",
+            "Ordinary editorial mentions are not paid search: writing about a product, linking to it, and being found for it are what a shop is for. What is ruled out is paying to appear in front of somebody who typed the supplier's name looking for the supplier.",
+          ],
+        },
+        {
+          heading: "What this page does not promise",
+          body: [
+            "It does not promise exclusivity, a price, a delivery time, or that a product will stay in stock — those are commercial matters settled with the supplier in writing.",
+            "It does not claim a trade account that does not exist yet. Where the shop is supplied directly and where it buys through a wholesaler is a fact about each product, and saying otherwise here would be the kind of claim this page exists to avoid.",
+          ],
+        },
+        {
+          heading: "How to check, or complain",
+          body: [
+            `Write to ${BRAND.email} with the page or listing you are looking at. A complaint about a brand being used wrongly is answered within two working days, with what was found — including when what was found is that this page was not followed.`,
+          ],
+        },
+      ],
+    },
     {
       slug: "privacy",
       title: "Privacy notice",
@@ -1427,7 +1507,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: title }])}
         depth: 1,
         title: `${page.title} — ${BRAND.name}`,
         description: page.description,
-        canonical: `${BRAND.url}/pages/${page.slug}.html`,
+        canonical: `${SHOP_URL}/pages/${page.slug}.html`,
         body: policyBody(page.title, page.lede, page.sections),
         nav: navFor(groups),
         jsonLd: [organisation()],
@@ -1559,11 +1639,11 @@ ${
             datePublished: guide.checked,
             dateModified: guide.checked,
             authorName: BRAND.name,
-            authorUrl: BRAND.url,
+            authorUrl: SHOP_URL,
             citations: guide.sources.map((source) => source.url),
           }),
           breadcrumbJsonLd([
-            { name: "Home", url: `${BRAND.url}/` },
+            { name: "Home", url: `${SHOP_URL}/` },
             { name: "Guides", url: abs("guides/index.html") },
             { name: guide.question, url: abs(`guides/${guide.slug}.html`) },
           ]),
@@ -1601,7 +1681,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
       jsonLd: [
         organisation(),
         breadcrumbJsonLd([
-          { name: "Home", url: `${BRAND.url}/` },
+          { name: "Home", url: `${SHOP_URL}/` },
           { name: "Guides", url: abs("guides/index.html") },
         ]),
       ],
@@ -1618,7 +1698,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
       depth: 1,
       title: titleFor({ department: "Order complete" }),
       description: "Your payment went through. What happens next, and what this demonstration shop does not do yet.",
-      canonical: `${BRAND.url}/pages/order-complete.html`,
+      canonical: `${SHOP_URL}/pages/order-complete.html`,
       body: orderBody,
       nav: navFor(groups, "pages/order-complete.html"),
       jsonLd: [organisation()],
@@ -1636,7 +1716,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Guides" }])}
       description: `Delivery is ${format(money(BRAND.delivery.standard, "GBP"))} and free over ${format(
         money(BRAND.delivery.freeOver, "GBP")
       )}; returns are free for ${BRAND.returns.days} days.`,
-      canonical: `${BRAND.url}/pages/delivery-returns.html`,
+      canonical: `${SHOP_URL}/pages/delivery-returns.html`,
       body: policyBody("Delivery & returns", "The costs are on this page and on the product page, before you pay — not at the last step of a checkout.", [
         {
           heading: "Delivery",
@@ -1797,13 +1877,13 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
       title: `Where it ships from — ${BRAND.name}`,
       description:
         "Every line in this shop ships from a named country. The UK, EU, US and Chinese lanes, what each means for delivery, duty and returns, and the warehouses behind them.",
-      canonical: `${BRAND.url}/pages/where-it-ships-from.html`,
+      canonical: `${SHOP_URL}/pages/where-it-ships-from.html`,
       body: whereItShipsBody,
       nav: navFor(groups, "pages/where-it-ships-from.html"),
       jsonLd: [
         organisation(),
         breadcrumbJsonLd([
-          { name: "Home", url: `${BRAND.url}/` },
+          { name: "Home", url: `${SHOP_URL}/` },
           { name: "Where it ships from", url: abs("pages/where-it-ships-from.html") },
         ]),
         {
@@ -1910,19 +1990,19 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
       title: `Buying from abroad — ${BRAND.name}`,
       description:
         "Who imports a parcel from outside the UK, what the price includes, when it arrives, who pays the postage and how to cancel — the six facts a customer is owed before paying.",
-      canonical: `${BRAND.url}/pages/imports.html`,
+      canonical: `${SHOP_URL}/pages/imports.html`,
       body: importPage,
       nav: navFor(groups, "pages/imports.html"),
       jsonLd: [
         organisation(),
         breadcrumbJsonLd([
-          { name: "Home", url: `${BRAND.url}/` },
+          { name: "Home", url: `${SHOP_URL}/` },
           { name: "Buying from abroad", url: abs("pages/imports.html") },
         ]),
         faqJsonLd([
           {
             question: "Who is the importer if my parcel comes from outside the UK?",
-            answer: `The seller. ${SELLER.tradingName} is the importer of record on the customs entry, and the name a carrier will ask for if the parcel is queried.`,
+            answer: `The seller. ${seller.tradingName} is the importer of record on the customs entry, and the name a carrier will ask for if the parcel is queried.`,
           },
           {
             question: "Do I pay duty or import VAT on delivery?",
@@ -1948,7 +2028,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
       depth: 1,
       title: titleFor({ department: "Why this shop exists" }),
       description: `How ${BRAND.name} is built: supplier feeds, static pages, real structured data, and the list of things it deliberately does not do yet.`,
-      canonical: `${BRAND.url}/pages/about.html`,
+      canonical: `${SHOP_URL}/pages/about.html`,
       body: policyBody(
         "Why this shop exists",
         `${BRAND.name} is a build, not a brand: a demonstration of a small shop that does the boring things properly.`,
@@ -1996,7 +2076,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
       depth: 1,
       title: titleFor({ department: "Contact" }),
       description: `How to reach ${BRAND.name}: email, phone and what happens next.`,
-      canonical: `${BRAND.url}/pages/contact.html`,
+      canonical: `${SHOP_URL}/pages/contact.html`,
       body: policyBody("Contact", "A person reads this, not a ticket robot. Expect a reply the same working day.", [
         {
           heading: "The fastest routes",
@@ -2025,7 +2105,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
   }));
 
   const feed = googleFeed(feedProducts, {
-    linkBase: BRAND.url,
+    linkBase: SHOP_URL,
     shipping: `GB::Standard delivery:${(BRAND.delivery.standard / 100).toFixed(2)} GBP`,
   });
   await writeFile(path.join(OUT, "google-feed.csv"), feed.csv, "utf8");
@@ -2034,7 +2114,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
      Separate file on purpose: Merchant Center rejects unknown columns, and the
      two feeds disagree about how to spell a price and an availability. */
   const acp = openaiFeed(feedProducts, {
-    linkBase: BRAND.url,
+    linkBase: SHOP_URL,
     sellerName: BRAND.name,
     policies: {
       privacy: abs("pages/privacy.html"),
@@ -2053,7 +2133,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
     ucp: { version: "2026-04-08" },
     merchant: {
       name: BRAND.name,
-      url: BRAND.url,
+      url: SHOP_URL,
       country: "GB",
       currency: "GBP",
       terms: abs("pages/terms.html"),
@@ -2064,7 +2144,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
       {
         id: "dev.ucp.shopping",
         transport: "https",
-        base_url: BRAND.url,
+        base_url: SHOP_URL,
         capabilities: [
           {
             name: "dev.ucp.shopping.catalog",
@@ -2103,8 +2183,8 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
   await writeFile(
     path.join(OUT, "products.json"),
     productsJson(
-      feedProducts.map((product) => ({ ...product, images: [{ url: product.images[0]!.url.replace(`${BRAND.url}/`, ""), alt: product.images[0]!.alt }] })),
-      BRAND.url
+      feedProducts.map((product) => ({ ...product, images: [{ url: product.images[0]!.url.replace(`${SHOP_URL}/`, ""), alt: product.images[0]!.alt }] })),
+      SHOP_URL
     ),
     "utf8"
   );
@@ -2167,7 +2247,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
       depth: 0,
       title: `Page not found — ${BRAND.name}`,
       description: "That page is not here. Search the shop, or browse the departments.",
-      canonical: `${BRAND.url}/404.html`,
+      canonical: `${SHOP_URL}/404.html`,
       body: notFoundBody,
       nav: navFor(groups),
       jsonLd: [organisation()],
@@ -2193,7 +2273,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
     path.join(OUT, "llms.txt"),
     llmsTxt({
       name: BRAND.name,
-      url: BRAND.url,
+      url: SHOP_URL,
       summary: `${products.length} homeware, garden and kitchen products from a UK shop. Prices in pounds including VAT. Free delivery over £40, 30-day returns.`,
       currency: "GBP",
       facts: [
@@ -2204,9 +2284,9 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
           .filter((group) => !group.products.length)
           .map((group) => group.department.label)
           .join(", ")}`,
-        `Product data: ${BRAND.url}/products.json · departments and products: ${BRAND.url}/shop.html`,
-        `Buying questions, answered: ${BRAND.url}/guides/index.html — storing firewood, rented kitchens, gifts under £50, small gardens, hot bedrooms`,
-        `Where each line ships from, and what duty applies: ${BRAND.url}/pages/where-it-ships-from.html — UK 2–4 working days, EU 4–7, US 5–9, China 10–20; £${(IMPORT_THRESHOLD_MINOR / 100).toFixed(0)} is the consignment value at which duty starts`,
+        `Product data: ${SHOP_URL}/products.json · departments and products: ${SHOP_URL}/shop.html`,
+        `Buying questions, answered: ${SHOP_URL}/guides/index.html — storing firewood, rented kitchens, gifts under £50, small gardens, hot bedrooms`,
+        `Where each line ships from, and what duty applies: ${SHOP_URL}/pages/where-it-ships-from.html — UK 2–4 working days, EU 4–7, US 5–9, China 10–20; £${(IMPORT_THRESHOLD_MINOR / 100).toFixed(0)} is the consignment value at which duty starts`,
         "Search runs in the browser; every product page is static HTML with Product, Offer, ReturnPolicy and shipping markup",
         "All prices include UK VAT at 20%",
         "No account is needed to browse, and no payment provider is connected in this build",
@@ -2316,22 +2396,23 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: ${BRAND.url}/sitemap.xml
-# Facts for assistants: ${BRAND.url}/llms.txt
+Sitemap: ${SHOP_URL}/sitemap.xml
+# Facts for assistants: ${SHOP_URL}/llms.txt
 `,
     "utf8"
   );
 
   /* ------------------------------------------------------------- report */
   console.log(`source        ${path.relative(process.cwd(), SOURCE)}`);
-  console.log(`brand         ${BRAND.name} — ${BRAND.url}`);
+  console.log(`brand         ${BRAND.name} — ${SHOP_URL}`);
+  console.log(`seller        ${SELLER_GAPS.length === 0 ? "all facts published — a card could be taken" : `${SELLER_GAPS.length} facts missing: ${SELLER_GAPS.map((gap) => gap.label.toLowerCase()).join(", ")}`}` + (merged.changed.length ? ` (seller.json set ${merged.changed.length})` : ""));
   console.log(`profile       ${imported.profile.label} (${imported.profile.id})`);
   console.log(`rows          ${rows} read, ${imported.stats.imported} imported, ${imported.stats.skipped} skipped, ${imported.stats.repaired} repaired`);
   const byProblem = new Map<string, number>();
   for (const issue of imported.issues) byProblem.set(`${issue.action}: ${issue.problem}`, (byProblem.get(`${issue.action}: ${issue.problem}`) ?? 0) + 1);
   for (const [problem, count] of [...byProblem].sort((a, b) => b[1] - a[1])) console.log(`  ${String(count).padStart(3)} × ${problem}`);
   console.log(`departments   ${groups.map((group) => `${group.department.id} ${group.products.length}`).join(", ")}`);
-  console.log(`pages         home + ${groups.length} departments (${groups.filter((group) => !group.products.length).length} opening soon) + ${products.length} products + shop + search + 3 policy pages`);
+  console.log(`pages         home + ${groups.length} departments (${groups.filter((group) => !group.products.length).length} opening soon) + ${products.length} products + shop + search + ${legalPages.length} policy pages`);
   console.log(`schema        Product, Offer, ReturnPolicy, Breadcrumb, CollectionPage, ItemList, FAQPage, OnlineStore, WebSite+SearchAction`);
   console.log(`data          products.json, search-index.json, google-feed.csv (${feed.rows.length} rows, ${feed.rejected.length} rejected, ${feed.warnings.length} warned), openai-feed.csv (${acp.rows.length} rows, ${acp.rejected.length} rejected), .well-known/ucp, llms.txt, llms-full.txt, sitemap.xml, robots.txt`);
   console.log(`validation    ${validation.length === 0 ? "0 issues" : `${validation.length} issues: ${validation.slice(0, 4).join("; ")}`}`);
