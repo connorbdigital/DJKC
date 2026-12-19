@@ -72,6 +72,7 @@ describe("the audit itself", () => {
     expect(classify("#tab=bench")).toEqual({ kind: "tab", target: "bench" });
     expect(classify("#atlas/room-bench")).toEqual({ kind: "atlas", target: "room-bench" });
     expect(classify("#atlas/stars")).toEqual({ kind: "atlas", target: "atlas/stars" });
+    expect(classify("#atlas/paths")).toEqual({ kind: "atlas", target: "atlas/paths" });
     expect(classify("#city")).toEqual({ kind: "city", target: "city" });
     expect(classify("https://example.com/x")).toEqual({ kind: "external", target: "https://example.com/x" });
     expect(classify("https://github.com/connorbdigital/DJKC/blob/main/docs/TODO.md").kind).toBe("repo-file");

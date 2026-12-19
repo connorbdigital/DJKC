@@ -78,7 +78,9 @@ export function classify(href: string): { kind: LinkKind; target: string } {
   if (!trimmed) return { kind: "empty", target: "" };
   /* `#atlas/stars` is a sheet, not a node, so it is answered before the node form
      that it looks like. */
-  if (trimmed === "#atlas" || trimmed === "#atlas/stars") return { kind: "atlas", target: trimmed.slice(1) };
+  if (trimmed === "#atlas" || trimmed === "#atlas/stars" || trimmed === "#atlas/paths") {
+    return { kind: "atlas", target: trimmed.slice(1) };
+  }
   if (trimmed.startsWith("#atlas/")) return { kind: "atlas", target: trimmed.slice("#atlas/".length) };
   if (trimmed === "#city" || trimmed === "#entrance" || trimmed === "#stars") return { kind: "city", target: trimmed.slice(1) };
   if (trimmed.startsWith("#tab=")) return { kind: "tab", target: (trimmed.slice(5).split("&")[0] ?? "") };
@@ -115,6 +117,7 @@ export function checkLink(link: LinkCheckable, world: LinkWorld): LinkFinding {
     }
     case "atlas": {
       if (target === "atlas" || target === "atlas/stars") return finding("ok", "Opens the Atlas, at the list of stars.");
+      if (target === "atlas/paths") return finding("ok", "Opens the Atlas, at the list of every path.");
       if (!world.nodes.has(target)) return finding("broken", `#atlas/${target} names no node in the space.`);
       return finding("ok", `Flies to ${target} in the Atlas.`);
     }

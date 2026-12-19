@@ -5159,11 +5159,11 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `https://github.com/connorbdigital/DJKC/blob/main/commerce/COMMISSION.md` — ok
 
-### studio/src/App.tsx:391
+### studio/src/App.tsx:402
 
 - `#atlas` — ok
 
-### studio/src/App.tsx:526
+### studio/src/App.tsx:537
 
 - `#tab=places` — ok
 

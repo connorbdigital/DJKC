@@ -350,6 +350,17 @@ export function App() {
       },
     },
     {
+      id: "paths",
+      label: "The paths — every wire, and where each one leads",
+      hint: "City",
+      aliases: ["paths", "wiring", "routes", "edges"],
+      run: () => {
+        if (tab !== "atlas") setReturnTab(tab);
+        window.location.hash = "atlas/paths";
+        setTab("atlas");
+      },
+    },
+    {
       id: "stars",
       label: "The stars — every project, then inside it",
       hint: "City",
