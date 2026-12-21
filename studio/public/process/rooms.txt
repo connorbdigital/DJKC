@@ -17,7 +17,7 @@ The library — 16
   · A page checker for SEO, AEO and GEO
   · Product catalogue from a supplier CSV
 
-Projects — 20
+Projects — 22
   The repositories this Studio has read, and what is in them.
   · Emergency-Locksmiths
   · wigan-grab-hire
@@ -35,10 +35,12 @@ Projects — 20
   · Studio — the builder
   · Commerce — the shop
   · The CRM — Wigan Leads
+  · SiteBuildup — the agency site
   · The space inside DJKC — the site
   · The space inside Studio — the builder
   · The space inside Commerce — the shop
   · The space inside The CRM — Wigan Leads
+  · The space inside SiteBuildup — the agency site
 
 How the builder works — 8
   The eight steps between a brief and a pull request.

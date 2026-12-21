@@ -1,6 +1,6 @@
 # Everything in the Atlas
 
-488 things: 30 tabs, 30 places, 4 projects, 419 nodes, 5 controls.
+490 things: 30 tabs, 30 places, 5 projects, 420 nodes, 5 controls.
 
 ## Projects
 
@@ -8,6 +8,7 @@
 - **Studio — the builder** — Inventory, feature library, agent drafts, pull requests, merge gate. (`#atlas/project-studio`)
 - **Commerce — the shop** — Hearth & Grain: a full catalogue, a static build and the commission maths. (`#atlas/project-commerce`)
 - **The CRM — Wigan Leads** — A small CRM for ringing businesses: leads, notes, site audits and market data, with a call-result webhook for an automated agent to post outcomes into. (`#atlas/project-crm`)
+- **SiteBuildup — the agency site** — The agency site at sitebuildup.co.uk: six services and 25+ routes, published from an Anything project called “digital solutions agency”. Audited at 34/100 on 20 November 2026. (`#atlas/project-sitebuildup`)
 
 ## In the space
 
@@ -436,6 +437,7 @@
 - **The space inside Studio — the builder** — The project space — Studio — the builder's pages, standing on a ring (`#atlas/space-project-studio`)
 - **The space inside Commerce — the shop** — The project space — Commerce — the shop's pages, standing on a ring (`#atlas/space-project-commerce`)
 - **The space inside The CRM — Wigan Leads** — The project space — The CRM — Wigan Leads's pages, standing on a ring (`#atlas/space-project-crm`)
+- **The space inside SiteBuildup — the agency site** — The project space — SiteBuildup — the agency site's pages, standing on a ring (`#atlas/space-project-sitebuildup`)
 
 ## The Studio — The Gallery
 

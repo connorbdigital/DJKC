@@ -576,7 +576,15 @@ describe("the pages a project opens", () => {
   const projects = atlas.nodes.filter((node) => node.kind === "project");
 
   it("gives every project somewhere to go", () => {
-    expect(projects.map((node) => node.id)).toEqual(["project-djkc", "project-studio", "project-commerce", "project-crm"]);
+    /* SiteBuildup is the fifth: the agency site at the apex, which is not in this
+       repository but is a project all the same, so it gets a space and a room. */
+    expect(projects.map((node) => node.id)).toEqual([
+      "project-djkc",
+      "project-studio",
+      "project-commerce",
+      "project-crm",
+      "project-sitebuildup",
+    ]);
     for (const node of projects) {
       expect(node.href).toMatch(/^https:\/\//);
       expect(node.pages!.length).toBeGreaterThan(4);

@@ -1,6 +1,6 @@
 # Every link, checked
 
-1420 links · 1237 resolve · 165 outside the repository · 18 inside pages the Studio writes · 0 broken.
+1447 links · 1245 resolve · 184 outside the repository · 18 inside pages the Studio writes · 0 broken.
 
 The links that leave this repository cannot be resolved from here — no network, and no business guessing about somebody else's server. `docs/LINKS-LIVE.md` is that half: `.github/workflows/links.yml` fetches each one every Monday and fails the run when one is gone.
 
@@ -12,12 +12,12 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 | kind | links | resolves | outside | broken |
 | --- | --- | --- | --- | --- |
-| atlas | 340 | 340 | 0 | 0 |
+| atlas | 344 | 344 | 0 | 0 |
 | city | 3 | 3 | 0 | 0 |
 | content | 18 | 0 | 0 | 0 |
-| external | 164 | 0 | 164 | 0 |
+| external | 183 | 0 | 183 | 0 |
 | public-file | 58 | 57 | 1 | 0 |
-| repo-file | 115 | 115 | 0 | 0 |
+| repo-file | 119 | 119 | 0 | 0 |
 | tab | 722 | 722 | 0 | 0 |
 
 ## Every link, by source
@@ -1126,6 +1126,98 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### atlas.ts · The CRM — Wigan Leads → The guard's runs
 
 - `https://github.com/connorbdigital/DJKC/actions/workflows/guard.yml` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site
+
+- `https://sitebuildup.co.uk/` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Home
+
+- `https://sitebuildup.co.uk/` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Services
+
+- `https://sitebuildup.co.uk/services` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Book a consultation
+
+- `https://sitebuildup.co.uk/book-consultation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Demo
+
+- `https://sitebuildup.co.uk/demo` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → SEO and marketing
+
+- `https://sitebuildup.co.uk/services/seo-marketing` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Website design
+
+- `https://sitebuildup.co.uk/services/website-design` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Pricing
+
+- `https://sitebuildup.co.uk/pricing` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Quote calculator
+
+- `https://sitebuildup.co.uk/quote-calculator` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Comparison
+
+- `https://sitebuildup.co.uk/comparison` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Bundle builder
+
+- `https://sitebuildup.co.uk/bundle-builder` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → About
+
+- `https://sitebuildup.co.uk/about` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Team
+
+- `https://sitebuildup.co.uk/team` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Contact
+
+- `https://sitebuildup.co.uk/contact` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog
+
+- `https://sitebuildup.co.uk/blog` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → The SEO guide
+
+- `https://sitebuildup.co.uk/blog/seo-guide-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Privacy
+
+- `https://sitebuildup.co.uk/privacy` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Terms
+
+- `https://sitebuildup.co.uk/terms` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Cookies
+
+- `https://sitebuildup.co.uk/cookies` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → The audit (apex)
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/sitebuildup-apex-audit-2026-11-20.md` — ok
+
+### atlas.ts · SiteBuildup — the agency site → SEO, AEO and GEO
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/sitebuildup-seo-aeo-geo-2026-11-20.md` — ok
+
+### atlas.ts · SiteBuildup — the agency site → What it needs to get clients
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/sitebuildup-clients-2026-11-20.md` — ok
+
+### atlas.ts · SiteBuildup — the agency site → The prompt to Anything
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/anything-prompt-digital-solutions-agency.md` — ok
 
 ### atlas.ts · The header
 
@@ -2323,6 +2415,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#atlas/project-crm` — ok
 
+### atlas.ts · The space inside SiteBuildup — the agency site
+
+- `#atlas/project-sitebuildup` — ok
+
 ### everything.ts · Atlas menu · DJKC — the site
 
 - `#atlas/project-djkc` — ok
@@ -2338,6 +2434,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### everything.ts · Atlas menu · The CRM — Wigan Leads
 
 - `#atlas/project-crm` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — the agency site
+
+- `#atlas/project-sitebuildup` — ok
 
 ### everything.ts · Atlas menu · Index
 
@@ -3760,6 +3860,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `#atlas/space-project-crm` — ok
 
+### everything.ts · Atlas menu · The space inside SiteBuildup — the agency site
+
+- `#atlas/space-project-sitebuildup` — ok
+
 ### everything.ts · Studio menu · Index
 
 - `#tab=index` — ok
@@ -3896,6 +4000,10 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### everything.ts · Studio menu · The CRM — Wigan Leads
 
 - `#atlas/project-crm` — ok
+
+### everything.ts · Studio menu · SiteBuildup — the agency site
+
+- `#atlas/project-sitebuildup` — ok
 
 ### everything.ts · Studio menu · Every tab as a link
 

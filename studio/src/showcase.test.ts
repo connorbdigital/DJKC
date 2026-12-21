@@ -37,12 +37,13 @@ describe("the wall", () => {
     }
   });
 
-  it("shows the two that have no picture as having none", () => {
-    /* The Studio is the page you are looking at and the CRM is behind a login, so
-       today exactly those two have no shot. If that changes, the card changes with
-       it rather than the test being deleted. */
+  it("shows the three that have no picture as having none", () => {
+    /* The Studio is the page you are looking at, the CRM is behind a login, and
+       SiteBuildup's files are on Anything rather than in this repository, so no shot
+       of it was ever taken here. If that changes, the card changes with it rather
+       than the test being deleted. */
     const missing = SHOWCASE.filter((card) => !card.own).map((card) => card.id);
-    expect(missing.sort()).toEqual(["project-crm", "project-studio"]);
+    expect(missing.sort()).toEqual(["project-crm", "project-sitebuildup", "project-studio"]);
   });
 
   it("sends every card to a link and a star that exist", () => {

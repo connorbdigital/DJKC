@@ -446,6 +446,76 @@ export const PROJECTS = [
       { group: "The boundary", label: "The guard's runs", href: "https://github.com/connorbdigital/DJKC/actions/workflows/guard.yml", note: "Every push it has looked at" },
     ],
   },
+  {
+    /* The property the client work sells from. It is not the DJKC artist site on
+       kaysie.sitebuildup.co.uk — that is a subdomain with its own audit — and it is
+       not in this repository: it is an Anything project published to the apex, so
+       its space is built from its live pages and from what the audit read there. */
+    id: "project-sitebuildup",
+    label: "SiteBuildup — the agency site",
+    line: "The agency site at sitebuildup.co.uk: six services and 25+ routes, published from an Anything project called “digital solutions agency”. Audited at 34/100 on 20 November 2026.",
+    detail:
+      "The property the client work sells from. A client-rendered single-page app served from Anything, read on 20 November as a visitor and as a crawler: the offers are clear, the blog is real writing, and the buyer's path is fast — but every route shares one title, the counters render 0+, the legal pages are unfilled templates, and there is no robots.txt, sitemap.xml or llms.txt for anything to read. The six fixes that have to happen first are written down in this repository, with the prompt that asks Anything to make them.",
+    bullets: [
+      "Anything project “digital solutions agency”, published to the apex",
+      "Six services, 25+ routes, one title",
+      "No robots.txt, no sitemap.xml, no llms.txt on 20 November",
+      "Audit: docs/sitebuildup-apex-audit-2026-11-20.md",
+    ],
+    /* Nothing of it is in this repository: its files live on Anything. An empty
+       list is the honest answer, and the Atlas draws a project with no folder
+       without a date rather than with a guessed one. */
+    paths: [],
+    parts: [
+      { group: "What it sells", label: "/services", note: "The six, and the shop window the whole site is" },
+      { group: "What it sells", label: "/services/seo-marketing", note: "An eight-pillar checklist the site itself fails on every pillar" },
+      { group: "What it sells", label: "/services/website-design", note: "The service page a model is most likely to quote" },
+      { group: "What it sells", label: "/pricing", note: "The number that has to be one number" },
+      { group: "What it sells", label: "/quote-calculator", note: "The price question, answered without a call" },
+      { group: "What it sells", label: "/comparison", note: "Where it sits against the other routes to a site" },
+      { group: "What it sells", label: "/bundle-builder", note: "Picking the parts, which is what an agency sells" },
+      { group: "The front door", label: "/", note: "Client-rendered; the counters show 0+ before the count arrives" },
+      { group: "The front door", label: "/book-consultation", note: "The one ask, and the page that has to earn it" },
+      { group: "The front door", label: "/demo", note: "Showing the thing rather than describing it" },
+      { group: "The writing", label: "/blog", note: "Genuinely good, no authors, nothing new since June" },
+      { group: "The writing", label: "/blog/seo-guide-uk-2026", note: "The pillar post the SEO page should be quoting" },
+      { group: "The record", label: "One identity", note: "One name, one email, one phone, one address — the first of the six fixes" },
+      { group: "The record", label: "/privacy, /terms, /cookies", note: "Unfilled templates with [Your Business Address] in them on 20 November" },
+      { group: "The record", label: "Trust signals", note: "The invented reviews and case studies: the thing to remove first" },
+    ],
+    facts: [
+      { label: "Host", value: "sitebuildup.co.uk" },
+      { label: "Built on", value: "Anything — the “digital solutions agency” project" },
+      { label: "Audit", value: "34/100, read 20 Nov 2026" },
+      { label: "Crawler files", value: "No robots.txt, sitemap.xml or llms.txt" },
+      { label: "Source", value: "Not in this repository" },
+    ],
+    href: "https://sitebuildup.co.uk/",
+    pages: [
+      { label: "Home", href: "https://sitebuildup.co.uk/", group: "The front door" },
+      { label: "Services", href: "https://sitebuildup.co.uk/services", group: "The front door" },
+      { label: "Book a consultation", href: "https://sitebuildup.co.uk/book-consultation", group: "The front door" },
+      { label: "Demo", href: "https://sitebuildup.co.uk/demo", group: "The front door" },
+      { label: "SEO and marketing", href: "https://sitebuildup.co.uk/services/seo-marketing", group: "What it sells" },
+      { label: "Website design", href: "https://sitebuildup.co.uk/services/website-design", group: "What it sells" },
+      { label: "Pricing", href: "https://sitebuildup.co.uk/pricing", group: "What it costs" },
+      { label: "Quote calculator", href: "https://sitebuildup.co.uk/quote-calculator", group: "What it costs" },
+      { label: "Comparison", href: "https://sitebuildup.co.uk/comparison", group: "What it costs" },
+      { label: "Bundle builder", href: "https://sitebuildup.co.uk/bundle-builder", group: "What it costs" },
+      { label: "About", href: "https://sitebuildup.co.uk/about", group: "Who says it" },
+      { label: "Team", href: "https://sitebuildup.co.uk/team", group: "Who says it" },
+      { label: "Contact", href: "https://sitebuildup.co.uk/contact", group: "Who says it" },
+      { label: "Blog", href: "https://sitebuildup.co.uk/blog", group: "The writing" },
+      { label: "The SEO guide", href: "https://sitebuildup.co.uk/blog/seo-guide-uk-2026", group: "The writing" },
+      { label: "Privacy", href: "https://sitebuildup.co.uk/privacy", group: "The small print" },
+      { label: "Terms", href: "https://sitebuildup.co.uk/terms", group: "The small print" },
+      { label: "Cookies", href: "https://sitebuildup.co.uk/cookies", group: "The small print" },
+      { label: "The audit (apex)", href: `${REPO_DOCS}/docs/sitebuildup-apex-audit-2026-11-20.md`, group: "The record" },
+      { label: "SEO, AEO and GEO", href: `${REPO_DOCS}/docs/sitebuildup-seo-aeo-geo-2026-11-20.md`, group: "The record" },
+      { label: "What it needs to get clients", href: `${REPO_DOCS}/docs/sitebuildup-clients-2026-11-20.md`, group: "The record" },
+      { label: "The prompt to Anything", href: `${REPO_DOCS}/docs/anything-prompt-digital-solutions-agency.md`, group: "The record" },
+    ],
+  },
 ] as const;
 
 /** What a page has on it, what it costs to copy, and whether it will be framed. */

@@ -2,7 +2,7 @@
   "name": "DJKC Studio",
   "what": "A studio of sites and the processes they are made of, a shop, an artist site, and a space that draws all of it.",
   "measured": {
-    "nodes": 322,
+    "nodes": 324,
     "edges": 45,
     "districts": 9,
     "byKind": {
@@ -10,10 +10,10 @@
       "template": 12,
       "pack": 8,
       "page": 31,
-      "project": 4,
+      "project": 5,
       "component": 24,
       "room": 30,
-      "part": 105,
+      "part": 106,
       "built": 7,
       "todo": 26,
       "link": 29,
@@ -38,7 +38,7 @@
       "id": "projects",
       "label": "Projects",
       "blurb": "The repositories this Studio has read, and what is in them.",
-      "holds": 20
+      "holds": 22
     },
     {
       "id": "builder",
