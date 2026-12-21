@@ -1,6 +1,6 @@
 # Every link, checked
 
-1447 links · 1245 resolve · 184 outside the repository · 18 inside pages the Studio writes · 0 broken.
+1451 links · 1246 resolve · 187 outside the repository · 18 inside pages the Studio writes · 0 broken.
 
 The links that leave this repository cannot be resolved from here — no network, and no business guessing about somebody else's server. `docs/LINKS-LIVE.md` is that half: `.github/workflows/links.yml` fetches each one every Monday and fails the run when one is gone.
 
@@ -15,9 +15,9 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 | atlas | 344 | 344 | 0 | 0 |
 | city | 3 | 3 | 0 | 0 |
 | content | 18 | 0 | 0 | 0 |
-| external | 183 | 0 | 183 | 0 |
+| external | 186 | 0 | 186 | 0 |
 | public-file | 58 | 57 | 1 | 0 |
-| repo-file | 119 | 119 | 0 | 0 |
+| repo-file | 120 | 120 | 0 | 0 |
 | tab | 722 | 722 | 0 | 0 |
 
 ## Every link, by source
@@ -1218,6 +1218,22 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### atlas.ts · SiteBuildup — the agency site → The prompt to Anything
 
 - `https://github.com/connorbdigital/DJKC/blob/main/docs/anything-prompt-digital-solutions-agency.md` — ok
+
+### atlas.ts · SiteBuildup — the agency site → The kit, written down
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/SITEBUILDUP-KIT.md` — ok
+
+### atlas.ts · SiteBuildup — the agency site → robots.txt
+
+- `https://www.sitebuildup.co.uk/robots.txt` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → sitemap.xml
+
+- `https://www.sitebuildup.co.uk/sitemap.xml` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → llms.txt
+
+- `https://www.sitebuildup.co.uk/llms.txt` — external: On somebody else's server: not checked without a network.
 
 ### atlas.ts · The header
 

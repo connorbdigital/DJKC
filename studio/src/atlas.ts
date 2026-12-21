@@ -455,17 +455,19 @@ export const PROJECTS = [
     label: "SiteBuildup — the agency site",
     line: "The agency site at sitebuildup.co.uk: six services and 25+ routes, published from an Anything project called “digital solutions agency”. Audited at 34/100 on 20 November 2026.",
     detail:
-      "The property the client work sells from. A client-rendered single-page app served from Anything, read on 20 November as a visitor and as a crawler: the offers are clear, the blog is real writing, and the buyer's path is fast — but every route shares one title, the counters render 0+, the legal pages are unfilled templates, and there is no robots.txt, sitemap.xml or llms.txt for anything to read. The six fixes that have to happen first are written down in this repository, with the prompt that asks Anything to make them.",
+      "The property the client work sells from. A client-rendered single-page app served from Anything, read on 20 November as a visitor and as a crawler: the offers are clear, the blog is real writing, and the buyer's path is fast — but every route shares one title, the counters render 0+, the legal pages are unfilled templates, and there is no robots.txt, sitemap.xml or llms.txt for anything to read. The six fixes that have to happen first are written down in this repository, with the prompt that asks Anything to make them — and with the files that prompt asks for, generated: one identity and one price list, a route table where every page has its own head, the three legal pages written from the config, and the robots.txt, sitemap.xml and llms.txt the site has never served.",
     bullets: [
       "Anything project “digital solutions agency”, published to the apex",
       "Six services, 25+ routes, one title",
       "No robots.txt, no sitemap.xml, no llms.txt on 20 November",
       "Audit: docs/sitebuildup-apex-audit-2026-11-20.md",
+      "The kit: sitebuildup/ — 13 services, 33 tiers, 23 routes",
     ],
-    /* Nothing of it is in this repository: its files live on Anything. An empty
-       list is the honest answer, and the Atlas draws a project with no folder
-       without a date rather than with a guessed one. */
-    paths: [],
+    /* The site itself lives on Anything; what lives here is the handover — the kit
+       that produces the files the audit's brief asks for. So the folder is real and
+       the project is dated from it, rather than pretending the live code is in the
+       repository. */
+    paths: ["sitebuildup/", "studio/src/sitebuildupKit.ts"],
     parts: [
       { group: "What it sells", label: "/services", note: "The six, and the shop window the whole site is" },
       { group: "What it sells", label: "/services/seo-marketing", note: "An eight-pillar checklist the site itself fails on every pillar" },
@@ -482,13 +484,18 @@ export const PROJECTS = [
       { group: "The record", label: "One identity", note: "One name, one email, one phone, one address — the first of the six fixes" },
       { group: "The record", label: "/privacy, /terms, /cookies", note: "Unfilled templates with [Your Business Address] in them on 20 November" },
       { group: "The record", label: "Trust signals", note: "The invented reviews and case studies: the thing to remove first" },
+      { group: "The kit", label: "sitebuildup/src/data/business.ts", note: "One identity, one price list: every price on the site renders from it" },
+      { group: "The kit", label: "sitebuildup/src/data/routes.ts", note: "23 routes, each with its own title and description, none repeated" },
+      { group: "The kit", label: "sitebuildup/src/data/legal.ts", note: "Privacy, terms and cookies written from the config, no brackets" },
+      { group: "The kit", label: "sitebuildup/robots.txt · sitemap.xml · llms.txt", note: "The three files a crawler asks for first — not served at all on 21 December" },
     ],
     facts: [
       { label: "Host", value: "sitebuildup.co.uk" },
       { label: "Built on", value: "Anything — the “digital solutions agency” project" },
       { label: "Audit", value: "34/100, read 20 Nov 2026" },
       { label: "Crawler files", value: "No robots.txt, sitemap.xml or llms.txt" },
-      { label: "Source", value: "Not in this repository" },
+      { label: "Prices", value: "13 services, 33 tiers, from £40 (read 21 Dec 2026)" },
+      { label: "Source", value: "sitebuildup/ here; the live code is on Anything" },
     ],
     href: "https://sitebuildup.co.uk/",
     pages: [
@@ -514,6 +521,10 @@ export const PROJECTS = [
       { label: "SEO, AEO and GEO", href: `${REPO_DOCS}/docs/sitebuildup-seo-aeo-geo-2026-11-20.md`, group: "The record" },
       { label: "What it needs to get clients", href: `${REPO_DOCS}/docs/sitebuildup-clients-2026-11-20.md`, group: "The record" },
       { label: "The prompt to Anything", href: `${REPO_DOCS}/docs/anything-prompt-digital-solutions-agency.md`, group: "The record" },
+      { label: "The kit, written down", href: `${REPO_DOCS}/docs/SITEBUILDUP-KIT.md`, group: "The kit" },
+      { label: "robots.txt", href: "https://www.sitebuildup.co.uk/robots.txt", group: "The kit" },
+      { label: "sitemap.xml", href: "https://www.sitebuildup.co.uk/sitemap.xml", group: "The kit" },
+      { label: "llms.txt", href: "https://www.sitebuildup.co.uk/llms.txt", group: "The kit" },
     ],
   },
 ] as const;

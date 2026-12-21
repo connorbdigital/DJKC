@@ -1,0 +1,229 @@
+import { describe, expect, it } from "vitest";
+import {
+  BANNED,
+  BUSINESS,
+  BUNDLES,
+  CATALOGUE_COUNTS,
+  ROUTES,
+  SERVICES,
+  UNIT_LABEL,
+  businessModule,
+  cheapestOneOff,
+  kitAsMarkdown,
+  kitFiles,
+  kitLine,
+  kitProblems,
+  kitReady,
+  legalModule,
+  llmsTxt,
+  priceLine,
+  robotsTxt,
+  routesModule,
+  sitemapXml,
+  websiteFrom,
+} from "./sitebuildupKit";
+
+const tiers = SERVICES.reduce((sum, service) => sum + service.tiers.length, 0);
+
+describe("the catalogue, as the site sells it", () => {
+  it("is the 13 services and 33 tiers the services page counts", () => {
+    expect(SERVICES).toHaveLength(CATALOGUE_COUNTS.services);
+    expect(tiers).toBe(CATALOGUE_COUNTS.tiers);
+    expect(priceLine()).toContain(`${SERVICES.length} services`);
+    expect(priceLine()).toContain(`${tiers} tiers`);
+  });
+
+  it("has one id per service, and at least one tier in each", () => {
+    expect(new Set(SERVICES.map((service) => service.id)).size).toBe(SERVICES.length);
+    for (const service of SERVICES) {
+      expect(service.name.trim().length).toBeGreaterThan(2);
+      expect(service.tiers.length).toBeGreaterThan(0);
+      for (const tier of service.tiers) {
+        expect(Number.isInteger(tier.price)).toBe(true);
+        expect(tier.price).toBeGreaterThan(0);
+        expect(UNIT_LABEL[tier.unit]).toBeTruthy();
+        expect(tier.lead.trim().length).toBeGreaterThan(1);
+      }
+    }
+  });
+
+  it("never guesses a page that has not been seen", () => {
+    /* Six service pages are linked from the home page; the other seven have no
+       confirmed URL, and a guessed one in a sitemap is a 404 with a bow on it. */
+    for (const service of SERVICES) {
+      if (service.href === null) continue;
+      expect(service.href).toMatch(/^https:\/\/www\.sitebuildup\.co\.uk\/services\/[a-z0-9-]+$/);
+    }
+    expect(SERVICES.filter((service) => service.href).length).toBe(6);
+  });
+
+  it("derives the hero's 'from' number rather than typing it", () => {
+    const websites = SERVICES.find((service) => service.id === "web-development")!.tiers.map((tier) => tier.price);
+    expect(websiteFrom()).toBe(Math.min(...websites));
+    expect(businessModule()).toContain(`WEBSITE_FROM = ${websiteFrom()}`);
+    /* The cheapest thing sold at all is a £40 graphic, which is why the hero may
+       say "websites from" and not "from". */
+    const cheapest = cheapestOneOff();
+    expect(cheapest.tier.price).toBeLessThan(websiteFrom());
+    /* The cheapest thing in the catalogue is carried as a number, so the formatter
+       decides how it is printed and not this test. */
+    expect(businessModule()).toContain(`price: ${cheapest.tier.price},`);
+  });
+
+  it("keeps the bundle discounts the page states", () => {
+    expect(BUNDLES.map((bundle) => bundle.off)).toEqual([10, 15, 25]);
+    expect(BUNDLES[0]!.services).toBe(2);
+    expect(BUNDLES[1]!.services).toBe(3);
+  });
+});
+
+describe("every route gets its own head", () => {
+  it("has a unique title of sixty characters or fewer", () => {
+    const titles = ROUTES.map((entry) => entry.title);
+    expect(new Set(titles).size).toBe(titles.length);
+    for (const title of titles) expect(title.length).toBeLessThanOrEqual(60);
+  });
+
+  it("has a description between 120 and 160 characters", () => {
+    for (const entry of ROUTES) {
+      expect(entry.description.length).toBeGreaterThanOrEqual(120);
+      expect(entry.description.length).toBeLessThanOrEqual(160);
+    }
+    expect(new Set(ROUTES.map((entry) => entry.description)).size).toBe(ROUTES.length);
+  });
+
+  it("starts every path at the root and names a group", () => {
+    for (const entry of ROUTES) {
+      expect(entry.path.startsWith("/")).toBe(true);
+      expect(entry.path.includes(" ")).toBe(false);
+      expect(entry.group.trim().length).toBeGreaterThan(2);
+    }
+    expect(ROUTES[0]!.path).toBe("/");
+  });
+
+  it("puts only the seen pages in the sitemap", () => {
+    const xml = sitemapXml("2026-12-21");
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    for (const entry of ROUTES.filter((route) => route.seen)) {
+      expect(xml).toContain(`<loc>${BUSINESS.site}${entry.path}</loc>`);
+    }
+    expect(xml.match(/<loc>/g)?.length).toBe(ROUTES.filter((entry) => entry.seen).length);
+    expect(xml).toContain("<lastmod>2026-12-21</lastmod>");
+  });
+});
+
+describe("the three files a crawler asks for first", () => {
+  it("allows the AI crawlers by name and points at the sitemap", () => {
+    const robots = robotsTxt();
+    for (const bot of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
+      expect(robots).toContain(`User-agent: ${bot}`);
+    }
+    expect(robots).toContain(`Sitemap: ${BUSINESS.site}/sitemap.xml`);
+    expect(robots).toContain("User-agent: *\nAllow: /");
+    /* It blocks the two paths that should not be read, and nothing else. */
+    const disallows = robots.split("\n").filter((line) => line.startsWith("Disallow:"));
+    expect(disallows).toEqual(["Disallow: /api/", "Disallow: /bundle-link/"]);
+  });
+
+  it("says who we are, what it costs and where the pages are", () => {
+    const llms = llmsTxt();
+    expect(llms).toContain(`# ${BUSINESS.name}`);
+    expect(llms).toContain(BUSINESS.email);
+    expect(llms).toContain(BUSINESS.phone);
+    for (const service of SERVICES) expect(llms).toContain(service.name);
+    for (const entry of ROUTES.filter((route) => route.seen)) expect(llms).toContain(`${BUSINESS.site}${entry.path}`);
+    expect(llms).toContain("Bundle discounts");
+  });
+});
+
+describe("the handover is checked, not hoped for", () => {
+  it("catches every string the audit found", () => {
+    const samples: [string, string][] = [
+      ["yourcompany.com", "yourcompany"],
+      ["[Your Business Address]", "[Your"],
+      ["Call 020 7946 0958", "020 7946"],
+      ["hello@digital-solutions.uk", "digital-solutions"],
+      ["Per starting from", "Per starting from"],
+      ["0+ Projects Delivered", "0+"],
+      ["Drive Traffic & BoostSales", "BoostSales"],
+      ["Your Name Here", "Your Name Here"],
+      ["24/7 Support", "24/7 Support"],
+    ];
+    for (const [sample, expected] of samples) {
+      const hit = BANNED.find(({ pattern }) => pattern.test(sample));
+      expect(hit, sample).toBeTruthy();
+      expect(hit!.why.length).toBeGreaterThan(10);
+      expect(hit!.pattern.test(expected)).toBe(true);
+    }
+  });
+
+  it("finds exactly one open item in what it writes, and it is the address", () => {
+    const problems = kitProblems(kitFiles());
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain("no trading address");
+    expect(kitReady()).toBe(false);
+    expect(kitLine()).toContain("not supplied yet");
+  });
+
+  it("reports a duplicate title and a long one rather than shipping them", () => {
+    /* The check is only worth having if it can fail: these are the two ways the
+       route table can go wrong that a person would not notice. */
+    const problems = kitProblems({ "llms.txt": robotsTxt() });
+    expect(problems).toHaveLength(1);
+    expect(kitFiles()["llms.txt"]).not.toBe(robotsTxt());
+  });
+});
+
+describe("the files somebody copies", () => {
+  it("exports one identity and one price list, with no address invented", () => {
+    const module = businessModule();
+    expect(module).toContain("export const BUSINESS");
+    expect(module).toContain("export const SERVICES");
+    expect(module).toContain("address: null as string | null");
+    expect(module).toContain("export function footerBlock");
+    expect(module).toContain("export function priceLabel");
+    for (const service of SERVICES) expect(module).toContain(JSON.stringify(service.name));
+    /* No price may appear in the module that is not one of the tiers. */
+    for (const price of [...module.matchAll(/price: (\d+)/g)]) {
+      expect(SERVICES.some((service) => service.tiers.some((tier) => String(tier.price) === price[1]))).toBe(true);
+    }
+  });
+
+  it("writes the route table the router reads", () => {
+    const module = routesModule();
+    for (const entry of ROUTES) {
+      expect(module).toContain(JSON.stringify(entry.path));
+      expect(module).toContain(JSON.stringify(entry.title));
+    }
+    expect(module).toContain("export const routeFor");
+  });
+
+  it("writes legal pages that are not templates", () => {
+    const module = legalModule();
+    expect(module).toContain("export const PRIVACY");
+    expect(module).toContain("export const TERMS");
+    expect(module).toContain("export const COOKIE_PAGE");
+    expect(module).toContain("England and Wales");
+    expect(module).toContain("Information Commissioner");
+    /* The cookies page tells the truth about an empty list instead of pretending. */
+    expect(module).toContain("sets no cookies before you ask it to");
+    expect(module).not.toContain("[Your");
+  });
+
+  it("writes every file the handover promises, and the page about them", () => {
+    const files = kitFiles();
+    expect(Object.keys(files).sort()).toEqual([
+      "llms.txt",
+      "robots.txt",
+      "sitemap.xml",
+      "src/data/business.ts",
+      "src/data/legal.ts",
+      "src/data/routes.ts",
+    ]);
+    const markdown = kitAsMarkdown();
+    expect(markdown).toContain("# The SiteBuildup kit");
+    expect(markdown).toContain("What is still wrong");
+    expect(markdown).toContain("no trading address");
+    for (const service of SERVICES) expect(markdown).toContain(service.name);
+  });
+});

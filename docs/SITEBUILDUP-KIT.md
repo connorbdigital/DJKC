@@ -1,0 +1,73 @@
+# The SiteBuildup kit
+
+23 routes with their own head · 13 services and 33 tiers in one price list · robots.txt, sitemap.xml and llms.txt. Address: not supplied yet.
+
+## What is in it
+
+| File | What it does | Where it goes |
+| --- | --- | --- |
+| `src/data/business.ts` | One identity, one price list: 13 services, 33 tiers | the Anything project, replacing the scattered prices |
+| `src/data/routes.ts` | Every route with its own title and description | the router, so each page serves its own head |
+| `src/data/legal.ts` | Privacy, terms and cookies, written from the config | `/privacy`, `/terms`, `/cookies` |
+| `robots.txt` | Allows the AI crawlers by name, points at the sitemap | the site root |
+| `sitemap.xml` | Every route that has been seen to load | the site root |
+| `llms.txt` | Who we are, every price, every page | the site root |
+
+## The prices, as they were read
+
+| Service | Tiers | From |
+| --- | --- | --- |
+| Web Development | Starter Website £795 one-off<br>Business Website £1,595 one-off<br>Custom / Advanced Build £3,995 one-off | £795 |
+| Mobile App Development | Mobile App Add-On £1,595 per project<br>Custom Mobile App £6,995 per project | £1,595 |
+| AI Chatbot Integration | Basic Chatbot £395 per project<br>Advanced Chatbot £995 per project | £395 |
+| SEO & Digital Marketing | SEO Monthly Retainer £499 per month<br>Google Ads Management £240 per month<br>Social Media Management £280 per month | £240 |
+| E-Commerce Development | E-Commerce Website £1,995 one-off<br>Professional Store £4,995 one-off<br>Enterprise Store £9,995 one-off | £1,995 |
+| Automation Workflows | Basic Automation £315 per project<br>Advanced Automation £795 per project | £315 |
+| Backend Development | Basic Backend £795 per project<br>Advanced Backend £1,595 per project | £795 |
+| Frontend Development | Basic Frontend £595 per project<br>Advanced Frontend £1,295 per project | £595 |
+| Booking System Integration | Basic Booking £395 per project<br>Professional Booking £1,195 per project | £395 |
+| CRM Setup & Configuration | CRM Setup £555 per project<br>Advanced CRM £1,295 per project | £555 |
+| Membership / Portal Systems | Basic Membership £1,195 per project<br>Advanced Membership £2,995 per project | £1,195 |
+| Design & Creative Services | Branding Pack £315 one-off<br>Landing Page Design £395 per page<br>UX/UI Design Package £520 per project<br>Content Creation £120 each<br>Custom Graphics £40 each | £40 |
+| Hosting & Support Services | Website Hosting £20 per month<br>Website Maintenance £60 per month<br>Express Delivery £795 add-on | £20 |
+
+## The routes, and their heads
+
+| Page | Path | Title | Characters |
+| --- | --- | --- | --- |
+| Home | `/` | Websites, apps and AI for UK businesses | SiteBuildUp | 53 |
+| Services and prices | `/services` | All services and fixed prices | SiteBuildUp | 43 |
+| Website design | `/services/website-design` | Website design from £795, fixed price | SiteBuildUp | 51 |
+| Mobile apps | `/services/mobile-apps` | Mobile apps for iOS and Android from £1,595 | SiteBuildUp | 57 |
+| AI chat and automation | `/services/ai-automation` | AI chatbots for UK businesses from £395 | SiteBuildUp | 53 |
+| SEO and marketing | `/services/seo-marketing` | SEO and marketing from £499 a month | SiteBuildUp | 49 |
+| E-commerce | `/services/e-commerce` | Online shops from £1,995, fixed price | SiteBuildUp | 51 |
+| Automation workflows | `/services/business-automation` | Business automation from £315, fixed price | SiteBuildUp | 56 |
+| Pricing | `/pricing` | Every price, in public, with VAT stated | SiteBuildUp | 53 |
+| The pricing guide | `/pricing-pdf` | Download the full pricing guide (PDF) | SiteBuildUp | 51 |
+| Quote calculator | `/quote-calculator` | Work out what your project costs | SiteBuildUp | 46 |
+| Compare the routes | `/comparison` | DIY, freelancer or agency: what each costs | SiteBuildUp | 56 |
+| Bundle builder | `/bundle-builder` | Build a bundle and see the saving | SiteBuildUp | 47 |
+| Book a call | `/book-consultation` | Book a free 30-minute strategy call | SiteBuildUp | 49 |
+| Contact | `/contact` | Contact SiteBuildUp | SiteBuildUp | 33 |
+| Demo | `/demo` | See the work, running | SiteBuildUp | 35 |
+| About | `/about` | About SiteBuildUp: who you are dealing with | SiteBuildUp | 57 |
+| Team | `/team` | The people who build your site | SiteBuildUp | 44 |
+| Writing | `/blog` | Guides on websites, search and AI | SiteBuildUp | 47 |
+| The SEO guide | `/blog/seo-guide-uk-2026` | SEO in the UK in 2026: a working guide | SiteBuildUp | 52 |
+| Privacy | `/privacy` | Privacy notice | SiteBuildUp | 28 |
+| Terms | `/terms` | Terms of business | SiteBuildUp | 31 |
+| Cookies | `/cookies` | Cookies on this site | SiteBuildUp | 34 |
+
+## What is still wrong
+
+- no trading address: the footer stays empty until the owner supplies one
+
+## How to use it
+
+1. Copy `sitebuildup/src/data/` into the Anything project as `src/data/`, replacing any prices held in components.
+2. Point every price on every page at `BUSINESS`/`SERVICES`; delete the typed-in ones.
+3. Serve `robots.txt`, `sitemap.xml` and `llms.txt` from the site root, unmodified.
+4. Import `PRIVACY`, `TERMS` and `COOKIE_PAGE` into the three small-print routes.
+5. Fill `BUSINESS.address` — the only field this kit refuses to invent — and the footer completes itself.
+
