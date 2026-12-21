@@ -139,6 +139,8 @@ describe("private CRM workspace", () => {
       await window.CRMFeatures.openClientPage(321);
       assert.match(window.document.getElementById("client-audit-facts").textContent, /No technical audit details are recorded/);
       assert.match(window.document.getElementById("client-audit-coverage").textContent, /No technical audit row is recorded/);
+      assert.match(window.document.getElementById("client-verification-coverage").textContent, /0 of 1/);
+      assert.match(window.document.getElementById("client-verification-coverage").textContent, /not completed reviews/i);
       assert.equal(networkRequests, 0, "opening the local client page does not contact a server");
     } finally {
       window.close();
@@ -299,6 +301,8 @@ describe("private CRM workspace", () => {
       assert.match(window.document.getElementById("client-audit-caveat").textContent, /legacy technical record/i);
       assert.match(window.document.getElementById("client-page-verifications").textContent, /01942 555123/);
       assert.match(window.document.getElementById("client-page-verifications").textContent, /Evidence source/);
+      assert.match(window.document.getElementById("client-verification-coverage").textContent, /1 of 1/);
+      assert.match(window.document.getElementById("client-verification-coverage").textContent, /not completed reviews/i);
       assert.match(window.document.getElementById("client-page-proposals").textContent, /public@example\.test/);
       const profileWebsiteOffer = window.document.querySelector('#client-page-offers [data-offer-check="website"]');
       assert.ok(profileWebsiteOffer, "the client page shows ranked website recommendations");

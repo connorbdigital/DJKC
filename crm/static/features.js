@@ -1235,7 +1235,19 @@
 
   function renderClientEvidence(lead) {
     var state = readFeatureState();
-    var findings = state.verifications.filter(function (record) { return String(record.contact_id) === String(lead.id); })
+    var verifications = Array.isArray(state.verifications) ? state.verifications : [];
+    var data = window.__CRM_DATA__ || {};
+    var contacts = Array.isArray(data.contacts) ? data.contacts : contactsCache;
+    var contactIds = new Set(contacts.map(function (contact) { return String(contact.id); }));
+    var coveredIds = new Set(verifications.map(function (record) { return String(record.contact_id); })
+      .filter(function (id) { return id !== "undefined" && id !== "null" && contactIds.has(id); }));
+    var coverage = document.getElementById("client-verification-coverage");
+    if (coverage) coverage.textContent = "Contacts with at least one source-backed finding: " + coveredIds.size + " of " + contacts.length +
+      ". This counts documented findings, not completed reviews; missing records or fields are not verified. " +
+      (verifications.some(function (record) { return String(record.contact_id) === String(lead.id); })
+        ? "This client has documented findings."
+        : "This client has no source-backed findings recorded.");
+    var findings = verifications.filter(function (record) { return String(record.contact_id) === String(lead.id); })
       .sort(function (a, b) { return String(b.checked_at || "").localeCompare(String(a.checked_at || "")); });
     var findingRoot = document.getElementById("client-page-verifications");
     findingRoot.innerHTML = findings.length ? findings.map(function (record) {
