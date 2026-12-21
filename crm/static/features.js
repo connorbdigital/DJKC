@@ -47,6 +47,8 @@
   ];
   var contactsCache = [];
   var offerContactId = null;
+  var clientPageLeadId = null;
+  var clientPageLead = null;
   var showAllOffers = false;
   var leadOfferFetchWrapped = false;
   var csvRows = [];
@@ -356,6 +358,7 @@
     bindProspects();
     bindServiceCatalogue();
     bindLeadOffers();
+    bindClientPage();
     bindCampaigns();
     bindImport();
   }
@@ -1123,6 +1126,217 @@
     }).join("");
   }
 
+  function clientFact(label, value) {
+    return '<div class="client-fact"><dt>' + esc(label) + '</dt><dd>' + value + "</dd></div>";
+  }
+
+  function clientLink(value, label) {
+    var url = safeHttpUrl(value);
+    return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label || value) + ' ↗</a>' : esc(value || "Not recorded");
+  }
+
+  function auditReachable(audit) {
+    return Boolean(audit && (audit.reachable === true || audit.reachable === 1 || audit.reachable === "1" || audit.reachable === "true"));
+  }
+
+  function auditReachabilityText(audit) {
+    if (auditReachable(audit)) return "Responded in the stored scan";
+    var error = String(audit && audit.error || "");
+    if (/403|429|rate.?limit|blocked|timeout|timed out|remote.?disconnected|503|530/i.test(error)) {
+      return "Access not confirmed — may be blocked or rate-limited";
+    }
+    return "Marked unreachable in the stored scan; not proof the site is offline";
+  }
+
+  function clientAuditIssues(value) {
+    if (Array.isArray(value)) return value.map(String);
+    var text = String(value || "").trim();
+    if (!text) return [];
+    try {
+      var parsed = JSON.parse(text);
+      if (Array.isArray(parsed)) return parsed.map(String);
+    } catch (error) {}
+    return [text];
+  }
+
+  function renderClientAudit(lead) {
+    var audit = leadAudit(lead);
+    var data = window.__CRM_DATA__ || {};
+    var rows = Array.isArray(data.audits) ? data.audits : [];
+    var total = Array.isArray(data.contacts) ? data.contacts.length : contactsCache.length;
+    var auditedIds = new Set(rows.map(function (row) { return String(row.contact_id); }));
+    var auditedCount = auditedIds.size;
+    var coverage = document.getElementById("client-audit-coverage");
+    coverage.textContent = "Stored technical audit rows: " + auditedCount + " of " + total + " leads. " +
+      (audit ? "This client has a stored audit row." : "No technical audit row is recorded for this client.");
+
+    var status = document.getElementById("client-audit-status");
+    var facts = document.getElementById("client-audit-facts");
+    var issueBox = document.getElementById("client-audit-issues");
+    var caveat = document.getElementById("client-audit-caveat");
+    if (!audit) {
+      status.className = "client-audit-status missing";
+      status.textContent = "No stored audit";
+      facts.innerHTML = '<div class="empty">No technical audit details are recorded for this client. The CRM will not infer or fill missing results.</div>';
+      issueBox.innerHTML = '<div class="empty">No stored issue details.</div>';
+      caveat.textContent = "This client is not counted as audited. A new website review needs a real check date and evidence; no audit has been run by opening this page.";
+      return;
+    }
+
+    var reachable = auditReachable(audit);
+    status.className = "client-audit-status " + (reachable ? "ready" : "caution");
+    status.textContent = reachable ? "Stored scan responded" : "Stored scan inconclusive";
+    var checkedAt = audit.checked_at || audit.checked_on || audit.audit_date || audit.last_checked || "";
+    var score = audit.score != null && String(audit.score).trim() !== "" && Number.isFinite(Number(audit.score))
+      ? String(audit.score) + "/100 — legacy score; method not included in export" : "Not recorded";
+    facts.innerHTML = [
+      clientFact("Reachability", esc(auditReachabilityText(audit))),
+      clientFact("Website checked", clientLink(audit.url, audit.url || "Not recorded")),
+      clientFact("Separate audit evidence URL", clientLink(audit.source_url, audit.source_url || "Not recorded")),
+      clientFact("Check date", esc(checkedAt ? dateTime(checkedAt) : "Not recorded in legacy export")),
+      clientFact("Stored technical score", esc(score)),
+      clientFact("Detected platform / technology", esc(audit.tech || "Not recorded")),
+      clientFact("Word count", esc(audit.word_count == null ? "Not recorded" : String(audit.word_count))),
+      clientFact("Visible copyright year", esc(audit.copyright_year || "Not recorded")),
+      clientFact("Last archive record", esc(audit.last_archive || "Not recorded")),
+      clientFact("Trading signal", esc(audit.trading_signal || "Not recorded")),
+      clientFact("Stored scan error / limitation", esc(audit.error || "No error text stored"))
+    ].join("");
+
+    var issues = clientAuditIssues(audit.issues);
+    issueBox.innerHTML = issues.length
+      ? issues.map(function (issue) { return '<div class="client-audit-issue">' + esc(issue) + "</div>"; }).join("")
+      : '<div class="empty">No issue text was stored. That is not the same as a verified clean audit.</div>';
+    caveat.textContent = (!checkedAt || !audit.source_url)
+      ? "This is a legacy technical record. Its check date and/or separate evidence URL is missing; recheck before making claims to the client. A failed fetch can mean blocking or rate limiting, not a confirmed outage."
+      : "A stored technical score is not a Google ranking. Confirm the site and findings again before quoting or making performance claims.";
+  }
+
+  function renderClientOffers(lead) {
+    var container = document.getElementById("client-page-offers");
+    if (!container) return;
+    var state = readFeatureState();
+    var selected = (state.leadOffers[String(lead.id)] || []).map(String);
+    var recs = offerRecommendations(lead);
+    var visible = recs.slice(0, 3);
+    OFFER_CATALOG.forEach(function (offer) {
+      if (selected.includes(offer.id) && !visible.some(function (item) { return item.id === offer.id; })) visible.push(offer);
+    });
+    container.innerHTML = visible.map(function (offer) {
+      var rank = recs.findIndex(function (item) { return item.id === offer.id; });
+      var ranked = rank >= 0 ? recs[rank] : offer;
+      var role = selected.includes(offer.id)
+        ? { label: "Saved for this client", className: "addon-fit" }
+        : rank === 0 ? { label: "Primary suggestion", className: "primary-fit" }
+          : rank > 0 && rank < 3 ? { label: "Potential add-on", className: "addon-fit" } : null;
+      return offerCard(offer, selected.includes(offer.id), true, ranked.reason, role);
+    }).join("");
+  }
+
+  function renderClientEvidence(lead) {
+    var state = readFeatureState();
+    var findings = state.verifications.filter(function (record) { return String(record.contact_id) === String(lead.id); })
+      .sort(function (a, b) { return String(b.checked_at || "").localeCompare(String(a.checked_at || "")); });
+    var findingRoot = document.getElementById("client-page-verifications");
+    findingRoot.innerHTML = findings.length ? findings.map(function (record) {
+      var source = safeHttpUrl(record.source_url);
+      var statusClass = String(record.status || "unverified").toLowerCase().replace(/[^a-z0-9-]/g, "");
+      return '<article class="client-evidence-card"><div><b>' + esc(FIELD_LABELS[record.field] || record.field || "Business detail") + '</b> <span class="crm-status crm-status-' + esc(statusClass) + '">' + esc(record.status || "Unverified") + '</span></div>' +
+        '<div>' + esc(record.observed_value || "No observed value recorded") + '</div>' +
+        '<div class="muted">Checked: ' + esc(dateTime(record.checked_at)) + ' · Source type: ' + esc(record.source_type || "Not recorded") + '</div>' +
+        (source ? '<div><a href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">Evidence source ↗</a></div>' : '<div class="muted">No valid evidence URL recorded.</div>') +
+        (record.notes ? '<div class="muted">Limitations: ' + esc(record.notes) + '</div>' : "") + '</article>';
+    }).join("") : '<div class="empty">No source-backed business findings are recorded for this client yet.</div>';
+
+    var proposals = state.proposals.filter(function (proposal) { return String(proposal.contact_id) === String(lead.id); })
+      .sort(function (a, b) { return String(b.created_at || "").localeCompare(String(a.created_at || "")); });
+    var proposalRoot = document.getElementById("client-page-proposals");
+    proposalRoot.innerHTML = proposals.length ? proposals.map(function (proposal) {
+      var source = safeHttpUrl(proposal.source_url);
+      var stateLabel = String(proposal.status || "pending");
+      return '<article class="client-evidence-card"><div><b>' + esc(FIELD_LABELS[proposal.field] || proposal.field || "Field") + '</b> <span class="crm-status">' + esc(stateLabel) + '</span></div>' +
+        '<div>Current: ' + esc(proposal.previous_value || "(blank)") + ' → Proposed: ' + esc(proposal.proposed_value || "(blank)") + '</div>' +
+        '<div class="muted">Staged: ' + esc(dateTime(proposal.created_at)) + (proposal.applied_at ? ' · Applied: ' + esc(dateTime(proposal.applied_at)) : "") + '</div>' +
+        (source ? '<div><a href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">Evidence source ↗</a></div>' : '<div class="muted">No valid evidence URL recorded.</div>') + '</article>';
+    }).join("") : '<div class="empty">No proposed CRM changes are recorded for this client.</div>';
+  }
+
+  function renderClientProfile(lead) {
+    clientPageLead = lead;
+    clientPageLeadId = String(lead.id);
+    document.getElementById("client-page-name").textContent = lead.name || "Client";
+    document.getElementById("client-page-meta").textContent = [lead.trade, lead.area, lead.website].filter(Boolean).join(" · ") || "No trade, area or website recorded";
+    document.getElementById("client-page-badges").innerHTML = [
+      '<span class="chip">' + esc(lead.status || "New") + '</span>',
+      '<span class="chip">' + esc(lead.priority || "Warm") + ' priority</span>',
+      '<span class="chip">' + esc(lead.tps_status || "Unscreened") + ' · manual screen</span>'
+    ].join("");
+    renderClientAudit(lead);
+    renderClientOffers(lead);
+    renderClientEvidence(lead);
+  }
+
+  function openClientPage(id) {
+    return api("/api/contacts/" + encodeURIComponent(String(id))).then(function (result) {
+      if (!result || !result.contact) throw new Error("The client record was not found.");
+      if (!contactById(result.contact.id)) contactsCache.push(result.contact);
+      renderClientProfile(result.contact);
+      var backdrop = document.getElementById("modal-backdrop");
+      var detail = document.getElementById("modal-detail");
+      if (backdrop) backdrop.classList.add("hidden");
+      if (detail) detail.classList.add("hidden");
+      document.querySelectorAll(".view").forEach(function (view) { view.classList.toggle("active", view.id === "view-client-profile"); });
+      document.querySelectorAll(".tabs .tab").forEach(function (tab) { tab.classList.toggle("active", tab.getAttribute("data-view") === "leads"); });
+      return result.contact;
+    }).catch(function (error) {
+      noticeError(error, "Could not open client page");
+      return null;
+    });
+  }
+
+  function bindClientPage() {
+    var open = document.getElementById("crm-open-client-page");
+    if (open) open.addEventListener("click", function () {
+      if (offerContactId == null) { notice("Open a lead before opening its client page.", true); return; }
+      openClientPage(offerContactId);
+    });
+    var back = document.getElementById("client-page-back");
+    if (back) back.addEventListener("click", function () {
+      var tab = document.querySelector('.tab[data-view="leads"]');
+      if (tab) tab.click();
+    });
+    var openLeadButton = document.getElementById("client-page-open-lead");
+    if (openLeadButton) openLeadButton.addEventListener("click", function () {
+      if (clientPageLeadId != null) openLead(clientPageLeadId);
+    });
+
+    var offers = document.getElementById("client-page-offers");
+    if (offers) offers.addEventListener("change", function (event) {
+      var checkbox = event.target.closest("[data-offer-check]");
+      if (checkbox) checkbox.closest(".crm-offer-card").classList.toggle("is-selected", checkbox.checked);
+    });
+    var save = document.getElementById("client-page-save-offers");
+    if (save) save.addEventListener("click", function () {
+      if (clientPageLeadId == null) return;
+      var selected = Array.prototype.slice.call(document.querySelectorAll("#client-page-offers [data-offer-check]:checked"))
+        .map(function (input) { return input.getAttribute("data-offer-check"); });
+      var state = readFeatureState();
+      state.leadOffers[String(clientPageLeadId)] = selected;
+      writeFeatureState(state);
+      if (clientPageLead) renderClientOffers(clientPageLead);
+      notice(selected.length ? "Saved " + selected.length + " service idea(s) to this client." : "Saved an empty selection; no service ideas are attached.");
+    });
+    var copy = document.getElementById("client-page-copy-offers");
+    if (copy) copy.addEventListener("click", function () {
+      if (!clientPageLead) { notice("Open a client page first.", true); return; }
+      var selected = Array.prototype.slice.call(document.querySelectorAll("#client-page-offers [data-offer-check]:checked"))
+        .map(function (input) { return input.getAttribute("data-offer-check"); });
+      var picks = selected.length ? OFFER_CATALOG.filter(function (offer) { return selected.includes(offer.id); }) : offerRecommendations(clientPageLead).slice(0, 3);
+      var text = "Service possibilities for " + clientPageLead.name + ":\n" + picks.map(function (offer) { return "- " + offer.name + " — " + offer.price; }).join("\n") + "\n\nIdeas to qualify, not confirmed needs. Confirm current scope and pricing before quoting.";
+      copyToClipboard(text).then(function () { notice("Offer summary copied. Nothing was sent."); }).catch(function () { notice("Could not copy the offer summary.", true); });
+    });
+  }
+
   function copyToClipboard(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
     return new Promise(function (resolve, reject) {
@@ -1348,6 +1562,7 @@
 
   window.CRMFeatures = {
     init: init,
+    openClientPage: openClientPage,
     parseCsv: readCsv,
     normaliseName: normName,
     duplicateMatch: duplicateMatch

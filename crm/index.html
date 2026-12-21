@@ -498,6 +498,91 @@
   </section>
 </main>
 
+<main id="view-client-profile" class="view">
+  <section class="card client-profile-header">
+    <div class="client-profile-head">
+      <div>
+        <p class="eyebrow">INTERNAL CLIENT REPORT</p>
+        <h1 id="client-page-name">Client</h1>
+        <p id="client-page-meta" class="muted"></p>
+      </div>
+      <div class="client-page-actions">
+        <button class="btn ghost sm" id="client-page-back" type="button">Back to leads</button>
+        <button class="btn primary sm" id="client-page-open-lead" type="button">Lead details &amp; call log</button>
+      </div>
+    </div>
+    <div class="chip-row" id="client-page-badges"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Website audit record</h2>
+        <p class="muted small">All audit fields available in the CRM export are shown below. This is not a claim that every listed check was recently rerun.</p>
+      </div>
+      <span id="client-audit-status" class="client-audit-status">Not loaded</span>
+    </div>
+    <div id="client-audit-coverage" class="crm-safety-note"></div>
+    <dl id="client-audit-facts" class="client-fact-grid"></dl>
+    <h3>Stored issue details</h3>
+    <div id="client-audit-issues" class="client-audit-issues"></div>
+    <p id="client-audit-caveat" class="muted small"></p>
+  </section>
+
+  <div class="grid-2 client-profile-grid">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Service possibilities</h2>
+          <p class="muted small">Ranked prompts based on the recorded trade, website need and available technical signals—not promises or a confirmed diagnosis.</p>
+        </div>
+      </div>
+      <div id="client-page-offers" class="crm-service-catalog"></div>
+      <div class="detail-actions">
+        <button class="btn primary sm" id="client-page-save-offers" type="button">Save selected ideas</button>
+        <button class="btn ghost sm" id="client-page-copy-offers" type="button">Copy offer summary</button>
+      </div>
+      <p class="muted small">Listed services and proposed ideas are labelled separately. Confirm current scope and prices before quoting.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Source-backed business checks</h2>
+          <p class="muted small">These are separate from the website scan. Each finding should retain its source URL, check date, status and any uncertainty.</p>
+        </div>
+      </div>
+      <div id="client-page-verifications" class="client-evidence-list"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Proposed CRM changes</h2>
+        <p class="muted small">Proposals are review-only and are never applied automatically.</p>
+      </div>
+    </div>
+    <div id="client-page-proposals" class="client-evidence-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>What the audit checks</h2>
+        <p class="muted small">The legacy export has limited fields. The checklist below describes what to verify in a fresh manual review; it does not mean those checks have already been completed.</p>
+      </div>
+    </div>
+    <div class="client-check-grid">
+      <div><b>Site access</b><p>Confirm the recorded website URL, redirects and whether a normal browser can load it. A timeout, bot block or rate limit is not proof that a site is down.</p></div>
+      <div><b>Technical and on-page basics</b><p>Review mobile layout, loading/performance, page titles and descriptions, headings, indexability, sitemap/robots and structured data where available.</p></div>
+      <div><b>Usability and conversion</b><p>Check navigation, readability, accessibility basics, contact/enquiry paths, calls to action and whether key services and service areas are clear.</p></div>
+      <div><b>Business facts</b><p>Check identity, trading status, services, area, address, public phones/email, website and contact person against suitable sources. Record links, dates and conflicts.</p></div>
+    </div>
+    <p class="crm-safety-note">The stored legacy score is not a Google ranking. The current export does not include a source URL or checked date for those technical scans, and it does not contain a full page-by-page performance, accessibility or search-ranking report.</p>
+  </section>
+</main>
+
 <div id="modal-backdrop" class="hidden">
   <div id="modal-detail" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="d-name">
     <div class="modal-head">
@@ -506,6 +591,7 @@
         <span class="mono small muted" id="d-step-info"></span>
       </div>
       <div class="modal-head-btns">
+        <button class="btn primary sm" id="crm-open-client-page" type="button">Client page</button>
         <button class="btn ghost sm" id="d-prev" type="button" title="Previous lead (Left arrow)">Prev</button>
         <button class="btn ghost sm" id="d-next" type="button" title="Next lead (Right arrow)">Next</button>
         <button class="btn ghost sm" id="d-close" type="button" aria-label="Close">Close</button>

@@ -136,6 +136,10 @@ describe("private CRM workspace", () => {
       assert.equal(networkRequests, 0, "local mode makes no network calls");
       assert.equal(JSON.parse(window.localStorage.getItem(localStoreKey)).contacts["321"].status, "Attempted");
       assert.ok(JSON.parse(window.localStorage.getItem(localFeaturesKey)));
+      await window.CRMFeatures.openClientPage(321);
+      assert.match(window.document.getElementById("client-audit-facts").textContent, /No technical audit details are recorded/);
+      assert.match(window.document.getElementById("client-audit-coverage").textContent, /No technical audit row is recorded/);
+      assert.equal(networkRequests, 0, "opening the local client page does not contact a server");
     } finally {
       window.close();
     }
@@ -168,7 +172,20 @@ describe("private CRM workspace", () => {
     const payload = {
       version: 2,
       contacts: [lead],
-      audits: [{ contact_id: 123, name: lead.name, url: "", reachable: false, score: 20, issues: "mobile performance", tech: "Unknown" }],
+      audits: [{
+        contact_id: 123,
+        name: lead.name,
+        url: "https://fixture.test",
+        reachable: false,
+        score: 20,
+        issues: JSON.stringify(["mobile performance", "missing meta description"]),
+        tech: "WordPress",
+        word_count: 123,
+        copyright_year: "2024",
+        last_archive: "2024-04-10",
+        trading_signal: "Legacy signal fixture",
+        error: "403 rate limited",
+      }],
       insights: { stats: [], sectors: [], keywords: [] },
       store: { contacts: {}, notes: {}, added: [], deleted: {}, settings: {} },
       features: {
@@ -267,6 +284,31 @@ describe("private CRM workspace", () => {
       crmOffer.dispatchEvent(new window.Event("change", { bubbles: true }));
       window.document.getElementById("crm-offers-save").click();
       assert.deepEqual(JSON.parse(window.localStorage.getItem(featureKey)).leadOffers["123"], ["crm"]);
+
+      // The client page shows the complete stored audit record, evidence history and editable offer ideas.
+      await wait(window, 300);
+      window.document.getElementById("crm-open-client-page").click();
+      await wait(window, 120);
+      assert.ok(window.document.getElementById("view-client-profile").classList.contains("active"));
+      assert.equal(window.document.getElementById("client-page-name").textContent, lead.name);
+      assert.match(window.document.getElementById("client-audit-facts").textContent, /WordPress/);
+      assert.match(window.document.getElementById("client-audit-facts").textContent, /123/);
+      assert.match(window.document.getElementById("client-audit-facts").textContent, /not recorded in legacy export/i);
+      assert.match(window.document.getElementById("client-audit-issues").textContent, /mobile performance/);
+      assert.match(window.document.getElementById("client-audit-issues").textContent, /missing meta description/);
+      assert.match(window.document.getElementById("client-audit-caveat").textContent, /legacy technical record/i);
+      assert.match(window.document.getElementById("client-page-verifications").textContent, /01942 555123/);
+      assert.match(window.document.getElementById("client-page-verifications").textContent, /Evidence source/);
+      assert.match(window.document.getElementById("client-page-proposals").textContent, /public@example\.test/);
+      const profileWebsiteOffer = window.document.querySelector('#client-page-offers [data-offer-check="website"]');
+      assert.ok(profileWebsiteOffer, "the client page shows ranked website recommendations");
+      profileWebsiteOffer.checked = true;
+      profileWebsiteOffer.dispatchEvent(new window.Event("change", { bubbles: true }));
+      window.document.getElementById("client-page-save-offers").click();
+      assert.deepEqual(JSON.parse(window.localStorage.getItem(featureKey)).leadOffers["123"].sort(), ["crm", "website"]);
+      window.document.getElementById("client-page-back").click();
+      await wait(window, 60);
+      assert.ok(window.document.getElementById("view-leads").classList.contains("active"));
 
       // Verification findings need source evidence and receive an explicit check timestamp.
       window.document.getElementById("tab-workspace").click();
