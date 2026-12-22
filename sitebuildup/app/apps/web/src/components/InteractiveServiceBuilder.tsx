@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, Minus, ShoppingCart, Sparkles, CheckCircle, ArrowRight } from 'lucide-react';
-import { serviceCategories } from './services/services.data';
+import { serviceCategories } from './Services/services.data';
 
 export default function InteractiveServiceBuilder() {
   const [selectedServices, setSelectedServices] = useState([]);
