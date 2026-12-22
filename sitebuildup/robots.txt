@@ -27,4 +27,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://www.sitebuildup.co.uk/sitemap.xml
+Sitemap: https://sitebuildup.co.uk/sitemap.xml

@@ -164,7 +164,7 @@ export function indexSections(): IndexSection[] {
       intro: "The Studio is the tool; these are what it is for. Each link opens the live site, and its readings are in the documents beside it.",
       entries: [
         { label: "DJKC", href: "https://kaysie.sitebuildup.co.uk/", what: "Wedding DJ pages: home, prices, FAQ, the wedding page and the cost page.", kind: "site" },
-        { label: "SiteBuildup", href: "https://www.sitebuildup.co.uk/", what: "The agency site: home, about, pricing and website design — served by Next.js, read from saved copies.", kind: "site" },
+        { label: "SiteBuildup", href: "https://sitebuildup.co.uk/", what: "The agency site: home, about, pricing and website design — served by Next.js, read from saved copies.", kind: "site" },
         { label: "The shop", href: "https://ecommerce-two-psi-13.vercel.app/", what: "The catalogue, its feed and its schema, all written by one build.", kind: "site" },
         {
           label: "Why a page can read 0",

@@ -87,7 +87,7 @@ const FACTS: Record<string, Facts> = {
   },
   sitebuildup: {
     built: { value: "yes", note: "The agency site at the apex, with pricing, services and about." },
-    published: { value: "yes", note: "www.sitebuildup.co.uk answers over https." },
+    published: { value: "yes", note: "sitebuildup.co.uk answers over https; www redirects to it." },
     measured: { value: "unknown", note: "No dated reading of the live pages is stored in this repository yet." },
     answerable: { value: "no", note: "Nothing here has been judged for an answer engine; nothing claims it has." },
     earning: { value: "no", note: "No invoice, subscription or direct-debit route is wired: a build fee would be chased by hand. See the Money tab." },

@@ -70,6 +70,8 @@ function useCountUp(target, duration = 2200, active = false) {
 }
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
+import { fromPrice } from "@/data/priceList";
+
 const SERVICES = [
   {
     id: "web",
@@ -77,7 +79,7 @@ const SERVICES = [
     gradient: "from-[#4F46E5] to-[#06B6D4]",
     title: "Website Design",
     desc: "Fast, beautiful websites that turn visitors into paying customers.",
-    from: 995,
+    from: fromPrice("web-development"),
     href: "/services/website-design",
   },
   {
@@ -86,7 +88,7 @@ const SERVICES = [
     gradient: "from-[#9333EA] to-[#4F46E5]",
     title: "Mobile Apps",
     desc: "iOS & Android apps built for real-world performance and growth.",
-    from: 3995,
+    from: fromPrice("mobile-app-development"),
     href: "/services/mobile-apps",
   },
   {
@@ -95,7 +97,7 @@ const SERVICES = [
     gradient: "from-[#06B6D4] to-[#9333EA]",
     title: "AI Automation",
     desc: "Save 20+ hours a week with intelligent business automation.",
-    from: 1495,
+    from: fromPrice("ai-chatbot-integration"),
     href: "/services/ai-automation",
   },
   {
@@ -104,7 +106,8 @@ const SERVICES = [
     gradient: "from-[#10B981] to-[#06B6D4]",
     title: "SEO & Marketing",
     desc: "Rank higher, get more traffic, and generate more qualified leads.",
-    from: 499,
+    from: fromPrice("seo-marketing"),
+    fromSuffix: "/month",
     href: "/services/seo-marketing",
   },
   {
@@ -113,7 +116,7 @@ const SERVICES = [
     gradient: "from-[#F59E0B] to-[#EF4444]",
     title: "E-Commerce",
     desc: "Online stores engineered to convert browsers into loyal buyers.",
-    from: 1995,
+    from: fromPrice("ecommerce-development"),
     href: "/services/e-commerce",
   },
   {
@@ -122,64 +125,20 @@ const SERVICES = [
     gradient: "from-[#8B5CF6] to-[#EC4899]",
     title: "Business Automation",
     desc: "Eliminate repetitive tasks and scale without extra headcount.",
-    from: 895,
+    from: fromPrice("automation-workflows"),
     href: "/services/business-automation",
   },
 ];
 
-const FEATURED_WORK = [
-  {
-    label: "Website Design",
-    industry: "Legal Sector",
-    gradient: "from-[#4F46E5] to-[#06B6D4]",
-    icon: Globe,
-    result: "+312%",
-    resultLabel: "More Enquiries",
-    desc: "Complete brand overhaul and conversion-focused website for a UK law firm — tripling online enquiries within 90 days.",
-    tags: ["UI/UX Design", "Copywriting", "SEO"],
-    href: "/portfolio",
-  },
-  {
-    label: "Mobile App",
-    industry: "Fitness & Health",
-    gradient: "from-[#9333EA] to-[#EC4899]",
-    icon: Smartphone,
-    result: "12K+",
-    resultLabel: "Downloads in Month 1",
-    desc: "Cross-platform iOS & Android fitness app with AI coaching, booking system, and in-app payments — launched in 8 weeks.",
-    tags: ["React Native", "AI", "Stripe"],
-    href: "/portfolio",
-  },
-  {
-    label: "AI Automation",
-    industry: "E-Commerce",
-    gradient: "from-[#06B6D4] to-[#10B981]",
-    icon: Bot,
-    result: "28h",
-    resultLabel: "Saved Per Week",
-    desc: "Custom AI system automating order processing, customer emails, inventory alerts, and returns — zero extra headcount needed.",
-    tags: ["AI/ML", "Automation", "Integration"],
-    href: "/portfolio",
-  },
-  {
-    label: "SEO & Marketing",
-    industry: "Home Services",
-    gradient: "from-[#F59E0B] to-[#EF4444]",
-    icon: TrendingUp,
-    result: "#1",
-    resultLabel: "Google in 4 Months",
-    desc: "From page 8 to position 1 for high-intent local keywords — generating 200+ qualified leads per month for a plumbing company.",
-    tags: ["Local SEO", "Content", "PPC"],
-    href: "/portfolio",
-  },
-];
+/* The three cards that used to live here had results nobody measured:
+   "+312% more enquiries" for a law firm, "12K+ downloads in month one", "28h saved
+   a week" — with industries instead of client names. They are gone. Real work goes
+   in CASE_STUDIES (data/business.ts) once a client agrees to be named. */
 
-const WORK_STATS = [
-  { value: 150, suffix: "+", label: "Projects Delivered" },
-  { value: 98, suffix: "%", label: "Client Satisfaction" },
-  { value: 4, suffix: "x", label: "Average ROI" },
-  { value: 12, suffix: "M+", label: "Revenue Generated" },
-];
+
+/* 150+ projects, 98% success, 4x ROI, 12M+ users: none of it measurable, all of it
+   gone. See CASE_STUDIES in data/business.ts. */
+
 
 const PROCESS = [
   {
@@ -754,6 +713,7 @@ function Services() {
                   </div>
                   <span className="text-white/20 text-xs font-mono">
                     From £{s.from.toLocaleString()}
+                    {s.fromSuffix ?? ""}
                   </span>
                 </div>
                 <div className="flex-1">
@@ -853,160 +813,43 @@ function Process() {
 
 // ─── FEATURED WORK ───────────────────────────────────────────────────────────
 function FeaturedWork() {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-  const [hovered, setHovered] = useState(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) setVisible(true);
-      },
-      { threshold: 0.15 },
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const c0 = useCountUp(150, 1800, visible);
-  const c1 = useCountUp(98, 1800, visible);
-  const c2 = useCountUp(4, 1400, visible);
-  const c3 = useCountUp(12, 1600, visible);
-  const counters = [c0, c1, c2, c3];
-  const suffixes = ["+", "%", "x", "M+"];
-
+  /* This section used to be "Results That Speak For Themselves": a stats row of
+     invented figures above three invented case studies, then "50+ projects across
+     12 industries". A portfolio that has to invent its proof is worse than a
+     portfolio with nothing in it, so it says what it has. */
   return (
-    <section
-      id="work"
-      ref={ref}
-      className="py-24 bg-[#050510] relative overflow-hidden"
-    >
-      {/* background glow */}
+    <section id="work" className="py-24 bg-[#050510] relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-[#9333EA]/10 blur-[100px] rounded-full pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#9333EA]/10 border border-[#9333EA]/20 mb-4">
-            <Rocket className="w-4 h-4 text-[#9333EA]" />
-            <span className="text-[#C084FC] text-sm font-medium">Our Work</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
-            Results That Speak{" "}
-            <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
-              For Themselves
-            </span>
-          </h2>
-          <p className="text-white/60 max-w-xl mx-auto text-base">
-            Real projects. Real numbers. Here's what we've built and the impact
-            it made.
-          </p>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#9333EA]/10 border border-[#9333EA]/20 mb-4">
+          <Rocket className="w-4 h-4 text-[#9333EA]" />
+          <span className="text-[#C084FC] text-sm font-medium">Our work</span>
         </div>
-
-        {/* Animated Stats Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-16">
-          {WORK_STATS.map((s, i) => (
-            <div
-              key={i}
-              className="text-center p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-[#9333EA]/40 transition-all"
-            >
-              <div className="text-3xl sm:text-4xl font-black text-white mb-1">
-                {counters[i]}
-                {suffixes[i]}
-              </div>
-              <div className="text-white/50 text-sm">{s.label}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* Portfolio Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
-          {FEATURED_WORK.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <a
-                key={i}
-                href={item.href}
-                onMouseEnter={() => setHovered(i)}
-                onMouseLeave={() => setHovered(null)}
-                className="group relative rounded-2xl overflow-hidden border border-white/10 hover:border-white/20 transition-all duration-300 block"
-                style={{ background: "rgba(255,255,255,0.03)" }}
-              >
-                {/* Gradient top bar */}
-                <div
-                  className={`h-1.5 w-full bg-linear-to-r ${item.gradient}`}
-                />
-
-                <div className="p-7">
-                  {/* Top row */}
-                  <div className="flex items-start justify-between mb-5">
-                    <div>
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-white bg-linear-to-r ${item.gradient} mb-2`}
-                      >
-                        <Icon className="w-3.5 h-3.5" />
-                        {item.label}
-                      </span>
-                      <div className="text-white/50 text-xs">
-                        {item.industry}
-                      </div>
-                    </div>
-                    {/* Big result badge */}
-                    <div className="text-right">
-                      <div
-                        className={`text-3xl font-black bg-linear-to-r ${item.gradient} bg-clip-text text-transparent`}
-                      >
-                        {item.result}
-                      </div>
-                      <div className="text-white/50 text-xs">
-                        {item.resultLabel}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-white/70 text-sm leading-relaxed mb-5">
-                    {item.desc}
-                  </p>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {item.tags.map((tag, t) => (
-                      <span
-                        key={t}
-                        className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white/60 text-xs"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* CTA */}
-                  <div className="flex items-center gap-1.5 text-[#C084FC] text-sm font-semibold group-hover:gap-3 transition-all">
-                    View Project <ArrowRight className="w-4 h-4" />
-                  </div>
-                </div>
-
-                {/* Hover glow overlay */}
-                <div
-                  className={`absolute inset-0 bg-linear-to-br ${item.gradient} opacity-0 group-hover:opacity-[0.04] transition-opacity duration-300 pointer-events-none`}
-                />
-              </a>
-            );
-          })}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center">
+        <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
+          Work we can{" "}
+          <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
+            point to
+          </span>
+        </h2>
+        <p className="text-white/60 max-w-xl mx-auto text-base mb-8">
+          We publish a case study when the client is named, the site is live, and
+          the result was measured a way we can explain. Nothing is published yet.
+          Ask on the call and we will show you the work itself, and put you in touch
+          with clients who will tell you how it went.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a
-            href="/portfolio"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white bg-linear-to-r from-[#9333EA] to-[#4F46E5] hover:opacity-90 hover:scale-105 transition-all shadow-xl shadow-purple-900/30"
+            href="/book-consultation"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-white bg-linear-to-r from-[#9333EA] to-[#4F46E5] hover:opacity-90 hover:scale-105 transition-all shadow-xl shadow-purple-900/30"
           >
-            See Full Portfolio <ArrowRight className="w-5 h-5" />
+            Book the free 30-minute call <ArrowRight className="w-5 h-5" />
           </a>
-          <p className="text-white/40 text-sm mt-3">
-            50+ projects across 12 industries
-          </p>
+          <a
+            href="/contact"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-white bg-white/10 border border-white/20 hover:bg-white/20 transition-colors"
+          >
+            Ask for references
+          </a>
         </div>
       </div>
     </section>

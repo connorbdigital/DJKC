@@ -527,9 +527,9 @@ export const PROJECTS = [
       { label: "What it needs to get clients", href: `${REPO_DOCS}/docs/sitebuildup-clients-2026-11-20.md`, group: "The record" },
       { label: "The prompt to Anything", href: `${REPO_DOCS}/docs/anything-prompt-digital-solutions-agency.md`, group: "The record" },
       { label: "The kit, written down", href: `${REPO_DOCS}/docs/SITEBUILDUP-KIT.md`, group: "The kit" },
-      { label: "robots.txt", href: "https://www.sitebuildup.co.uk/robots.txt", group: "The kit" },
-      { label: "sitemap.xml", href: "https://www.sitebuildup.co.uk/sitemap.xml", group: "The kit" },
-      { label: "llms.txt", href: "https://www.sitebuildup.co.uk/llms.txt", group: "The kit" },
+      { label: "robots.txt", href: "https://sitebuildup.co.uk/robots.txt", group: "The kit" },
+      { label: "sitemap.xml", href: "https://sitebuildup.co.uk/sitemap.xml", group: "The kit" },
+      { label: "llms.txt", href: "https://sitebuildup.co.uk/llms.txt", group: "The kit" },
     ],
   },
 ] as const;

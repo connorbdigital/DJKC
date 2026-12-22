@@ -53,7 +53,9 @@ describe("the catalogue, as the site sells it", () => {
        confirmed URL, and a guessed one in a sitemap is a 404 with a bow on it. */
     for (const service of SERVICES) {
       if (service.href === null) continue;
-      expect(service.href).toMatch(/^https:\/\/www\.sitebuildup\.co\.uk\/services\/[a-z0-9-]+$/);
+      /* Apex, because `BUSINESS.site` is apex: a service page linked from www while
+         the sitemap names apex is the same page under two hosts. */
+      expect(service.href).toMatch(/^https:\/\/sitebuildup\.co\.uk\/services\/[a-z0-9-]+$/);
     }
     expect(SERVICES.filter((service) => service.href).length).toBe(6);
   });

@@ -908,7 +908,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 ### atlas.ts · sitebuildup.co.uk
 
-- `https://www.sitebuildup.co.uk/` — external: On somebody else's server: not checked without a network.
+- `https://sitebuildup.co.uk/` — external: On somebody else's server: not checked without a network.
 
 ### atlas.ts · kaysie.sitebuildup.co.uk
 
@@ -1225,15 +1225,15 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 ### atlas.ts · SiteBuildup — the agency site → robots.txt
 
-- `https://www.sitebuildup.co.uk/robots.txt` — external: On somebody else's server: not checked without a network.
+- `https://sitebuildup.co.uk/robots.txt` — external: On somebody else's server: not checked without a network.
 
 ### atlas.ts · SiteBuildup — the agency site → sitemap.xml
 
-- `https://www.sitebuildup.co.uk/sitemap.xml` — external: On somebody else's server: not checked without a network.
+- `https://sitebuildup.co.uk/sitemap.xml` — external: On somebody else's server: not checked without a network.
 
 ### atlas.ts · SiteBuildup — the agency site → llms.txt
 
-- `https://www.sitebuildup.co.uk/llms.txt` — external: On somebody else's server: not checked without a network.
+- `https://sitebuildup.co.uk/llms.txt` — external: On somebody else's server: not checked without a network.
 
 ### atlas.ts · The header
 
@@ -5065,7 +5065,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 ### siteIndex.ts · SiteBuildup
 
-- `https://www.sitebuildup.co.uk/` — external: On somebody else's server: not checked without a network.
+- `https://sitebuildup.co.uk/` — external: On somebody else's server: not checked without a network.
 
 ### siteIndex.ts · The shop
 

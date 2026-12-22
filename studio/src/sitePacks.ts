@@ -69,7 +69,7 @@ export const SITE_PACKS: SitePack[] = [
   {
     id: "sitebuildup",
     label: "sitebuildup.co.uk",
-    url: "https://www.sitebuildup.co.uk/",
+    url: "https://sitebuildup.co.uk/",
     line: "The agency: 25 pages and 32 posts selling websites, apps, AI and SEO at fixed prices.",
     has: [
       "25 pages in the sitemap, including /pricing, /portfolio, /industries, /comparison and /quote-calculator",

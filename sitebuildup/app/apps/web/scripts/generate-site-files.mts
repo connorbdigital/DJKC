@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { BUSINESS } from "../src/data/business";
 import { llmsFile, robotsFile, sitemapUrls, sitemapXml } from "../src/lib/siteFiles";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -37,9 +38,10 @@ function write(name: string, body: string): void {
 }
 
 const slugs = blogSlugs();
-/* The site's own address, not APP_URL: a preview deployment must not write its
-   preview host into the sitemap that production serves. */
-const origin = "https://sitebuildup.co.uk";
+/* The site's own address from `data/business.ts`, not APP_URL: a preview
+   deployment must not write its preview host into the sitemap that production
+   serves. Changing the domain is one edit there, and these three files follow. */
+const origin = BUSINESS.url;
 const lastmod = new Date().toISOString().slice(0, 10);
 
 write("robots.txt", robotsFile(origin));

@@ -71,7 +71,7 @@ describe("where a saved copy goes", () => {
   it("names a page by its path, so two pages cannot overwrite each other", () => {
     expect(snapshotName("https://kaysie.sitebuildup.co.uk/")).toBe("index.html");
     expect(snapshotName("https://kaysie.sitebuildup.co.uk/prices.html")).toBe("prices.html");
-    expect(snapshotName("https://www.sitebuildup.co.uk/services/website-design")).toBe("services-website-design.html");
+    expect(snapshotName("https://sitebuildup.co.uk/services/website-design")).toBe("services-website-design.html");
   });
 
   it("does not throw on rubbish", () => {

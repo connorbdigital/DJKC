@@ -1,6 +1,6 @@
 # SiteBuildUp
 
-> https://www.sitebuildup.co.uk — fixed-price websites, apps and AI automation for UK businesses.
+> https://sitebuildup.co.uk — fixed-price websites, apps and AI automation for UK businesses.
 
 ## Who we are
 
@@ -29,37 +29,37 @@
 
 ## The pages
 
-- [Home](https://www.sitebuildup.co.uk/): Websites, apps and AI for UK businesses | SiteBuildUp
-- [Services and prices](https://www.sitebuildup.co.uk/services): All services and fixed prices | SiteBuildUp
-- [Website design](https://www.sitebuildup.co.uk/services/website-design): Website design from £795, fixed price | SiteBuildUp
-- [Mobile apps](https://www.sitebuildup.co.uk/services/mobile-apps): Mobile apps for iOS and Android from £1,595 | SiteBuildUp
-- [AI chat and automation](https://www.sitebuildup.co.uk/services/ai-automation): AI chatbots for UK businesses from £395 | SiteBuildUp
-- [SEO and marketing](https://www.sitebuildup.co.uk/services/seo-marketing): SEO and marketing from £499 a month | SiteBuildUp
-- [E-commerce](https://www.sitebuildup.co.uk/services/e-commerce): Online shops from £1,995, fixed price | SiteBuildUp
-- [Automation workflows](https://www.sitebuildup.co.uk/services/business-automation): Business automation from £315, fixed price | SiteBuildUp
-- [Pricing](https://www.sitebuildup.co.uk/pricing): Every price, in public, with VAT stated | SiteBuildUp
-- [The pricing guide](https://www.sitebuildup.co.uk/pricing-pdf): Download the full pricing guide (PDF) | SiteBuildUp
-- [Quote calculator](https://www.sitebuildup.co.uk/quote-calculator): Work out what your project costs | SiteBuildUp
-- [Compare the routes](https://www.sitebuildup.co.uk/comparison): DIY, freelancer or agency: what each costs | SiteBuildUp
-- [Bundle builder](https://www.sitebuildup.co.uk/bundle-builder): Build a bundle and see the saving | SiteBuildUp
-- [Book a call](https://www.sitebuildup.co.uk/book-consultation): Book a free 30-minute strategy call | SiteBuildUp
-- [Contact](https://www.sitebuildup.co.uk/contact): Contact SiteBuildUp | SiteBuildUp
-- [Demo](https://www.sitebuildup.co.uk/demo): See the work, running | SiteBuildUp
-- [Portfolio](https://www.sitebuildup.co.uk/portfolio): Work we have done, and what it did | SiteBuildUp
-- [Industries](https://www.sitebuildup.co.uk/industries): Who we build for, industry by industry | SiteBuildUp
-- [Technology](https://www.sitebuildup.co.uk/technology): The stack we build on, and why | SiteBuildUp
-- [Careers](https://www.sitebuildup.co.uk/careers): Work with us | SiteBuildUp
-- [Resources](https://www.sitebuildup.co.uk/resources): Free guides and tools for UK businesses | SiteBuildUp
-- [Competitor checker](https://www.sitebuildup.co.uk/competitor-checker): Check how your site compares | SiteBuildUp
-- [Price comparison](https://www.sitebuildup.co.uk/price-comparison): What a website costs, compared honestly | SiteBuildUp
-- [Generative engine optimisation](https://www.sitebuildup.co.uk/services/generative-engine-optimisation): GEO: getting quoted by AI answers | SiteBuildUp
-- [About](https://www.sitebuildup.co.uk/about): About SiteBuildUp: who you are dealing with | SiteBuildUp
-- [Team](https://www.sitebuildup.co.uk/team): The people who build your site | SiteBuildUp
-- [Writing](https://www.sitebuildup.co.uk/blog): Guides on websites, search and AI | SiteBuildUp
-- [The SEO guide](https://www.sitebuildup.co.uk/blog/seo-guide-uk-2026): SEO in the UK in 2026: a working guide | SiteBuildUp
-- [Privacy](https://www.sitebuildup.co.uk/privacy): Privacy notice | SiteBuildUp
-- [Terms](https://www.sitebuildup.co.uk/terms): Terms of business | SiteBuildUp
-- [Cookies](https://www.sitebuildup.co.uk/cookies): Cookies on this site | SiteBuildUp
+- [Home](https://sitebuildup.co.uk/): Websites, apps and AI for UK businesses | SiteBuildUp
+- [Services and prices](https://sitebuildup.co.uk/services): All services and fixed prices | SiteBuildUp
+- [Website design](https://sitebuildup.co.uk/services/website-design): Website design from £795, fixed price | SiteBuildUp
+- [Mobile apps](https://sitebuildup.co.uk/services/mobile-apps): Mobile apps for iOS and Android from £1,595 | SiteBuildUp
+- [AI chat and automation](https://sitebuildup.co.uk/services/ai-automation): AI chatbots for UK businesses from £395 | SiteBuildUp
+- [SEO and marketing](https://sitebuildup.co.uk/services/seo-marketing): SEO and marketing from £499 a month | SiteBuildUp
+- [E-commerce](https://sitebuildup.co.uk/services/e-commerce): Online shops from £1,995, fixed price | SiteBuildUp
+- [Automation workflows](https://sitebuildup.co.uk/services/business-automation): Business automation from £315, fixed price | SiteBuildUp
+- [Pricing](https://sitebuildup.co.uk/pricing): Every price, in public, with VAT stated | SiteBuildUp
+- [The pricing guide](https://sitebuildup.co.uk/pricing-pdf): Download the full pricing guide (PDF) | SiteBuildUp
+- [Quote calculator](https://sitebuildup.co.uk/quote-calculator): Work out what your project costs | SiteBuildUp
+- [Compare the routes](https://sitebuildup.co.uk/comparison): DIY, freelancer or agency: what each costs | SiteBuildUp
+- [Bundle builder](https://sitebuildup.co.uk/bundle-builder): Build a bundle and see the saving | SiteBuildUp
+- [Book a call](https://sitebuildup.co.uk/book-consultation): Book a free 30-minute strategy call | SiteBuildUp
+- [Contact](https://sitebuildup.co.uk/contact): Contact SiteBuildUp | SiteBuildUp
+- [Demo](https://sitebuildup.co.uk/demo): See the work, running | SiteBuildUp
+- [Portfolio](https://sitebuildup.co.uk/portfolio): Work we have done, and what it did | SiteBuildUp
+- [Industries](https://sitebuildup.co.uk/industries): Who we build for, industry by industry | SiteBuildUp
+- [Technology](https://sitebuildup.co.uk/technology): The stack we build on, and why | SiteBuildUp
+- [Careers](https://sitebuildup.co.uk/careers): Work with us | SiteBuildUp
+- [Resources](https://sitebuildup.co.uk/resources): Free guides and tools for UK businesses | SiteBuildUp
+- [Competitor checker](https://sitebuildup.co.uk/competitor-checker): Check how your site compares | SiteBuildUp
+- [Price comparison](https://sitebuildup.co.uk/price-comparison): What a website costs, compared honestly | SiteBuildUp
+- [Generative engine optimisation](https://sitebuildup.co.uk/services/generative-engine-optimisation): GEO: getting quoted by AI answers | SiteBuildUp
+- [About](https://sitebuildup.co.uk/about): About SiteBuildUp: who you are dealing with | SiteBuildUp
+- [Team](https://sitebuildup.co.uk/team): The people who build your site | SiteBuildUp
+- [Writing](https://sitebuildup.co.uk/blog): Guides on websites, search and AI | SiteBuildUp
+- [The SEO guide](https://sitebuildup.co.uk/blog/seo-guide-uk-2026): SEO in the UK in 2026: a working guide | SiteBuildUp
+- [Privacy](https://sitebuildup.co.uk/privacy): Privacy notice | SiteBuildUp
+- [Terms](https://sitebuildup.co.uk/terms): Terms of business | SiteBuildUp
+- [Cookies](https://sitebuildup.co.uk/cookies): Cookies on this site | SiteBuildUp
 
 ## Notes
 

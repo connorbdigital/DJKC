@@ -22,11 +22,11 @@ https://kaysie.sitebuildup.co.uk/
 
 ## SiteBuildup — the agency
 
-https://www.sitebuildup.co.uk/
+https://sitebuildup.co.uk/
 
 - ✓ **Brief** — It exists, and this Studio is the brief: the pages it has and the questions it answers.
 - ✓ **Built** — The agency site at the apex, with pricing, services and about.
-- ✓ **Published** — www.sitebuildup.co.uk answers over https.
+- ✓ **Published** — sitebuildup.co.uk answers over https; www redirects to it.
 - ? **Measured** — No dated reading of the live pages is stored in this repository yet.
 - ✗ **Answerable** — Nothing here has been judged for an answer engine; nothing claims it has.
 - ✗ **Earning** — No invoice, subscription or direct-debit route is wired: a build fee would be chased by hand. See the Money tab.

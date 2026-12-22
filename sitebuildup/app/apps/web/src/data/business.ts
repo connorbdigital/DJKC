@@ -23,7 +23,13 @@ export const BUSINESS = {
   legalName: "SiteBuildUp Ltd",
   tagline: "Websites, apps and AI for UK businesses",
   foundedYear: 2019,
+  /* ONE canonical host. Everything that prints a URL — canonical tags, Open Graph,
+     the sitemap, llms.txt, robots.txt, the schema — reads this, so there is no
+     second place to forget. Apex, not www: www already redirects to it, and a site
+     that names both in its own sitemap is two sites to a crawler. */
   url: "https://sitebuildup.co.uk",
+  /** Names that redirect to `url`. Not canonical, never in a sitemap. */
+  alternateHosts: ["https://www.sitebuildup.co.uk"],
 
   // ONE email, ONE phone, ONE address
   email: "hello@sitebuildup.co.uk",

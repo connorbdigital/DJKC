@@ -109,6 +109,24 @@ rather than described:
   placeholder, and the portal as a whole needs a real database before it means
   anything.
 
+## The domain
+
+One canonical host, in one place: `BUSINESS.url` in
+`apps/web/src/data/business.ts` — `https://sitebuildup.co.uk`, apex rather than
+www. `www` redirects to it, and the sitemap never names both.
+
+`scripts/generate-site-files.mts` reads `BUSINESS.url` rather than repeating the
+string, so changing the domain is one edit and `robots.txt`, `sitemap.xml` and
+`llms.txt` follow. The kit's `BUSINESS.site` and every link in the Studio now use
+the same apex; the old `www.` links were the same page under two hosts, which is
+one page too many for a crawler.
+
+`sitebuildup.do.uk` does not resolve — `.do.uk` is not a registrable UK domain
+(`.co.uk`, `.org.uk`, `.me.uk`, `.ltd.uk`, `.plc.uk`, `.ac.uk`, `.gov.uk` are), and
+`sitebuildup.co.uk` is what the site serves today, behind Cloudflare. If a second
+domain is wanted, add it in Vercel as a redirect to the apex rather than a second
+place the site answers.
+
 ## What the database is for
 
 `DATABASE_URL` is the app's own Postgres — `src/lib/database.ts` talks to Neon's

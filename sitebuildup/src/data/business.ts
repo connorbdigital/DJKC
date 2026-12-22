@@ -16,7 +16,7 @@ export const BUSINESS = {
   hours: "Monday to Friday, 09:00–17:30 (UK)",
   complaints: "Email the address above with “complaint” in the subject; we answer within 5 working days.",
   founded: 2019,
-  site: "https://www.sitebuildup.co.uk",
+  site: "https://sitebuildup.co.uk",
   call: { minutes: 30, costs: "nothing", next: "You get a written quote within one working day." },
 } as const;
 
@@ -39,7 +39,7 @@ export const SERVICES: Service[] = [
     id: "web-development",
     name: "Web Development",
     category: "Development",
-    href: "https://www.sitebuildup.co.uk/services/website-design",
+    href: "https://sitebuildup.co.uk/services/website-design",
     tiers: [
       { name: "Starter Website", price: 795, unit: "one-off", lead: "1 week" },
       { name: "Business Website", price: 1595, unit: "one-off", lead: "2–3 weeks" },
@@ -50,7 +50,7 @@ export const SERVICES: Service[] = [
     id: "mobile-apps",
     name: "Mobile App Development",
     category: "Mobile",
-    href: "https://www.sitebuildup.co.uk/services/mobile-apps",
+    href: "https://sitebuildup.co.uk/services/mobile-apps",
     tiers: [
       { name: "Mobile App Add-On", price: 1595, unit: "project", lead: "4–6 weeks" },
       { name: "Custom Mobile App", price: 6995, unit: "project", lead: "8–12 weeks" },
@@ -60,7 +60,7 @@ export const SERVICES: Service[] = [
     id: "ai-automation",
     name: "AI Chatbot Integration",
     category: "AI & Automation",
-    href: "https://www.sitebuildup.co.uk/services/ai-automation",
+    href: "https://sitebuildup.co.uk/services/ai-automation",
     tiers: [
       { name: "Basic Chatbot", price: 395, unit: "project", lead: "1–2 weeks" },
       { name: "Advanced Chatbot", price: 995, unit: "project", lead: "2–3 weeks" },
@@ -70,7 +70,7 @@ export const SERVICES: Service[] = [
     id: "seo-marketing",
     name: "SEO & Digital Marketing",
     category: "Marketing",
-    href: "https://www.sitebuildup.co.uk/services/seo-marketing",
+    href: "https://sitebuildup.co.uk/services/seo-marketing",
     tiers: [
       { name: "SEO Monthly Retainer", price: 499, unit: "month", lead: "ongoing" },
       { name: "Google Ads Management", price: 240, unit: "month", lead: "ongoing, ad spend separate" },
@@ -81,7 +81,7 @@ export const SERVICES: Service[] = [
     id: "e-commerce",
     name: "E-Commerce Development",
     category: "E-Commerce",
-    href: "https://www.sitebuildup.co.uk/services/e-commerce",
+    href: "https://sitebuildup.co.uk/services/e-commerce",
     tiers: [
       { name: "E-Commerce Website", price: 1995, unit: "one-off", lead: "3–4 weeks" },
       { name: "Professional Store", price: 4995, unit: "one-off", lead: "4–6 weeks" },
@@ -92,7 +92,7 @@ export const SERVICES: Service[] = [
     id: "business-automation",
     name: "Automation Workflows",
     category: "Business Tools",
-    href: "https://www.sitebuildup.co.uk/services/business-automation",
+    href: "https://sitebuildup.co.uk/services/business-automation",
     tiers: [
       { name: "Basic Automation", price: 315, unit: "project", lead: "1 week" },
       { name: "Advanced Automation", price: 795, unit: "project", lead: "2–3 weeks" },

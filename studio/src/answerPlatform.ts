@@ -72,16 +72,16 @@ export const PLATFORM_SITES: PlatformSite[] = [
   {
     id: "sitebuildup",
     label: "SiteBuildup — the agency",
-    url: "https://www.sitebuildup.co.uk/",
+    url: "https://sitebuildup.co.uk/",
     packId: "sitebuildup",
     line: "25 pages and 32 posts selling websites, apps, AI and SEO at fixed prices.",
     soWhat:
       "“How much does a website cost” is one of the most-asked commercial questions there is, and the apex quotes two different starting prices on two different pages — an engine that notices will hedge, and one that does not notice will quote the cheaper one.",
     pages: [
-      { label: "Pricing", url: "https://www.sitebuildup.co.uk/pricing", why: "the fact that has to be one number" },
-      { label: "Website design", url: "https://www.sitebuildup.co.uk/services/website-design", why: "the service page a model quotes" },
-      { label: "About", url: "https://www.sitebuildup.co.uk/about", why: "who is accountable" },
-      { label: "Home", url: "https://www.sitebuildup.co.uk/", why: "the opening paragraph, and the counters" },
+      { label: "Pricing", url: "https://sitebuildup.co.uk/pricing", why: "the fact that has to be one number" },
+      { label: "Website design", url: "https://sitebuildup.co.uk/services/website-design", why: "the service page a model quotes" },
+      { label: "About", url: "https://sitebuildup.co.uk/about", why: "who is accountable" },
+      { label: "Home", url: "https://sitebuildup.co.uk/", why: "the opening paragraph, and the counters" },
     ],
     snapshotDir: "snapshots/sitebuildup",
   },

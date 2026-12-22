@@ -87,7 +87,7 @@ The tool, as opposed to the sites it looks at: what it reads, what it keeps, and
 The Studio is the tool; these are what it is for. Each link opens the live site, and its readings are in the documents beside it.
 
 - **DJKC** — `https://kaysie.sitebuildup.co.uk/` — Wedding DJ pages: home, prices, FAQ, the wedding page and the cost page.
-- **SiteBuildup** — `https://www.sitebuildup.co.uk/` — The agency site: home, about, pricing and website design — served by Next.js, read from saved copies.
+- **SiteBuildup** — `https://sitebuildup.co.uk/` — The agency site: home, about, pricing and website design — served by Next.js, read from saved copies.
 - **The shop** — `https://ecommerce-two-psi-13.vercel.app/` — The catalogue, its feed and its schema, all written by one build.
 - **Why a page can read 0** — `docs/WHY-ZERO.md` — The shells, the payloads and the noscript blocks: what a crawler actually receives, and why a zero is sometimes about the framework rather than the writing.
 
