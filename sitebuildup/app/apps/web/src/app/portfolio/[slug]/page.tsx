@@ -10,105 +10,11 @@ export default function ProjectDetailPage({ params }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [relatedProjects, setRelatedProjects] = useState([]);
 
-  // Sample project data - in a real app, this would come from an API
-  const projectData = [
-    {
-      id: 1,
-      title: "EcoCommerce Platform",
-      slug: "ecocommerce-platform",
-      category: "E-commerce",
-      technologies: ["React", "Node.js", "Stripe", "PostgreSQL"],
-      description: "Sustainable e-commerce platform featuring carbon-neutral shipping calculations and eco-friendly product recommendations.",
-      longDescription: "A comprehensive e-commerce solution built for environmentally conscious businesses. Features include real-time carbon footprint calculations, sustainable packaging options, and AI-powered eco-friendly product recommendations.",
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-      gallery: [
-        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1556745757-8d76bdb6984b?w=800&h=600&fit=crop"
-      ],
-      client: "GreenLeaf Retail",
-      duration: "3 months",
-      budget: "£15,000",
-      year: "2024",
-      status: "Completed",
-      features: [
-        "Carbon footprint calculator",
-        "Sustainable product filtering",
-        "Eco-friendly packaging options",
-        "Customer sustainability dashboard",
-        "Green shipping optimization"
-      ],
-      results: {
-        traffic: "+150%",
-        conversion: "+45%",
-        sustainability: "Carbon neutral operations"
-      },
-      testimonial: {
-        text: "The platform exceeded our expectations and helped us achieve carbon neutrality while increasing sales.",
-        author: "Sarah Johnson",
-        position: "CEO, GreenLeaf Retail"
-      },
-      liveUrl: "https://greenleaf-demo.com",
-      githubUrl: null,
-      tags: ["Sustainability", "E-commerce", "Analytics"],
-      challenge: "GreenLeaf Retail wanted to create an e-commerce platform that would help them achieve carbon neutrality while maintaining competitive pricing and user experience. The main challenge was integrating complex carbon footprint calculations in real-time without affecting site performance.",
-      solution: "We developed a sophisticated platform that calculates carbon footprints for every product and shipping option, provides eco-friendly alternatives, and gamifies sustainable shopping through a customer dashboard that tracks environmental impact.",
-      timeline: [
-        { phase: "Discovery & Planning", duration: "2 weeks", description: "Requirements gathering, market research, and technical planning" },
-        { phase: "Design & Prototyping", duration: "3 weeks", description: "UI/UX design, wireframing, and interactive prototypes" },
-        { phase: "Development", duration: "8 weeks", description: "Frontend and backend development, API integrations" },
-        { phase: "Testing & Launch", duration: "1 week", description: "Quality assurance, performance optimization, and deployment" }
-      ]
-    },
-    {
-      id: 2,
-      title: "MedConnect Telemedicine App",
-      slug: "medconnect-app",
-      category: "Mobile App",
-      technologies: ["React Native", "Firebase", "WebRTC", "Stripe"],
-      description: "HIPAA-compliant telemedicine application enabling secure video consultations and patient management.",
-      longDescription: "A secure telemedicine platform connecting patients with healthcare providers through high-quality video calls, appointment scheduling, and integrated health records management.",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop",
-      gallery: [
-        "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop"
-      ],
-      client: "HealthTech Solutions",
-      duration: "4 months",
-      budget: "£25,000",
-      year: "2024",
-      status: "Completed",
-      features: [
-        "HD video consultations",
-        "Appointment scheduling",
-        "Patient health records",
-        "Prescription management",
-        "Insurance integration"
-      ],
-      results: {
-        users: "10,000+ active users",
-        satisfaction: "4.9/5 rating",
-        availability: "99.9% uptime"
-      },
-      testimonial: {
-        text: "This app revolutionized how we deliver healthcare to our patients, especially during the pandemic.",
-        author: "Dr. Michael Chen",
-        position: "Chief Medical Officer"
-      },
-      liveUrl: null,
-      githubUrl: null,
-      tags: ["Healthcare", "Security", "Video Calling"],
-      challenge: "Creating a HIPAA-compliant telemedicine platform that could handle high-quality video calls while maintaining the highest security standards for patient data.",
-      solution: "We built a comprehensive solution using end-to-end encryption for all communications, secure cloud infrastructure, and intuitive interfaces for both patients and healthcare providers.",
-      timeline: [
-        { phase: "Security Assessment", duration: "1 week", description: "HIPAA compliance review and security architecture planning" },
-        { phase: "Design & Prototyping", duration: "3 weeks", description: "User experience design for patients and providers" },
-        { phase: "Development", duration: "12 weeks", description: "Cross-platform app development with security focus" },
-        { phase: "Testing & Certification", duration: "2 weeks", description: "Security testing, HIPAA compliance verification, and launch" }
-      ]
-    }
-  ];
+  /* Nothing to look up. The six projects that used to be here were invented, with
+     invented clients, budgets and a rating nobody gave. The detail route renders
+     the honest "not published" state for every slug until a real case study
+     exists. */
+  const projectData = [];
 
   const getTechnologyIcon = (tech) => {
     switch (tech) {
@@ -169,8 +75,15 @@ export default function ProjectDetailPage({ params }) {
     return (
       <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-white mb-4">Project Not Found</h1>
-          <p className="text-white/70 mb-6">The project you're looking for doesn't exist.</p>
+          <h1 className="text-2xl font-bold text-white mb-4">
+            No case study published
+          </h1>
+          <p className="text-white/70 mb-6 max-w-md">
+            We publish a case study only when the client is named, the site is
+            live, and the result was measured a way we can explain. Nothing is
+            published yet — ask on the call and we will show you the work itself,
+            and references you can phone.
+          </p>
           <a
             href="/portfolio"
             className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white px-6 py-3 rounded-lg font-semibold hover:from-[#7C3AED] hover:to-[#3730A3] transition-all duration-200"

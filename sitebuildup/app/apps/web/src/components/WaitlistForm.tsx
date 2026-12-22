@@ -41,7 +41,7 @@ export default function WaitlistForm() {
     { icon: Shield, text: "30-day money-back guarantee" },
     { icon: Clock, text: "48-hour response time" },
     { icon: Star, text: "98% client satisfaction rate" },
-    { icon: Users, text: "750+ successful projects" },
+    { icon: Users, text: "13 services, 33 published prices" },
   ];
 
   const contactOptions = [
@@ -207,7 +207,8 @@ export default function WaitlistForm() {
             </span>
           </h2>
           <p className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto mb-6 sm:mb-8 px-4">
-            Join 750+ businesses that have transformed their operations with our
+            Join the businesses that have replaced hourly billing with a fixed
+            price and our
             cutting-edge solutions. Get started with a free consultation and
             custom strategy proposal.
           </p>

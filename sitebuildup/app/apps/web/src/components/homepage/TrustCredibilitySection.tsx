@@ -147,22 +147,16 @@ export default function TrustCredibilitySection() {
           </div>
         </div>
 
-        {/* Social Proof */}
+        {/* Owner-verifiable facts. This strip used to be five grey initials, five
+            stars and "4.9/5 from 500+ reviews" — reviews nobody gave, from clients
+            nobody named. There is no review source to link, so there is no rating:
+            a number like that is a banned practice under the DMCCA 2024, not just
+            a nice touch. These four are checkable in the footer and the price list. */}
         <div className="mt-12 text-center">
-          <div className="inline-flex items-center gap-2 bg-linear-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 rounded-full px-6 py-3">
-            <div className="flex -space-x-2">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <div
-                  key={i}
-                  className="w-8 h-8 rounded-full bg-linear-to-r from-[#9333EA] to-[#06B6D4] border-2 border-white flex items-center justify-center text-white text-xs font-bold"
-                >
-                  {String.fromCharCode(64 + i)}
-                </div>
-              ))}
-            </div>
-            <Star className="w-5 h-5 text-yellow-400 fill-yellow-400" />
-            <span className="text-white font-bold">4.9/5</span>
-            <span className="text-white/70">from 500+ reviews</span>
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 bg-linear-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 rounded-full px-6 py-3">
+            <Star className="w-5 h-5 text-yellow-400" />
+            <span className="text-white font-bold">Fixed-price quotes</span>
+            <span className="text-white/70">· No hourly billing</span>
           </div>
         </div>
       </div>

@@ -94,95 +94,10 @@ export const automationServices = {
   },
 };
 
-export const caseStudies = [
-  {
-    client: "Thompson Legal Services",
-    industry: "Legal Services",
-    service: "CRM & Workflow Automation",
-    challenge:
-      "Law firm struggling with manual client intake, case management, and document processing across 25 staff members",
-    solution:
-      "Comprehensive CRM with automated client onboarding, document workflow, billing automation, and case tracking system",
-    timeline: "16 weeks",
-    investment: "£8,500",
-    results: [
-      "78% reduction in client onboarding time",
-      "92% faster document processing",
-      "£180K annual savings in administrative costs",
-      "Client satisfaction increased by 45%",
-      "100% compliance with legal documentation requirements",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "The automation system transformed our practice. We can now handle 3x more clients with the same team.",
-    author: "Sarah Thompson, Managing Partner",
-    metrics: {
-      efficiency: "78%",
-      processing: "92%",
-      savings: "£180K",
-      satisfaction: "45%",
-    },
-  },
-  {
-    client: "HealthFirst Clinic Network",
-    industry: "Healthcare",
-    service: "Booking & Patient Management",
-    challenge:
-      "Multi-location healthcare clinic with complex scheduling, patient flow issues, and manual appointment management",
-    solution:
-      "Integrated booking system with patient portal, automated reminders, resource optimization, and real-time scheduling",
-    timeline: "12 weeks",
-    investment: "£6,800",
-    results: [
-      "89% reduction in missed appointments",
-      "67% increase in booking efficiency",
-      "£125K annual revenue increase",
-      "Patient wait times reduced by 45%",
-      "Staff productivity increased by 38%",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "Our patients love the new booking system, and our staff can focus on patient care instead of admin work.",
-    author: "Dr. Michael Chen, Medical Director",
-    metrics: {
-      appointments: "89%",
-      efficiency: "67%",
-      revenue: "£125K",
-      productivity: "38%",
-    },
-  },
-  {
-    client: "Premier Manufacturing Group",
-    industry: "Manufacturing",
-    service: "System Integration & Workflow",
-    challenge:
-      "Manufacturing company with disconnected systems for inventory, production, sales, and accounting creating data silos",
-    solution:
-      "Complete system integration with automated workflows, real-time inventory tracking, and unified reporting dashboard",
-    timeline: "20 weeks",
-    investment: "£12,500",
-    results: [
-      "Real-time visibility across all operations",
-      "68% reduction in inventory carrying costs",
-      "95% improvement in order fulfillment accuracy",
-      "£320K annual operational savings",
-      "Decision-making speed increased by 75%",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "Having all our systems connected gives us complete visibility and control over our operations.",
-    author: "James Wilson, Operations Manager",
-    metrics: {
-      visibility: "100%",
-      inventory: "68%",
-      accuracy: "95%",
-      savings: "£320K",
-    },
-  },
-];
+/* Removed on 22 December 2026: this array held invented clients, quotes and
+   revenue figures. The page renders components/case-studies/ProofSection instead,
+   which says plainly that nothing is published yet. Real entries come from
+   CASE_STUDIES in data/business.ts. */
 
 export const packages = [
   {
@@ -273,23 +188,7 @@ export const benefits = [
   },
 ];
 
-export const testimonials = [
-  {
-    text: "Business automation doubled our capacity without hiring additional staff. The ROI was incredible.",
-    author: "Rachel Stevens",
-    company: "Stevens Consulting Group",
-    rating: 5,
-  },
-  {
-    text: "Our workflow automation eliminated bottlenecks and improved our customer response time by 80%.",
-    author: "Mark Johnson",
-    company: "Johnson & Associates",
-    rating: 5,
-  },
-  {
-    text: "The CRM integration gave us complete visibility into our sales pipeline. Revenue increased by 45%.",
-    author: "Lisa Chen",
-    company: "TechFlow Solutions",
-    rating: 5,
-  },
-];
+/* Removed on 22 December 2026: this array held invented clients, quotes and
+   revenue figures. The page renders components/case-studies/ProofSection instead,
+   which says plainly that nothing is published yet. Real entries come from
+   CASE_STUDIES in data/business.ts. */

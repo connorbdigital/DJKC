@@ -190,79 +190,15 @@ export const technologies = [
   },
 ];
 
-export const caseStudies = [
-  {
-    client: "TechStart Solutions",
-    industry: "B2B SaaS",
-    challenge: "Poor online presence limiting lead generation",
-    solution: "Complete website redesign with lead capture optimization",
-    results: [
-      "340% increase in qualified leads",
-      "65% improvement in conversion rate",
-      "50% reduction in bounce rate",
-      "£2.3M additional revenue in 12 months",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80",
-    // Testimonial removed — invented quote (DMCCA risk). Re-add with a real,
-    // permission-cleared client quote.
-  },
-  {
-    client: "Green Garden Centre",
-    industry: "Retail & E-commerce",
-    challenge: "Local garden centre needed online presence during pandemic",
-    solution: "E-commerce website with local delivery integration",
-    results: [
-      "2,500+ online orders in first 6 months",
-      "85% of customers now order online",
-      "40% increase in average order value",
-      "Survived lockdown with 120% growth",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "Without our new website, we wouldn't have survived the pandemic. Now we're thriving more than ever.",
-    author: "James Parker, Owner",
-  },
-  {
-    client: "Elite Personal Training",
-    industry: "Fitness & Wellness",
-    challenge: "Gym needed to pivot to online training during closures",
-    solution: "Membership site with online booking and video content",
-    results: [
-      "500+ online members within 3 months",
-      "£50K monthly recurring revenue",
-      "95% member retention rate",
-      "Expanded to 3 new locations",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "The website allowed us to not just survive, but completely transform our business model for the better.",
-    author: "Marcus Thompson, Founder",
-  },
-];
+/* Removed on 22 December 2026: this array held invented clients, quotes and
+   revenue figures. The page renders components/case-studies/ProofSection instead,
+   which says plainly that nothing is published yet. Real entries come from
+   CASE_STUDIES in data/business.ts. */
 
-export const testimonials = [
-  {
-    text: "Digital Solutions delivered exactly what we needed. Professional, fast, and the results speak for themselves.",
-    author: "Emma Roberts",
-    company: "Creative Agency Ltd",
-    rating: 5,
-  },
-  {
-    text: "From concept to launch, the process was seamless. Our new website has doubled our online inquiries.",
-    author: "David Chen",
-    company: "Chen & Associates",
-    rating: 5,
-  },
-  {
-    text: "Outstanding work! The team understood our vision and delivered beyond expectations.",
-    author: "Lisa Morgan",
-    company: "Morgan Consulting",
-    rating: 5,
-  },
-];
+/* Removed on 22 December 2026: this array held invented clients, quotes and
+   revenue figures. The page renders components/case-studies/ProofSection instead,
+   which says plainly that nothing is published yet. Real entries come from
+   CASE_STUDIES in data/business.ts. */
 
 export const process = [
   {
@@ -298,7 +234,7 @@ export const process = [
 export const metadata = {
   title: "Professional Website Design & Development | SiteBuildUp",
   description:
-    "Transform your business with professional website design. From £795. Mobile-responsive, SEO-optimised websites that convert visitors into customers. 750+ websites built with 98% client satisfaction.",
+    "Transform your business with professional website design. From £795. Mobile-responsive, SEO-optimised websites that convert visitors into customers. Every price published, every delivery window stated.",
   keywords:
     "website design, web development, responsive design, SEO optimisation, business websites, e-commerce, UK web design",
   openGraph: {

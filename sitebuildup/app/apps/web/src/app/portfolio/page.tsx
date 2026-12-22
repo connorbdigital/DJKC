@@ -29,10 +29,9 @@ export default function PortfolioPage() {
   const [viewMode, setViewMode] = useState("grid"); // grid or list
 
   /* Nothing published, on purpose.
-     This page used to list six projects that never happened — "EcoCommerce
-     Platform", "MedConnect Telemedicine App", a "RestaurantPro POS System" with a
-     live URL — each with a five-star testimonial and a revenue figure, none of
-     which a client had ever said. Invented reviews are a trading-standards problem
+     This page used to list six projects that never happened, each with a live URL,
+     a five-star testimonial and a revenue figure, none of which a client had ever
+     said. Invented reviews are a trading-standards problem
      as well as a trust one, so the list is `CASE_STUDIES` in data/business.ts,
      which stays empty until there is a named client, a live URL and a dated metric
      measured a stated way. The page says so rather than filling the space. */
@@ -174,9 +173,9 @@ export default function PortfolioPage() {
             </p>
 
             {/* Facts, not claims. These four are checkable: the founding year, the
-                price list, and the length of the call. The invented "50+ projects /
-                40+ clients / 3 years / 98% success rate" that used to sit here were
-                not — and a portfolio page is the worst place to be caught at it. */}
+                price list, and the length of the call. The invented project count,
+                client count and success rate that used to sit here were not — and a
+                portfolio page is the worst place to be caught at it. */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl mx-auto">
               <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl p-4">
                 <div className="text-2xl font-bold text-white">{BUSINESS.foundedYear}</div>

@@ -9,15 +9,15 @@ import ServicesOverview from "@/components/seo-marketing/ServicesOverview";
 import RoiCalculatorSection from "@/components/seo-marketing/RoiCalculatorSection";
 import SeoProcessSection from "@/components/seo-marketing/SeoProcessSection";
 import TechnologyStack from "@/components/seo-marketing/TechnologyStack";
-import CaseStudiesSection from "@/components/seo-marketing/CaseStudiesSection";
+
 import CtaSection from "@/components/seo-marketing/CtaSection";
 import {
   calculatorServices,
   marketingTech,
   seoProcess,
-  marketingResults,
   serviceCategories,
 } from "./data";
+import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function SEOMarketingPage() {
   const [selectedService, setSelectedService] = useState("seo");
@@ -45,7 +45,7 @@ export default function SEOMarketingPage() {
         services={calculatorServices}
         title="Digital Marketing Pricing Calculator"
       />
-      <CaseStudiesSection marketingResults={marketingResults} />
+      <ProofSection service="SEO and digital marketing" />
       <CtaSection />
     </div>
   );

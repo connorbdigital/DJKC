@@ -89,95 +89,10 @@ export const aiServices = {
   },
 };
 
-export const caseStudies = [
-  {
-    client: "MedHealth Clinic",
-    industry: "Healthcare",
-    service: "AI Chatbot + Automation",
-    challenge:
-      "Medical clinic overwhelmed with appointment bookings and patient inquiries, staff spending 4+ hours daily on administrative tasks",
-    solution:
-      "AI chatbot for appointment booking, symptom pre-screening, and patient communication with automated workflow for appointment management",
-    timeline: "8 weeks",
-    investment: "£2,800",
-    results: [
-      "89% reduction in manual appointment bookings",
-      "24/7 patient support availability",
-      "67% decrease in missed appointments",
-      "£48K annual savings in administrative costs",
-      "95% patient satisfaction with AI interactions",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "The AI system handles most of our patient inquiries automatically. Our staff can now focus on patient care instead of admin work.",
-    author: "Dr. Sarah Williams, Practice Manager",
-    metrics: {
-      efficiency: "89%",
-      savings: "£48K/year",
-      satisfaction: "95%",
-      availability: "24/7",
-    },
-  },
-  {
-    client: "RetailMax Distribution",
-    industry: "Retail & Distribution",
-    service: "AI Analytics + Business Automation",
-    challenge:
-      "Large retailer struggling with inventory management, demand forecasting, and manual order processing across 15 locations",
-    solution:
-      "AI-powered demand forecasting, automated inventory optimization, and intelligent order processing with predictive analytics dashboard",
-    timeline: "12 weeks",
-    investment: "£8,500",
-    results: [
-      "43% improvement in demand forecast accuracy",
-      "£180K reduction in excess inventory costs",
-      "78% faster order processing times",
-      "Automated 85% of routine purchasing decisions",
-      "Real-time insights across all locations",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "AI transformed our operations from reactive to predictive. We now anticipate demand rather than just respond to it.",
-    author: "James Carter, Operations Director",
-    metrics: {
-      accuracy: "43%",
-      savings: "£180K",
-      speed: "78%",
-      automation: "85%",
-    },
-  },
-  {
-    client: "ContentCorp Agency",
-    industry: "Marketing & Media",
-    service: "AI Content Generation + Analytics",
-    challenge:
-      "Digital marketing agency struggled to scale content production for 50+ clients while maintaining quality and brand consistency",
-    solution:
-      "AI content generation system with brand voice training, automated social media scheduling, and performance analytics",
-    timeline: "6 weeks",
-    investment: "£3,200",
-    results: [
-      "500% increase in content output volume",
-      "92% client satisfaction with AI-generated content",
-      "68% reduction in content creation time",
-      "Expanded client capacity from 50 to 200+",
-      "£250K additional annual revenue",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "AI content generation allowed us to scale beyond what we thought possible while maintaining our creative standards.",
-    author: "Emma Rodriguez, Creative Director",
-    metrics: {
-      output: "500%",
-      satisfaction: "92%",
-      speed: "68%",
-      revenue: "£250K",
-    },
-  },
-];
+/* Removed on 22 December 2026: this array held invented clients, quotes and
+   revenue figures. The page renders components/case-studies/ProofSection instead,
+   which says plainly that nothing is published yet. Real entries come from
+   CASE_STUDIES in data/business.ts. */
 
 export const packages = [
   {
@@ -260,23 +175,7 @@ export const benefits = [
   },
 ];
 
-export const testimonials = [
-  {
-    text: "AI automation has revolutionized our operations. We're processing 5x more customers with the same team size.",
-    author: "Michael Chen",
-    company: "TechFlow Solutions",
-    rating: 5,
-  },
-  {
-    text: "The AI chatbot handles 80% of our customer inquiries perfectly. Our response time went from hours to seconds.",
-    author: "Rachel Green",
-    company: "GreenLeaf Consulting",
-    rating: 5,
-  },
-  {
-    text: "Predictive analytics helped us reduce inventory costs by 40% while improving customer satisfaction.",
-    author: "David Martinez",
-    company: "Martinez Retail Group",
-    rating: 5,
-  },
-];
+/* Removed on 22 December 2026: this array held invented clients, quotes and
+   revenue figures. The page renders components/case-studies/ProofSection instead,
+   which says plainly that nothing is published yet. Real entries come from
+   CASE_STUDIES in data/business.ts. */

@@ -528,7 +528,7 @@ export default function BundleBuilderPopout() {
                   </span>
                   <span className="flex items-center gap-1">
                     <Star className="w-3 h-3" />
-                    4.9/5 rated
+                    Fixed price, quoted up front
                   </span>
                 </div>
               </>

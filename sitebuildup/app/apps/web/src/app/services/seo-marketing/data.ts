@@ -184,74 +184,10 @@ export const seoProcess = [
 ];
 
 // Marketing Results Data
-export const marketingResults = [
-  {
-    client: "TechStart Solutions",
-    industry: "B2B SaaS",
-    challenge: "Low online visibility in competitive market",
-    solution: "Comprehensive SEO and content marketing strategy",
-    results: [
-      "275% increase in organic traffic",
-      "340% more qualified leads",
-      "65% improvement in conversion rate",
-      "£2.3M additional revenue in 12 months",
-    ],
-    metrics: {
-      traffic: "+275%",
-      leads: "+340%",
-      conversions: "+65%",
-      revenue: "£2.3M",
-    },
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80",
-    // Testimonial removed — invented quote (DMCCA risk). Re-add with a real,
-    // permission-cleared client quote.
-  },
-  {
-    client: "Local Home Services",
-    industry: "Home Services",
-    challenge: "Competing with large franchise companies for local customers",
-    solution: "Local SEO optimization and Google Ads campaigns",
-    results: [
-      "450% increase in local search visibility",
-      "180% more phone call inquiries",
-      "90% of leads now come from digital",
-      "300% ROI on advertising spend",
-    ],
-    metrics: {
-      visibility: "+450%",
-      calls: "+180%",
-      digital: "90%",
-      roi: "300%",
-    },
-    image:
-      "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=600&fit=crop&q=80",
-    // Testimonial removed — invented quote (DMCCA risk). Re-add with a real,
-    // permission-cleared client quote.
-  },
-  {
-    client: "E-commerce Fashion",
-    industry: "E-commerce",
-    challenge: "High advertising costs and low organic visibility",
-    solution: "SEO optimization, PPC management, and social media marketing",
-    results: [
-      "320% increase in organic sales",
-      "55% reduction in cost per acquisition",
-      "150% growth in social media following",
-      "£1.8M additional annual revenue",
-    ],
-    metrics: {
-      sales: "+320%",
-      cpa: "-55%",
-      followers: "+150%",
-      revenue: "£1.8M",
-    },
-    image:
-      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop&q=80",
-    // Testimonial removed — invented quote (DMCCA risk). Re-add with a real,
-    // permission-cleared client quote.
-  },
-];
+/* Removed on 22 December 2026: this array held invented clients, quotes and
+   revenue figures. The page renders components/case-studies/ProofSection instead,
+   which says plainly that nothing is published yet. Real entries come from
+   CASE_STUDIES in data/business.ts. */
 
 // Service Categories
 export const serviceCategories = {

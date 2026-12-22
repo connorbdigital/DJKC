@@ -2,56 +2,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-const caseStudies = [
-  {
-    company: "FinTech Startup",
-    result: "£890K",
-    metric: "ARR added in 8 months",
-    service: "Web App + AI",
-    color: "#3b82f6",
-    quote: "The platform paid for itself in 6 weeks.",
-  },
-  {
-    company: "Fashion Brand",
-    result: "+312%",
-    metric: "conversion rate increase",
-    service: "E-Commerce",
-    color: "#ec4899",
-    quote: "Our revenue tripled after the redesign.",
-  },
-  {
-    company: "SaaS Platform",
-    result: "10,000",
-    metric: "active users onboarded",
-    service: "Product Build",
-    color: "#9333ea",
-    quote: "From idea to 10K users in 5 months.",
-  },
-  {
-    company: "Gym Chain",
-    result: "£240K",
-    metric: "saved annually in admin",
-    service: "AI Automation",
-    color: "#10b981",
-    quote: "The automation runs our entire booking system.",
-  },
-  {
-    company: "Law Firm",
-    result: "3×",
-    metric: "qualified leads per month",
-    service: "SEO + Website",
-    color: "#f59e0b",
-    quote: "We're now the top result in our city.",
-  },
-  {
-    company: "Delivery App",
-    result: "4.9★",
-    metric: "App Store rating",
-    service: "Mobile App",
-    color: "#ef4444",
-    quote: "Approved first time. Users love it.",
-  },
-];
+/* Illustrative only. This page is a design study of hero layouts; the five
+   "clients" that used to sit here — a fintech with £890K ARR, a gym chain saving
+   £240K — were invented to fill the cards, and a result with a company name
+   attached reads as a claim even on a demo page. Nothing renders until there is
+   something real to render. */
+const sampleCards = [];
 
 function AnimatedNumber({ target, prefix = "", suffix = "" }) {
   const [display, setDisplay] = useState("0");
@@ -308,82 +264,11 @@ export default function ResultsHero() {
             textAlign: "left",
           }}
         >
-          {caseStudies.map((c) => (
-            <div
-              key={c.company}
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: "20px",
-                padding: "28px",
-                position: "relative",
-                overflow: "hidden",
-              }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: "3px",
-                  background: `linear-gradient(90deg, ${c.color}, transparent)`,
-                }}
-              />
-              <p
-                style={{
-                  fontSize: "12px",
-                  color: c.color,
-                  fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: "1px",
-                  marginBottom: "12px",
-                }}
-              >
-                {c.service}
-              </p>
-              <div
-                style={{
-                  fontFamily: "var(--font-heading, 'Syne', sans-serif)",
-                  fontSize: "44px",
-                  fontWeight: 800,
-                  color: "#fff",
-                  lineHeight: 1,
-                  marginBottom: "4px",
-                }}
-              >
-                {c.result}
-              </div>
-              <p
-                style={{
-                  fontSize: "13px",
-                  color: "rgba(255,255,255,0.5)",
-                  marginBottom: "16px",
-                }}
-              >
-                {c.metric}
-              </p>
-              <p
-                style={{
-                  fontSize: "14px",
-                  color: "rgba(255,255,255,0.7)",
-                  fontStyle: "italic",
-                  lineHeight: 1.5,
-                }}
-              >
-                "{c.quote}"
-              </p>
-              <p
-                style={{
-                  fontSize: "12px",
-                  color: "rgba(255,255,255,0.4)",
-                  marginTop: "12px",
-                }}
-              >
-                — {c.company}
-              </p>
-            </div>
-          ))}
+          {/* Empty on purpose — see the note at the top of this file. */}
+          <p style={{ opacity: 0.6, fontSize: "15px", lineHeight: 1.6 }}>
+            No results published. Ask on the call and we will show you the work
+            itself, and put you in touch with clients who will tell you how it went.
+          </p>
         </div>
       </div>
     </div>

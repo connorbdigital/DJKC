@@ -106,7 +106,7 @@ export default function HighConvertingLanding() {
 
   const trustIndicators = [
     { icon: Award, text: "500+ Successful Projects" },
-    { icon: Star, text: "4.9/5 Client Rating" },
+    { icon: Star, text: "Fixed-price quotes" },
     { icon: Shield, text: "Money-Back Guarantee" },
     { icon: Clock, text: "48hr Response Time" }
   ];

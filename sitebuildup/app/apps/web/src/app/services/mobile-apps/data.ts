@@ -236,88 +236,16 @@ export const developmentProcess = [
 ];
 
 // Case Studies
-export const caseStudies = [
-  {
-    client: "FitLife Pro",
-    industry: "Health & Fitness",
-    challenge: "Local gym chain needed digital transformation during pandemic",
-    solution:
-      "Comprehensive fitness app with live classes and personal training",
-    results: [
-      "50K+ app downloads in 6 months",
-      "85% user retention rate",
-      "300% increase in online memberships",
-      "£120K monthly recurring revenue",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "The app completely transformed our business. We went from struggling to thriving with a digital-first approach.",
-    author: "Marcus Thompson, CEO",
-  },
-  {
-    client: "ShopLocal",
-    industry: "E-commerce",
-    challenge:
-      "Independent retailers needed platform to compete with large chains",
-    solution: "Multi-vendor marketplace app with local delivery integration",
-    results: [
-      "200+ local businesses onboarded",
-      "£2.5M GMV in first year",
-      "45% of users order weekly",
-      "95% customer satisfaction rate",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "This app saved our business during lockdown and now generates more revenue than our physical store.",
-    author: "Sarah Chen, Store Owner",
-  },
-  {
-    client: "TaskMaster Pro",
-    industry: "Productivity",
-    challenge:
-      "Remote teams needed better collaboration and project management",
-    solution:
-      "Enterprise productivity app with real-time collaboration features",
-    results: [
-      "10K+ business users",
-      "40% improvement in team efficiency",
-      "99.9% uptime reliability",
-      "Featured in App Store Business",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80",
-    testimonial:
-      "TaskMaster Pro has become essential to our operations. It's intuitive, powerful, and our teams love it.",
-    author: "David Rodriguez, CTO",
-  },
-];
+/* Removed on 22 December 2026: this array held invented clients, quotes and
+   revenue figures. The page renders components/case-studies/ProofSection instead,
+   which says plainly that nothing is published yet. Real entries come from
+   CASE_STUDIES in data/business.ts. */
 
 // Testimonials
-export const testimonials = [
-  {
-    text: "The app exceeded our expectations. Professional development, on-time delivery, and excellent post-launch support.",
-    author: "Jennifer Walsh",
-    company: "Wellness Studio",
-    rating: 5,
-    appType: "Fitness App",
-  },
-  {
-    text: "From concept to App Store, the process was smooth and collaborative. Our users love the app!",
-    author: "Michael Brown",
-    company: "Brown's Bakery",
-    rating: 5,
-    appType: "E-commerce App",
-  },
-  {
-    text: "The technical expertise and attention to detail was outstanding. Highly recommend for any mobile project.",
-    author: "Lisa Kim",
-    company: "StartupTech",
-    rating: 5,
-    appType: "Business App",
-  },
-];
+/* Removed on 22 December 2026: this array held invented clients, quotes and
+   revenue figures. The page renders components/case-studies/ProofSection instead,
+   which says plainly that nothing is published yet. Real entries come from
+   CASE_STUDIES in data/business.ts. */
 
 // Benefits of Mobile Apps
 export const benefits = [

@@ -4,8 +4,8 @@ import { HeroSection } from "@/components/website-design/HeroSection";
 import { PackagesSection } from "@/components/website-design/PackagesSection";
 import { ProcessSection } from "@/components/website-design/ProcessSection";
 import { TechnologySection } from "@/components/website-design/TechnologySection";
-import { CaseStudiesSection } from "@/components/website-design/CaseStudiesSection";
-import { TestimonialsSection } from "@/components/website-design/TestimonialsSection";
+
+
 import { CtaSection } from "@/components/website-design/CtaSection";
 import ServicePricingSection from "@/components/Pricing/ServicePricingSection";
 import { ALL_SERVICES } from "@/data/allServicesPricing";
@@ -14,10 +14,9 @@ import {
   packages,
   calculatorServices,
   technologies,
-  caseStudies,
-  testimonials,
   process,
 } from "./data";
+import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export { metadata };
 
@@ -94,8 +93,7 @@ export default function WebsiteDesignPage() {
         services={calculatorServices}
         title="Website Design Pricing Calculator"
       />
-      <CaseStudiesSection caseStudies={caseStudies} />
-      <TestimonialsSection testimonials={testimonials} />
+      <ProofSection service="website design" />
       <CtaSection />
     </div>
   );

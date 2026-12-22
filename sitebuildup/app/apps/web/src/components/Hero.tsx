@@ -240,7 +240,7 @@ export default function Hero() {
         {/* Trust pills */}
         <div className="flex flex-wrap justify-center gap-3 mb-10">
           {[
-            { icon: Star, text: "4.9/5 — 200+ Reviews", color: "#F59E0B" },
+            { icon: Star, text: "Fixed prices, published", color: "#F59E0B" },
             { icon: Shield, text: "30-Day Money Back", color: "#10B981" },
             { icon: Clock, text: "14-Day Delivery", color: "#06B6D4" },
             { icon: Award, text: "UK-Based Team", color: "#9333EA" },

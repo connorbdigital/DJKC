@@ -461,16 +461,11 @@ function Hero() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
-  const CLIENTS = [
-    "EcoCommerce",
-    "MedConnect",
-    "FinanceFlow",
-    "StyleHub",
-    "LogiTrack",
-    "PropertyPro",
-    "TechStart",
-    "BuildRight",
-  ];
+  /* The eight names that used to scroll here were invented. A logo wall of
+     companies that do not exist is the same defect as a made-up review, one step
+     quieter, so the strip is gone until there are named clients who have agreed to
+     be listed. */
+
 
   return (
     <section
@@ -638,21 +633,11 @@ function Hero() {
           ))}
         </div>
 
-        {/* Client strip */}
+        {/* No client strip: only facts a reader can check. */}
         <div className="w-full">
-          <p className="text-white/15 text-xs tracking-[0.18em] uppercase mb-4">
-            Some of the businesses we've worked with
+          <p className="text-white/15 text-xs tracking-[0.18em] uppercase">
+            13 services · 33 published prices · trading since 2019
           </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {CLIENTS.map((n) => (
-              <span
-                key={n}
-                className="bg-white/3 border border-white/5 text-white/25 text-xs font-medium px-4 py-2 rounded-full hover:border-white/10 hover:text-white/40 transition-all"
-              >
-                {n}
-              </span>
-            ))}
-          </div>
         </div>
 
         {/* Scroll indicator */}

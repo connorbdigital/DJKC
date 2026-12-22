@@ -459,6 +459,7 @@ export const PROJECTS = [
     bullets: [
       "Anything project “digital solutions agency”, published to the apex",
       "The export: sitebuildup/app/ — 13 services, 33 tiers, 31 routes, 32 posts",
+      "Six service pages and both portfolio routes no longer invent case studies",
       "21 December: robots.txt and sitemap.xml now serve; llms.txt still missing, because the live build predates it",
       "Audit: docs/sitebuildup-apex-audit-2026-11-20.md",
       "The kit: sitebuildup/ — 13 services, 33 tiers, 31 routes",
@@ -483,7 +484,7 @@ export const PROJECTS = [
       { group: "The writing", label: "/blog/seo-guide-uk-2026", note: "The pillar post the SEO page should be quoting" },
       { group: "The record", label: "One identity", note: "One name, one email, one phone, one address — the first of the six fixes" },
       { group: "The record", label: "/privacy, /terms, /cookies", note: "Unfilled templates with [Your Business Address] in them on 20 November" },
-      { group: "The record", label: "Trust signals", note: "The portfolio's six invented clients are gone; five service pages still carry made-up case studies" },
+      { group: "The record", label: "Trust signals", note: "Every invented client, quote and rating is gone, and check-proof.mjs fails the build if one comes back" },
       { group: "The source", label: "sitebuildup/app/apps/web/src/data/priceList.ts", note: "The one price list: 13 services, 33 tiers, and the script that fails the build when /services disagrees" },
       { group: "The source", label: "sitebuildup/app/apps/web/src/lib/siteFiles.ts", note: "robots.txt, sitemap.xml and llms.txt as functions of the route table, not three files that drift" },
       { group: "The kit", label: "sitebuildup/src/data/business.ts", note: "One identity, one price list: every price on the site renders from it" },

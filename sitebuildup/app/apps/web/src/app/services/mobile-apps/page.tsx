@@ -9,8 +9,6 @@ import {
   technologies,
   appDemos,
   developmentProcess,
-  caseStudies,
-  testimonials,
 } from "./data";
 
 import HeroSection from "@/components/mobile-apps/HeroSection";
@@ -18,9 +16,10 @@ import AppDemosSection from "@/components/mobile-apps/AppDemosSection";
 import PlatformStrategySection from "@/components/mobile-apps/PlatformStrategySection";
 import DevelopmentProcessSection from "@/components/mobile-apps/DevelopmentProcessSection";
 import TechnologyShowcaseSection from "@/components/mobile-apps/TechnologyShowcaseSection";
-import CaseStudiesSection from "@/components/mobile-apps/CaseStudiesSection";
-import TestimonialsSection from "@/components/mobile-apps/TestimonialsSection";
+
+
 import CtaSection from "@/components/mobile-apps/CtaSection";
+import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function MobileAppsPage() {
   const mobileService = ALL_SERVICES.find((s) => s.id === "mobile");
@@ -53,8 +52,7 @@ export default function MobileAppsPage() {
           title="Mobile App Pricing Calculator"
         />
       </section>
-      <CaseStudiesSection caseStudies={caseStudies} />
-      <TestimonialsSection testimonials={testimonials} />
+      <ProofSection service="app development" />
       <CtaSection />
     </div>
   );

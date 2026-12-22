@@ -2,13 +2,14 @@
 import HeroSection from "@/components/business-automation/HeroSection";
 import ServicesOverview from "@/components/business-automation/ServicesOverview";
 import BenefitsSection from "@/components/business-automation/BenefitsSection";
-import CaseStudiesSection from "@/components/business-automation/CaseStudiesSection";
+
 import PackagesSection from "@/components/business-automation/PackagesSection";
-import TestimonialsSection from "@/components/business-automation/TestimonialsSection";
+
 import CtaSection from "@/components/business-automation/CtaSection";
 import Footer from "@/components/Footer";
 import ServicePricingSection from "@/components/Pricing/ServicePricingSection";
 import { ALL_SERVICES } from "@/data/allServicesPricing";
+import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function BusinessAutomationPage() {
   const bizAutoService = ALL_SERVICES.find(
@@ -21,7 +22,7 @@ export default function BusinessAutomationPage() {
       <HeroSection />
       <ServicesOverview />
       <BenefitsSection />
-      <CaseStudiesSection />
+      <ProofSection service="business automation" />
       <PackagesSection />
       {bizAutoService && (
         <ServicePricingSection
@@ -37,7 +38,6 @@ export default function BusinessAutomationPage() {
           subtitle="Add intelligent AI on top of your automations — chatbots, document AI, and more."
         />
       )}
-      <TestimonialsSection />
       <CtaSection />
       <Footer />
     </div>

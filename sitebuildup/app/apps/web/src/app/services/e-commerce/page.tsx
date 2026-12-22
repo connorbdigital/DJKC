@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import ServicePricingSection from "@/components/Pricing/ServicePricingSection";
 import { ALL_SERVICES } from "@/data/allServicesPricing";
+import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function EcommercePage() {
   const ecomService = ALL_SERVICES.find((s) => s.id === "ecommerce");
@@ -60,92 +61,6 @@ export default function EcommercePage() {
     },
   ];
 
-  const caseStudies = [
-    {
-      client: "Artisan Jewelry Co.",
-      industry: "Luxury Retail",
-      challenge:
-        "Physical jewelry store needed to pivot online during pandemic lockdowns with zero e-commerce experience",
-      solution:
-        "Custom Shopify store with virtual try-on features, appointment booking, and luxury brand presentation",
-      timeline: "6 weeks",
-      investment: "£3,500",
-      results: [
-        "£450K revenue in first 12 months",
-        "2,100+ online customers acquired",
-        "340% ROI within 8 months",
-        "85% of sales now come from online",
-        "Average order value increased 60%",
-      ],
-      image:
-        "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&h=600&fit=crop&q=80",
-      testimonial:
-        "We went from zero online presence to becoming a leading online jewelry retailer in our region. The e-commerce platform transformed our entire business model.",
-      author: "Maria Santos, Founder",
-      metrics: {
-        revenue: "£450K",
-        customers: "2,100+",
-        roi: "340%",
-        conversionRate: "4.2%",
-      },
-    },
-    {
-      client: "FitGear Pro",
-      industry: "Fitness Equipment",
-      challenge:
-        "Gym equipment supplier struggling with manual order processing and limited reach to fitness enthusiasts",
-      solution:
-        "WooCommerce store with B2B wholesale portal, subscription boxes, and fitness community features",
-      timeline: "8 weeks",
-      investment: "£4,200",
-      results: [
-        "750% increase in online orders",
-        "B2B sales grew 400% via wholesale portal",
-        "£280K monthly recurring revenue",
-        "Expanded to 15 countries",
-        "Customer lifetime value up 220%",
-      ],
-      image:
-        "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop&q=80",
-      testimonial:
-        "The e-commerce platform didn't just give us a website - it gave us a complete business transformation. We're now a major player in the fitness industry.",
-      author: "David Kim, CEO",
-      metrics: {
-        revenue: "£280K/mo",
-        customers: "8,500+",
-        roi: "520%",
-        conversionRate: "6.8%",
-      },
-    },
-    {
-      client: "Gourmet Delights",
-      industry: "Food & Beverage",
-      challenge:
-        "Local food producer wanted to scale beyond farmers markets but needed complex shipping and inventory management",
-      solution:
-        "Shopify Plus with cold-chain shipping integration, subscription meal plans, and local delivery network",
-      timeline: "10 weeks",
-      investment: "£5,800",
-      results: [
-        "£1.2M annual revenue achieved",
-        "3,200 subscription customers",
-        "Delivery to 8 cities nationwide",
-        "95% customer satisfaction rate",
-        "Featured in national food magazines",
-      ],
-      image:
-        "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800&h=600&fit=crop&q=80",
-      testimonial:
-        "From selling at one farmers market to nationwide delivery - this e-commerce platform made our growth dreams a reality.",
-      author: "Sophie Williams, Owner",
-      metrics: {
-        revenue: "£1.2M",
-        customers: "3,200",
-        roi: "480%",
-        conversionRate: "5.4%",
-      },
-    },
-  ];
 
   const packages = [
     {
@@ -200,26 +115,6 @@ export default function EcommercePage() {
     },
   ];
 
-  const testimonials = [
-    {
-      text: "Our e-commerce store has exceeded all expectations. Sales have tripled and customer satisfaction is at an all-time high.",
-      author: "Rachel Green",
-      company: "Green Beauty Products",
-      rating: 5,
-    },
-    {
-      text: "The platform handles our complex inventory and shipping requirements perfectly. It's been a game-changer for our business.",
-      author: "Mike Johnson",
-      company: "Tech Gadgets Ltd",
-      rating: 5,
-    },
-    {
-      text: "From setup to ongoing support, the entire process was seamless. We're now processing hundreds of orders daily.",
-      author: "Anna Chen",
-      company: "Fashion Forward",
-      rating: 5,
-    },
-  ];
 
   return (
     <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
@@ -341,129 +236,7 @@ export default function EcommercePage() {
         </div>
       </section>
 
-      {/* Detailed Case Studies */}
-      <section id="case-studies" className="py-16 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              E-commerce Success
-              <span className="block bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
-                Stories & Results
-              </span>
-            </h2>
-            <p className="text-lg text-white/80 max-w-2xl mx-auto">
-              Real businesses, real results. See how our e-commerce solutions
-              have transformed online sales.
-            </p>
-          </div>
-
-          <div className="space-y-16">
-            {caseStudies.map((study, index) => (
-              <div
-                key={index}
-                className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl overflow-hidden"
-              >
-                <div
-                  className={`grid lg:grid-cols-2 gap-0 ${index % 2 === 1 ? "lg:grid-flow-col-dense" : ""}`}
-                >
-                  <div className={`${index % 2 === 1 ? "lg:col-start-2" : ""}`}>
-                    <img
-                      src={study.image}
-                      alt={study.client}
-                      className="w-full h-64 lg:h-full object-cover"
-                    />
-                  </div>
-                  <div
-                    className={`p-8 ${index % 2 === 1 ? "lg:col-start-1" : ""}`}
-                  >
-                    <div className="flex items-center space-x-2 mb-4">
-                      <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        {study.industry}
-                      </span>
-                      <span className="text-white/60 text-sm">
-                        {study.timeline}
-                      </span>
-                    </div>
-
-                    <h3 className="text-2xl font-bold text-white mb-4">
-                      {study.client}
-                    </h3>
-
-                    {/* Key Metrics */}
-                    <div className="grid grid-cols-2 gap-4 mb-6 p-4 bg-white/5 rounded-lg">
-                      <div className="text-center">
-                        <div className="text-2xl font-bold text-[#9333EA]">
-                          {study.metrics.revenue}
-                        </div>
-                        <div className="text-white/60 text-sm">Revenue</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-2xl font-bold text-[#9333EA]">
-                          {study.metrics.customers}
-                        </div>
-                        <div className="text-white/60 text-sm">Customers</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-2xl font-bold text-[#9333EA]">
-                          {study.metrics.roi}
-                        </div>
-                        <div className="text-white/60 text-sm">ROI</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-2xl font-bold text-[#9333EA]">
-                          {study.metrics.conversionRate}
-                        </div>
-                        <div className="text-white/60 text-sm">Conversion</div>
-                      </div>
-                    </div>
-
-                    <div className="space-y-4 mb-6">
-                      <div>
-                        <h4 className="text-lg font-semibold text-white mb-2">
-                          Challenge:
-                        </h4>
-                        <p className="text-white/80">{study.challenge}</p>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-semibold text-white mb-2">
-                          Solution:
-                        </h4>
-                        <p className="text-white/80">{study.solution}</p>
-                      </div>
-                    </div>
-
-                    <div className="mb-6">
-                      <h4 className="text-lg font-semibold text-white mb-3">
-                        Results Achieved:
-                      </h4>
-                      <div className="space-y-2">
-                        {study.results.map((result, i) => (
-                          <div key={i} className="flex items-center space-x-2">
-                            <TrendingUp
-                              size={16}
-                              className="text-green-400 shrink-0"
-                            />
-                            <span className="text-white/80 text-sm">
-                              {result}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <blockquote className="border-l-4 border-[#9333EA] pl-4 italic text-white/80 mb-3">
-                      "{study.testimonial}"
-                    </blockquote>
-                    <cite className="text-[#9333EA] font-medium">
-                      — {study.author}
-                    </cite>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProofSection service="e-commerce" />
 
       {/* E-commerce Packages */}
       <section id="packages" className="py-16 px-4 sm:px-6">
@@ -595,50 +368,6 @@ export default function EcommercePage() {
         </div>
       </section>
 
-      {/* Client Testimonials */}
-      <section className="py-16 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              What E-commerce
-              <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
-                {" "}
-                Clients Say
-              </span>
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((testimonial, index) => (
-              <div
-                key={index}
-                className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6"
-              >
-                <div className="flex items-center space-x-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={16}
-                      className="text-yellow-400 fill-current"
-                    />
-                  ))}
-                </div>
-                <blockquote className="text-white/80 mb-4 italic">
-                  "{testimonial.text}"
-                </blockquote>
-                <div>
-                  <div className="font-semibold text-white">
-                    {testimonial.author}
-                  </div>
-                  <div className="text-white/60 text-sm">
-                    {testimonial.company}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA Section */}
       {ecomService && (

@@ -22,20 +22,19 @@ import {
 } from "lucide-react";
 import {
   aiServices,
-  caseStudies,
   packages,
   benefits,
-  testimonials,
 } from "./data";
 import { HeroSection } from "../../../components/ai-automation/HeroSection";
 import { ServicesOverview } from "../../../components/ai-automation/ServicesOverview";
-import { CaseStudiesSection } from "../../../components/ai-automation/CaseStudiesSection";
+
 import { PackagesSection } from "../../../components/ai-automation/PackagesSection";
 import { BenefitsSection } from "../../../components/ai-automation/BenefitsSection";
-import { TestimonialsSection } from "../../../components/ai-automation/TestimonialsSection";
+
 import { CtaSection } from "../../../components/ai-automation/CtaSection";
 import ServicePricingSection from "@/components/Pricing/ServicePricingSection";
 import { ALL_SERVICES } from "@/data/allServicesPricing";
+import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function AIAutomationPage() {
   const [selectedService, setSelectedService] = useState("chatbot");
@@ -464,7 +463,7 @@ export default function AIAutomationPage() {
         </div>
       </section>
 
-      <CaseStudiesSection caseStudies={caseStudies} />
+      <ProofSection service="AI automation" />
       <PackagesSection packages={packages} />
       {aiService && (
         <ServicePricingSection
@@ -481,7 +480,6 @@ export default function AIAutomationPage() {
         />
       )}
       <BenefitsSection benefits={benefits} />
-      <TestimonialsSection testimonials={testimonials} />
       <CtaSection />
     </div>
   );

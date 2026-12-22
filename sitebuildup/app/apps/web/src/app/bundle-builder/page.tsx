@@ -791,7 +791,7 @@ export default function BundleBuilderPage() {
                   {[
                     { icon: Shield, text: "30-day money-back guarantee" },
                     { icon: Clock, text: "Project starts within 5 days" },
-                    { icon: Star, text: "4.9/5 from 200+ clients" },
+                    { icon: Star, text: "Fixed price, quoted before we start" },
                   ].map(({ icon: Icon, text }) => (
                     <div
                       key={text}
