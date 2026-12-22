@@ -15,8 +15,9 @@ import {
 // Remove the static metadata export since we need "use client" for the newsletter form
 // Metadata is set via the head in layout.jsx
 
-// change to client component to support newsletter state
-("use client");
+// (The "use client" directive is at the top of this file. The stray copy that
+// used to sit here, after the imports, is a Turbopack build error — a directive
+// must come before any other statement.)
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
