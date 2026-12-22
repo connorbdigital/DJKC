@@ -5,7 +5,23 @@ import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 import sql from "@/app/api/utils/sql";
 import Stripe from "stripe";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+/* Lazy, on purpose: constructing Stripe with no key throws, and Next imports
+   every route module while collecting page data — so a module-scope client makes
+   the build fail wherever STRIPE_SECRET_KEY is unset (every preview). Built on
+   first use instead; a request without the key gets the clear error below. */
+let stripeClient: Stripe | undefined;
+function getStripe(): Stripe {
+  if (!stripeClient) {
+    const apiKey = process.env.STRIPE_SECRET_KEY;
+    if (!apiKey) {
+      throw new Error(
+        "STRIPE_SECRET_KEY is not set — see .env.example. Set it in the host's environment.",
+      );
+    }
+    stripeClient = new Stripe(apiKey);
+  }
+  return stripeClient;
+}
 
 const POST = async (request) => {
   const sig = request.headers.get("stripe-signature");
@@ -20,7 +36,7 @@ const POST = async (request) => {
 
   try {
     const body = await request.text();
-    event = stripe.webhooks.constructEvent(body, sig, webhookSecret);
+    event = getStripe().webhooks.constructEvent(body, sig, webhookSecret);
   } catch (err) {
     console.error(`Webhook signature verification failed:`, err.message);
     return new Response(`Webhook Error: ${err.message}`, { status: 400 });
