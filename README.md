@@ -74,7 +74,7 @@ Confirming a request here does **not** email the guest — reply to them yoursel
 - **Mailing-list removal** is `DELETE /api/subscribers` with `{ "email": "…" }`, exposed as the Remove button on the admin's Mailing list tab, for GDPR erasure requests.
 - **`/api/calendar`** serves a public read-only iCalendar feed of future shows — no contact details, no admin token.
 
-There is no Stripe webhook yet, so a payment is only recorded when the buyer returns to the site. Anyone who pays and closes the tab leaves no record: reconcile in the Stripe dashboard until a webhook is added.
+Payments are recorded on the buyer's return and through `POST /api/stripe-webhook` for Stripe `checkout.session.completed` events. Configure the Stripe webhook endpoint to that URL, subscribe to that event, and set `STRIPE_WEBHOOK_SECRET` in Vercel. The handler requires the platform's original request bytes (`rawBody`) to verify Stripe's signature; confirm a test event reaches the endpoint after deployment. Return-page verification remains a fallback, and both paths validate the session against the saved GBP quote. Reconcile payments in Stripe if webhook delivery is misconfigured or delayed.
 
 ## Search and AI visibility
 

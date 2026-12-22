@@ -47,7 +47,8 @@ it('takes a suggested budget and charges half of it as the deposit', async () =>
   expect(stripe.get('metadata[mode]')).toBe('deposit');
   expect(stripe.get('metadata[quotedAmount]')).toBe('900');
   /* Redis commands arrive as JSON arrays; the booking itself is the fourth element. */
-  const stored = JSON.parse(JSON.parse(capture.redis[0])[3]);
+  const bookingWrite = capture.redis.find((entry) => JSON.parse(entry)[0] === 'HSETNX')!;
+  const stored = JSON.parse(JSON.parse(bookingWrite)[3]);
   expect(stored.quotedAmount).toBe(900);
   expect(stored.offer).toBe(900);
   expect(stored.paymentMode).toBe('deposit');
@@ -115,12 +116,12 @@ it('records a full payment differently from a deposit on return from Stripe', as
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
     const target = String(url);
     if (target.includes('checkout/sessions/cs_full')) {
-      return { ok: true, json: async () => ({ payment_status: 'paid', amount_total: 110000, metadata: { bookingId: 'BK-1', mode: 'full' } }) };
+      return { ok: true, json: async () => ({ payment_status: 'paid', currency: 'gbp', client_reference_id: 'BK-1', amount_total: 110000, metadata: { bookingId: 'BK-1', mode: 'full', quotedAmount: '1100' } }) };
     }
     if (target.includes('api.stripe.com')) return { ok: true, json: async () => ({}) };
     const body = String(init?.body ?? '');
     if (body.includes('HGET')) {
-      return { ok: true, json: async () => ({ result: '{"id":"BK-1","name":"Alex","status":"requested","createdAt":"2026-11-20"}' }) };
+      return { ok: true, json: async () => ({ result: '{"id":"BK-1","name":"Alex","quotedAmount":1100,"status":"requested","createdAt":"2026-11-20"}' }) };
     }
     writes.push(body);
     return { ok: true, json: async () => ({ result: 1 }) };

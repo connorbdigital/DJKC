@@ -53,10 +53,10 @@ it('stores a normalised request with a reference and requested status', async ()
   await bookings(post(valid), res as never);
   expect(res.statusCode).toBe(201);
   const body = JSON.parse(res.body);
-  expect(body.id).toMatch(/^BK-[A-Z0-9]{6}$/);
+  expect(body.id).toMatch(/^BK-[A-Z0-9]{20}$/);
   expect(body.status).toBe('requested');
-  const command = JSON.parse(fetch.mock.calls[0][1].body);
-  expect(command[0]).toBe('HSET');
+  const command = JSON.parse(fetch.mock.calls.map(([, init]) => init.body).find((body) => JSON.parse(body)[0] === 'HSETNX')!);
+  expect(command[0]).toBe('HSETNX');
   expect(command[1]).toBe(BOOKINGS_KEY);
   expect(command[2]).toBe(body.id);
   const saved = JSON.parse(command[3]);

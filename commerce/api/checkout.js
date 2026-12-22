@@ -46,12 +46,16 @@ const aiRefOf = (payload) => {
 };
 
 /** The site's own address: what Stripe sends the customer back to. */
-const baseUrlOf = (req) => {
+const baseUrlOf = () => {
   const configured = (process.env.SHOP_URL ?? "").trim();
-  if (configured) return configured.replace(/\/$/, "");
-  const host = req.headers["x-forwarded-host"] ?? req.headers.host ?? "localhost";
-  const proto = req.headers["x-forwarded-proto"] ?? "https";
-  return `${proto}://${host}`;
+  if (!configured) return null;
+  try {
+    const url = new URL(configured);
+    if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
 };
 
 async function handle(req, res) {
@@ -126,6 +130,15 @@ async function handle(req, res) {
     });
     return;
   }
+  const baseUrl = baseUrlOf();
+  if (!baseUrl) {
+    json(res, 503, {
+      ok: false,
+      configured: false,
+      error: "Checkout is not configured with a canonical public URL. Set SHOP_URL to the store's HTTPS origin before taking payments.",
+    });
+    return;
+  }
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -133,7 +146,7 @@ async function handle(req, res) {
     const body = sessionBody({
       lines: priced.lines,
       shipping: priced.shipping,
-      baseUrl: baseUrlOf(req),
+      baseUrl,
       successPath: "/pages/order-complete.html",
       cancelPath: "/shop.html?cancelled=1",
       aiRef: aiRefOf(payload),

@@ -96,22 +96,34 @@ export default async function deposit(req: IncomingMessage, res: ServerResponse)
     if (!response.ok) return send(503, { error: 'Could not verify the payment' });
     const session = (await response.json()) as {
       payment_status?: string;
+      currency?: string;
       client_reference_id?: string;
       amount_total?: number;
       metadata?: { bookingId?: string; mode?: string; quotedAmount?: string };
     };
-    const bookingId = session.metadata?.bookingId || session.client_reference_id || '';
+    const bookingId = session.metadata?.bookingId || '';
     if (session.payment_status !== 'paid' || !bookingId) return send(200, { paid: false });
+    if (session.client_reference_id !== bookingId || session.currency !== 'gbp' ||
+        !Number.isSafeInteger(session.amount_total) || (session.amount_total ?? 0) < 100) {
+      return send(400, { error: 'Payment details do not match the booking' });
+    }
 
-    const mode: PayMode = session.metadata?.mode === 'full' ? 'full' : 'deposit';
-    const amount = (session.amount_total ?? 0) / 100;
-    const quoted = Number(session.metadata?.quotedAmount ?? 0) || undefined;
+    const mode: PayMode | null = session.metadata?.mode === 'full' ? 'full' : session.metadata?.mode === 'deposit' ? 'deposit' : null;
+    const quoteRaw = Number(session.metadata?.quotedAmount);
+    if (!mode || !Number.isFinite(quoteRaw) || quoteRaw <= 0) return send(400, { error: 'Invalid payment metadata' });
+    const amount = (session.amount_total as number) / 100;
+    const quoted = quoteRaw;
 
     const client = store();
     if (!client) return send(503, { error: 'Storage unavailable' });
     const { result } = await command(client, ['HGET', BOOKINGS_KEY, bookingId]);
     if (typeof result !== 'string') return send(404, { error: 'Booking not found' });
     const booking = JSON.parse(result) as Booking;
+    const expectedQuote = booking.quotedAmount;
+    if (!expectedQuote || Math.round(expectedQuote * 100) !== Math.round(quoteRaw * 100) ||
+        chargeFor(expectedQuote, mode) !== session.amount_total) {
+      return send(400, { error: 'Payment amount does not match the booking quote' });
+    }
     /* Idempotent: a refreshed return URL must not rewrite the record or double-count. */
     if (!booking.depositPaid) {
       const updated: Booking = {

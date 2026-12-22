@@ -2,10 +2,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ANYTHING_API, basicAuth, anythingTarget, cleanKey, generateTarget, keyCandidates, keyDiagnosis, PROMPT_MAX } from "./anything";
 import handler from "../api/anything";
 
+const ACTION_TOKEN = "test-action-token";
+process.env.STUDIO_ACTION_TOKEN = ACTION_TOKEN;
+
 function request(payload: unknown, method = "POST") {
   const body = typeof payload === "string" ? payload : JSON.stringify(payload);
   return {
     method,
+    headers: { "x-studio-action-token": ACTION_TOKEN },
     async *[Symbol.asyncIterator]() {
       yield Buffer.from(body);
     },

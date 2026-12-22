@@ -1,6 +1,6 @@
 # Every link, checked
 
-1451 links · 1246 resolve · 187 outside the repository · 18 inside pages the Studio writes · 0 broken.
+1450 links · 1245 resolve · 187 outside the repository · 18 inside pages the Studio writes · 0 broken.
 
 The links that leave this repository cannot be resolved from here — no network, and no business guessing about somebody else's server. `docs/LINKS-LIVE.md` is that half: `.github/workflows/links.yml` fetches each one every Monday and fails the run when one is gone.
 
@@ -18,7 +18,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 | external | 186 | 0 | 186 | 0 |
 | public-file | 58 | 57 | 1 | 0 |
 | repo-file | 120 | 120 | 0 | 0 |
-| tab | 722 | 722 | 0 | 0 |
+| tab | 721 | 721 | 0 | 0 |
 
 ## Every link, by source
 
@@ -5283,13 +5283,9 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `https://github.com/connorbdigital/DJKC/blob/main/commerce/COMMISSION.md` — ok
 
-### studio/src/App.tsx:402
+### studio/src/App.tsx:591
 
 - `#atlas` — ok
-
-### studio/src/App.tsx:537
-
-- `#tab=places` — ok
 
 ### studio/src/builder.ts:231
 

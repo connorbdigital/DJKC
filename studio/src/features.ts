@@ -9,7 +9,7 @@ export const CAPABILITIES: Capability[] = [
   {
     id: "booking-form-deposits",
     category: "bookings",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Booking form with Stripe deposits",
     summary:
       "A priced enquiry form: package selection, suggested budget, deposit or pay-in-full choice, Stripe Checkout, and a verified confirmation on return.",
@@ -22,6 +22,7 @@ export const CAPABILITIES: Capability[] = [
       { path: "api/bookings.ts", role: "Stores the request, validates fields, mints the payment link", adapt: true },
       { path: "src/envKeys.ts", role: "Names the key a refusal is missing instead of saying \"unavailable\"" },
       { path: "api/deposit.ts", role: "Creates and verifies Stripe Checkout sessions" },
+      { path: "src/rateLimit.ts", role: "Shared Redis-backed limit for public booking submissions" },
       { path: "src/components/Booking.tsx", role: "The form, pricing panel and confirmation cards", adapt: true },
       { path: "src/components/Reveal.tsx", role: "The scroll-in wrapper the form's sections use" },
       { path: "src/components/Icons.tsx", role: "The icon set those sections use" },

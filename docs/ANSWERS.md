@@ -99,7 +99,7 @@
 ### process-booking-form-deposits-html
 
 - [ ] **process-booking-form-deposits-html: The answer comes before the pitch** (S, now)
-      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 5 words in the first paragraph: “Bookings & enquiries · v1.0.1”
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 5 words in the first paragraph: “Bookings & enquiries · v1.0.2”
       `aeo:process-booking-form-deposits-html:answer-first`
 - [ ] **process-booking-form-deposits-html: Every question heading has its answer** (S, next)
       Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 2 of 5 answered in 20–80 words

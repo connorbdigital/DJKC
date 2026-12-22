@@ -40,6 +40,7 @@ function response() {
 afterEach(() => {
   vi.unstubAllGlobals();
   delete process.env.STRIPE_SECRET_KEY;
+  delete process.env.SHOP_URL;
   delete process.env.STRIPE_WEBHOOK_SECRET;
   delete process.env.KV_REST_API_URL;
 });
@@ -75,6 +76,7 @@ describe("the checkout function", () => {
 
   it("never reaches Stripe for a basket it cannot price", async () => {
     process.env.STRIPE_SECRET_KEY = "sk_test_example";
+    process.env.SHOP_URL = "https://shop.example";
     const spy = vi.fn();
     vi.stubGlobal("fetch", spy);
     const { res, out } = response();
@@ -86,6 +88,7 @@ describe("the checkout function", () => {
 
   it("posts a session to Stripe and hands back the payment link", async () => {
     process.env.STRIPE_SECRET_KEY = "sk_test_example";
+    process.env.SHOP_URL = "https://shop.example";
     const spy = vi.fn(async () => ({
       ok: true,
       status: 200,
@@ -106,6 +109,7 @@ describe("the checkout function", () => {
 
   it("passes on which assistant sent the sale, and nothing else about the visit", async () => {
     process.env.STRIPE_SECRET_KEY = "sk_test_example";
+    process.env.SHOP_URL = "https://shop.example";
     const spy = vi.fn(async () => ({
       ok: true,
       status: 200,
@@ -135,6 +139,7 @@ describe("the checkout function", () => {
 
   it("passes Stripe's own complaint back rather than a bare status", async () => {
     process.env.STRIPE_SECRET_KEY = "sk_test_example";
+    process.env.SHOP_URL = "https://shop.example";
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => ({
