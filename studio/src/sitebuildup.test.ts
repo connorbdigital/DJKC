@@ -181,29 +181,47 @@ describe("the handover is checked, not hoped for", () => {
     }
   });
 
-  it("finds exactly one open item in what it writes, and it is the address", () => {
-    const problems = kitProblems(kitFiles());
-    expect(problems).toHaveLength(1);
-    expect(problems[0]).toContain("no trading address");
-    expect(kitReady()).toBe(false);
-    expect(kitLine()).toContain("not supplied yet");
+  it("finds nothing open in what it writes, now the address is carried", () => {
+    /* The address is the last item that was open. It is in the export's own
+       business.ts, so the kit carries it rather than asking for it again. */
+    expect(kitProblems(kitFiles())).toEqual([]);
+    expect(kitReady()).toBe(true);
+    expect(kitLine()).toContain("71-75 Shelton Street");
   });
 
-  it("reports a duplicate title and a long one rather than shipping them", () => {
-    /* The check is only worth having if it can fail: these are the two ways the
-       route table can go wrong that a person would not notice. */
-    const problems = kitProblems({ "llms.txt": robotsTxt() });
-    expect(problems).toHaveLength(1);
-    expect(kitFiles()["llms.txt"]).not.toBe(robotsTxt());
+  it("still reports a missing address rather than printing a blank one", () => {
+    /* The check has to be able to fail: blank the field and the kit must say so. */
+    const before = BUSINESS.address;
+    (BUSINESS as { address: string | null }).address = null;
+    try {
+      const problems = kitProblems(kitFiles());
+      expect(problems.some((problem) => problem.includes("no trading address"))).toBe(true);
+      expect(kitReady()).toBe(false);
+      expect(kitLine()).toContain("not supplied yet");
+    } finally {
+      (BUSINESS as { address: string | null }).address = before;
+    }
+  });
+
+  it("reports a duplicate title rather than shipping it", () => {
+    /* The check is only worth having if it can fail: a second page claiming the
+       home page's title is the mistake a person would not notice. */
+    ROUTES.push({ ...ROUTES[0]!, path: "/a-second-home", name: "A second home" });
+    try {
+      expect(kitProblems(kitFiles()).some((problem) => problem.includes("two pages share a title"))).toBe(true);
+    } finally {
+      ROUTES.pop();
+    }
+    expect(kitProblems(kitFiles())).toEqual([]);
   });
 });
 
 describe("the files somebody copies", () => {
-  it("exports one identity and one price list, with no address invented", () => {
+  it("exports one identity and one price list", () => {
     const module = businessModule();
     expect(module).toContain("export const BUSINESS");
     expect(module).toContain("export const SERVICES");
-    expect(module).toContain("address: null as string | null");
+    expect(module).toContain('address: "71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom"');
     expect(module).toContain("export function footerBlock");
     expect(module).toContain("export function priceLabel");
     for (const service of SERVICES) expect(module).toContain(JSON.stringify(service.name));
@@ -247,7 +265,7 @@ describe("the files somebody copies", () => {
     const markdown = kitAsMarkdown();
     expect(markdown).toContain("# The SiteBuildup kit");
     expect(markdown).toContain("What is still wrong");
-    expect(markdown).toContain("no trading address");
+    expect(markdown).toContain("Nothing. The kit passes its own checks.");
     for (const service of SERVICES) expect(markdown).toContain(service.name);
   });
 });

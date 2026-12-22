@@ -74,7 +74,7 @@
 - **Studio — the builder** — Inventory, feature library, agent drafts, pull requests, merge gate. Open in the Atlas: #atlas/project-studio (`#atlas/project-studio`)
 - **Commerce — the shop** — Hearth & Grain: a full catalogue, a static build and the commission maths. Open in the Atlas: #atlas/project-commerce (`#atlas/project-commerce`)
 - **The CRM — Wigan Leads** — A small CRM for ringing businesses: leads, notes, site audits and market data, with a call-result webhook for an automated agent to post outcomes into. Open in the Atlas: #atlas/project-crm (`#atlas/project-crm`)
-- **SiteBuildup — the agency site** — The agency site at sitebuildup.co.uk: six services and 25+ routes, published from an Anything project called “digital solutions agency”. Audited at 34/100 on 20 November 2026. Open in the Atlas: #atlas/project-sitebuildup (`#atlas/project-sitebuildup`)
+- **SiteBuildup — the agency site** — The agency site at sitebuildup.co.uk: 13 services, 33 tiers, 31 routes and 32 posts, published from an Anything project called “digital solutions agency”. The export is in this repository now, at sitebuildup/app/. Open in the Atlas: #atlas/project-sitebuildup (`#atlas/project-sitebuildup`)
 
 ## The Studio — The Gallery
 

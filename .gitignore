@@ -26,3 +26,6 @@ studio/public/seo.json
 
 # The shop owner's company details: filled in locally, never committed.
 commerce/seller.json
+
+# Local scratch (unzipped exports, temp files) — never committed
+.arena/

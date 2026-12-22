@@ -178,7 +178,7 @@ The CRM — Wigan Leads: 5 pages, 10 parts, a room 23 across.
 
 ### SiteBuildup — the agency site
 
-SiteBuildup — the agency site: 26 pages, 20 parts, a room 30 across.
+SiteBuildup — the agency site: 26 pages, 22 parts, a room 30 across.
 
 - Middle: [Home](https://sitebuildup.co.uk/)
 - Round the edge: [Services](https://sitebuildup.co.uk/services)

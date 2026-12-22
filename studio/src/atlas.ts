@@ -453,21 +453,21 @@ export const PROJECTS = [
        its space is built from its live pages and from what the audit read there. */
     id: "project-sitebuildup",
     label: "SiteBuildup — the agency site",
-    line: "The agency site at sitebuildup.co.uk: six services and 25+ routes, published from an Anything project called “digital solutions agency”. Audited at 34/100 on 20 November 2026.",
+    line: "The agency site at sitebuildup.co.uk: 13 services, 33 tiers, 31 routes and 32 posts, published from an Anything project called “digital solutions agency”. The export is in this repository now, at sitebuildup/app/.",
     detail:
-      "The property the client work sells from. A client-rendered single-page app served from Anything, read on 20 November as a visitor and as a crawler: the offers are clear, the blog is real writing, and the buyer's path is fast — though the per-route titles arrived since, the counters still render 0+, the legal pages are unfilled templates, and there is no robots.txt, sitemap.xml or llms.txt for anything to read. The six fixes that have to happen first are written down in this repository, with the prompt that asks Anything to make them — and with the files that prompt asks for, generated: one identity and one price list, a route table where every page has its own head, the three legal pages written from the config, and the robots.txt, sitemap.xml and llms.txt the site has never served.",
+      "The property the client work sells from. The Anything export arrived on 22 December and is in this repository: a Next.js app with 13 services and 33 tiers on /services, 31 routes, 32 posts, and a business.ts that already carries one identity and the trading address. What the code does not yet do is agree with itself — the home page quotes £1,595 for a site /services sells from £795, an app from £7,997 against a list that starts at £1,595, and a £1,495 cybersecurity service nobody sells — and its case studies are invented: six made-up clients with five-star quotes, which since 2024 is not just a trust problem but an illegal one. Three of those are now fixed in the export itself: one price list that every card reads, robots/sitemap/llms generated at build time from one route table, and a portfolio that says plainly it has nothing to show rather than inventing it. The live site still runs the old build, which is why llms.txt is a 404 and the home page still quotes the old numbers.",
     bullets: [
       "Anything project “digital solutions agency”, published to the apex",
-      "Six services, 25+ routes, one title",
-      "21 December: robots.txt and sitemap.xml now serve; llms.txt still missing",
+      "The export: sitebuildup/app/ — 13 services, 33 tiers, 31 routes, 32 posts",
+      "21 December: robots.txt and sitemap.xml now serve; llms.txt still missing, because the live build predates it",
       "Audit: docs/sitebuildup-apex-audit-2026-11-20.md",
-      "The kit: sitebuildup/ — 13 services, 33 tiers, 23 routes",
+      "The kit: sitebuildup/ — 13 services, 33 tiers, 31 routes",
     ],
     /* The site itself lives on Anything; what lives here is the handover — the kit
        that produces the files the audit's brief asks for. So the folder is real and
        the project is dated from it, rather than pretending the live code is in the
        repository. */
-    paths: ["sitebuildup/", "studio/src/sitebuildupKit.ts"],
+    paths: ["sitebuildup/app/", "sitebuildup/", "studio/src/sitebuildupKit.ts"],
     parts: [
       { group: "What it sells", label: "/services", note: "The six, and the shop window the whole site is" },
       { group: "What it sells", label: "/services/seo-marketing", note: "An eight-pillar checklist the site itself fails on every pillar" },
@@ -483,7 +483,9 @@ export const PROJECTS = [
       { group: "The writing", label: "/blog/seo-guide-uk-2026", note: "The pillar post the SEO page should be quoting" },
       { group: "The record", label: "One identity", note: "One name, one email, one phone, one address — the first of the six fixes" },
       { group: "The record", label: "/privacy, /terms, /cookies", note: "Unfilled templates with [Your Business Address] in them on 20 November" },
-      { group: "The record", label: "Trust signals", note: "The invented reviews and case studies: the thing to remove first" },
+      { group: "The record", label: "Trust signals", note: "The portfolio's six invented clients are gone; five service pages still carry made-up case studies" },
+      { group: "The source", label: "sitebuildup/app/apps/web/src/data/priceList.ts", note: "The one price list: 13 services, 33 tiers, and the script that fails the build when /services disagrees" },
+      { group: "The source", label: "sitebuildup/app/apps/web/src/lib/siteFiles.ts", note: "robots.txt, sitemap.xml and llms.txt as functions of the route table, not three files that drift" },
       { group: "The kit", label: "sitebuildup/src/data/business.ts", note: "One identity, one price list: every price on the site renders from it" },
       { group: "The kit", label: "sitebuildup/src/data/routes.ts", note: "23 routes, each with its own title and description, none repeated" },
       { group: "The kit", label: "sitebuildup/src/data/legal.ts", note: "Privacy, terms and cookies written from the config, no brackets" },
@@ -495,7 +497,9 @@ export const PROJECTS = [
       { label: "Audit", value: "34/100, read 20 Nov 2026" },
       { label: "Crawler files", value: "robots.txt and sitemap.xml serve (60 URLs); llms.txt missing" },
       { label: "Prices", value: "13 services, 33 tiers, from £40 (read 21 Dec 2026)" },
-      { label: "Source", value: "sitebuildup/ here; the live code is on Anything" },
+      { label: "Source", value: "sitebuildup/app/ — the Anything export, in this repository" },
+      { label: "Address", value: "71-75 Shelton Street, Covent Garden, London WC2H 9JQ (from the export)" },
+      { label: "Prices", value: "One list: apps/web/src/data/priceList.ts, checked against /services at build" },
     ],
     href: "https://sitebuildup.co.uk/",
     pages: [

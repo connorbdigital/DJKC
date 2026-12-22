@@ -19,10 +19,11 @@
  * silent rewrite. `docs/SITEBUILDUP-KIT.md` is generated from this file and
  * `sitebuildup/` holds the paste-ready copies.
  *
- * The one thing it will not do is invent an address. `BUSINESS.address` is null,
- * `footerBlock()` returns nothing until it is set, and the kit reports itself as not
- * ready — because a made-up company address on a page selling to the public is
- * exactly the class of thing the audit exists to remove.
+ * It will not invent an address, and for a while it carried none: the footer
+ * returned nothing and the kit reported itself as not ready. The address came from
+ * the app's own source in the Anything export (`apps/web/src/data/business.ts`,
+ * which the export already fills in), so it is now carried here too — typed in one
+ * place in the code rather than in the kit, and checked against the export.
  */
 
 export type Unit = "one-off" | "month" | "page" | "project" | "add-on" | "each";
@@ -52,8 +53,12 @@ export const BUSINESS = {
   legalName: null as string | null,
   email: "hello@sitebuildup.co.uk",
   phone: "07842 630368",
-  /** Null on purpose: only the owner can supply this, and guessing is not an option. */
-  address: null as string | null,
+  /**
+   * The trading address, as the app carries it (`apps/web/src/data/business.ts` in
+   * the Anything export, read 22 December 2026). Not invented: it is the same
+   * string the site's own footer is meant to print.
+   */
+  address: "71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom" as string | null,
   hours: "Monday to Friday, 09:00–17:30 (UK)",
   complaints: "Email the address above with “complaint” in the subject; we answer within 5 working days.",
   founded: 2019,
@@ -532,8 +537,8 @@ export const BUSINESS = {
   legalName: null,
   email: ${JSON.stringify(BUSINESS.email)},
   phone: ${JSON.stringify(BUSINESS.phone)},
-  /** REQUIRED before launch. Null until the owner supplies it — never invented. */
-  address: null as string | null,
+  /** The trading address, as the app carries it. Empty until the owner supplies one. */
+  address: ${JSON.stringify(BUSINESS.address)},
   hours: ${JSON.stringify(BUSINESS.hours)},
   complaints: ${JSON.stringify(BUSINESS.complaints)},
   founded: ${BUSINESS.founded},
@@ -741,7 +746,7 @@ export function kitAsMarkdown(lastmod = "2026-12-21"): string {
   lines.push("2. Point every price on every page at `BUSINESS`/`SERVICES`; delete the typed-in ones.");
   lines.push("3. Serve `robots.txt`, `sitemap.xml` and `llms.txt` from the site root, unmodified — the first two already are; replace them only to add the routes they are missing, and upload `llms.txt`, which is not there at all.");
   lines.push("4. Import `PRIVACY`, `TERMS` and `COOKIE_PAGE` into the three small-print routes.");
-  lines.push("5. Fill `BUSINESS.address` — the only field this kit refuses to invent — and the footer completes itself.");
+  lines.push("5. `BUSINESS.address` is the trading address the app already carries; if the company moves, change it in `apps/web/src/data/business.ts` and here. The footer reads it, and prints nothing when it is empty.");
   lines.push("");
   return lines.join("\n");
 }

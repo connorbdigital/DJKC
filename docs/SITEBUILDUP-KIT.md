@@ -1,6 +1,6 @@
 # The SiteBuildup kit
 
-31 routes with their own head · 13 services and 33 tiers in one price list · robots.txt, sitemap.xml and llms.txt. Address: not supplied yet.
+31 routes with their own head · 13 services and 33 tiers in one price list · robots.txt, sitemap.xml and llms.txt. Address: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom.
 
 ## What is in it
 
@@ -77,7 +77,7 @@ script would be a guess about what the post says.
 
 ## What is still wrong
 
-- no trading address: the footer stays empty until the owner supplies one
+Nothing. The kit passes its own checks.
 
 ## How to use it
 
@@ -85,5 +85,5 @@ script would be a guess about what the post says.
 2. Point every price on every page at `BUSINESS`/`SERVICES`; delete the typed-in ones.
 3. Serve `robots.txt`, `sitemap.xml` and `llms.txt` from the site root, unmodified — the first two already are; replace them only to add the routes they are missing, and upload `llms.txt`, which is not there at all.
 4. Import `PRIVACY`, `TERMS` and `COOKIE_PAGE` into the three small-print routes.
-5. Fill `BUSINESS.address` — the only field this kit refuses to invent — and the footer completes itself.
+5. `BUSINESS.address` is the trading address the app already carries; if the company moves, change it in `apps/web/src/data/business.ts` and here. The footer reads it, and prints nothing when it is empty.
 

@@ -11,8 +11,8 @@ export const BUSINESS = {
   legalName: null,
   email: "hello@sitebuildup.co.uk",
   phone: "07842 630368",
-  /** REQUIRED before launch. Null until the owner supplies it — never invented. */
-  address: null as string | null,
+  /** The trading address, as the app carries it. Empty until the owner supplies one. */
+  address: "71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom",
   hours: "Monday to Friday, 09:00–17:30 (UK)",
   complaints: "Email the address above with “complaint” in the subject; we answer within 5 working days.",
   founded: 2019,
