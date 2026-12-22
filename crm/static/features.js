@@ -1273,6 +1273,49 @@
     }).join("") : '<div class="empty">No proposed CRM changes are recorded for this client.</div>';
   }
 
+  function clientServiceFit(recommendations, id, saved) {
+    if (saved && saved.indexOf(id) >= 0) return "Saved for client";
+    var rank = recommendations.findIndex(function (offer) { return offer.id === id; });
+    if (rank === 0) return "Primary prompt";
+    if (rank > 0 && rank < 3) return "Potential add-on";
+    return "Catalogue option";
+  }
+
+  function renderClientQuickbar(lead) {
+    var root = document.getElementById("client-service-quickbar");
+    if (!root) return;
+    var audit = leadAudit(lead);
+    var recs = offerRecommendations(lead);
+    var featureState = readFeatureState();
+    var saved = featureState.leadOffers[String(lead.id)] || [];
+    var clientFindings = (Array.isArray(featureState.verifications) ? featureState.verifications : []).filter(function (record) {
+      return String(record.contact_id) === String(lead.id);
+    });
+    var sourceBackedFindings = clientFindings.filter(function (record) { return Boolean(safeHttpUrl(record.source_url)); });
+    var evidenceStatus = !clientFindings.length ? "No findings recorded" : sourceBackedFindings.length
+      ? sourceBackedFindings.length + (sourceBackedFindings.length === 1 ? " sourced finding" : " sourced findings")
+      : clientFindings.length + (clientFindings.length === 1 ? " finding without source" : " findings without sources");
+    var auditCheckedAt = audit && (audit.checked_at || audit.checked_on || audit.audit_date || audit.last_checked);
+    var auditStatus = !audit ? "No stored scan" : "Stored · " + (auditReachable(audit) ? "responded" : "inconclusive") + " · " + (auditCheckedAt ? dateTime(auditCheckedAt) : "date missing");
+    var auditDetail = audit
+      ? auditReachabilityText(audit) + ". Check date: " + (auditCheckedAt ? dateTime(auditCheckedAt) : "not recorded") + (audit.source_url ? "" : ". Separate evidence URL is not recorded.")
+      : "No technical audit row is recorded for this client.";
+    var evidenceDetail = "Open the source-backed checks section to inspect evidence, dates and limitations. Findings do not equal a completed client review.";
+    var auditTraceable = audit && auditCheckedAt && safeHttpUrl(audit.source_url);
+    var items = [
+      { id: "evidence", label: "Business checks", status: evidenceStatus, href: "#client-evidence-section", detail: evidenceDetail, kind: sourceBackedFindings.length ? "caution" : "missing" },
+      { id: "audit", label: "Website audit", status: auditStatus, href: "#client-audit-section", detail: auditDetail, kind: audit ? (auditReachable(audit) && auditTraceable ? "confirmed" : "caution") : "missing" },
+      { id: "seo", label: "SEO & marketing", status: clientServiceFit(recs, "seo", saved), href: "#client-service-section", detail: (recs.find(function (offer) { return offer.id === "seo"; }) || {}).reason || "Qualify search and marketing goals first.", kind: "service" },
+      { id: "website", label: "Website design / rebuild", status: clientServiceFit(recs, "website", saved), href: "#client-service-section", detail: (recs.find(function (offer) { return offer.id === "website"; }) || {}).reason || "Qualify website goals first.", kind: "service" },
+      { id: "crm", label: "CRM setup", status: clientServiceFit(recs, "crm", saved), href: "#client-service-section", detail: (recs.find(function (offer) { return offer.id === "crm"; }) || {}).reason || "Ask what customer-management tools are already used.", kind: "service" },
+      { id: "more", label: "Other services", status: OFFER_CATALOG.length + " catalogue options", href: "#client-service-section", detail: "Browse the catalogue; some items are proposed ideas and require qualification.", kind: "more" }
+    ];
+    root.innerHTML = '<div class="client-service-quickbar-head"><b>Client quick view</b><span>Audit status, business checks and service-fit prompts</span></div>' +
+      '<div class="client-service-quick-links">' + items.map(function (item) {
+        return '<a class="client-service-quick-link client-service-quick-' + esc(item.kind) + '" data-service-id="' + esc(item.id) + '" href="' + esc(item.href) + '" title="' + esc(item.detail) + '" aria-label="' + esc(item.label + ": " + item.status + ". " + item.detail) + '"><span>' + esc(item.label) + '</span><b>' + esc(item.status) + '</b></a>';
+      }).join("") + '</div><p class="client-service-quickbar-note">These are prompts from recorded CRM fields, not confirmed needs, a diagnosis or a quote. Verify findings and qualify existing tools, scope and pricing.</p>';
+  }
+
   function renderClientProfile(lead) {
     clientPageLead = lead;
     clientPageLeadId = String(lead.id);
@@ -1284,6 +1327,7 @@
       '<span class="chip">' + esc(lead.tps_status || "Unscreened") + ' · manual screen</span>'
     ].join("");
     renderClientAudit(lead);
+    renderClientQuickbar(lead);
     renderClientOffers(lead);
     renderClientEvidence(lead);
   }

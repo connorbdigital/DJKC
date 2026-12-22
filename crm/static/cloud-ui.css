@@ -113,8 +113,24 @@
 .crm-prospect-card { align-items: flex-start; }
 .crm-prospect-fields { color: var(--muted); font-size: 10px; line-height: 1.6; }
 .crm-prospect-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.client-profile-header { margin-bottom: 14px; }
+.client-profile-header { margin-bottom: 10px; }
 .client-profile-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.client-service-quickbar { position: sticky; z-index: 20; top: 76px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: color-mix(in srgb, var(--panel) 95%, transparent); box-shadow: 0 8px 22px rgba(0,0,0,.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.client-service-quickbar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.client-service-quickbar-head b { font-size: 11px; }
+.client-service-quickbar-head span, .client-service-quickbar-note { color: var(--muted); font-size: 9px; }
+.client-service-quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 7px; }
+.client-service-quick-link { display: grid; gap: 4px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--panel-2); text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+.client-service-quick-link:hover, .client-service-quick-link:focus-visible { border-color: var(--cyan); transform: translateY(-1px); outline: none; }
+.client-service-quick-link span { overflow: hidden; color: var(--muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.client-service-quick-link b { font: 600 10px var(--mono); overflow-wrap: anywhere; }
+.client-service-quick-caution b { color: var(--amber); }
+.client-service-quick-missing b { color: var(--muted); }
+.client-service-quick-confirmed b { color: var(--mint); }
+.client-service-quick-service b { color: var(--cyan); }
+.client-service-quick-more b { color: var(--violet); }
+.client-service-quickbar-note { margin: 7px 2px 0; line-height: 1.45; }
+#client-audit-section, #client-service-section, #client-evidence-section { scroll-margin-top: 194px; }
 .client-profile-head h1 { margin: 2px 0 5px; font: 700 clamp(21px, 4vw, 31px) var(--display); }
 .client-profile-head .eyebrow { margin: 0; color: var(--cyan); font: 600 9px var(--mono); letter-spacing: .16em; }
 .client-profile-head p { margin: 4px 0; }
@@ -139,9 +155,17 @@
 .client-check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
 .client-check-grid > div { padding: 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2); font-size: 11px; }
 .client-check-grid p { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+@media (max-width: 1120px) {
+  .client-service-quickbar { top: 112px; }
+}
 @media (max-width: 800px) {
   .cloud-banner, .local-only-banner { width: calc(100% - 24px); align-items: flex-start; flex-direction: column; }
   .client-profile-head { flex-direction: column; }
+  .client-service-quickbar { top: 112px; }
+  #client-audit-section, #client-service-section, #client-evidence-section { scroll-margin-top: 246px; }
+  .client-service-quickbar-head { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .client-service-quick-links { display: flex; overflow-x: auto; scroll-snap-type: x proximity; }
+  .client-service-quick-link { flex: 0 0 164px; scroll-snap-align: start; }
   .client-page-actions { width: 100%; }
   .client-page-actions .btn { flex: 1 1 auto; }
   .crm-two-col { grid-template-columns: 1fr; gap: 13px; }
@@ -153,4 +177,8 @@
   .crm-upcoming-item { align-items: flex-start; flex-direction: column; }
   .crm-inline-date { width: 100%; }
   .crm-inline-date input { flex: 1; width: auto; }
+}
+@media (max-width: 520px) {
+  .client-service-quickbar { top: 148px; }
+  #client-audit-section, #client-service-section, #client-evidence-section { scroll-margin-top: 282px; }
 }
