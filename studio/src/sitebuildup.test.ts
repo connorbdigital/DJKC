@@ -4,6 +4,7 @@ import {
   BUSINESS,
   BUNDLES,
   CATALOGUE_COUNTS,
+  BLOG_POSTS,
   ROUTES,
   SERVICES,
   UNIT_LABEL,
@@ -101,13 +102,36 @@ describe("every route gets its own head", () => {
     expect(ROUTES[0]!.path).toBe("/");
   });
 
+  it("lists the writing once each, by the slug the site already serves", () => {
+    expect(new Set(BLOG_POSTS).size).toBe(BLOG_POSTS.length);
+    expect(BLOG_POSTS.length).toBe(32);
+    for (const slug of BLOG_POSTS) {
+      expect(slug).toMatch(/^[a-z0-9-]+$/);
+      /* A post may already be a route (its head was read); if so the sitemap
+         must still carry it exactly once — asserted above. */
+      expect(ROUTES.some((entry) => entry.path === `/blog/${slug}`)).toBe(
+        slug === "seo-guide-uk-2026",
+      );
+    }
+  });
+
   it("puts only the seen pages in the sitemap", () => {
     const xml = sitemapXml("2026-12-21");
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     for (const entry of ROUTES.filter((route) => route.seen)) {
       expect(xml).toContain(`<loc>${BUSINESS.site}${entry.path}</loc>`);
     }
-    expect(xml.match(/<loc>/g)?.length).toBe(ROUTES.filter((entry) => entry.seen).length);
+    /* The URLs, not the tags: `<loc>` twice is two identical strings. */
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((hit) => hit[1]!);
+    expect(new Set(locs).size).toBe(locs.length);
+    const paths = new Set([
+      ...ROUTES.filter((entry) => entry.seen).map((entry) => entry.path),
+      ...BLOG_POSTS.map((slug) => `/blog/${slug}`),
+    ]);
+    expect(locs.length).toBe(paths.size);
+    /* The writing is in the sitemap even though its heads are the next pass: a
+       sitemap that dropped 32 posts would be a demotion, not a fix. */
+    for (const slug of BLOG_POSTS) expect(xml).toContain(`<loc>${BUSINESS.site}/blog/${slug}</loc>`);
     expect(xml).toContain("<lastmod>2026-12-21</lastmod>");
   });
 });

@@ -1,6 +1,6 @@
 # The SiteBuildup kit
 
-23 routes with their own head · 13 services and 33 tiers in one price list · robots.txt, sitemap.xml and llms.txt. Address: not supplied yet.
+31 routes with their own head · 13 services and 33 tiers in one price list · robots.txt, sitemap.xml and llms.txt. Address: not supplied yet.
 
 ## What is in it
 
@@ -9,9 +9,9 @@
 | `src/data/business.ts` | One identity, one price list: 13 services, 33 tiers | the Anything project, replacing the scattered prices |
 | `src/data/routes.ts` | Every route with its own title and description | the router, so each page serves its own head |
 | `src/data/legal.ts` | Privacy, terms and cookies, written from the config | `/privacy`, `/terms`, `/cookies` |
-| `robots.txt` | Allows the AI crawlers by name, points at the sitemap | the site root |
-| `sitemap.xml` | Every route that has been seen to load | the site root |
-| `llms.txt` | Who we are, every price, every page | the site root |
+| `robots.txt` | Allows the AI crawlers by name, points at the sitemap | the site root — **already served**; keep it |
+| `sitemap.xml` | Every route that has been seen to load, plus the 32 posts (62 URLs, no repeats) | the site root — **already served**; this one adds the routes the live file misses |
+| `llms.txt` | Who we are, every price, every page | the site root — **the one file still missing** |
 
 ## The prices, as they were read
 
@@ -51,6 +51,14 @@
 | Book a call | `/book-consultation` | Book a free 30-minute strategy call | SiteBuildUp | 49 |
 | Contact | `/contact` | Contact SiteBuildUp | SiteBuildUp | 33 |
 | Demo | `/demo` | See the work, running | SiteBuildUp | 35 |
+| Portfolio | `/portfolio` | Work we have done, and what it did | SiteBuildUp | 48 |
+| Industries | `/industries` | Who we build for, industry by industry | SiteBuildUp | 52 |
+| Technology | `/technology` | The stack we build on, and why | SiteBuildUp | 44 |
+| Careers | `/careers` | Work with us | SiteBuildUp | 26 |
+| Resources | `/resources` | Free guides and tools for UK businesses | SiteBuildUp | 53 |
+| Competitor checker | `/competitor-checker` | Check how your site compares | SiteBuildUp | 42 |
+| Price comparison | `/price-comparison` | What a website costs, compared honestly | SiteBuildUp | 53 |
+| Generative engine optimisation | `/services/generative-engine-optimisation` | GEO: getting quoted by AI answers | SiteBuildUp | 47 |
 | About | `/about` | About SiteBuildUp: who you are dealing with | SiteBuildUp | 57 |
 | Team | `/team` | The people who build your site | SiteBuildUp | 44 |
 | Writing | `/blog` | Guides on websites, search and AI | SiteBuildUp | 47 |
@@ -58,6 +66,14 @@
 | Privacy | `/privacy` | Privacy notice | SiteBuildUp | 28 |
 | Terms | `/terms` | Terms of business | SiteBuildUp | 31 |
 | Cookies | `/cookies` | Cookies on this site | SiteBuildUp | 34 |
+
+## The writing, as the sitemap lists it
+
+Thirty-two posts under `/blog/`, carried as slugs: `how-to-build-a-website-step-by-step-2026`, `seo-guide-uk-2026`, `page-speed-optimisation-guide-2026`, `conversion-rate-optimisation-guide-2026`, `ai-automation-guide-uk-2026`, `ecommerce-guide-uk-2026`, `mobile-app-guide-uk-2026`, `schema-markup-guide-2026`, `ai-search-visibility-guide-2026`, `technical-seo-guide-2026`, `local-seo-guide-uk-2026`, `content-strategy-guide-2026`, `website-analytics-guide-2026`, `website-design-cost-uk-2026`, `ai-automation-cost-uk-2026`, `mobile-app-development-cost-uk-2026`, `seo-services-cost-uk-2026`, `ecommerce-website-cost-uk-2026`, `business-automation-cost-uk-2026`, `ai-automation-tools-2025`, `why-your-business-needs-ai-automation-2025`, `how-much-does-custom-website-cost-uk-2025`, `increase-website-conversion-rate-2025`, `mobile-app-vs-web-app-2025`, `react-native-vs-flutter-2026`, `react-vs-nextjs-guide`, `secure-web-authentication`, `seo-mistakes-killing-your-rankings-2025`, `stripe-vs-paypal-2026`, `techstart-ai-case-study`, `web-accessibility-wcag-2026`, `future-of-web-development-2025-beyond`.
+
+They are in the sitemap this kit writes, so the writing keeps its index foothold.
+Their titles and descriptions are the next pass: a slug turned into a title by a
+script would be a guess about what the post says.
 
 ## What is still wrong
 
@@ -67,7 +83,7 @@
 
 1. Copy `sitebuildup/src/data/` into the Anything project as `src/data/`, replacing any prices held in components.
 2. Point every price on every page at `BUSINESS`/`SERVICES`; delete the typed-in ones.
-3. Serve `robots.txt`, `sitemap.xml` and `llms.txt` from the site root, unmodified.
+3. Serve `robots.txt`, `sitemap.xml` and `llms.txt` from the site root, unmodified — the first two already are; replace them only to add the routes they are missing, and upload `llms.txt`, which is not there at all.
 4. Import `PRIVACY`, `TERMS` and `COOKIE_PAGE` into the three small-print routes.
 5. Fill `BUSINESS.address` — the only field this kit refuses to invent — and the footer completes itself.
 

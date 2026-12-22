@@ -45,6 +45,14 @@
 - [Book a call](https://www.sitebuildup.co.uk/book-consultation): Book a free 30-minute strategy call | SiteBuildUp
 - [Contact](https://www.sitebuildup.co.uk/contact): Contact SiteBuildUp | SiteBuildUp
 - [Demo](https://www.sitebuildup.co.uk/demo): See the work, running | SiteBuildUp
+- [Portfolio](https://www.sitebuildup.co.uk/portfolio): Work we have done, and what it did | SiteBuildUp
+- [Industries](https://www.sitebuildup.co.uk/industries): Who we build for, industry by industry | SiteBuildUp
+- [Technology](https://www.sitebuildup.co.uk/technology): The stack we build on, and why | SiteBuildUp
+- [Careers](https://www.sitebuildup.co.uk/careers): Work with us | SiteBuildUp
+- [Resources](https://www.sitebuildup.co.uk/resources): Free guides and tools for UK businesses | SiteBuildUp
+- [Competitor checker](https://www.sitebuildup.co.uk/competitor-checker): Check how your site compares | SiteBuildUp
+- [Price comparison](https://www.sitebuildup.co.uk/price-comparison): What a website costs, compared honestly | SiteBuildUp
+- [Generative engine optimisation](https://www.sitebuildup.co.uk/services/generative-engine-optimisation): GEO: getting quoted by AI answers | SiteBuildUp
 - [About](https://www.sitebuildup.co.uk/about): About SiteBuildUp: who you are dealing with | SiteBuildUp
 - [Team](https://www.sitebuildup.co.uk/team): The people who build your site | SiteBuildUp
 - [Writing](https://www.sitebuildup.co.uk/blog): Guides on websites, search and AI | SiteBuildUp

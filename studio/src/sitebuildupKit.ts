@@ -6,8 +6,10 @@
  *
  *   - `BUSINESS` and `PRICING`, the single config module step 1 and step 2 ask for;
  *   - the route table step 4 needs before any route can have its own head;
- *   - `robots.txt`, `sitemap.xml` and `llms.txt`, which step 5 asks to be generated
- *     and which the live site has never served;
+ *   - `robots.txt`, `sitemap.xml` and `llms.txt`, which step 5 asks to be generated.
+ *     Re-read on 21 December: `robots.txt` and `sitemap.xml` now serve (the sitemap
+ *     lists 60 URLs, which is where the route list below was corrected from), and
+ *     `llms.txt` is the one still missing;
  *   - `legal/` copy that is not a template, built from the config (step 3).
  *
  * Everything here is read off the live site on 21 December 2026 — the 13 services
@@ -296,6 +298,14 @@ export const ROUTES: Route[] = [
   route("/book-consultation", "Book a call", "Getting started", "Book a free 30-minute strategy call | SiteBuildUp", "Thirty minutes, no charge, no obligation: we ask what the business needs and you get a written quote in one working day. Or email us instead."),
   route("/contact", "Contact", "Getting started", "Contact SiteBuildUp | SiteBuildUp", "Email, phone and office hours, with the response time we promise. Complaints go to the same address and are answered within five working days."),
   route("/demo", "Demo", "Getting started", "See the work, running | SiteBuildUp", "Live examples rather than screenshots: what was built, when, for whom, and one measured result with the date it was measured."),
+  route("/portfolio", "Portfolio", "The work", "Work we have done, and what it did | SiteBuildUp", "Projects with a live address, a date and one measured result each — or an honest empty state, rather than a logo wall of companies nobody can check."),
+  route("/industries", "Industries", "The work", "Who we build for, industry by industry | SiteBuildUp", "Trades, professional services, retail and hospitality: what each one needs from a site, what it usually costs, and the pages that decide whether it works."),
+  route("/technology", "Technology", "The work", "The stack we build on, and why | SiteBuildUp", "React, Next.js, Stripe, Postgres, OpenAI and n8n — what each one is for, what it costs to run, and the two we would not start a project without."),
+  route("/careers", "Careers", "The work", "Work with us | SiteBuildUp", "The roles open now, what the work is, what it pays and how to apply — and, if nothing is open, that there is nothing open rather than a form that goes nowhere."),
+  route("/resources", "Resources", "The writing", "Free guides and tools for UK businesses | SiteBuildUp", "The calculators, checklists and templates worth using before you pay anybody: a quote calculator, a competitor check and the guides behind both."),
+  route("/competitor-checker", "Competitor checker", "The writing", "Check how your site compares | SiteBuildUp", "Put an address in and see what a search engine and an answer engine get from it: the title, the head, the schema and the words, side by side with a rival."),
+  route("/price-comparison", "Price comparison", "What it costs", "What a website costs, compared honestly | SiteBuildUp", "Every route to a site in 2026 with the number beside it — a builder, a freelancer, a regional agency, us — and what each one actually includes."),
+  route("/services/generative-engine-optimisation", "Generative engine optimisation", "Services", "GEO: getting quoted by AI answers | SiteBuildUp", "What makes an answer engine name a business: a clear entity, prices in the open, quotable pages and the crawler files that let them in. From £499 a month."),
   route("/about", "About", "Who says it", "About SiteBuildUp: who you are dealing with | SiteBuildUp", "The business, when it started, how it prices, and the names and faces of the people who do the work — with a link to each person, not a set of initials."),
   route("/team", "Team", "Who says it", "The people who build your site | SiteBuildUp", "Every person on the team with a real photograph, a role and a LinkedIn profile, so a stranger can check who they are about to pay."),
   route("/blog", "Writing", "The writing", "Guides on websites, search and AI | SiteBuildUp", "Thirty-three free guides on what a website costs, how search actually works and where AI helps a small business — written by a named author, with dates."),
@@ -305,10 +315,60 @@ export const ROUTES: Route[] = [
   route("/cookies", "Cookies", "The small print", "Cookies on this site | SiteBuildUp", "Each cookie by name, purpose and duration — and if none are set before you consent, that is what this page says, rather than a banner that assumes agreement."),
 ];
 
-/** The sitemap: only pages that have been seen to load. */
+/**
+ * The writing, as the site's own sitemap lists it on 21 December 2026.
+ *
+ * Thirty-two posts, kept as slugs because that is what the sitemap serves and what a
+ * person would move with a redirect. They are in the sitemap the kit writes; their
+ * heads are the next pass, not this one, and a slug turned into a title by a script
+ * would be a guess about what the post says.
+ */
+export const BLOG_POSTS: string[] = [
+  "how-to-build-a-website-step-by-step-2026",
+  "seo-guide-uk-2026",
+  "page-speed-optimisation-guide-2026",
+  "conversion-rate-optimisation-guide-2026",
+  "ai-automation-guide-uk-2026",
+  "ecommerce-guide-uk-2026",
+  "mobile-app-guide-uk-2026",
+  "schema-markup-guide-2026",
+  "ai-search-visibility-guide-2026",
+  "technical-seo-guide-2026",
+  "local-seo-guide-uk-2026",
+  "content-strategy-guide-2026",
+  "website-analytics-guide-2026",
+  "website-design-cost-uk-2026",
+  "ai-automation-cost-uk-2026",
+  "mobile-app-development-cost-uk-2026",
+  "seo-services-cost-uk-2026",
+  "ecommerce-website-cost-uk-2026",
+  "business-automation-cost-uk-2026",
+  "ai-automation-tools-2025",
+  "why-your-business-needs-ai-automation-2025",
+  "how-much-does-custom-website-cost-uk-2025",
+  "increase-website-conversion-rate-2025",
+  "mobile-app-vs-web-app-2025",
+  "react-native-vs-flutter-2026",
+  "react-vs-nextjs-guide",
+  "secure-web-authentication",
+  "seo-mistakes-killing-your-rankings-2025",
+  "stripe-vs-paypal-2026",
+  "techstart-ai-case-study",
+  "web-accessibility-wcag-2026",
+  "future-of-web-development-2025-beyond",
+];
+
+/** The sitemap: every page that has been seen to load, plus the writing. */
 export function sitemapXml(lastmod = "2026-12-21"): string {
-  const seen = ROUTES.filter((entry) => entry.seen);
-  const urls = seen
+  /* Routes first, then any post whose head has not been read yet. One URL, one
+     <loc>: a sitemap that repeats a page is a crawl budget spent twice. */
+  const byPath = new Map<string, { path: string; seen: boolean }>();
+  for (const entry of ROUTES.filter((entry) => entry.seen)) byPath.set(entry.path, entry);
+  for (const slug of BLOG_POSTS) {
+    const path = `/blog/${slug}`;
+    if (!byPath.has(path)) byPath.set(path, { path, seen: true });
+  }
+  const urls = [...byPath.values()]
     .map((entry) => {
       const loc = `${BUSINESS.site}${entry.path === "/" ? "/" : entry.path}`;
       const priority = entry.path === "/" ? "1.0" : entry.path.split("/").length > 2 ? "0.6" : "0.8";
@@ -647,9 +707,9 @@ export function kitAsMarkdown(lastmod = "2026-12-21"): string {
   lines.push("| `src/data/business.ts` | One identity, one price list: 13 services, 33 tiers | the Anything project, replacing the scattered prices |");
   lines.push("| `src/data/routes.ts` | Every route with its own title and description | the router, so each page serves its own head |");
   lines.push("| `src/data/legal.ts` | Privacy, terms and cookies, written from the config | `/privacy`, `/terms`, `/cookies` |");
-  lines.push("| `robots.txt` | Allows the AI crawlers by name, points at the sitemap | the site root |");
-  lines.push("| `sitemap.xml` | Every route that has been seen to load | the site root |");
-  lines.push("| `llms.txt` | Who we are, every price, every page | the site root |");
+  lines.push("| `robots.txt` | Allows the AI crawlers by name, points at the sitemap | the site root — **already served**; keep it |");
+  lines.push("| `sitemap.xml` | Every route that has been seen to load, plus the 32 posts (62 URLs, no repeats) | the site root — **already served**; this one adds the routes the live file misses |");
+  lines.push("| `llms.txt` | Who we are, every price, every page | the site root — **the one file still missing** |");
   lines.push("");
   lines.push("## The prices, as they were read", "");
   lines.push("| Service | Tiers | From |", "| --- | --- | --- |");
@@ -664,6 +724,14 @@ export function kitAsMarkdown(lastmod = "2026-12-21"): string {
     lines.push(`| ${entry.name} | \`${entry.path}\` | ${entry.title} | ${entry.title.length} |`);
   }
   lines.push("");
+  lines.push(`## The writing, as the sitemap lists it`);
+  lines.push("");
+  lines.push(`Thirty-two posts under \`/blog/\`, carried as slugs: ${BLOG_POSTS.map((slug) => `\`${slug}\``).join(", ")}.`);
+  lines.push("");
+  lines.push("They are in the sitemap this kit writes, so the writing keeps its index foothold.");
+  lines.push("Their titles and descriptions are the next pass: a slug turned into a title by a");
+  lines.push("script would be a guess about what the post says.");
+  lines.push("");
   lines.push("## What is still wrong", "");
   if (problems.length === 0) lines.push("Nothing. The kit passes its own checks.");
   for (const problem of problems) lines.push(`- ${problem}`);
@@ -671,7 +739,7 @@ export function kitAsMarkdown(lastmod = "2026-12-21"): string {
   lines.push("## How to use it", "");
   lines.push("1. Copy `sitebuildup/src/data/` into the Anything project as `src/data/`, replacing any prices held in components.");
   lines.push("2. Point every price on every page at `BUSINESS`/`SERVICES`; delete the typed-in ones.");
-  lines.push("3. Serve `robots.txt`, `sitemap.xml` and `llms.txt` from the site root, unmodified.");
+  lines.push("3. Serve `robots.txt`, `sitemap.xml` and `llms.txt` from the site root, unmodified — the first two already are; replace them only to add the routes they are missing, and upload `llms.txt`, which is not there at all.");
   lines.push("4. Import `PRIVACY`, `TERMS` and `COOKIE_PAGE` into the three small-print routes.");
   lines.push("5. Fill `BUSINESS.address` — the only field this kit refuses to invent — and the footer completes itself.");
   lines.push("");
