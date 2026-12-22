@@ -127,6 +127,55 @@ one page too many for a crawler.
 domain is wanted, add it in Vercel as a redirect to the apex rather than a second
 place the site answers.
 
+## Deployment on Vercel
+
+Project `sitebuildup` (`prj_UKDQnrEIgOsj5jqUEU6ToeEsILkw`) on team
+`connorbdigital`, root directory `sitebuildup/app/apps/web`, connected to this
+repo. Yarn installs from the workspace root (`sitebuildup/app`, yarn.lock there).
+
+The first green build took four fixes, each now in the history: a stray second
+`"use client"` in `app/blog/page.tsx` that Turbopack rejects; `components/Services/`
+and `components/services/` existing side by side (the lowercase set was dead code,
+deleted; its one live file, `services.data.ts`, moved into the capital directory);
+two type errors (`adaptV1Route`'s params mapper must be async under Next 16, and
+recharts 3.8 dropped the `TooltipValueType` export `chart.tsx` imported); and five
+API routes building their Stripe client at module scope, which made the production
+build fail in any environment without `STRIPE_SECRET_KEY`. Those clients are built
+on first use now, so previews build with no secrets at all.
+
+Preview is live: `sitebuildup-git-arena-be02b9ea-djkc-connorbdigital.vercel.app`
+(branch alias). Previews sit behind Vercel SSO (`all_except_custom_domains`), so
+they need a Vercel login to view; the custom domain is exempt once it is live.
+
+Both hostnames are attached to the project and unverified — DNS still points at
+Cloudflare, which is deliberate (chosen: deploy first, switch after). The production
+branch is `main`, so merging the PR produces the production deployment; deployments
+until then are triggered manually from the branch.
+
+### DNS switch (when ready)
+
+At Cloudflare, for `sitebuildup.co.uk`:
+
+- `A` `@` → `216.198.79.1` and `64.29.17.1` (or the single `76.76.21.21`)
+- `CNAME` `www` → `sitebuildup.co.uk` (Vercel redirects it 308 to the apex)
+- `TXT` `_vercel` → `vc-domain-verify=sitebuildup.co.uk,5399801aa9ba2315ca9a`
+- `TXT` `_vercel` → `vc-domain-verify=www.sitebuildup.co.uk,1939ae5ac8a69916b0e2`
+
+Vercel issues the certificates once the names resolve to it. If the Cloudflare
+proxy (orange cloud) stays on, use SSL mode Full (Strict) so the chain validates.
+
+### Environment variables
+
+Set in Vercel (production; the values never go in this repo):
+
+- Already set: `APP_URL`, `BETTER_AUTH_URL` (both the apex URL).
+- Still needed for the portal, auth and payments — see `.env.example` for the full
+  list: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `STRIPE_SECRET_KEY`,
+  `STRIPE_WEBHOOK_SECRET`, the publishable key, and any OAuth provider secrets in use.
+
+The marketing pages need none of these; they build and serve without any env at all,
+which the preview deployment demonstrates.
+
 ## What the database is for
 
 `DATABASE_URL` is the app's own Postgres — `src/lib/database.ts` talks to Neon's
