@@ -1724,6 +1724,89 @@ button.menu-toggle { display: none; }
 .atlas-star-actions { display: flex; gap: .3rem; flex-shrink: 0; }
 .atlas-star-actions .btn { padding: .3rem .6rem; font-size: .78rem; }
 
+/* ── Where to go: the Atlas's side menu ──────────────────────────────── */
+.atlas-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(23rem, 86vw);
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 1rem clamp(.85rem, 2vw, 1.2rem) 1.1rem;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(42, 15, 61, .72) 0%, transparent 62%),
+    rgba(9, 6, 18, .92);
+  border-right: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 40px rgba(0, 0, 0, .5);
+}
+.atlas-nav-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.atlas-nav-head h2 { margin: 0; font-size: 1rem; letter-spacing: .02em; }
+.atlas-nav-filter {
+  width: 100%;
+  padding: .5rem .65rem;
+  border-radius: .5rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .04);
+  color: inherit;
+  font: inherit;
+}
+.atlas-nav-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; margin: 0 -.25rem; padding: 0 .25rem; }
+.atlas-nav-group { margin-top: .8rem; }
+.atlas-nav-group h3 {
+  margin: 0;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--dim);
+  display: flex;
+  justify-content: space-between;
+}
+.atlas-nav-group h3 em { font-style: normal; opacity: .7; }
+.atlas-nav-group > p { margin: .15rem 0 .4rem; }
+.atlas-nav-group ul { list-style: none; margin: 0; padding: 0; }
+.atlas-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .1rem;
+  width: 100%;
+  min-height: 2.75rem; /* 44px, for a thumb */
+  padding: .5rem .6rem;
+  margin-bottom: .2rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  background: rgba(255, 255, 255, .03);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.atlas-nav-item:hover,
+.atlas-nav-item:focus-visible { background: rgba(255, 255, 255, .08); border-color: rgba(198, 236, 255, .3); }
+.atlas-nav-label { font-size: .9rem; font-weight: 600; line-height: 1.2; }
+.atlas-nav-note { font-size: .72rem; color: var(--dim); }
+.atlas-nav-item.is-district .atlas-nav-label::before { content: "◈ "; color: rgba(255, 209, 102, .8); }
+.atlas-nav-item.is-node .atlas-nav-label::before { content: "✷ "; color: rgba(125, 211, 252, .8); }
+.atlas-nav-item.is-sheet .atlas-nav-label::before { content: "⇄ "; color: rgba(110, 231, 183, .8); }
+.atlas-nav-switch {
+  display: flex;
+  gap: .55rem;
+  align-items: flex-start;
+  padding: .55rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: rgba(255, 255, 255, .03);
+  font-size: .82rem;
+  cursor: pointer;
+}
+.atlas-nav-switch input { margin-top: .2rem; width: 1.05rem; height: 1.05rem; accent-color: #7dd3fc; }
+.atlas-nav-switch em { display: block; font-style: normal; font-size: .7rem; color: var(--dim); }
+
 /* ── The paths: every wire in the space, in words ─────────────────────── */
 .atlas-path-key { margin: 0 0 .35rem; }
 .atlas-path-forms {

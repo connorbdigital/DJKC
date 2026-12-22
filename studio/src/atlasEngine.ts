@@ -1013,6 +1013,8 @@ export class AtlasEngine {
    * motion each form needs — a cage turning, a hologram breathing — because a
    * structure that is nailed down reads as scenery.
    */
+  /** Whether the forms are drawn. Off leaves the sky as stars and their glows. */
+  private formsOn = true;
   private readonly structures: {
     object: THREE.Object3D;
     spin: number;
@@ -1815,17 +1817,21 @@ export class AtlasEngine {
       this.sunBloom.push({
         id: node.id,
         position: node.position,
+        /* The glow is what makes a star read as a star rather than a dot: the hot
+           corona close in, and the wide faint halo around it. Both went up when the
+           forms arrived, because a plinth and a hologram next to an unchanged star
+           made the sky look like scenery with lights on it. */
         corona: {
-          size: node.size * (isSite ? 4.8 : haloScale * 1.2),
+          size: node.size * (isSite ? 4.8 : haloScale * 1.35),
           colour: coronaColour,
-          opacity: 0.6,
-          fadeBase: isSite ? 0.16 : 0.34,
+          opacity: 0.78,
+          fadeBase: isSite ? 0.2 : 0.46,
         },
         glow: {
-          size: node.size * (isSite ? 7.4 : haloScale * 2.4),
+          size: node.size * (isSite ? 7.4 : haloScale * 2.9),
           colour: colour.clone(),
-          opacity: isSite ? 0.42 : 0.24,
-          fadeBase: isSite ? 0.2 : 0.14,
+          opacity: isSite ? 0.46 : 0.34,
+          fadeBase: isSite ? 0.24 : 0.2,
         },
       });
 
@@ -1905,7 +1911,7 @@ export class AtlasEngine {
   private buildForm(node: AtlasNode, group: THREE.Group, colour: THREE.Color) {
     const form = formFor(node.kind);
     if (form.plinth) {
-      const radius = node.size * form.plinth;
+      const radius = node.size * form.plinth * 0.85;
       const base = -node.size * 1.4;
       const disc = new THREE.Mesh(
         new THREE.CircleGeometry(radius, 38),
@@ -1921,6 +1927,7 @@ export class AtlasEngine {
       disc.rotation.x = -Math.PI / 2;
       disc.position.y = base;
       group.add(disc);
+      this.structures.push({ object: disc, spin: 0, bob: 0, baseY: base, phase: 0, within: 3000 });
       const rim = new THREE.Mesh(
         new THREE.TorusGeometry(radius, Math.max(0.05, radius * 0.02), 6, 44),
         new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.5, depthWrite: false })
@@ -1928,6 +1935,7 @@ export class AtlasEngine {
       rim.rotation.x = Math.PI / 2;
       rim.position.y = base;
       group.add(rim);
+      this.structures.push({ object: rim, spin: 0, bob: 0, baseY: base, phase: 0, within: 3000 });
       /* Three spokes, so a plinth reads as somewhere you could land rather than a
          plate the star happens to sit on. */
       for (let index = 0; index < 3; index += 1) {
@@ -1939,6 +1947,7 @@ export class AtlasEngine {
         spoke.rotation.y = (index * Math.PI) / 3;
         spoke.translateX(radius * 0.5);
         group.add(spoke);
+        this.structures.push({ object: spoke, spin: 0, bob: 0, baseY: base, phase: 0, within: 3000 });
       }
     }
     if (form.pillar) {
@@ -1948,7 +1957,7 @@ export class AtlasEngine {
         new THREE.MeshBasicMaterial({
           color: colour,
           transparent: true,
-          opacity: 0.13,
+          opacity: 0.1,
           side: THREE.DoubleSide,
           depthWrite: false,
           blending: THREE.AdditiveBlending,
@@ -1956,11 +1965,12 @@ export class AtlasEngine {
       );
       pillar.position.y = -(node.size * 1.05 + height / 2);
       group.add(pillar);
+      this.structures.push({ object: pillar, spin: 0, bob: 0, baseY: pillar.position.y, phase: 0, within: 3000 });
     }
     if (form.cage) {
       const cage = new THREE.LineSegments(
         new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(node.size * form.cage, 0)),
-        new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.18 })
+        new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.13 })
       );
       group.add(cage);
       this.structures.push({
@@ -1976,8 +1986,8 @@ export class AtlasEngine {
       /* The part, as the thing it is. `partShape` reads the name, so a deposit is a
          coin and a diary is a board wherever either of them lives. */
       const hologram = partThing(partShape({ group: node.district, label: node.label, note: node.line }), colour);
-      hologram.scale.setScalar(node.size * 1.55);
-      hologram.position.y = node.size * 2.4;
+      hologram.scale.setScalar(node.size * 0.95);
+      hologram.position.y = node.size * 2.1;
       group.add(hologram);
       this.structures.push({
         object: hologram,
@@ -1992,7 +2002,7 @@ export class AtlasEngine {
         new THREE.MeshBasicMaterial({
           color: colour,
           transparent: true,
-          opacity: 0.06,
+          opacity: 0.05,
           side: THREE.DoubleSide,
           depthWrite: false,
           blending: THREE.AdditiveBlending,
@@ -3707,7 +3717,7 @@ export class AtlasEngine {
        of the space and the space. */
     for (const structure of this.structures) {
       const away = structure.object.getWorldPosition(this.scratch).distanceTo(this.rig.position);
-      structure.object.visible = away < structure.within;
+      structure.object.visible = this.formsOn && away < structure.within;
       if (!structure.object.visible) continue;
       if (structure.spin) structure.object.rotation.y = seconds * structure.spin + structure.phase;
       if (structure.bob) structure.object.position.y = structure.baseY + Math.sin(seconds * 0.9 + structure.phase) * structure.bob;
@@ -3896,6 +3906,23 @@ export class AtlasEngine {
     this.scene.add(this.torusField.object);
     this.torusField.setVisible(this.torusOn);
     this.torusField.update(this.clock.elapsedTime);
+  }
+
+  /**
+   * Stars only, or stars with their forms.
+   *
+   * The forms are the grammar — what a thing *is*, drawn — and they are also the
+   * thing that can make a sky of 324 lights look like a diagram. This is the switch
+   * between the two readings, and it is instant: no rebuild, no reload, just the
+   * visibility flag the frame loop already writes.
+   */
+  setForms(on: boolean) {
+    this.formsOn = on;
+    if (!on) for (const structure of this.structures) structure.object.visible = false;
+  }
+
+  formsVisible(): boolean {
+    return this.formsOn;
   }
 
   setTorusField(on: boolean) {

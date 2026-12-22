@@ -55,6 +55,7 @@ import type { PartShape } from "../atlas";
 import { DENSITY_LABEL, legibilityPlan, type Density } from "../atlasLegibility";
 import { holoFor } from "../projectHologram";
 import { destinationOf, formsInUse, readPaths, roomLine, structureLine } from "../atlasStructure";
+import { navCount, navGroups, navLine, navMatches } from "../atlasNav";
 import { chalkboard } from "../atlasBoard";
 import { blueprintSheet } from "../blueprint";
 import { atlasMenu } from "../everything";
@@ -360,6 +361,13 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
      rather than under a number that was true at one width with no note. */
   const headRef = useRef<HTMLDivElement>(null);
   /* `#atlas/stars` is a link you can send someone straight to the list. */
+  /* The side menu: every place you can go, in the order a person arrives. Open by
+     default on a wide screen, shut on a phone, and never in the way of the space. */
+  const [nav, setNav] = useState(false);
+  const [navFilter, setNavFilter] = useState("");
+  /* Stars only: the forms off, the glows on. The switch exists because the two
+     readings of the space are both worth having — the grammar, and the sky. */
+  const [starsOnly, setStarsOnly] = useState(false);
   /* The paths: every wire in the space, as a sentence and a way in. `null` is shut,
      a string is the filter, and the sheet is the same one the stars use. */
   const [paths, setPaths] = useState<string | null>(() =>
@@ -1220,6 +1228,16 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             </button>
           ) : null}
           <button
+            className="btn ghost atlas-nav-open"
+            type="button"
+            onClick={() => setNav((open) => !open)}
+            aria-expanded={nav}
+            aria-controls="atlas-nav"
+            title={navLine(atlas)}
+          >
+            ☰ Where to go
+          </button>
+          <button
             className="btn ghost paths-open"
             type="button"
             onClick={() => {
@@ -1739,6 +1757,91 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
               })}
           </ul>
         </section>
+      )}
+
+      {nav && (
+        <nav id="atlas-nav" className="atlas-hud atlas-nav" aria-label="Where to go">
+          <div className="atlas-nav-head">
+            <h2>Where to go</h2>
+            <button className="btn ghost" type="button" onClick={() => setNav(false)}>
+              Close
+            </button>
+          </div>
+          <p className="muted small">{navLine(atlas)}</p>
+          <input
+            className="atlas-nav-filter"
+            value={navFilter}
+            onChange={(event) => setNavFilter(event.target.value)}
+            placeholder="Filter the places…"
+            aria-label="Filter the places"
+          />
+          <div className="atlas-nav-scroll">
+            {navGroups(atlas).map((group) => {
+              const items = group.items.filter((item) => navMatches(item, navFilter));
+              if (!items.length) return null;
+              return (
+                <section key={group.id} className="atlas-nav-group">
+                  <h3>
+                    {group.label} <em>{group.items.length}</em>
+                  </h3>
+                  <p className="muted small">{group.note}</p>
+                  <ul>
+                    {items.map((item) => (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          className={`atlas-nav-item is-${item.action}`}
+                          onClick={() => {
+                            if (item.action === "district") {
+                              goToDistrict(item.value as District);
+                            } else if (item.action === "node") {
+                              const node = atlas.nodes.find((entry) => entry.id === item.value);
+                              if (node) {
+                                setSelected(node);
+                                remember(node);
+                                engine.current?.flyToId(node.id);
+                              }
+                            } else if (item.value === "stars") {
+                              setStars("");
+                              setPaths(null);
+                              setSpace(null);
+                            } else if (item.value === "paths") {
+                              setPaths("");
+                              setStars(null);
+                              setSpace(null);
+                            }
+                            setNav(false);
+                          }}
+                          title={item.note}
+                        >
+                          <span className="atlas-nav-label">{item.label}</span>
+                          <span className="atlas-nav-note">{item.note}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+          <label className="atlas-nav-switch">
+            <input
+              type="checkbox"
+              checked={starsOnly}
+              onChange={(event) => {
+                setStarsOnly(event.target.checked);
+                engine.current?.setForms(!event.target.checked);
+              }}
+            />
+            <span>
+              Stars only
+              <em>The glows without the plinths, cages and holograms</em>
+            </span>
+          </label>
+          <p className="muted small">
+            {navCount(navGroups(atlas))} places · {starsOnly ? "stars and glows" : "stars, forms and paths"}
+          </p>
+        </nav>
       )}
 
       {paths !== null && (
