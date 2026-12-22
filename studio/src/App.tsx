@@ -4,32 +4,72 @@ import { clearToken, getToken, setToken } from "./token";
 import { PROXY_TOKEN, probeProxy } from "./proxy";
 import type { Repo } from "./types";
 import { Gate } from "./components/Gate";
-import { Deploys } from "./components/Deploys";
-import { Projects } from "./components/Projects";
-import { Features } from "./components/Features";
-import { Packs } from "./components/Packs";
-import { Search } from "./components/Search";
-import { Draft } from "./components/Draft";
-import { Resources } from "./components/Resources";
-import { Standards } from "./components/Standards";
-import { Pitch } from "./components/Pitch";
-import PageAudit from "./components/PageAudit";
-import Universal from "./components/Universal";
-import Webmail from "./components/Webmail";
-import { Anything } from "./components/Anything";
-import { StudioPane } from "./components/StudioPane";
-import { Builder } from "./components/Builder";
-import { ProjectSeo } from "./components/ProjectSeo";
-import { Anatomy } from "./components/Anatomy";
-import { Answers } from "./components/Answers";
-import { Chalkboard } from "./components/Chalkboard";
-import { Palette } from "./components/Palette";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import type { Command } from "./palette";
 import { PROJECTS } from "./atlas";
 import { describeSplit, readSplit, splitLabel, splitLayout, splitTitle, writeSplit } from "./splitView";
 /* three.js is ~700kB; nobody pays for it until they ask for the space. */
 const Atlas = lazy(() => import("./components/Atlas").then((module) => ({ default: module.Atlas })));
 const City = lazy(() => import("./components/City"));
+
+const Deploys = lazy(() => import("./components/Deploys").then((module) => ({ default: module.Deploys })));
+
+const Projects = lazy(() => import("./components/Projects").then((module) => ({ default: module.Projects })));
+
+const Features = lazy(() => import("./components/Features").then((module) => ({ default: module.Features })));
+
+const Packs = lazy(() => import("./components/Packs").then((module) => ({ default: module.Packs })));
+
+const Search = lazy(() => import("./components/Search").then((module) => ({ default: module.Search })));
+
+const Draft = lazy(() => import("./components/Draft").then((module) => ({ default: module.Draft })));
+
+const Resources = lazy(() => import("./components/Resources").then((module) => ({ default: module.Resources })));
+
+const Standards = lazy(() => import("./components/Standards").then((module) => ({ default: module.Standards })));
+
+const Pitch = lazy(() => import("./components/Pitch").then((module) => ({ default: module.Pitch })));
+
+const PageAudit = lazy(() => import("./components/PageAudit"));
+
+const Universal = lazy(() => import("./components/Universal"));
+
+const Webmail = lazy(() => import("./components/Webmail"));
+
+const Anything = lazy(() => import("./components/Anything").then((module) => ({ default: module.Anything })));
+
+const StudioPane = lazy(() => import("./components/StudioPane").then((module) => ({ default: module.StudioPane })));
+
+const Builder = lazy(() => import("./components/Builder").then((module) => ({ default: module.Builder })));
+
+const ProjectSeo = lazy(() => import("./components/ProjectSeo").then((module) => ({ default: module.ProjectSeo })));
+
+const Anatomy = lazy(() => import("./components/Anatomy").then((module) => ({ default: module.Anatomy })));
+
+const Answers = lazy(() => import("./components/Answers").then((module) => ({ default: module.Answers })));
+
+const Chalkboard = lazy(() => import("./components/Chalkboard").then((module) => ({ default: module.Chalkboard })));
+
+const Palette = lazy(() => import("./components/Palette").then((module) => ({ default: module.Palette })));
 
 type Tab =
   | "projects"
@@ -660,6 +700,7 @@ export function App() {
       {error && <p className="error" role="alert">{error}</p>}
 
       {!token && REPO_TABS.has(tab) && <KeyNeeded onSubmit={unlock} error={error} tab={active.label} />}
+      <Suspense fallback={<p className="muted">Opening this Studio panel…</p>}>
       {repos && tab === "projects" && <Projects token={token} repos={repos} />}
       {repos && tab === "packs" && <Packs token={token} repos={repos} />}
       {repos && tab === "features" && <Features token={token} repos={repos} />}
@@ -681,6 +722,7 @@ export function App() {
       {tab === "deploys" && <Deploys />}
       {tab === "webmail" && <Webmail />}
       {tab === "anything" && <Anything />}
+      </Suspense>
       {tab === "atlas" && !spaceBeside && (
         <Suspense fallback={<p className="atlas-boot">Loading the space…</p>}>
           <Atlas onClose={() => setTab(token || !REPO_TABS.has(returnTab) ? returnTab : "resources")} />
@@ -704,7 +746,7 @@ export function App() {
         </Suspense>
       )}
 
-      {palette && <Palette commands={commands} onClose={() => setPalette(false)} />}
+      {palette && <Suspense fallback={null}><Palette commands={commands} onClose={() => setPalette(false)} /></Suspense>}
 
       <footer className="foot">
         <p>
@@ -727,7 +769,7 @@ export function App() {
           style={{ width: splitLayout(true, windowWidth).direction === "row" ? `${splitLayout(true, windowWidth).spaceWidth}px` : undefined }}
           aria-label="The pane beside the tab"
         >
-          <StudioPane onClose={() => setSpaceBeside(false)} />
+          <Suspense fallback={<p className="atlas-boot">Opening the pane…</p>}><StudioPane onClose={() => setSpaceBeside(false)} /></Suspense>
         </aside>
       )}
     </div>

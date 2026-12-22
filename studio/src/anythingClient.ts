@@ -6,6 +6,7 @@
  * a network and a third party's release schedule to get here.
  */
 import { APEX_AUDIT_BRIEF } from "./anythingAudit";
+import { actionToken } from "./actionToken";
 import {
   ME_PATH,
   PROJECTS_PATH,
@@ -329,7 +330,7 @@ export async function sendBrief(
   try {
     const response = await fetch("/api/anything", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-studio-action-token": actionToken() },
       body: JSON.stringify({ generate: { projectId, prompt } }),
     });
     const body = (await response.json().catch(() => null)) as Record<string, unknown> | null;

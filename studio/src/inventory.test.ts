@@ -56,7 +56,7 @@ describe("project inventory", () => {
     expect(storage?.unrecorded).toBe(false);
     const form = inventory.features.find((feature) => feature.id === "booking-form-deposits");
     expect(form?.evidence).toContain("src/components/Booking.tsx");
-    expect(form?.version).toBe("1.0.1");
+    expect(form?.version).toBe("1.0.2");
   });
 
   it("calls out a feature that is present but not recorded", () => {

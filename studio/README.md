@@ -45,6 +45,7 @@ which broke the Vercel build until it was pinned — leave the file and the lock
 1. Vercel → **Add New → Project** → same repository.
 2. **Root Directory: `studio`.** Framework preset Vite. Build `npm run build`, output `dist`.
 3. Environment variables:
+   - `STUDIO_ACTION_TOKEN` — a long random secret required for paid drafting, Anything builds and confirmed DNS writes. Operators enter it when prompted; it stays in tab sessionStorage. Without it those operations are refused.
    - `ANTHROPIC_API_KEY` — only needed for the Agent tab. Without it the other tabs still work and the agent answers with a clear 503.
    - `STUDIO_MODEL` — optional, defaults to `claude-sonnet-4-5`.
    - `GITHUB_TOKEN` — a read-only personal access token, so the Projects tab can read GitHub without anyone pasting a token into a browser. Without it the gate appears and asks for one, exactly as before.
