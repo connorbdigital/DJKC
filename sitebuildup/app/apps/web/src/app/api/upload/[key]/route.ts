@@ -59,5 +59,8 @@ async function GET(_request: Request, { params }: RouteContext) {
   });
 }
 
-const v1GET = adaptV1Route(GET, (params: { "key": string }) => params);
+/* The mapper must be async: adaptV1Route passes its result straight into the
+   handler as `params`, and GET awaits it (Next 16 params are a Promise). A
+   plain mapper returns the object itself, which TS rejects here. */
+const v1GET = adaptV1Route(GET, async (params: { "key": string }) => params);
 export { v1GET as GET };

@@ -2,7 +2,9 @@
 
 import * as React from 'react';
 import * as RechartsPrimitive from 'recharts';
-import type { TooltipValueType } from 'recharts';
+/* recharts 3.x (what the lockfile installs) no longer exports TooltipValueType;
+   this is the shape it had in 2.x, and all this file needs. */
+type TooltipValueType = number | string | Array<number | string>;
 
 import { cn } from '@/lib/utils';
 
