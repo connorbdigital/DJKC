@@ -1,6 +1,5 @@
 // @ts-nocheck
 "use client";
-import { useState, useEffect } from "react";
 
 /* Example gallery: no client names are shown until a client agrees to be
    named (the ASOS/Monzo/Gymshark wall that stood here was invented), and the
@@ -13,24 +12,8 @@ const stats = [
   { value: "£795", label: "Websites from" },
 ];
 
-const notifications = []; // Live-activity theatre removed: no bookings to announce.
 
 export default function AgencyProofHero() {
-  const [notifIdx, setNotifIdx] = useState(0);
-  const [showNotif, setShowNotif] = useState(true);
-  useEffect(() => {
-    const t = setInterval(() => {
-      setShowNotif(false);
-      setTimeout(() => {
-        setNotifIdx((i) => (i + 1) % notifications.length);
-        setShowNotif(true);
-      }, 400);
-    }, 4000);
-    return () => clearInterval(t);
-  }, []);
-
-  const n = notifications[notifIdx];
-
   return (
     <div
       style={{
@@ -80,67 +63,7 @@ export default function AgencyProofHero() {
         🏆 Variant 1: Agency Proof
       </div>
 
-      {/* Live notification */}
-      <div
-        style={{
-          position: "fixed",
-          bottom: "24px",
-          left: "24px",
-          zIndex: 50,
-          transition: "all 0.4s ease",
-          opacity: showNotif ? 1 : 0,
-          transform: showNotif ? "translateY(0)" : "translateY(16px)",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-            background: "rgba(15,15,30,0.95)",
-            border: "1px solid rgba(255,255,255,0.12)",
-            borderRadius: "16px",
-            padding: "12px 16px",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
-            maxWidth: "320px",
-          }}
-        >
-          <span style={{ fontSize: "28px" }}>{n.avatar}</span>
-          <div>
-            <p
-              style={{
-                fontSize: "12px",
-                color: "rgba(255,255,255,0.9)",
-                fontWeight: 600,
-                margin: 0,
-              }}
-            >
-              {n.name}
-            </p>
-            <p
-              style={{
-                fontSize: "11px",
-                color: "rgba(255,255,255,0.5)",
-                margin: 0,
-              }}
-            >
-              {n.action} · {n.time}
-            </p>
-          </div>
-          <div
-            style={{
-              width: "8px",
-              height: "8px",
-              borderRadius: "50%",
-              background: "#22c55e",
-              flexShrink: 0,
-              boxShadow: "0 0 8px #22c55e",
-            }}
-          />
-        </div>
-      </div>
+      {/* Live-activity toast removed with the fake notifications above. */}
 
       <div
         style={{
