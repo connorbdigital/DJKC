@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap">
   <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/cloud-ui.css">
   <script>
     (function () {
       try {
@@ -20,6 +21,7 @@
   </script>
 </head>
 <body>
+<div id="crm-app" hidden>
 <header class="topbar">
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">S</div>
@@ -43,7 +45,7 @@
 
 <main id="view-dashboard" class="view active">
   <section class="kpis" id="kpis">
-    <div class="kpi loading-card"><div class="v">…</div><div class="l">Loading CRM data</div><div class="d">Decompressing local database</div></div>
+    <div class="kpi loading-card"><div class="v">…</div><div class="l">Loading private workspace</div><div class="d">Waiting for authenticated cloud data</div></div>
   </section>
 
   <section class="card">
@@ -496,6 +498,94 @@
   </section>
 </main>
 
+<main id="view-client-profile" class="view">
+  <section class="card client-profile-header">
+    <div class="client-profile-head">
+      <div>
+        <p class="eyebrow">INTERNAL CLIENT REPORT</p>
+        <h1 id="client-page-name">Client</h1>
+        <p id="client-page-meta" class="muted"></p>
+      </div>
+      <div class="client-page-actions">
+        <button class="btn ghost sm" id="client-page-back" type="button">Back to leads</button>
+        <button class="btn primary sm" id="client-page-open-lead" type="button">Lead details &amp; call log</button>
+      </div>
+    </div>
+    <div class="chip-row" id="client-page-badges"></div>
+  </section>
+
+  <nav id="client-service-quickbar" class="client-service-quickbar" aria-label="Client audit and service shortcuts"></nav>
+
+  <section id="client-audit-section" class="card">
+    <div class="card-head">
+      <div>
+        <h2>Website audit record</h2>
+        <p class="muted small">All audit fields available in the CRM export are shown below. This is not a claim that every listed check was recently rerun.</p>
+      </div>
+      <span id="client-audit-status" class="client-audit-status">Not loaded</span>
+    </div>
+    <div id="client-audit-coverage" class="crm-safety-note"></div>
+    <dl id="client-audit-facts" class="client-fact-grid"></dl>
+    <h3>Stored issue details</h3>
+    <div id="client-audit-issues" class="client-audit-issues"></div>
+    <p id="client-audit-caveat" class="muted small"></p>
+  </section>
+
+  <div class="grid-2 client-profile-grid">
+    <section id="client-service-section" class="card">
+      <div class="card-head">
+        <div>
+          <h2>Service possibilities</h2>
+          <p class="muted small">Ranked prompts based on the recorded trade, website need and available technical signals—not promises or a confirmed diagnosis.</p>
+        </div>
+      </div>
+      <div id="client-page-offers" class="crm-service-catalog"></div>
+      <div class="detail-actions">
+        <button class="btn primary sm" id="client-page-save-offers" type="button">Save selected ideas</button>
+        <button class="btn ghost sm" id="client-page-copy-offers" type="button">Copy offer summary</button>
+      </div>
+      <p class="muted small">Listed services and proposed ideas are labelled separately. Confirm current scope and prices before quoting.</p>
+    </section>
+
+    <section id="client-evidence-section" class="card">
+      <div class="card-head">
+        <div>
+          <h2>Source-backed business checks</h2>
+          <p class="muted small">These are separate from the website scan. Each finding should retain its source URL, check date, status and any uncertainty.</p>
+        </div>
+      </div>
+      <div id="client-verification-coverage" class="crm-safety-note"></div>
+      <div id="client-page-verifications" class="client-evidence-list"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Proposed CRM changes</h2>
+        <p class="muted small">Proposals are review-only and are never applied automatically.</p>
+      </div>
+    </div>
+    <div id="client-page-proposals" class="client-evidence-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>What the audit checks</h2>
+        <p class="muted small">The legacy export has limited fields. The checklist below describes what to verify in a fresh manual review; it does not mean those checks have already been completed.</p>
+      </div>
+    </div>
+    <div class="client-check-grid">
+      <div><b>Site access</b><p>Confirm the recorded website URL, redirects and whether a normal browser can load it. A timeout, bot block or rate limit is not proof that a site is down.</p></div>
+      <div><b>Technical and on-page basics</b><p>Review mobile layout, loading/performance, page titles and descriptions, headings, indexability, sitemap/robots and structured data where available.</p></div>
+      <div><b>Usability and conversion</b><p>Check navigation, readability, accessibility basics, contact/enquiry paths, calls to action and whether key services and service areas are clear.</p></div>
+      <div><b>Business facts</b><p>Check identity, trading status, services, area, address, public phones/email, website and contact person against suitable sources. Record links, dates and conflicts.</p></div>
+    </div>
+    <p class="crm-safety-note">The stored legacy score is not a Google ranking. The current export does not include a source URL or checked date for those technical scans, and it does not contain a full page-by-page performance, accessibility or search-ranking report.</p>
+  </section>
+</main>
+
 <div id="modal-backdrop" class="hidden">
   <div id="modal-detail" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="d-name">
     <div class="modal-head">
@@ -504,6 +594,7 @@
         <span class="mono small muted" id="d-step-info"></span>
       </div>
       <div class="modal-head-btns">
+        <button class="btn primary sm" id="crm-open-client-page" type="button">Client page</button>
         <button class="btn ghost sm" id="d-prev" type="button" title="Previous lead (Left arrow)">Prev</button>
         <button class="btn ghost sm" id="d-next" type="button" title="Next lead (Right arrow)">Next</button>
         <button class="btn ghost sm" id="d-close" type="button" aria-label="Close">Close</button>
@@ -522,6 +613,13 @@
       </div>
 
       <div class="pitch-box" id="d-pitch"></div>
+
+      <section id="crm-lead-offers" class="card crm-lead-offers">
+        <div class="card-head"><div><h3>SiteBuildUp service ideas for this lead</h3><p class="muted small">Suggestions use the lead’s trade, website need and stored technical check where available. Legacy checks have no verified source URL or check date, so recheck findings before relying on them. These are prompts to qualify—not claims about the business. The older call pitch above may contain hard-coded prices; confirm all current packages before quoting.</p></div><button class="btn ghost sm" id="crm-offer-catalog-toggle" type="button">Show all services</button></div>
+        <div id="crm-offer-price-note" class="crm-offer-note">Site pages currently show different starting prices for some services. Confirm the live package before pitching.</div>
+        <div id="crm-offer-recommendations" class="crm-offer-grid"></div>
+        <div class="detail-actions"><button class="btn primary sm" id="crm-offers-save" type="button">Save selected ideas to this lead</button><button class="btn ghost sm" id="crm-offers-copy" type="button">Copy offer summary</button></div>
+      </section>
 
       <div class="detail-grid">
         <div class="field"><label for="d-f-name">Business name</label><input id="d-f-name"></div>
@@ -668,7 +766,7 @@
       </div>
       <hr class="sep">
       <h3>Backup &amp; transfer</h3>
-      <p class="muted small">Notes, edits, TPS checks, and added leads are stored locally in this browser. Export a JSON backup to move between devices.</p>
+      <p id="crm-backup-description" class="muted small">Lead records and CRM activity sync to your authenticated Supabase workspace. Export a private JSON backup before account or data changes; keep the downloaded file secure.</p>
       <div class="detail-actions">
         <button class="btn ghost sm" id="s-backup" type="button">Export JSON backup</button>
         <button class="btn ghost sm" id="s-restore-btn" type="button">Import JSON backup</button>
@@ -686,8 +784,13 @@
 <datalist id="needs-list"></datalist>
 
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</div>
+<div id="crm-auth-gate" class="auth-gate" role="main" aria-live="polite"></div>
 
-<script src="static/data.js"></script>
+<script src="static/config.js"></script>
+<script src="static/cloud-boot.js"></script>
+<script src="static/local-workspace.js"></script>
+<script src="static/features.js"></script>
 <script src="static/shim.b64.js"></script>
 <script src="static/app.b64.js"></script>
 <script>
@@ -698,27 +801,9 @@
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return bytes;
   }
-  function concatData() {
-    var parts = [];
-    var total = 0;
-    for (var i = 1; i <= 6; i++) {
-      var b64 = window["__DATA_PART" + i + "__"];
-      if (!b64) throw new Error("data chunk " + i + " missing");
-      var bytes = b64ToBytes(b64);
-      parts.push(bytes);
-      total += bytes.length;
-    }
-    var out = new Uint8Array(total);
-    var offset = 0;
-    for (var p = 0; p < parts.length; p++) {
-      out.set(parts[p], offset);
-      offset += parts[p].length;
-    }
-    return out;
-  }
   function gunzipText(bytes) {
     if (typeof DecompressionStream === "undefined") {
-      return Promise.reject(new Error("Browser lacks DecompressionStream (needs Safari 16.4+, Chrome 80+, or Firefox 113+)"));
+      return Promise.reject(new Error("Browser lacks DecompressionStream (Safari 16.4+, Chrome 80+, or Firefox 113+ required)."));
     }
     var stream = (typeof Blob !== "undefined" && Blob.prototype && typeof Blob.prototype.stream === "function")
       ? new Blob([bytes]).stream()
@@ -726,42 +811,60 @@
     return new Response(stream.pipeThrough(new DecompressionStream("gzip"))).text();
   }
   function injectScript(code) {
-    var s = document.createElement("script");
-    s.textContent = code;
-    document.body.appendChild(s);
+    var script = document.createElement("script");
+    script.textContent = code;
+    document.body.appendChild(script);
     return Promise.resolve();
   }
-  function fail(msg) {
-    var root = document.getElementById("view-dashboard");
-    var card = document.createElement("div");
-    card.className = "card warn-card";
-    var h = document.createElement("h2");
-    h.textContent = msg;
-    var p = document.createElement("p");
-    p.textContent = "Try refreshing the page. If this persists on an older browser, update Safari/Chrome or open on desktop.";
-    card.appendChild(h);
-    card.appendChild(p);
-    root.innerHTML = "";
-    root.appendChild(card);
+  function fail(error) {
+    if (window.CRMCloudBoot && window.CRMCloudBoot.showError) window.CRMCloudBoot.showError(error);
+    else {
+      var gate = document.getElementById("crm-auth-gate");
+      if (gate) gate.textContent = "CRM startup failed: " + (error && error.message ? error.message : error);
+    }
+    if (window.CRMLocalWorkspace && window.CRMLocalWorkspace.mount) {
+      window.CRMLocalWorkspace.mount(error && error.message ? error.message : String(error || "CRM startup failed."));
+    }
   }
-  try {
-    gunzipText(concatData())
-      .then(function (txt) {
-        window.__CRM_DATA__ = JSON.parse(txt);
-        if (!window.__SHIM_B64__) throw new Error("shim bundle missing");
-        return gunzipText(b64ToBytes(window.__SHIM_B64__));
-      })
-      .then(function (shimCode) { return injectScript(shimCode); })
+  function bootWorkspace(state) {
+    if (!state) return null;
+    if (!window.__SHIM_B64__ || !window.__APP_B64__) throw new Error("CRM application bundle is missing.");
+    var localMode = state.mode === "local";
+    window.__CRM_DATA__ = state.data;
+    return gunzipText(b64ToBytes(window.__SHIM_B64__))
+      .then(injectScript)
       .then(function () {
-        if (!window.__APP_B64__) throw new Error("app bundle missing");
+        if (localMode) window.CRMLocalWorkspace.attach();
+        else window.CRMCloudBoot.attachSync();
         return gunzipText(b64ToBytes(window.__APP_B64__));
       })
-      .then(function (appCode) { return injectScript(appCode); })
-      .catch(function (e) {
-        fail("Data failed to load: " + (e && e.message ? e.message : e));
+      .then(injectScript)
+      .then(function () {
+        document.getElementById("crm-auth-gate").classList.add("hidden");
+        document.getElementById("crm-app").hidden = false;
+        setTimeout(function () {
+          if (localMode) window.CRMLocalWorkspace.onAppReady();
+          else window.CRMCloudBoot.onAppReady();
+          if (window.CRMFeatures) window.CRMFeatures.init();
+        }, 0);
       });
-  } catch (e) {
-    fail("Data failed to load: " + (e && e.message ? e.message : e));
+  }
+  if (window.CRMLocalWorkspace && window.CRMLocalWorkspace.isRequested()) {
+    Promise.resolve()
+      .then(function () { return window.CRMLocalWorkspace.start(); })
+      .then(bootWorkspace)
+      .catch(fail);
+  } else {
+    Promise.resolve()
+      .then(function () { return window.CRMCloudBoot.start(); })
+      .then(function (state) {
+        if (!state) {
+          if (window.CRMLocalWorkspace) window.CRMLocalWorkspace.mount();
+          return null;
+        }
+        return bootWorkspace(state);
+      })
+      .catch(fail);
   }
 })();
 </script>
