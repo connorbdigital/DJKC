@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If it were started again | The Studio</title>
+<meta name="description" content="sitebuildup, DJKC and the Atlas, rebuilt on paper: one source per fact, rooms computed from a registry, one renderer.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#07040d;color:#f4efff;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:34px 20px 90px}
+a{color:#8ef0d0}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 18px}
+h2{font-size:21px;margin:34px 0 8px;border-top:1px solid #ffffff1f;padding-top:20px}
+h3{font-size:16px;margin:24px 0 6px;color:#cfc2e0}
+p{margin:0 0 12px}
+li{margin:3px 0 3px 18px}
+code{font-family:ui-monospace,monospace;font-size:.86em;color:#b9a5ff;background:#ffffff10;padding:1px 4px;border-radius:4px}
+pre{background:#0d0a14;border:1px solid #ffffff1a;border-radius:10px;padding:14px;overflow:auto}
+pre code{background:none;color:#cfc2e0}
+table{border-collapse:collapse;width:100%;margin:10px 0 18px;font-size:14px}
+th,td{border-bottom:1px solid #ffffff1a;text-align:left;padding:7px 8px}
+th{color:#9d8db6;font-weight:600}
+hr{border:0;border-top:1px solid #ffffff14;margin:26px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>If it were started again</h1>
+
+<p>Written 2026-11-20, after auditing sitebuildup.co.uk twice in one day, DJKC for the</p>
+<p>first time, and after the Studio's own Atlas reached ten districts and twenty-four</p>
+<p>pages. Each section answers the same question: **knowing what we know now, what</p>
+<p>would you build, in what order, and what would you refuse to build again.**</p>
+
+<p>The short answer for all three is the same, and it is not about design: **one</p>
+<p>source per fact, and everything else derived.** Every problem found this week is a</p>
+<p>fact written down in more than one place.</p>
+
+<hr>
+
+<h2>sitebuildup.co.uk</h2>
+
+<p><strong>What it is:</strong> 25 pages and 32 posts, six services, twenty-four packages, a</p>
+<p>calculator, a comparison table, a portfolio, a blog — and an agency claim of 750+</p>
+<p>projects next to an about page that says 200+.</p>
+
+<h3>What I would build</h3>
+
+<p>One server-rendered Next.js app. Not because React is right for an agency site but</p>
+<p>because the thing that keeps breaking is *generated* content — prices in tables,</p>
+<p>prices in cards, prices in calculators, prices in schema — and static HTML written</p>
+<p>by hand cannot keep four copies of a number in step.</p>
+
+<pre><code>
+content/
+
+  pricing.ts      the only place a price exists
+
+  claims.ts       every number with a `source` field that cannot be empty
+
+  clients.ts      real ones, with a URL and a permission date
+
+  services.ts     the six services, their pages, their schema
+
+app/
+
+  (marketing)/…   pages generated from content, never typed
+
+</code></pre>
+
+<p><strong>The rules I would enforce in tests, not in review:</strong></p>
+
+<li>A price renders only through <code>price("website.starter")</code>. A literal <code>£</code> in a</li>
+<p>   component fails the build.</p>
+<li>A claim renders only through <code>claim("projects-delivered")</code>, and <code>claims.ts</code></li>
+<p>   entries require <code>source</code> and <code>asOf</code>. A number with no source does not compile.</p>
+<li>A testimonial requires <code>client</code>, <code>url</code>, <code>quote</code>, <code>permissionOn</code>. Anything less</li>
+<p>   is an illustrative example and is labelled as one — DMCC 2024 is not a style</p>
+<p>   guide.</p>
+<li><code>sitemap.ts</code>, <code>llms.txt</code>, <code>llms-full.txt</code> and the JSON-LD are all generated from</li>
+<p>   <code>content/</code>, with <code>&lt;lastmod&gt;</code> from git, so they cannot drift from the pages.</p>
+
+<h3>What I would refuse to build again</h3>
+
+<li><strong>Twenty-four packages on one page.</strong> Three good ones, one comparison, one</li>
+<p>  calculator. The current list is impressive for ten seconds and paralysing after</p>
+<p>  that.</p>
+<li><strong>A calculator that starts from a different base than the table above it.</strong> One</li>
+<p>  calculator, reading <code>pricing.ts</code>, with the same numbers the table prints.</p>
+<li><strong><code>/about</code> and <code>/team</code> as two pages.</strong> One.</li>
+<li><strong>Stock photographs as clients.</strong> A photograph of a stranger beside an invented</li>
+<p>  company name is the single most expensive thing on the site, because it is the</p>
+<p>  one thing a buyer checks.</p>
+
+<h3>Order of work</h3>
+
+<li><code>pricing.ts</code> + the rule that fails the build on a literal price — <strong>one day</strong>,</li>
+<p>   fixes the three-way conflict on <code>/services/website-design</code>.</p>
+<li>Counters print their final number, animation moves a copy — <strong>an hour</strong>, fixes</li>
+<p>   "0+ Projects Delivered".</p>
+<li><code>claims.ts</code> with <code>source</code> required, and one real client to replace three stock</li>
+<p>   case studies — <strong>a week</strong>, and the week that changes the close rate.</p>
+<li><code>llms.txt</code> + sitemap <code>lastmod</code> + non-www fix in robots — <strong>half a day</strong>.</li>
+
+<hr>
+
+<h2>DJKC — kaysie.sitebuildup.co.uk</h2>
+
+<p><strong>What it is:</strong> the best-written property in the estate. One artist, three packages,</p>
+<p>nineteen pages, consistent prices, a real title, and a sitemap with dates on it.</p>
+
+<h3>What is actually wrong</h3>
+
+<p>Not the content. The <strong>navigation</strong>: nineteen pages and a header made of a logo and</p>
+<p>four social icons. <code>/prices</code>, <code>/shows</code>, <code>/coverage</code>, <code>/faq</code>, <code>/event-types</code> and</p>
+<p>seven occasion pages are reachable only by scrolling or by Google. The site's best</p>
+<p>asset — one page per occasion, each able to rank on its own — is unlinked from</p>
+<p>itself.</p>
+
+<p>The other two are mechanical: images are base64 inside the HTML (no caching, no</p>
+<p>image search, no responsive sizing), and the proof counters read as negative</p>
+<p>numbers without scripts (<code>-864% Promoters rebook</code>).</p>
+
+<h3>What I would build</h3>
+
+<li><strong><code>pages.ts</code> as the only list.</strong> Every page, its title, its nav label, its parent.</li>
+<p>  The header, the footer, the sitemap and the internal links are all generated from</p>
+<p>  it, so a page cannot exist and be unreachable.</p>
+<li><strong>A header that carries the money:</strong> Prices · Shows · Coverage · FAQ · About, with</li>
+<p>  the seven occasions in a menu and the price visible before the fold on mobile.</p>
+<li><strong>Images as files, three widths, lazy.</strong> Alt text names the venue, because the</li>
+<p>  photograph's job is to prove a night happened.</p>
+<li><strong>Counters that print the number.</strong> <code>&lt;span&gt;1058+&lt;/span&gt;</code> and an animation that</li>
+<p>  animates a *copy* when it is in view. Non-JS is the baseline, not a fallback.</p>
+<li><strong>A booking flow that echoes the quote</strong> on the confirmation, in the email, and in</li>
+<p>  the calendar invite — from <code>pricing.ts</code>, the same one the page reads.</p>
+
+<h3>Order of work</h3>
+
+<li>The menu — <strong>half a day</strong>, and it is the highest-return change in this document.</li>
+<li>Counters — <strong>an hour</strong>.</li>
+<li>Images out of base64 — <strong>two hours</strong>.</li>
+<li>The booking echo — <strong>a day</strong>.</li>
+
+<hr>
+
+<h2>The Studio and the Atlas</h2>
+
+<p><strong>What it is:</strong> 549 tests, ten districts, twenty-four pages, four site packs, a</p>
+<p>tree, a reader, holograms, plates and a shelf of 34 todos. Genuinely useful, and</p>
+<p>grown by addition one Tuesday at a time.</p>
+
+<h3>What went wrong in the growing</h3>
+
+<li><strong>Three overlapping ideas of "a page."</strong> <code>STUDIO_PAGES</code>, <code>/process/&lt;id&gt;.html</code> and</li>
+<p>   the Atlas's own <code>capability</code> nodes describe the same fourteen things three ways.</p>
+<p>   Every new page needs adding in two or three places.</p>
+<li><strong>Districts are hand-placed.</strong> <code>ARM_RADIUS</code>, <code>centre: [92, 10, 0]</code>, four columns</li>
+<p>   at <code>20 + row * 10</code> — the shape of the space is arithmetic in the file that builds</p>
+<p>   the nodes, so a new kind of thing means measuring by hand and hoping it does not</p>
+<p>   land inside a project.</p>
+<li><strong>Two renderers for one scene.</strong> WebGL for stars, CSS3D for panels. It was the</li>
+<p>   right call at ten panels; at a hundred it is two performance budgets, two layout</p>
+<p>   models and two accessibility stories.</p>
+<li><strong>The 3D came first.</strong> The list view exists, but the space is the product and the</li>
+<p>   list is the fallback. It should be the other way round: text is the product, the</p>
+<p>   space is the map of it.</p>
+
+<h3>How I would build it again</h3>
+
+<p><strong>1. A registry, and nothing else as truth.</strong></p>
+
+<pre><code>
+registry/
+
+  artifacts.ts    every file, page, site, pack, todo, template — stable ids
+
+  dates.ts        git dates, read at build, never typed
+
+  queries.ts      rooms = queries over artifacts
+
+</code></pre>
+
+<p>Every surface is a view of that registry: the Atlas, the pages district, the tree,</p>
+<p><code>/process/index.txt</code>, <code>llms.txt</code>, the sitemap, the screenshots manifest. Adding a</p>
+<p>page to the registry adds it to the room, the menu, the tree and the sitemap, and a</p>
+<p>test asserts that every artifact in the registry is reachable and every reachable</p>
+<p>thing is in the registry.</p>
+
+<p><strong>2. Rooms are computed, not placed.</strong></p>
+
+<pre><code>
+const rooms = [
+
+  { id: "library",  of: (a) =&gt; a.kind === "capability", layout: "shelf" },
+
+  { id: "pages",    of: (a) =&gt; a.kind === "page",       layout: "wall" },
+
+  { id: "packs",    of: (a) =&gt; a.kind === "pack",       layout: "ring" },
+
+];
+
+</code></pre>
+
+<p><code>layout</code> is a pure function — <code>(items, room) =&gt; positions</code> — unit-tested for</p>
+<p>non-overlap and for staying inside the room's radius. The space becomes a</p>
+<p>consequence of the data, and a new kind of thing gets a room by adding one line.</p>
+
+<p><strong>3. One renderer: instanced meshes, DOM only for the selected thing.</strong></p>
+
+<p>Stars become a single <code>InstancedMesh</code> with per-instance colour and a per-instance</p>
+<p>hover index. Text becomes one SDF atlas or a single DOM overlay for the label under</p>
+<p>the cursor — never a DOM element per node. The CSS3D site panels become textures on</p>
+<p>planes. Budget: draw calls in single figures, 60fps on a phone, no second layout</p>
+<p>model.</p>
+
+<p><strong>4. Text is the product.</strong></p>
+
+<p>The list view becomes the primary surface — a proper document: rooms as headings,</p>
+<p>artifacts as rows, each row opening the reader, each row keyboard-reachable. The 3D</p>
+<p>space is a *view* of the same document, like a map of a city you can also read</p>
+<p>about. A feature is not done until it works with JavaScript off and a screen reader</p>
+<p>on.</p>
+
+<p><strong>5. The build emits the estate.</strong></p>
+
+<p>One <code>npm run build</code> produces: the app, <code>/process/*.html</code>, <code>/process/index.html</code> +</p>
+<p><code>.txt</code>, <code>/templates/*</code>, <code>llms.txt</code>, <code>llms-full.txt</code>, <code>sitemap.xml</code> with <code>lastmod</code>,</p>
+<p><code>atlas.json</code>, and the screenshot manifest. Every one of those is a projection of the</p>
+<p>registry, so none of them can disagree with each other.</p>
+
+<h3>What I would keep, without hesitation</h3>
+
+<li><strong>Dates from git.</strong> The best decision in this codebase: a page cannot flatter its</li>
+<p>  own age.</p>
+<li><strong>Tests as the contract.</strong> <code>siteTemplates.test.ts</code> proves the seven businesses;</li>
+<p>  <code>sitePacks.test.ts</code> proves a finding has evidence; <code>studioPages.test.ts</code> proves the</p>
+<p>  district only lists pages that exist. That is why the audit can be trusted.</p>
+<li><strong>The rule that every suggestion goes in the todo</strong>, reviewed against the chat.</li>
+<li><strong>The reader and the tree.</strong> Reading at the size of the window, and a tree for</li>
+<p>  "what is all of this?" — those two are the reason the space is more than a demo.</p>
+
+<h3>Order of work, if it were restarted this week</h3>
+
+<table>
+<tr><th>Day</th><th>What</th></tr>
+<tr><td>1</td><td><code>registry/artifacts.ts</code> — enumerate everything, ids and git dates, plus the "every artifact is reachable" test</td></tr>
+<tr><td>2</td><td>Rooms as queries + pure layout functions, with non-overlap tests</td></tr>
+<tr><td>3–4</td><td>Instanced stars, colour per kind, hover index, one label overlay</td></tr>
+<tr><td>5</td><td>The list as a document: rooms, rows, reader, keyboard</td></tr>
+<tr><td>6</td><td>The build emitting the estate: pages, tree, llms, sitemap, atlas.json</td></tr>
+<tr><td>7</td><td>Delete: the second renderer, the hand-placed arms, the duplicate page lists</td></tr>
+</table>
+
+<p>A week, and afterwards adding a thing is one entry — which is the property this</p>
+<p>codebase has never had.</p>
+
+<hr>
+
+<h2>The one sentence</h2>
+
+<p>**sitebuildup needs its numbers in one place; DJKC needs a menu; the Studio needs a</p>
+<p>registry and one renderer instead of three views of three lists.**</p>
+
+</div>
+</body>
+</html>

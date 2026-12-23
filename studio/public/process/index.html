@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The library as a tree | The Studio</title>
+<meta name="description" content="16 processes on 7 shelves, with the page for every one.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#07040d;color:#f4efff;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:820px;margin:0 auto;padding:34px 20px 90px}
+a{color:#8ef0d0;text-decoration:none}
+a:hover{color:#fff}
+h1{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+p.lede{color:#a99cbd;margin:0 0 26px}
+h2{font-size:15px;margin:26px 0 2px;color:#fff}
+p.blurb{color:#8d81a4;font-size:13px;margin:0 0 8px 26px}
+ul{list-style:none;margin:0 0 4px 26px;padding:0}
+li{padding:1px 0;color:#cfc2e0;font-size:13.5px}
+li .rule{color:#6b5f7f}
+li a{color:#e7dcff}
+li code{color:#6b5f7f;font-size:12px;margin-left:8px}
+footer{margin-top:34px;color:#6b5f7f;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>The library — 16 processes on 7 shelves</h1>
+<p class="lede">The same tree the Atlas draws, written down. Every process has a page; click one to read it.</p>
+<h2>├─ Bookings &amp; enquiries — 2</h2>
+<p class="blurb">Taking the enquiry, quoting it, and answering questions before it.</p>
+<ul>
+<li><span class="rule">└─</span> <a href="./booking-form-deposits.html">Booking form with Stripe deposits</a><code>/process/booking-form-deposits.html</code></li>
+<li><span class="rule">└─</span> <a href="./booking-chat.html">Booking chat</a><code>/process/booking-chat.html</code></li>
+</ul>
+<h2>├─ Running the desk — 5</h2>
+<p class="blurb">What happens after somebody says yes: the desk, holds, alerts, the calendar.</p>
+<ul>
+<li><span class="rule">└─</span> <a href="./deploy-window.html">The deploy window</a><code>/process/deploy-window.html</code></li>
+<li><span class="rule">└─</span> <a href="./booking-desk.html">Token-gated admin desk</a><code>/process/booking-desk.html</code></li>
+<li><span class="rule">└─</span> <a href="./blocked-dates.html">Blocked dates</a><code>/process/blocked-dates.html</code></li>
+<li><span class="rule">└─</span> <a href="./notifications.html">Email notifications</a><code>/process/notifications.html</code></li>
+<li><span class="rule">└─</span> <a href="./calendar-feed.html">Public calendar feed</a><code>/process/calendar-feed.html</code></li>
+</ul>
+<h2>├─ Marketing — 2</h2>
+<p class="blurb">Keeping in touch — the list, the sign-up card, the reasons to come back.</p>
+<ul>
+<li><span class="rule">└─</span> <a href="./mailing-list.html">Database-backed mailing list</a><code>/process/mailing-list.html</code></li>
+<li><span class="rule">└─</span> <a href="./page-audit.html">A page checker for SEO, AEO and GEO</a><code>/process/page-audit.html</code></li>
+</ul>
+<h2>├─ Store &amp; catalogue — 3</h2>
+<p class="blurb">Selling things: prices, a catalogue, a cart, feeds and the pages products live on.</p>
+<ul>
+<li><span class="rule">└─</span> <a href="./wordpress-bridge.html">The WordPress bridge</a><code>/process/wordpress-bridge.html</code></li>
+<li><span class="rule">└─</span> <a href="./store-core.html">Storefront core: prices, catalogue, cart, checkout audit</a><code>/process/store-core.html</code></li>
+<li><span class="rule">└─</span> <a href="./supplier-catalogue.html">Product catalogue from a supplier CSV</a><code>/process/supplier-catalogue.html</code></li>
+</ul>
+<h2>├─ Design &amp; conversion — 2</h2>
+<p class="blurb">How it looks and how it nudges: colour, the booking bar, the small mechanics.</p>
+<ul>
+<li><span class="rule">└─</span> <a href="./sticky-cta-bar.html">Sticky booking bar</a><code>/process/sticky-cta-bar.html</code></li>
+<li><span class="rule">└─</span> <a href="./theme-colour.html">Section-following browser colour</a><code>/process/theme-colour.html</code></li>
+</ul>
+<h2>├─ Search &amp; AI answers — 1</h2>
+<p class="blurb">Being found and being quoted: real HTML pages, sitemaps, structured data.</p>
+<ul>
+<li><span class="rule">└─</span> <a href="./static-seo-pages.html">Crawlable static pages</a><code>/process/static-seo-pages.html</code></li>
+</ul>
+<h2>└─ Data &amp; storage — 1</h2>
+<p class="blurb">The boring layer everything else stands on.</p>
+<ul>
+<li><span class="rule">└─</span> <a href="./storage-kv.html">Vercel KV storage layer</a><code>/process/storage-kv.html</code></li>
+</ul>
+<footer>Written by <code>scripts/write-process-pages.mts</code> from the library data. Plain text: <a href="./index.txt">index.txt</a></footer>
+</div>
+</body>
+</html>

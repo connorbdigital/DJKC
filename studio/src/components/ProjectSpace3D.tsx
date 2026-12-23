@@ -8,6 +8,7 @@ import { plateLayout } from "../plate";
 import { plateTexture } from "../plateDraw";
 import { arcPoints, framingFor, PLATE_HEIGHT, PLATE_WIDTH, ringLayout, ringRadius, toneFor, type Vec3 } from "../space3d";
 import { anatomyStack, disposeStack } from "../anatomyScene";
+import { holoFor, noteFor, type Holo } from "../projectHologram";
 import ProjectSpace from "./ProjectSpace";
 
 /**
@@ -83,7 +84,7 @@ function labelSprite(text: string, colour = "#f6f1ff", size = 0.34): THREE.Sprit
  * room's furniture: you can see at a glance what the app is made of, and the
  * sheets are the one thing in the room that always faces you.
  */
-function holoCard(text: string, accent: string, index: number): THREE.Sprite {
+function holoCard(text: string, accent: string, index: number, note?: string): THREE.Sprite {
   const width = 512;
   const height = 288;
   const canvas = document.createElement("canvas");
@@ -163,12 +164,150 @@ function holoCard(text: string, accent: string, index: number): THREE.Sprite {
     ctx.fillText(entry, 30, 118 + index_ * (size + 8));
   });
 
+  /* What the part is for. A name alone is a label; the note is the difference
+     between "deposit.ts" and knowing it is the thing that takes the money. */
+  if (note) {
+    const below = 118 + Math.min(lines.length, 3) * (size + 8) + 12;
+    ctx.font = `400 22px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`;
+    ctx.fillStyle = "rgba(214, 206, 240, 0.78)";
+    const words = note.split(/\s+/);
+    let line = "";
+    let drawn = 0;
+    for (const word of words) {
+      const attempt = line ? `${line} ${word}` : word;
+      if (ctx.measureText(attempt).width > width - 60 && line) {
+        ctx.fillText(line, 30, below + drawn * 28);
+        drawn += 1;
+        line = word;
+        if (drawn >= 3) break;
+      } else {
+        line = attempt;
+      }
+    }
+    if (line && drawn < 3) ctx.fillText(line, 30, below + drawn * 28);
+  }
+
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
   const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
   const sprite = new THREE.Sprite(material);
   sprite.scale.set(4.0, 2.25, 1);
+  return sprite;
+}
+
+/**
+ * The project itself, as one sheet of glass: what is actually in it.
+ *
+ * The room had a hologram per part and nothing that said what the project *is*,
+ * so a project with forty parts read as forty glowing rectangles. This hangs one
+ * sheet beside the hub, built from the project's own pages and parts — the same
+ * `holoFor` the Where tab draws in HTML — so the room and the list show the same
+ * contents. It is deliberately off to one side: the page you are standing next to
+ * keeps its poster, and this is the index beside it.
+ */
+function projectSheet(holo: Holo): THREE.Sprite {
+  const width = 640;
+  const height = 860;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d")!;
+
+  const wash = ctx.createLinearGradient(0, 0, width, height);
+  wash.addColorStop(0, "rgba(30, 46, 82, 0.72)");
+  wash.addColorStop(0.6, "rgba(16, 22, 44, 0.52)");
+  wash.addColorStop(1, "rgba(9, 13, 26, 0.34)");
+  ctx.fillStyle = wash;
+  ctx.beginPath();
+  ctx.roundRect(6, 6, width - 12, height - 12, 26);
+  ctx.fill();
+
+  ctx.shadowColor = holo.tint;
+  ctx.shadowBlur = 30;
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = holo.tint;
+  ctx.beginPath();
+  ctx.roundRect(6, 6, width - 12, height - 12, 26);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(255,255,255,0.32)";
+  ctx.beginPath();
+  ctx.roundRect(9, 9, width - 18, height - 18, 24);
+  ctx.stroke();
+
+  /* The kicker: what kind of thing this is, and how much of it there is. */
+  ctx.fillStyle = holo.tint;
+  ctx.fillRect(34, 34, 74, 4);
+  ctx.font = "600 20px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.fillStyle = "rgba(220, 214, 242, 0.72)";
+  const kicker = [holo.kicker, holo.counts.pages ? `${holo.counts.pages} pages` : null, holo.counts.parts ? `${holo.counts.parts} parts` : null]
+    .filter(Boolean)
+    .join(" · ")
+    .toUpperCase();
+  ctx.fillText(kicker, 34, 66);
+
+  /* The title, wrapped to two lines at most. */
+  ctx.font = "700 38px ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif";
+  ctx.fillStyle = "#f8f5ff";
+  const titleWords = holo.title.split(/\s+/);
+  const titleLines: string[] = [];
+  let titleLine = "";
+  for (const word of titleWords) {
+    const attempt = titleLine ? `${titleLine} ${word}` : word;
+    if (ctx.measureText(attempt).width > width - 76 && titleLine) {
+      titleLines.push(titleLine);
+      titleLine = word;
+    } else titleLine = attempt;
+  }
+  if (titleLine) titleLines.push(titleLine);
+  titleLines.slice(0, 2).forEach((entry, index_) => ctx.fillText(entry, 34, 112 + index_ * 44));
+
+  /* A hairline, then the contents: number, name, and what it is for. */
+  let y = 112 + Math.min(titleLines.length, 2) * 44 + 18;
+  ctx.strokeStyle = "rgba(255,255,255,0.16)";
+  ctx.beginPath();
+  ctx.moveTo(34, y);
+  ctx.lineTo(width - 34, y);
+  ctx.stroke();
+  y += 26;
+
+  for (const [index_, line] of holo.lines.entries()) {
+    ctx.font = "600 15px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillStyle = holo.tint;
+    ctx.fillText(String(index_ + 1).padStart(2, "0"), 34, y);
+
+    ctx.font = "600 23px ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif";
+    ctx.fillStyle = "#f3eeff";
+    ctx.fillText(line.label.length > 34 ? `${line.label.slice(0, 33)}…` : line.label, 78, y);
+
+    if (line.note) {
+      ctx.font = "400 18px ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif";
+      ctx.fillStyle = "rgba(207, 199, 230, 0.72)";
+      const note = line.note.length > 62 ? `${line.note.slice(0, 61)}…` : line.note;
+      ctx.fillText(note, 78, y + 22);
+      y += 50;
+    } else {
+      y += 30;
+    }
+  }
+
+  /* The footer: how much is not shown, and the address. Honest about both. */
+  ctx.font = "400 16px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.fillStyle = "rgba(207, 199, 230, 0.6)";
+  const foot = [holo.counts.shown < holo.counts.pages + holo.counts.parts ? `showing ${holo.counts.shown}` : null, holo.url?.replace(/^https?:\/\//, "") ?? "no address yet"]
+    .filter(Boolean)
+    .join(" · ");
+  ctx.fillText(foot, 34, height - 30);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
+  const sprite = new THREE.Sprite(material);
+  const scale = 1.55 + holo.height * 1.15;
+  sprite.scale.set(scale, scale * (height / width), 1);
   return sprite;
 }
 
@@ -395,6 +534,24 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
        hangs itself — a hologram with its name on it, above its own star. */
     const cards: THREE.Sprite[] = [];
 
+    /* The project itself, as one sheet of glass above the front page: its real
+       contents, with what each part is for. A room of stars says how many things
+       there are; this says what they are, which is the thing you cannot get from
+       a ring of dots no matter how many of them there are. */
+    const holo = holoFor(project);
+    if (holo.lines.length > 0) {
+      const sheet = projectSheet(holo);
+      const at: Vec3 = [0, 5.5 + sheet.scale.y / 2, -2.4];
+      sheet.position.set(...at);
+      scene.add(sheet);
+      cards.push(sheet);
+      const thread = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 1.1, 0),
+        new THREE.Vector3(at[0], at[1] - sheet.scale.y / 2, at[2]),
+      ]);
+      scene.add(new THREE.Line(thread, new THREE.LineBasicMaterial({ color: holo.tint, transparent: true, opacity: 0.4 })));
+    }
+
     /* The ring: one star, one poster, one label each. */
     const layout = ringLayout(seed.nodes.map((node) => node.id), { radius: ring });
     layout.forEach((item, index) => {
@@ -424,7 +581,8 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       if (moduleNames) {
         /* A hologram above the star, and a hairline down to it, so the sheet
            belongs to the star it is hanging over. */
-        const sprite = holoCard(moduleNames[index] ?? node.label, tone, index);
+        const partName = moduleNames[index] ?? node.label;
+        const sprite = holoCard(partName, tone, index, noteFor(project, partName));
         /* Two heights, alternating: on one ring the sheets read as a fence. */
         const lift = item.radius + (index % 2 === 0 ? 1.15 : 1.95);
         sprite.position.set(item.position[0], item.position[1] + lift, item.position[2]);

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Section-following browser colour — a process in the Studio library</title>
+<meta name="description" content="Updates the address-bar colour to the section in view, without touching the logo or favicon." />
+<link rel="canonical" href="https://studio-connorbdigital.vercel.app/process/theme-colour.html" />
+<meta name="robots" content="noindex, follow" />
+<meta property="og:title" content="Section-following browser colour" />
+<meta property="og:description" content="Updates the address-bar colour to the section in view, without touching the logo or favicon." />
+<meta property="og:url" content="https://studio-connorbdigital.vercel.app/process/theme-colour.html" />
+<meta property="og:image" content="https://studio-connorbdigital.vercel.app/shots/project-commerce.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Section-following browser colour","headline":"Section-following browser colour","description":"Updates the address-bar colour to the section in view, without touching the logo or favicon.","url":"https://studio-connorbdigital.vercel.app/process/theme-colour.html","inLanguage":"en-GB","version":"1.0.0","dateModified":"2026-12-23","author":{"@type":"Organization","name":"The Studio"},"about":{"@type":"SoftwareApplication","name":"KC Studio","applicationCategory":"BusinessApplication","url":"https://studio-connorbdigital.vercel.app"},"isPartOf":{"@type":"WebSite","name":"KC Studio","url":"https://studio-connorbdigital.vercel.app"},"keywords":"design"}</script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#07040d;color:#f4efff;font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#8ef0d0;text-decoration:none}
+a:hover{color:#fff}
+.wrap{max-width:880px;margin:0 auto;padding:26px 20px 72px}
+.top{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff1f;padding-bottom:16px;margin-bottom:32px}
+.brand{font:700 13px/1 ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:#fff;border:1px solid #7c5cff;padding:9px 11px;border-radius:8px}
+nav{display:flex;flex-wrap:wrap;gap:16px;font:500 12px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+nav a{color:#a99cbd}
+.eyebrow{font:500 11px/1 ui-monospace,monospace;letter-spacing:.3em;text-transform:uppercase;color:#b9a5ff;margin:0 0 14px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:21px;line-height:1.25;margin:38px 0 10px}
+h3{font-size:16px;margin:22px 0 6px}
+p{color:#d9cdf0;margin:0 0 14px;max-width:70ch}
+ul,ol{color:#d9cdf0;padding-left:20px;max-width:70ch}
+li{margin:0 0 7px}
+.lede{font-size:18px;color:#f0e8fa}
+.card{border:1px solid #ffffff1f;border-radius:16px;padding:18px 20px;margin:16px 0;background:#ffffff08}
+.warn{border-color:#ff2bd655;background:#ff2bd612}
+table{width:100%;border-collapse:collapse;margin:10px 0 8px;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #ffffff1a;vertical-align:top}
+th{font:500 10px/1.7 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9b8ab0}
+code{font:13px/1.5 ui-monospace,monospace;color:#8ef0d0;background:#ffffff0d;padding:1px 5px;border-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid #ffffff24;border-radius:999px;padding:4px 11px;font:500 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#c9bbd8}
+.foot{margin-top:48px;border-top:1px solid #ffffff1f;padding-top:18px;font-size:13px;color:#9b8ab0}
+.muted{color:#9b8ab0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://studio-connorbdigital.vercel.app/#atlas">The Studio</a>
+    <nav aria-label="Processes">
+      <a href="https://studio-connorbdigital.vercel.app/#atlas">Atlas</a>
+      <a href="https://studio-connorbdigital.vercel.app/#tab=processes">Processes</a>
+      <a href="#" aria-current="page">Design &amp; conversion</a>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">Design &amp; conversion · v1.0.0</p>
+    <h1>Section-following browser colour</h1>
+    <p class="lede">Updates the address-bar colour to the section in view, without touching the logo or favicon.</p>
+
+    <h2>Why it exists</h2>
+    <p>Small polish: browser chrome follows the section, so screenshots and shared links look deliberate. It never touches the logo or the favicon.</p>
+
+    <div class="card warn">
+      <h3 style="margin-top:0">What goes wrong without it</h3>
+      <p style="margin:0">Nothing breaks. The site simply looks less considered in the browsers that support it — which is most of them.</p>
+    </div>
+
+    <h2>The files it installs</h2>
+    <table>
+      <thead><tr><th>File</th><th>What it does</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><code>src/utils/themeColor.ts</code></td><td>Observer that writes theme-color</td><td class="muted">adapt</td></tr>
+      </tbody>
+    </table>
+
+
+    <h2>What it needs</h2>
+    <p>Environment: nothing beyond the host. Installs after: nothing.</p>
+
+    <h2>What a human still has to do</h2>
+    <ol><li>Register your own section colours</li></ol>
+
+    <p class="muted">Copied from <code>connorbdigital/DJKC</code> · updated 2026-12-23 · <a href="https://github.com/connorbdigital/DJKC/blob/main/studio" rel="noreferrer">the source in the repository</a> · <a href="https://studio-connorbdigital.vercel.app/#atlas/cap-theme-colour">see it in the Atlas</a></p>
+
+    <nav aria-label="Other processes" class="muted">
+      <p>Previous: <a href="sticky-cta-bar.html">Sticky booking bar</a> · Next: <a href="store-core.html">Storefront core: prices, catalogue, cart, checkout audit</a></p>
+      <p>Shelves: Bookings &amp; enquiries (2) · Running the desk (5) · Marketing (2) · Store &amp; catalogue (3) · Design &amp; conversion (2) · Search &amp; AI answers (1) · Data &amp; storage (1)</p>
+    </nav>
+  </main>
+  <footer class="foot">
+    <p><strong>The Studio</strong> — every project, every shipped feature, and the processes that build them. This page is generated from <code>studio/src/features.ts</code>; nothing on it is written by hand.</p>
+  </footer>
+</div>
+</body>
+</html>

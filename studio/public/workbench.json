@@ -1,0 +1,2675 @@
+{
+  "taken": "2026-12-23T20:56:45.225Z",
+  "projects": [
+    {
+      "project": "The Studio",
+      "pages": [
+        {
+          "url": "https://studio-connorbdigital.vercel.app/",
+          "title": "Studio — projects, features, agents",
+          "aeo": 0,
+          "geo": 0,
+          "seo": 50,
+          "failed": 13,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/index.html",
+            "note": "The Studio's own shell: the noscript summary, the structured data and the meta tags are in this file."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 0,
+            "payloadWords": 0,
+            "framework": null,
+            "source": "document"
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/",
+          "title": "The library as a tree | The Studio",
+          "aeo": 17,
+          "geo": 17,
+          "seo": 63,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+          "title": "Book a call — Accountant or bookkeeper",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+          "title": "Fees — Accountant or bookkeeper",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 100,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+          "title": "Switching accountants — Accountant or bookkeeper",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+          "title": "Boiler repair — Emergency plumber",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 100,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+          "title": "Book a visit — Emergency plumber",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+          "title": "Questions — Emergency plumber",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+          "title": "Book — Hair and beauty salon",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 100,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+          "title": "Work — Hair and beauty salon",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+          "title": "The team — Hair and beauty salon",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+          "title": "About — Neighbourhood café",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+          "title": "Menu — Neighbourhood café",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 100,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+          "title": "Hire the room — Neighbourhood café",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+          "title": "Find us — Neighbourhood café",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+          "title": "Online coaching — Personal trainer",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 75,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+          "title": "Prices — Personal trainer",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 100,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+          "title": "Results — Personal trainer",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 100,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+          "title": "Product — Small maker",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 100,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+          "title": "Postage and returns — Small maker",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+          "title": "Shop — Small maker",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 100,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+          "title": "The venue — Wedding venue",
+          "aeo": 33,
+          "geo": 14,
+          "seo": 88,
+          "failed": 10,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+          "title": "Book a first session — Personal trainer",
+          "aeo": 33,
+          "geo": 29,
+          "seo": 88,
+          "failed": 9,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+          "title": "Available dates — Wedding venue",
+          "aeo": 33,
+          "geo": 29,
+          "seo": 100,
+          "failed": 9,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+          "title": "Check a date — Wedding venue",
+          "aeo": 33,
+          "geo": 29,
+          "seo": 100,
+          "failed": 9,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html",
+          "title": "Suppliers we work with — Wedding venue",
+          "aeo": 33,
+          "geo": 29,
+          "seo": 88,
+          "failed": 9,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+          "title": "Key dates — Accountant or bookkeeper",
+          "aeo": 50,
+          "geo": 14,
+          "seo": 100,
+          "failed": 9,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+          "title": "What we do — Accountant or bookkeeper",
+          "aeo": 50,
+          "geo": 14,
+          "seo": 88,
+          "failed": 9,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+          "title": "Price list — Hair and beauty salon",
+          "aeo": 50,
+          "geo": 14,
+          "seo": 100,
+          "failed": 9,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+          "title": "Terms — Accountant or bookkeeper",
+          "aeo": 50,
+          "geo": 29,
+          "seo": 88,
+          "failed": 8,
+          "worst": "Headings phrased the way people ask",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+          "title": "What a call-out costs — Emergency plumber",
+          "aeo": 50,
+          "geo": 29,
+          "seo": 100,
+          "failed": 8,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+          "title": "Terms — Emergency plumber",
+          "aeo": 50,
+          "geo": 29,
+          "seo": 88,
+          "failed": 8,
+          "worst": "Headings phrased the way people ask",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+          "title": "Terms — Hair and beauty salon",
+          "aeo": 50,
+          "geo": 29,
+          "seo": 88,
+          "failed": 8,
+          "worst": "Headings phrased the way people ask",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+          "title": "Terms — Neighbourhood café",
+          "aeo": 50,
+          "geo": 29,
+          "seo": 88,
+          "failed": 8,
+          "worst": "Headings phrased the way people ask",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+          "title": "Terms — Personal trainer",
+          "aeo": 50,
+          "geo": 29,
+          "seo": 88,
+          "failed": 8,
+          "worst": "Headings phrased the way people ask",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+          "title": "How it is made — Small maker",
+          "aeo": 50,
+          "geo": 29,
+          "seo": 100,
+          "failed": 8,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+          "title": "Where to find us — Small maker",
+          "aeo": 50,
+          "geo": 29,
+          "seo": 88,
+          "failed": 8,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+          "title": "What a wedding costs here — Wedding venue",
+          "aeo": 50,
+          "geo": 29,
+          "seo": 100,
+          "failed": 8,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+          "title": "Terms — Wedding venue",
+          "aeo": 50,
+          "geo": 29,
+          "seo": 88,
+          "failed": 8,
+          "worst": "Headings phrased the way people ask",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/accountant/",
+          "title": "Accountant in Leeds — Accountant or bookkeeper",
+          "aeo": 50,
+          "geo": 33,
+          "seo": 100,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/",
+          "title": "{name} — coffee and lunch in Leeds — Neighbourhood café",
+          "aeo": 50,
+          "geo": 33,
+          "seo": 88,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/",
+          "title": "Personal trainer in Leeds — Personal trainer",
+          "aeo": 50,
+          "geo": 33,
+          "seo": 100,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/",
+          "title": "Wedding venue in {county} — Wedding venue",
+          "aeo": 50,
+          "geo": 33,
+          "seo": 100,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/",
+          "title": "Business templates",
+          "aeo": 50,
+          "geo": 38,
+          "seo": 75,
+          "failed": 8,
+          "worst": "Headings phrased the way people ask",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+          "title": "Terms — Small maker",
+          "aeo": 50,
+          "geo": 38,
+          "seo": 88,
+          "failed": 8,
+          "worst": "Headings phrased the way people ask",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/areas.html",
+          "title": "Where we cover — Emergency plumber",
+          "aeo": 50,
+          "geo": 43,
+          "seo": 100,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/",
+          "title": "Hair salon in Leeds — Hair and beauty salon",
+          "aeo": 50,
+          "geo": 43,
+          "seo": 100,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/",
+          "title": "{name} — made in Leeds — Small maker",
+          "aeo": 50,
+          "geo": 43,
+          "seo": 100,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/start-again.html",
+          "title": "If it were started again | The Studio",
+          "aeo": 60,
+          "geo": 38,
+          "seo": 63,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/accountant/privacy.html",
+          "title": "Privacy — Accountant or bookkeeper",
+          "aeo": 83,
+          "geo": 29,
+          "seo": 75,
+          "failed": 6,
+          "worst": "A FAQ, in markup and on the page",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/privacy.html",
+          "title": "Privacy — Emergency plumber",
+          "aeo": 83,
+          "geo": 29,
+          "seo": 75,
+          "failed": 6,
+          "worst": "A FAQ, in markup and on the page",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/privacy.html",
+          "title": "Privacy — Hair and beauty salon",
+          "aeo": 83,
+          "geo": 29,
+          "seo": 75,
+          "failed": 6,
+          "worst": "A FAQ, in markup and on the page",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/privacy.html",
+          "title": "Privacy — Neighbourhood café",
+          "aeo": 83,
+          "geo": 29,
+          "seo": 75,
+          "failed": 6,
+          "worst": "A FAQ, in markup and on the page",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/personal-trainer/privacy.html",
+          "title": "Privacy — Personal trainer",
+          "aeo": 83,
+          "geo": 29,
+          "seo": 75,
+          "failed": 6,
+          "worst": "A FAQ, in markup and on the page",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/wedding-venue/privacy.html",
+          "title": "Privacy — Wedding venue",
+          "aeo": 83,
+          "geo": 29,
+          "seo": 75,
+          "failed": 6,
+          "worst": "A FAQ, in markup and on the page",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/",
+          "title": "Emergency plumber in Leeds — Emergency plumber",
+          "aeo": 67,
+          "geo": 50,
+          "seo": 100,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/templates/small-maker/privacy.html",
+          "title": "Privacy — Small maker",
+          "aeo": 83,
+          "geo": 38,
+          "seo": 75,
+          "failed": 6,
+          "worst": "A FAQ, in markup and on the page",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-template-pages.mts",
+            "note": "The template demos, written from studio/src/siteTemplates.ts and templatesFromRepos.ts."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/blocked-dates.html",
+          "title": "Blocked dates — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 100,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/booking-chat.html",
+          "title": "Booking chat — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 100,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/booking-desk.html",
+          "title": "Token-gated admin desk — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 100,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/booking-form-deposits.html",
+          "title": "Booking form with Stripe deposits — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 88,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/calendar-feed.html",
+          "title": "Public calendar feed — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 100,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/deploy-window.html",
+          "title": "The deploy window — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 88,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/mailing-list.html",
+          "title": "Database-backed mailing list — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 100,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/notifications.html",
+          "title": "Email notifications — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 100,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/page-audit.html",
+          "title": "A page checker for SEO, AEO and GEO — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 75,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/static-seo-pages.html",
+          "title": "Crawlable static pages — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 88,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/sticky-cta-bar.html",
+          "title": "Sticky booking bar — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 100,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/storage-kv.html",
+          "title": "Vercel KV storage layer — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 88,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/store-core.html",
+          "title": "Storefront core: prices, catalogue, cart, checkout audit — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 75,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/supplier-catalogue.html",
+          "title": "Product catalogue from a supplier CSV — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 75,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/theme-colour.html",
+          "title": "Section-following browser colour — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 88,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/wordpress-bridge.html",
+          "title": "The WordPress bridge — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 88,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        }
+      ],
+      "queue": [
+        {
+          "id": "geo:sources",
+          "engine": "geo",
+          "name": "Claims have somewhere to point",
+          "fix": "Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/process/",
+            "https://studio-connorbdigital.vercel.app/process/start-again.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/areas.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html"
+          ],
+          "count": 56,
+          "weight": 56,
+          "files": [
+            {
+              "file": "studio/scripts/write-process-pages.mts",
+              "project": "The Studio",
+              "pages": 2
+            },
+            {
+              "file": "studio/scripts/write-template-pages.mts",
+              "project": "The Studio",
+              "pages": 54
+            }
+          ]
+        },
+        {
+          "id": "geo:publisher",
+          "engine": "geo",
+          "name": "Somebody is accountable for it",
+          "fix": "Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/process/",
+            "https://studio-connorbdigital.vercel.app/process/start-again.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/areas.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html"
+          ],
+          "count": 56,
+          "weight": 56,
+          "files": [
+            {
+              "file": "studio/scripts/write-process-pages.mts",
+              "project": "The Studio",
+              "pages": 2
+            },
+            {
+              "file": "studio/scripts/write-template-pages.mts",
+              "project": "The Studio",
+              "pages": 54
+            }
+          ]
+        },
+        {
+          "id": "geo:contact-facts",
+          "engine": "geo",
+          "name": "The contact facts are on the page",
+          "fix": "Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/process/",
+            "https://studio-connorbdigital.vercel.app/process/start-again.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/areas.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html"
+          ],
+          "count": 56,
+          "weight": 56,
+          "files": [
+            {
+              "file": "studio/scripts/write-process-pages.mts",
+              "project": "The Studio",
+              "pages": 2
+            },
+            {
+              "file": "studio/scripts/write-template-pages.mts",
+              "project": "The Studio",
+              "pages": 54
+            }
+          ]
+        },
+        {
+          "id": "geo:schema-types",
+          "engine": "geo",
+          "name": "The most specific type that is true",
+          "fix": "Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/process/",
+            "https://studio-connorbdigital.vercel.app/process/start-again.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html"
+          ],
+          "count": 54,
+          "weight": 54,
+          "files": [
+            {
+              "file": "studio/scripts/write-process-pages.mts",
+              "project": "The Studio",
+              "pages": 2
+            },
+            {
+              "file": "studio/scripts/write-template-pages.mts",
+              "project": "The Studio",
+              "pages": 52
+            }
+          ]
+        },
+        {
+          "id": "aeo:faq",
+          "engine": "aeo",
+          "name": "A FAQ, in markup and on the page",
+          "fix": "Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/process/",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/areas.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html"
+          ],
+          "count": 53,
+          "weight": 53,
+          "files": [
+            {
+              "file": "studio/scripts/write-process-pages.mts",
+              "project": "The Studio",
+              "pages": 1
+            },
+            {
+              "file": "studio/scripts/write-template-pages.mts",
+              "project": "The Studio",
+              "pages": 52
+            }
+          ]
+        },
+        {
+          "id": "aeo:questions-answered",
+          "engine": "aeo",
+          "name": "Every question heading has its answer",
+          "fix": "Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/process/",
+            "https://studio-connorbdigital.vercel.app/process/start-again.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/areas.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html"
+          ],
+          "count": 49,
+          "weight": 49,
+          "files": [
+            {
+              "file": "studio/scripts/write-process-pages.mts",
+              "project": "The Studio",
+              "pages": 2
+            },
+            {
+              "file": "studio/scripts/write-template-pages.mts",
+              "project": "The Studio",
+              "pages": 47
+            }
+          ]
+        },
+        {
+          "id": "geo:table",
+          "engine": "geo",
+          "name": "A comparison a machine can read",
+          "fix": "Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/areas.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/privacy.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html"
+          ],
+          "count": 47,
+          "weight": 47,
+          "files": [
+            {
+              "file": "studio/scripts/write-template-pages.mts",
+              "project": "The Studio",
+              "pages": 47
+            }
+          ]
+        },
+        {
+          "id": "aeo:answer-first",
+          "engine": "aeo",
+          "name": "The answer comes before the pitch",
+          "fix": "Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/process/",
+            "https://studio-connorbdigital.vercel.app/process/start-again.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/areas.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/making.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/stockists.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/pricing.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html"
+          ],
+          "count": 41,
+          "weight": 41,
+          "files": [
+            {
+              "file": "studio/scripts/write-process-pages.mts",
+              "project": "The Studio",
+              "pages": 2
+            },
+            {
+              "file": "studio/scripts/write-template-pages.mts",
+              "project": "The Studio",
+              "pages": 39
+            }
+          ]
+        },
+        {
+          "id": "aeo:question-headings",
+          "engine": "aeo",
+          "name": "Headings phrased the way people ask",
+          "fix": "Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/process/",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/book.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/dates.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/enquire.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/terms.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/venue-wedding-dj.html"
+          ],
+          "count": 34,
+          "weight": 34,
+          "files": [
+            {
+              "file": "studio/scripts/write-process-pages.mts",
+              "project": "The Studio",
+              "pages": 1
+            },
+            {
+              "file": "studio/scripts/write-template-pages.mts",
+              "project": "The Studio",
+              "pages": 33
+            }
+          ]
+        },
+        {
+          "id": "geo:readable",
+          "engine": "geo",
+          "name": "The text is there without running anything",
+          "fix": "Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/templates/accountant/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/deadlines.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/services.html",
+            "https://studio-connorbdigital.vercel.app/templates/accountant/switching.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/boiler-repair.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/contact.html",
+            "https://studio-connorbdigital.vercel.app/templates/emergency-plumber/faq.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/booking.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/gallery.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/team.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/about.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/menu.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/private-hire.html",
+            "https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/visit.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/online-coaching.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/prices.html",
+            "https://studio-connorbdigital.vercel.app/templates/personal-trainer/results.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/product-{slug}.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shipping-returns.html",
+            "https://studio-connorbdigital.vercel.app/templates/small-maker/shop.html",
+            "https://studio-connorbdigital.vercel.app/templates/wedding-venue/gallery.html"
+          ],
+          "count": 23,
+          "weight": 23,
+          "files": [
+            {
+              "file": "studio/scripts/write-template-pages.mts",
+              "project": "The Studio",
+              "pages": 23
+            }
+          ]
+        },
+        {
+          "id": "geo:prices",
+          "engine": "geo",
+          "name": "Prices, with a currency and a number",
+          "fix": "State prices as an amount with a currency, in text. A model asked “how much” will answer from the number it can find — or leave the answer to a competitor.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/process/",
+            "https://studio-connorbdigital.vercel.app/process/start-again.html"
+          ],
+          "count": 2,
+          "weight": 2,
+          "files": [
+            {
+              "file": "studio/scripts/write-process-pages.mts",
+              "project": "The Studio",
+              "pages": 2
+            }
+          ]
+        },
+        {
+          "id": "aeo:definition",
+          "engine": "aeo",
+          "name": "One sentence that defines the thing",
+          "fix": "State what the thing is in one plain sentence near the top. It is the sentence a model lifts when somebody asks “what is …”.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/process/"
+          ],
+          "count": 1,
+          "weight": 1,
+          "files": [
+            {
+              "file": "studio/scripts/write-process-pages.mts",
+              "project": "The Studio",
+              "pages": 1
+            }
+          ]
+        }
+      ],
+      "average": {
+        "aeo": 47,
+        "geo": 25,
+        "seo": 90
+      },
+      "shells": 0,
+      "line": "73 pages · answer engine 47 · generative 25 · search 90 · 12 things to fix · 17 noindex pages measured but not queued."
+    },
+    {
+      "project": "DJKC",
+      "pages": [
+        {
+          "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+          "title": "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+          "aeo": 33,
+          "geo": 38,
+          "seo": 75,
+          "failed": 9,
+          "worst": "Headings phrased the way people ask",
+          "owner": {
+            "project": "DJKC",
+            "file": "scripts/build-static-pages.mts",
+            "note": "Every DJKC page is written by this script. This row is the saved copy the sweep reads without a network, not the live address."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 107,
+            "payloadWords": 0,
+            "framework": "React",
+            "source": "noscript"
+          },
+          "recovered": true
+        },
+        {
+          "url": "https://kaysie.sitebuildup.co.uk/",
+          "title": "https://kaysie.sitebuildup.co.uk/",
+          "aeo": 33,
+          "geo": 38,
+          "seo": 75,
+          "failed": 9,
+          "worst": "Headings phrased the way people ask",
+          "owner": {
+            "project": "DJKC",
+            "file": "scripts/build-static-pages.mts",
+            "note": "Every DJKC page is written by this script — the copy, the schema and the canonical all live in it."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 107,
+            "payloadWords": 0,
+            "framework": "React",
+            "source": "noscript"
+          },
+          "recovered": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/prices.html",
+          "title": "DJ KC prices — club nights, live vocals and festival sets from £650",
+          "aeo": 33,
+          "geo": 86,
+          "seo": 75,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "DJKC",
+            "file": "scripts/build-static-pages.mts",
+            "note": "Every DJKC page is written by this script. This row is the saved copy the sweep reads without a network, not the live address."
+          }
+        },
+        {
+          "url": "https://kaysie.sitebuildup.co.uk/prices.html",
+          "title": "DJ KC prices — club nights, live vocals and festival sets from £650",
+          "aeo": 33,
+          "geo": 86,
+          "seo": 75,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "DJKC",
+            "file": "scripts/build-static-pages.mts",
+            "note": "Every DJKC page is written by this script — the copy, the schema and the canonical all live in it."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/faq.html",
+          "title": "DJ KC — booking questions answered (travel, kit, genres, deposits)",
+          "aeo": 67,
+          "geo": 80,
+          "seo": 75,
+          "failed": 4,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "DJKC",
+            "file": "scripts/build-static-pages.mts",
+            "note": "Every DJKC page is written by this script. This row is the saved copy the sweep reads without a network, not the live address."
+          }
+        },
+        {
+          "url": "https://kaysie.sitebuildup.co.uk/faq.html",
+          "title": "DJ KC — booking questions answered (travel, kit, genres, deposits)",
+          "aeo": 67,
+          "geo": 80,
+          "seo": 75,
+          "failed": 4,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "DJKC",
+            "file": "scripts/build-static-pages.mts",
+            "note": "Every DJKC page is written by this script — the copy, the schema and the canonical all live in it."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/how-much-does-a-dj-cost.html",
+          "title": "How much does a DJ cost in the UK? 2026 price guide · DJ KC",
+          "aeo": 67,
+          "geo": 88,
+          "seo": 88,
+          "failed": 3,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "DJKC",
+            "file": "scripts/build-static-pages.mts",
+            "note": "Every DJKC page is written by this script. This row is the saved copy the sweep reads without a network, not the live address."
+          }
+        },
+        {
+          "url": "https://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html",
+          "title": "How much does a DJ cost in the UK? 2026 price guide · DJ KC",
+          "aeo": 67,
+          "geo": 88,
+          "seo": 88,
+          "failed": 3,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "DJKC",
+            "file": "scripts/build-static-pages.mts",
+            "note": "Every DJKC page is written by this script — the copy, the schema and the canonical all live in it."
+          }
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/wedding-dj.html",
+          "title": "Wedding DJ in Manchester, Liverpool & the North West · DJ KC",
+          "aeo": 67,
+          "geo": 89,
+          "seo": 88,
+          "failed": 3,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "DJKC",
+            "file": "scripts/build-static-pages.mts",
+            "note": "Every DJKC page is written by this script. This row is the saved copy the sweep reads without a network, not the live address."
+          }
+        },
+        {
+          "url": "https://kaysie.sitebuildup.co.uk/wedding-dj.html",
+          "title": "Wedding DJ in Manchester, Liverpool & the North West · DJ KC",
+          "aeo": 67,
+          "geo": 89,
+          "seo": 88,
+          "failed": 3,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "DJKC",
+            "file": "scripts/build-static-pages.mts",
+            "note": "Every DJKC page is written by this script — the copy, the schema and the canonical all live in it."
+          }
+        }
+      ],
+      "queue": [
+        {
+          "id": "aeo:questions-answered",
+          "engine": "aeo",
+          "name": "Every question heading has its answer",
+          "fix": "Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/faq.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/how-much-does-a-dj-cost.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/prices.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/wedding-dj.html",
+            "https://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html",
+            "https://kaysie.sitebuildup.co.uk/prices.html",
+            "https://kaysie.sitebuildup.co.uk/faq.html",
+            "https://kaysie.sitebuildup.co.uk/wedding-dj.html",
+            "https://kaysie.sitebuildup.co.uk/"
+          ],
+          "count": 10,
+          "weight": 10,
+          "files": [
+            {
+              "file": "scripts/build-static-pages.mts",
+              "project": "DJKC",
+              "pages": 10
+            }
+          ]
+        },
+        {
+          "id": "geo:publisher",
+          "engine": "geo",
+          "name": "Somebody is accountable for it",
+          "fix": "Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/faq.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/how-much-does-a-dj-cost.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/prices.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/wedding-dj.html",
+            "https://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html",
+            "https://kaysie.sitebuildup.co.uk/prices.html",
+            "https://kaysie.sitebuildup.co.uk/faq.html",
+            "https://kaysie.sitebuildup.co.uk/wedding-dj.html",
+            "https://kaysie.sitebuildup.co.uk/"
+          ],
+          "count": 10,
+          "weight": 10,
+          "files": [
+            {
+              "file": "scripts/build-static-pages.mts",
+              "project": "DJKC",
+              "pages": 10
+            }
+          ]
+        },
+        {
+          "id": "aeo:answer-first",
+          "engine": "aeo",
+          "name": "The answer comes before the pitch",
+          "fix": "Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/faq.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/how-much-does-a-dj-cost.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/prices.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/wedding-dj.html",
+            "https://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html",
+            "https://kaysie.sitebuildup.co.uk/prices.html",
+            "https://kaysie.sitebuildup.co.uk/faq.html",
+            "https://kaysie.sitebuildup.co.uk/wedding-dj.html"
+          ],
+          "count": 8,
+          "weight": 8,
+          "files": [
+            {
+              "file": "scripts/build-static-pages.mts",
+              "project": "DJKC",
+              "pages": 8
+            }
+          ]
+        },
+        {
+          "id": "geo:table",
+          "engine": "geo",
+          "name": "A comparison a machine can read",
+          "fix": "Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/faq.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+            "https://kaysie.sitebuildup.co.uk/faq.html",
+            "https://kaysie.sitebuildup.co.uk/"
+          ],
+          "count": 4,
+          "weight": 4,
+          "files": [
+            {
+              "file": "scripts/build-static-pages.mts",
+              "project": "DJKC",
+              "pages": 4
+            }
+          ]
+        },
+        {
+          "id": "aeo:faq",
+          "engine": "aeo",
+          "name": "A FAQ, in markup and on the page",
+          "fix": "Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/prices.html",
+            "https://kaysie.sitebuildup.co.uk/prices.html",
+            "https://kaysie.sitebuildup.co.uk/"
+          ],
+          "count": 4,
+          "weight": 4,
+          "files": [
+            {
+              "file": "scripts/build-static-pages.mts",
+              "project": "DJKC",
+              "pages": 4
+            }
+          ]
+        },
+        {
+          "id": "aeo:question-headings",
+          "engine": "aeo",
+          "name": "Headings phrased the way people ask",
+          "fix": "Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/prices.html",
+            "https://kaysie.sitebuildup.co.uk/prices.html",
+            "https://kaysie.sitebuildup.co.uk/"
+          ],
+          "count": 4,
+          "weight": 4,
+          "files": [
+            {
+              "file": "scripts/build-static-pages.mts",
+              "project": "DJKC",
+              "pages": 4
+            }
+          ]
+        },
+        {
+          "id": "geo:sources",
+          "engine": "geo",
+          "name": "Claims have somewhere to point",
+          "fix": "Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+            "https://kaysie.sitebuildup.co.uk/"
+          ],
+          "count": 2,
+          "weight": 2,
+          "files": [
+            {
+              "file": "scripts/build-static-pages.mts",
+              "project": "DJKC",
+              "pages": 2
+            }
+          ]
+        },
+        {
+          "id": "aeo:quotable",
+          "engine": "aeo",
+          "name": "Passages short enough to lift",
+          "fix": "Keep answer paragraphs to 40–80 words, full sentences, and start them with the subject rather than “it” or “this”. A pronoun at the start is a sentence that needs the one before it.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+            "https://kaysie.sitebuildup.co.uk/"
+          ],
+          "count": 2,
+          "weight": 2,
+          "files": [
+            {
+              "file": "scripts/build-static-pages.mts",
+              "project": "DJKC",
+              "pages": 2
+            }
+          ]
+        },
+        {
+          "id": "geo:schema-types",
+          "engine": "geo",
+          "name": "The most specific type that is true",
+          "fix": "Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+            "https://kaysie.sitebuildup.co.uk/"
+          ],
+          "count": 2,
+          "weight": 2,
+          "files": [
+            {
+              "file": "scripts/build-static-pages.mts",
+              "project": "DJKC",
+              "pages": 2
+            }
+          ]
+        },
+        {
+          "id": "geo:readable",
+          "engine": "geo",
+          "name": "The text is there without running anything",
+          "fix": "Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+            "https://kaysie.sitebuildup.co.uk/"
+          ],
+          "count": 2,
+          "weight": 2,
+          "files": [
+            {
+              "file": "scripts/build-static-pages.mts",
+              "project": "DJKC",
+              "pages": 2
+            }
+          ]
+        }
+      ],
+      "average": {
+        "aeo": 53,
+        "geo": 76,
+        "seo": 80
+      },
+      "shells": 2,
+      "line": "10 pages · answer engine 53 · generative 76 · search 80 · 10 things to fix · 2 pages unreadable without JavaScript."
+    },
+    {
+      "project": "SiteBuildup",
+      "pages": [
+        {
+          "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+          "title": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+          "aeo": 50,
+          "geo": 44,
+          "seo": 25,
+          "failed": 8,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "SiteBuildup",
+            "file": "",
+            "note": "Rendered in the browser by Next.js, and the copy is not in this repository. This row is the saved copy the sweep reads without a network, not the live address."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 0,
+            "payloadWords": 2001,
+            "framework": "Next.js",
+            "source": "payload"
+          },
+          "recovered": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+          "title": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+          "aeo": 50,
+          "geo": 44,
+          "seo": 38,
+          "failed": 8,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "SiteBuildup",
+            "file": "",
+            "note": "Rendered in the browser by Next.js, and the copy is not in this repository. This row is the saved copy the sweep reads without a network, not the live address."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 0,
+            "payloadWords": 2584,
+            "framework": "Next.js",
+            "source": "payload"
+          },
+          "recovered": true
+        },
+        {
+          "url": "https://www.sitebuildup.co.uk/services/website-design",
+          "title": "https://www.sitebuildup.co.uk/services/website-design",
+          "aeo": 50,
+          "geo": 44,
+          "seo": 38,
+          "failed": 8,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "SiteBuildup",
+            "file": "",
+            "note": "Rendered in the browser by Next.js (created.app). The copy is not in this repository, so the fix is in that project's source or its prerender settings — not something a file here can change."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 0,
+            "payloadWords": 2584,
+            "framework": "Next.js",
+            "source": "payload"
+          },
+          "recovered": true
+        },
+        {
+          "url": "https://www.sitebuildup.co.uk/about",
+          "title": "https://www.sitebuildup.co.uk/about",
+          "aeo": 50,
+          "geo": 44,
+          "seo": 25,
+          "failed": 8,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "SiteBuildup",
+            "file": "",
+            "note": "Rendered in the browser by Next.js (created.app). The copy is not in this repository, so the fix is in that project's source or its prerender settings — not something a file here can change."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 0,
+            "payloadWords": 2001,
+            "framework": "Next.js",
+            "source": "payload"
+          },
+          "recovered": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+          "title": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+          "aeo": 60,
+          "geo": 44,
+          "seo": 38,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "SiteBuildup",
+            "file": "",
+            "note": "Rendered in the browser by Next.js, and the copy is not in this repository. This row is the saved copy the sweep reads without a network, not the live address."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 0,
+            "payloadWords": 3419,
+            "framework": "Next.js",
+            "source": "payload"
+          },
+          "recovered": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+          "title": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+          "aeo": 60,
+          "geo": 44,
+          "seo": 25,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "SiteBuildup",
+            "file": "",
+            "note": "Rendered in the browser by Next.js, and the copy is not in this repository. This row is the saved copy the sweep reads without a network, not the live address."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 0,
+            "payloadWords": 2589,
+            "framework": "Next.js",
+            "source": "payload"
+          },
+          "recovered": true
+        },
+        {
+          "url": "https://www.sitebuildup.co.uk/pricing",
+          "title": "https://www.sitebuildup.co.uk/pricing",
+          "aeo": 60,
+          "geo": 44,
+          "seo": 25,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "SiteBuildup",
+            "file": "",
+            "note": "Rendered in the browser by Next.js (created.app). The copy is not in this repository, so the fix is in that project's source or its prerender settings — not something a file here can change."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 0,
+            "payloadWords": 2589,
+            "framework": "Next.js",
+            "source": "payload"
+          },
+          "recovered": true
+        },
+        {
+          "url": "https://www.sitebuildup.co.uk/",
+          "title": "https://www.sitebuildup.co.uk/",
+          "aeo": 60,
+          "geo": 44,
+          "seo": 38,
+          "failed": 7,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "SiteBuildup",
+            "file": "",
+            "note": "Rendered in the browser by Next.js (created.app). The copy is not in this repository, so the fix is in that project's source or its prerender settings — not something a file here can change."
+          },
+          "shell": {
+            "verdict": "shell",
+            "visibleWords": 0,
+            "noscriptWords": 0,
+            "payloadWords": 3419,
+            "framework": "Next.js",
+            "source": "payload"
+          },
+          "recovered": true
+        }
+      ],
+      "queue": [
+        {
+          "id": "geo:table",
+          "engine": "geo",
+          "name": "A comparison a machine can read",
+          "fix": "Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+            "https://www.sitebuildup.co.uk/pricing",
+            "https://www.sitebuildup.co.uk/services/website-design",
+            "https://www.sitebuildup.co.uk/about",
+            "https://www.sitebuildup.co.uk/"
+          ],
+          "count": 8,
+          "weight": 8,
+          "files": []
+        },
+        {
+          "id": "geo:sources",
+          "engine": "geo",
+          "name": "Claims have somewhere to point",
+          "fix": "Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+            "https://www.sitebuildup.co.uk/pricing",
+            "https://www.sitebuildup.co.uk/services/website-design",
+            "https://www.sitebuildup.co.uk/about",
+            "https://www.sitebuildup.co.uk/"
+          ],
+          "count": 8,
+          "weight": 8,
+          "files": []
+        },
+        {
+          "id": "aeo:questions-answered",
+          "engine": "aeo",
+          "name": "Every question heading has its answer",
+          "fix": "Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+            "https://www.sitebuildup.co.uk/pricing",
+            "https://www.sitebuildup.co.uk/services/website-design",
+            "https://www.sitebuildup.co.uk/about",
+            "https://www.sitebuildup.co.uk/"
+          ],
+          "count": 8,
+          "weight": 8,
+          "files": []
+        },
+        {
+          "id": "geo:prices",
+          "engine": "geo",
+          "name": "Prices, with a currency and a number",
+          "fix": "State prices as an amount with a currency, in text. A model asked “how much” will answer from the number it can find — or leave the answer to a competitor.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+            "https://www.sitebuildup.co.uk/pricing",
+            "https://www.sitebuildup.co.uk/services/website-design",
+            "https://www.sitebuildup.co.uk/about",
+            "https://www.sitebuildup.co.uk/"
+          ],
+          "count": 8,
+          "weight": 8,
+          "files": []
+        },
+        {
+          "id": "geo:publisher",
+          "engine": "geo",
+          "name": "Somebody is accountable for it",
+          "fix": "Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+            "https://www.sitebuildup.co.uk/pricing",
+            "https://www.sitebuildup.co.uk/services/website-design",
+            "https://www.sitebuildup.co.uk/about",
+            "https://www.sitebuildup.co.uk/"
+          ],
+          "count": 8,
+          "weight": 8,
+          "files": []
+        },
+        {
+          "id": "aeo:answer-first",
+          "engine": "aeo",
+          "name": "The answer comes before the pitch",
+          "fix": "Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+            "https://www.sitebuildup.co.uk/pricing",
+            "https://www.sitebuildup.co.uk/services/website-design",
+            "https://www.sitebuildup.co.uk/about",
+            "https://www.sitebuildup.co.uk/"
+          ],
+          "count": 8,
+          "weight": 8,
+          "files": []
+        },
+        {
+          "id": "geo:schema-types",
+          "engine": "geo",
+          "name": "The most specific type that is true",
+          "fix": "Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+            "https://www.sitebuildup.co.uk/pricing",
+            "https://www.sitebuildup.co.uk/services/website-design",
+            "https://www.sitebuildup.co.uk/about",
+            "https://www.sitebuildup.co.uk/"
+          ],
+          "count": 8,
+          "weight": 8,
+          "files": []
+        },
+        {
+          "id": "render:shell",
+          "engine": "render",
+          "name": "The page is empty without JavaScript",
+          "fix": "Server-render or prerender the page, or add a noscript summary with the same facts. Its payload already carries the copy, so this is a rendering change, not a writing one.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+            "https://www.sitebuildup.co.uk/pricing",
+            "https://www.sitebuildup.co.uk/services/website-design",
+            "https://www.sitebuildup.co.uk/about",
+            "https://www.sitebuildup.co.uk/"
+          ],
+          "count": 8,
+          "weight": 8,
+          "files": []
+        },
+        {
+          "id": "aeo:faq",
+          "engine": "aeo",
+          "name": "A FAQ, in markup and on the page",
+          "fix": "Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+            "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+            "https://www.sitebuildup.co.uk/services/website-design",
+            "https://www.sitebuildup.co.uk/about"
+          ],
+          "count": 4,
+          "weight": 4,
+          "files": []
+        }
+      ],
+      "average": {
+        "aeo": 55,
+        "geo": 44,
+        "seo": 32
+      },
+      "shells": 8,
+      "line": "8 pages · answer engine 55 · generative 44 · search 32 · 9 things to fix · 8 pages unreadable without JavaScript."
+    },
+    {
+      "project": "The shop",
+      "pages": [
+        {
+          "url": "https://studio-connorbdigital.vercel.app/snapshots/ecommerce/",
+          "title": "Hearth & Grain — Home, garden and the useful things in between |",
+          "aeo": 50,
+          "geo": 75,
+          "seo": 100,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The shop",
+            "file": "commerce/catalogue/scripts/build-site.mts",
+            "note": "The shop's pages, feed and schema are one build: this script, reading commerce/src. This row is the saved copy the sweep reads without a network, not the live address."
+          }
+        },
+        {
+          "url": "https://ecommerce-two-psi-13.vercel.app/",
+          "title": "Hearth & Grain — Home, garden and the useful things in between |",
+          "aeo": 50,
+          "geo": 75,
+          "seo": 100,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The shop",
+            "file": "commerce/catalogue/scripts/build-site.mts",
+            "note": "The shop's pages, feed and schema are one build: this script, reading commerce/src."
+          }
+        }
+      ],
+      "queue": [
+        {
+          "id": "geo:sources",
+          "engine": "geo",
+          "name": "Claims have somewhere to point",
+          "fix": "Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/ecommerce/",
+            "https://ecommerce-two-psi-13.vercel.app/"
+          ],
+          "count": 2,
+          "weight": 2,
+          "files": [
+            {
+              "file": "commerce/catalogue/scripts/build-site.mts",
+              "project": "The shop",
+              "pages": 2
+            }
+          ]
+        },
+        {
+          "id": "aeo:questions-answered",
+          "engine": "aeo",
+          "name": "Every question heading has its answer",
+          "fix": "Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/ecommerce/",
+            "https://ecommerce-two-psi-13.vercel.app/"
+          ],
+          "count": 2,
+          "weight": 2,
+          "files": [
+            {
+              "file": "commerce/catalogue/scripts/build-site.mts",
+              "project": "The shop",
+              "pages": 2
+            }
+          ]
+        },
+        {
+          "id": "aeo:question-headings",
+          "engine": "aeo",
+          "name": "Headings phrased the way people ask",
+          "fix": "Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/ecommerce/",
+            "https://ecommerce-two-psi-13.vercel.app/"
+          ],
+          "count": 2,
+          "weight": 2,
+          "files": [
+            {
+              "file": "commerce/catalogue/scripts/build-site.mts",
+              "project": "The shop",
+              "pages": 2
+            }
+          ]
+        },
+        {
+          "id": "aeo:answer-first",
+          "engine": "aeo",
+          "name": "The answer comes before the pitch",
+          "fix": "Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/ecommerce/",
+            "https://ecommerce-two-psi-13.vercel.app/"
+          ],
+          "count": 2,
+          "weight": 2,
+          "files": [
+            {
+              "file": "commerce/catalogue/scripts/build-site.mts",
+              "project": "The shop",
+              "pages": 2
+            }
+          ]
+        },
+        {
+          "id": "geo:contact-facts",
+          "engine": "geo",
+          "name": "The contact facts are on the page",
+          "fix": "Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing.",
+          "pages": [
+            "https://studio-connorbdigital.vercel.app/snapshots/ecommerce/",
+            "https://ecommerce-two-psi-13.vercel.app/"
+          ],
+          "count": 2,
+          "weight": 2,
+          "files": [
+            {
+              "file": "commerce/catalogue/scripts/build-site.mts",
+              "project": "The shop",
+              "pages": 2
+            }
+          ]
+        }
+      ],
+      "average": {
+        "aeo": 50,
+        "geo": 75,
+        "seo": 100
+      },
+      "shells": 0,
+      "line": "2 pages · answer engine 50 · generative 75 · search 100 · 5 things to fix."
+    }
+  ],
+  "line": "93 pages across 4 projects · 36 fixes in the queue."
+}

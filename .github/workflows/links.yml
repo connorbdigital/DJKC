@@ -1,0 +1,177 @@
+name: Links
+
+# Check the links that leave this repository, against the live internet.
+#
+# The offline audit (`npm run links`, `docs/LINKS.md`) resolves every link against
+# this repository and is honest that it cannot answer for other people's servers: the
+# machine that runs it has no network. This is the other half. It runs here, weekly,
+# where the network exists — and it fails the run, writes a summary and opens an issue
+# when a link is gone or erroring, because a dead link found in six months is a dead
+# link that was live for six months.
+#
+# A 403 is not a failure: most servers refuse programs. Only 404/410 and 5xx/DNS/
+# timeout are. See `studio/src/liveLinks.ts` for the whole judgement.
+
+on:
+  # A commit that touches this file is a deliberate act: it runs the audit once, so
+  # the first run of a new checker is watched rather than trusted. The schedule below
+  # only starts once this file is on the default branch.
+  push:
+    paths: [".github/workflows/links.yml"]
+  schedule:
+    # Mondays, 06:17 UTC — before the week starts, after the weekend's edits.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only fetch links containing this text (blank for all)"
+        type: string
+        default: ""
+      limit:
+        description: "Stop after this many links (0 for all)"
+        type: string
+        default: "0"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  live:
+    name: Every outside link, fetched once
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+
+      - run: npm ci
+
+      # The offline half first: if a hash or a file is broken there is no point
+      # fetching 113 pages to find out, and the run should fail on the thing this
+      # repository can decide.
+      - name: Every link the Studio emits, against this repository
+        run: npm run links 2>&1 | tee /tmp/links.txt
+
+      - name: Every outside link, against the live internet
+        id: live
+        # `|| true` on purpose: the failure is recorded and reported on purpose below,
+        # where it can be turned into an issue rather than a red cross nobody opens.
+        run: |
+          set +e
+          args=()
+          if [ -n "${{ inputs.only }}" ]; then args+=("--only=${{ inputs.only }}"); fi
+          if [ -n "${{ inputs.limit }}" ] && [ "${{ inputs.limit }}" != "0" ]; then args+=("--limit=${{ inputs.limit }}"); fi
+          npx tsx scripts/audit-live-links.mts "${args[@]}"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "exit=$code" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: links-live
+          path: |
+            docs/LINKS-LIVE.md
+            docs/LINKS.md
+          if-no-files-found: warn
+
+      # A report that only exists inside a zip nobody opens is a report nobody reads.
+      # The artefact is downloaded by nobody, so the file goes back into the branch:
+      # dated, diffable, and readable in a browser without a login.
+      - name: Keep the report in the repository
+        if: always() && github.ref_type == 'branch'
+        run: |
+          set -e
+          cd ..
+          [ -f docs/LINKS-LIVE.md ] || exit 0
+          branch="${GITHUB_REF#refs/heads/}"
+          git config user.name "link audit"
+          git config user.email "link-audit@users.noreply.github.com"
+          git add docs/LINKS-LIVE.md
+          if git diff --cached --quiet; then
+            echo "The report is unchanged: nothing moved." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "The live link audit, $(date -u +%Y-%m-%d) [skip ci]"
+
+          # Two runs can land together — the report from the second is as good as from
+          # the first, so keep the newer file and take whatever history arrived first.
+          if ! git push origin "HEAD:$branch"; then
+            cp docs/LINKS-LIVE.md "$RUNNER_TEMP/report.md"
+            git fetch --quiet origin "$branch"
+            git reset --hard FETCH_HEAD
+            cp "$RUNNER_TEMP/report.md" docs/LINKS-LIVE.md
+            git add docs/LINKS-LIVE.md
+            git commit -m "The live link audit, $(date -u +%Y-%m-%d) [skip ci]" || exit 0
+            git push origin "HEAD:$branch" || echo "::warning::The report could not be published; it is still in the artifact."
+          fi
+
+      # The run is green when nothing is broken. When something is, the names go in the
+      # issue itself: an issue that says "a link is broken" and leaves the reader to
+      # download a zip is an issue nobody reads.
+      - name: Gather what broke
+        if: steps.live.outputs.code != '0'
+        id: broken
+        run: |
+          set -e
+          {
+            grep -m1 'links outside the repository' ../docs/LINKS-LIVE.md || true
+            echo
+            awk '/^## Broken/{flag=1;next} flag && /^[|]/{flag=0} flag' ../docs/LINKS-LIVE.md
+          } > "$RUNNER_TEMP/broken.md"
+          count=$(grep -c '^- ' "$RUNNER_TEMP/broken.md" || true)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/broken.md"
+
+      # Opened once, commented on afterwards: one link breaking should not produce a
+      # new issue every Monday. `--force` is how `gh` says "create the label, or leave
+      # the one that exists alone".
+      - name: Open or update the issue
+        if: steps.live.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -e
+          gh label create link-audit --color B60205 --description "A link outside this repository is broken" --force >/dev/null 2>&1 || true
+          {
+            cat "$RUNNER_TEMP/broken.md"
+            echo
+            echo "---"
+            echo
+            echo "What counts as broken: **404/410** (gone), **5xx**, DNS, refused, timeout. A **403 is not broken** — that is a server refusing a program, not a person, and most of them do it to every program."
+            echo
+            echo "The full table — including the links that redirect and where they go — is in \`docs/LINKS-LIVE.md\`, attached to this run as an artifact."
+            echo
+            echo "Run: $RUN_URL"
+          } > "$RUNNER_TEMP/issue.md"
+          existing=$(gh issue list --label link-audit --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -n "$existing" ] && [ "$existing" != "null" ]; then
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create \
+              --title "${{ steps.broken.outputs.count || 'One or more' }} link(s) outside this repository are broken" \
+              --label link-audit \
+              --body-file "$RUNNER_TEMP/issue.md"
+          fi
+
+      - name: Fail the run
+        if: steps.live.outputs.code != '0'
+        run: |
+          echo "::error title=Broken links::The live link audit found links that are gone or erroring. See docs/LINKS-LIVE.md."
+          exit 1

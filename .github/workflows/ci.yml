@@ -34,6 +34,11 @@ jobs:
           cache: npm
           cache-dependency-path: studio/package-lock.json
       - run: npm ci
+      # The link audit is a promise-check, and half the promises are to pages the
+      # build writes: the template demos and the process pages. In a fresh checkout
+      # they do not exist yet, so the audit reads fifteen working links as broken.
+      # Generate them first, then check — the build will write them again.
+      - run: npm run pages:processes && npm run pages:templates && npm run estate
       - run: npm test
       - run: npm run build
 

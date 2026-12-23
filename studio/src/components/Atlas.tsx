@@ -52,6 +52,17 @@ import {
   screenshotUrl,
 } from "../atlas";
 import type { PartShape } from "../atlas";
+import { DENSITY_LABEL, legibilityPlan, type Density } from "../atlasLegibility";
+import { holoFor } from "../projectHologram";
+import { destinationOf, formsInUse, readPaths, roomLine, structureLine } from "../atlasStructure";
+import { navCount, navGroups, navLine, navMatches } from "../atlasNav";
+import { chalkboard } from "../atlasBoard";
+import { blueprintSheet } from "../blueprint";
+import { atlasMenu } from "../everything";
+import { FLIGHT_KEYS, flightLine, pitchLabel } from "../flight";
+import { Everything } from "./Everything";
+import { CAR } from "../car";
+import { TODOS } from "../resources";
 
 const KIND_DISTRICT: Record<NodeKind, District> = {
   capability: "library",
@@ -67,6 +78,15 @@ const KIND_DISTRICT: Record<NodeKind, District> = {
   built: "shelf",
   component: "studio",
   page: "pages",
+  room: "studio",
+  part: "studio",
+};
+
+/** What each kind of path means, in the space and in the list. */
+const PATH_NOTE: Record<"installs" | "proves" | "contains", string> = {
+  installs: "What a thing does to another thing: the pack wires this in.",
+  proves: "What holds a claim up: this is the evidence, not another page.",
+  contains: "What is inside: the same place, one level down.",
 };
 
 const FILTERS: { id: NodeKind | "all"; label: string }[] = [
@@ -81,7 +101,9 @@ const FILTERS: { id: NodeKind | "all"; label: string }[] = [
   { id: "built", label: "Shipped" },
   { id: "todo", label: "To do" },
   { id: "link", label: "Links" },
-  { id: "component", label: "Studio parts" },
+  { id: "room", label: "Studio rooms" },
+  { id: "part", label: "Studio parts" },
+  { id: "component", label: "Studio pieces" },
   { id: "page", label: "Pages" },
   { id: "template", label: "Templates" },
 ];
@@ -101,11 +123,13 @@ interface Feel {
   look: number;
   theme: AtlasTheme;
   turbo: boolean;
+  /** Aim flight or level flight — a preference about how you move, so it persists. */
+  aim: boolean;
 }
 
 /** A stored feel that no longer parses is a feel with the defaults. */
 export function readFeel(): Feel {
-  const fallback: Feel = { look: 1, theme: "nebula", turbo: false };
+  const fallback: Feel = { look: 1, theme: "nebula", turbo: false, aim: true };
   try {
     const raw = JSON.parse(window.localStorage.getItem(FEEL_KEY) ?? "null") as Partial<Feel> | null;
     if (!raw || typeof raw !== "object") return fallback;
@@ -113,6 +137,9 @@ export function readFeel(): Feel {
       look: typeof raw.look === "number" && raw.look > 0 ? raw.look : fallback.look,
       theme: raw.theme && raw.theme in THEMES ? raw.theme : fallback.theme,
       turbo: raw.turbo === true,
+      /* Missing means the new default: aim flight on. Only an explicit `false`
+         turns it off, so a stored feel from before this existed still flies. */
+      aim: raw.aim !== false,
     };
   } catch {
     return fallback;
@@ -279,6 +306,33 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   const [wide, setWide] = useState(() => (typeof window === "undefined" ? true : window.innerWidth >= 900));
   const engine = useRef<AtlasEngine | null>(null);
   const [selected, setSelected] = useState<AtlasNode | null>(null);
+  /* The category a room or part is filed under is a place of its own: opening it
+     lists the rooms in it, so "the observatory" is a thing you can go to rather
+     than a word on a chip. */
+  const [categoryOpen, setCategoryOpen] = useState(false);
+  /* The node a part belongs to, so a part can say where it is filed and fly back up
+     to the room it is inside — a part with no way back is a dead end. */
+  const parentNode = useMemo(
+    () => (selected?.parent ? atlas.nodes.find((node) => node.id === selected.parent) ?? null : null),
+    [selected, atlas],
+  );
+  /* The whole way up — a part is in a room, and a room is in a category — so the
+     panel can show the path rather than one hop of it. */
+  const chain = useMemo(() => {
+    const nodes: AtlasNode[] = [];
+    let cursor = parentNode;
+    let guard = 0;
+    while (cursor && guard < 8) {
+      nodes.unshift(cursor);
+      cursor = cursor.parent ? atlas.nodes.find((node) => node.id === cursor!.parent) ?? null : null;
+      guard += 1;
+    }
+    return nodes;
+  }, [parentNode, atlas]);
+  const categoryNodes = useMemo(
+    () => (selected?.category ? atlas.nodes.filter((node) => node.category === selected.category && node.id !== selected.id) : []),
+    [selected, atlas],
+  );
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   /* The node whose insides are open *in the space*, if any. */
@@ -299,11 +353,26 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   const [touch, setTouch] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [tour, setTour] = useState<number | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  /* The aim, as the engine reports it: degrees for the readout, and the mode. */
+  const [aim, setAim] = useState<{ pitch: number; followAim: boolean }>({ pitch: 0, followAim: true });
   const [space, setSpace] = useState<AtlasNode | null>(null);
   /* The head measures itself so everything below it can be placed under it
      rather than under a number that was true at one width with no note. */
   const headRef = useRef<HTMLDivElement>(null);
   /* `#atlas/stars` is a link you can send someone straight to the list. */
+  /* The side menu: every place you can go, in the order a person arrives. Open by
+     default on a wide screen, shut on a phone, and never in the way of the space. */
+  const [nav, setNav] = useState(false);
+  const [navFilter, setNavFilter] = useState("");
+  /* Stars only: the forms off, the glows on. The switch exists because the two
+     readings of the space are both worth having — the grammar, and the sky. */
+  const [starsOnly, setStarsOnly] = useState(false);
+  /* The paths: every wire in the space, as a sentence and a way in. `null` is shut,
+     a string is the filter, and the sheet is the same one the stars use. */
+  const [paths, setPaths] = useState<string | null>(() =>
+    ["atlas/paths", "paths"].includes(window.location.hash.replace(/^#/, "")) ? "" : null
+  );
   const [stars, setStars] = useState<string | null>(() =>
     ["atlas/stars", "stars"].includes(window.location.hash.replace(/^#/, "")) ? "" : null
   );
@@ -322,6 +391,12 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   const [focus, setFocus] = useState<boolean>(() => readFocus(window.localStorage));
   const [workOpen, setWorkOpen] = useState(false);
   const [holo, setHolo] = useState(false);
+  /* How much of the sky is allowed to speak. Calm by default: the room is a map,
+     and a map with every name on it is a list standing up. */
+  const [density, setDensity] = useState<Density>("calm");
+  /* The board in the sky, and whether it is standing. */
+  const [chalk, setChalk] = useState(false);
+  const [parked, setParked] = useState(false);
   const [shotsOn, setShotsOn] = useState(false);
   /* A page is not a place you fly to: it is something you read. Selecting one
      opens it over the space, at the size of the window, because a page rendered
@@ -536,7 +611,9 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
           },
           onHover: (node) => setHovering(Boolean(node)),
           onInteract: () => setTour(null),
+          onAim: (pitch, followAim) => setAim({ pitch, followAim }),
           onTick: (info) => {
+            if (typeof info.pitch === "number") setAim({ pitch: info.pitch, followAim: info.followAim ?? true });
             setPosition(info.position);
             setDistrict(info.district);
             setNear(info.near);
@@ -575,6 +652,8 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
       }
       instance.setLookSpeed(readFeel().look);
       instance.setTheme(readFeel().theme);
+      instance.setFollowAim(readFeel().aim);
+      setAim({ pitch: 0, followAim: readFeel().aim });
       instance.setBoost(readFeel().turbo);
       setBoosting(readFeel().turbo);
       setReady(true);
@@ -609,6 +688,36 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   useEffect(() => {
     engine.current?.setFilter(filter);
   }, [filter]);
+
+  /**
+   * Calm the sky: a budget of names, a handful of sheets, and the rest left as
+   * stars. Recomputed when the density changes or the selection moves, because
+   * the thing you selected always keeps its name — that is the one rule a budget
+   * must never override.
+   */
+  useEffect(() => {
+    if (!ready) return;
+    const plan = legibilityPlan(atlas.nodes, { density, focus: selected?.id ?? null, district: selected?.district ?? null });
+    engine.current?.setNamed(density === "dense" ? null : plan.named);
+    engine.current?.setNodeSheets(
+      plan.holos
+        .map((id) => atlas.nodes.find((node) => node.id === id))
+        .filter((node): node is AtlasNode => Boolean(node))
+        .map((node) => {
+          const sheet = holoFor(node, 3);
+          const first = sheet.lines[0];
+          return {
+            id: node.id,
+            title: node.label,
+            sub: first ? `${first.label}${first.note ? ` · ${first.note}` : ""}` : undefined,
+            tag: sheet.kicker,
+            accent: kindColour[node.kind],
+          };
+        })
+    );
+    setStatus(plan.line);
+    return () => engine.current?.setNodeSheets([]);
+  }, [ready, density, selected, atlas]);
 
   /* The beacons are the snapshot in the space: green answered, red did not. */
   useEffect(() => {
@@ -740,6 +849,9 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   /* A page link clicked while the space is already open has to open that node. */
   useEffect(() => {
     const sync = () => {
+      /* The two sheets are addresses too: `#atlas/paths` is a link to the list of
+         every wire, and `#atlas/stars` to every project. */
+      if (["atlas/paths", "paths"].includes(window.location.hash.replace(/^#/, ""))) setPaths("");
       const node = nodeFromHash(window.location.hash, atlas);
       if (node) {
         engine.current?.flyToId(node.id);
@@ -1116,6 +1228,29 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             </button>
           ) : null}
           <button
+            className="btn ghost atlas-nav-open"
+            type="button"
+            onClick={() => setNav((open) => !open)}
+            aria-expanded={nav}
+            aria-controls="atlas-nav"
+            title={navLine(atlas)}
+          >
+            ☰ Where to go
+          </button>
+          <button
+            className="btn ghost paths-open"
+            type="button"
+            onClick={() => {
+              setPaths("");
+              setStars(null);
+              setSpace(null);
+            }}
+            aria-expanded={paths !== null}
+            title="Every path in the space: what it joins, and a way into both ends"
+          >
+            ⇄ Paths
+          </button>
+          <button
             className="btn stars-open"
             type="button"
             onClick={() => {
@@ -1126,6 +1261,15 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             title="Go to the stars — every project, then inside it"
           >
             ✷ Stars
+          </button>
+          <button
+            className="btn ghost everything-open"
+            type="button"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+            title="Everything in the Atlas: every project, every star, every room, every control"
+          >
+            ☰ Everything
           </button>
           <button
             className="btn ghost"
@@ -1180,6 +1324,59 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             title="Project the selected node's parts as holograms in front of you"
           >
             {holo ? "Holograms on" : "Holograms"}
+          </button>
+          <button
+            className="btn ghost"
+            type="button"
+            aria-pressed={chalk}
+            onClick={() => {
+              const next = !chalk;
+              setChalk(next);
+              if (next) {
+                const board = chalkboard(TODOS);
+                engine.current?.setChalkboard(board);
+                setStatus(`The board is standing in front of you: ${board.line}`);
+              } else {
+                engine.current?.clearChalkboard();
+                setStatus("The board is down. The Chalkboard tab still has every note on it.");
+              }
+            }}
+            title="Stand the todo board in the room, in front of where you are looking"
+          >
+            {chalk ? "Board up" : "Chalkboard"}
+          </button>
+          <button
+            className="btn ghost"
+            type="button"
+            aria-pressed={parked}
+            onClick={() => {
+              const next = !parked;
+              setParked(next);
+              if (!next) {
+                engine.current?.clearCar();
+                setStatus("The car is gone. The strip at the foot of every tab still has one.");
+                return;
+              }
+              setStatus("Parking the car…");
+              void engine.current?.setCar().then((result) => {
+                setStatus(
+                  result.ok
+                    ? `${CAR.name}.gltf is parked on the right. ${CAR.credit}, ${CAR.licence} — walk round it.`
+                    : `The car would not load: ${result.because}. It is a file, so there is nothing to park in its place.`,
+                );
+              });
+            }}
+            title={`${CAR.what} Park it on the ground to the right of where you are standing`}
+          >
+            {parked ? "Car parked" : "Park the car"}
+          </button>
+          <button
+            className="btn ghost"
+            type="button"
+            onClick={() => setDensity((current) => (current === "calm" ? "balanced" : current === "balanced" ? "dense" : "calm"))}
+            title={`${DENSITY_LABEL[density]} — click to change how much of the sky speaks`}
+          >
+            {density === "calm" ? "Calm sky" : density === "balanced" ? "Balanced" : "Dense sky"}
           </button>
           <button
             className="btn ghost"
@@ -1399,6 +1596,10 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
           ))}
         </div>
         <div className="atlas-feel-row" data-desktop-only>
+          <span className="atlas-feel-label">Aim</span>
+          <AimPad engine={engine} aim={aim} onAim={setAim} inline />
+        </div>
+        <div className="atlas-feel-row" data-desktop-only>
           <span className="atlas-feel-label">Style</span>
           {(Object.keys(THEMES) as AtlasTheme[]).map((id) => (
             <button
@@ -1406,11 +1607,25 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
               type="button"
               className={`atlas-feel-chip${theme === id ? " is-on" : ""}`}
               aria-pressed={theme === id}
-              title={`The room in the ${THEMES[id].label.toLowerCase()} look`}
+              title={
+                id === "blueprint"
+                  ? "The projects as a drawing: frames, dimensions, schedule and title block, hung in front of you"
+                  : `The room in the ${THEMES[id].label.toLowerCase()} look`
+              }
               onClick={() => {
                 setTheme(id);
                 engine.current?.setTheme(id);
                 writeFeel({ theme: id });
+                /* Blueprint is not a look, it is a sheet: clicking it replaces what
+                   is in front of you with the drawing of the projects, and leaving
+                   takes it down again. */
+                if (id === "blueprint") {
+                  const sheet = blueprintSheet(atlas);
+                  engine.current?.setBlueprint(sheet);
+                  setStatus(`The sheet is up: ${sheet.line}`);
+                } else {
+                  engine.current?.clearBlueprint();
+                }
               }}
             >
               {THEMES[id].label}
@@ -1484,8 +1699,9 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             </button>
           </div>
           <p className="muted small">
-            Every project in the space. <strong>Go in</strong> opens its own room: all its pages, and
-            the links read off them.
+            Every project in the space. <strong>Go in</strong> opens it here, in the space: its pages
+            as planets round it and its links running as streams. <strong>Room</strong> opens the same
+            project as its own room cut into the City.
           </p>
           <ul className="atlas-star-list">
             {atlas.nodes
@@ -1512,6 +1728,20 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
                       <button
                         className="btn"
                         type="button"
+                        title="Open it here, in the space"
+                        onClick={() => {
+                          flyTo(node.id);
+                          setSelected(node);
+                          remember(node);
+                          engine.current?.openInside(node.id);
+                        }}
+                      >
+                        Go in
+                      </button>
+                      <button
+                        className="btn ghost"
+                        type="button"
+                        title={roomLine(node)}
                         onClick={() => {
                           flyTo(node.id);
                           setSelected(node);
@@ -1519,8 +1749,197 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
                           setSpace(node);
                         }}
                       >
-                        Go in
+                        Room
                       </button>
+                    </span>
+                  </li>
+                );
+              })}
+          </ul>
+        </section>
+      )}
+
+      {nav && (
+        <nav id="atlas-nav" className="atlas-hud atlas-nav" aria-label="Where to go">
+          <div className="atlas-nav-head">
+            <h2>Where to go</h2>
+            <button className="btn ghost" type="button" onClick={() => setNav(false)}>
+              Close
+            </button>
+          </div>
+          <p className="muted small">{navLine(atlas)}</p>
+          <input
+            className="atlas-nav-filter"
+            value={navFilter}
+            onChange={(event) => setNavFilter(event.target.value)}
+            placeholder="Filter the places…"
+            aria-label="Filter the places"
+          />
+          <div className="atlas-nav-scroll">
+            {navGroups(atlas).map((group) => {
+              const items = group.items.filter((item) => navMatches(item, navFilter));
+              if (!items.length) return null;
+              return (
+                <section key={group.id} className="atlas-nav-group">
+                  <h3>
+                    {group.label} <em>{group.items.length}</em>
+                  </h3>
+                  <p className="muted small">{group.note}</p>
+                  <ul>
+                    {items.map((item) => (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          className={`atlas-nav-item is-${item.action}`}
+                          onClick={() => {
+                            if (item.action === "district") {
+                              goToDistrict(item.value as District);
+                            } else if (item.action === "node") {
+                              const node = atlas.nodes.find((entry) => entry.id === item.value);
+                              if (node) {
+                                setSelected(node);
+                                remember(node);
+                                engine.current?.flyToId(node.id);
+                              }
+                            } else if (item.value === "stars") {
+                              setStars("");
+                              setPaths(null);
+                              setSpace(null);
+                            } else if (item.value === "paths") {
+                              setPaths("");
+                              setStars(null);
+                              setSpace(null);
+                            }
+                            setNav(false);
+                          }}
+                          title={item.note}
+                        >
+                          <span className="atlas-nav-label">{item.label}</span>
+                          <span className="atlas-nav-note">{item.note}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+          <label className="atlas-nav-switch">
+            <input
+              type="checkbox"
+              checked={starsOnly}
+              onChange={(event) => {
+                setStarsOnly(event.target.checked);
+                engine.current?.setForms(!event.target.checked);
+              }}
+            />
+            <span>
+              Stars only
+              <em>The glows without the plinths, cages and holograms</em>
+            </span>
+          </label>
+          <p className="muted small">
+            {navCount(navGroups(atlas))} places · {starsOnly ? "stars and glows" : "stars, forms and paths"}
+          </p>
+        </nav>
+      )}
+
+      {paths !== null && (
+        <section className="atlas-hud atlas-panel-sheet atlas-paths" aria-label="The paths — every wire in the space">
+          <div className="atlas-sheet-head">
+            <h2>The paths</h2>
+            <input
+              value={paths}
+              onChange={(event) => setPaths(event.target.value)}
+              placeholder="Filter the paths…"
+              aria-label="Filter the paths"
+            />
+            <button className="btn ghost" type="button" onClick={() => setPaths(null)}>
+              Close
+            </button>
+          </div>
+          <p className="muted small">
+            Every wire in the space, said out loud. Each one is drawn all the time, in its own
+            colour and with a bead that points the way it runs. <strong>From</strong> and{" "}
+            <strong>To</strong> fly to the ends; <strong>Go in</strong> opens a room in the space
+            itself; the last button opens the page the path ends on.
+          </p>
+          <p className="atlas-path-key muted small">{structureLine(atlas.nodes)}</p>
+          <ul className="atlas-path-forms">
+            {formsInUse(atlas.nodes).map((form) => (
+              <li key={form.family}>
+                <span className={`atlas-form-dot is-${form.family}`} aria-hidden="true" />
+                {form.count} {form.what}
+              </li>
+            ))}
+          </ul>
+          <ul className="atlas-path-list">
+            {readPaths(atlas)
+              .filter((path) => {
+                const needle = paths.trim().toLowerCase();
+                return !needle || path.sentence.toLowerCase().includes(needle) || path.kind.includes(needle);
+              })
+              .map((path) => {
+                const from = atlas.nodes.find((node) => node.id === path.from);
+                const dest = destinationOf(path.target);
+                return (
+                  <li key={`${path.from}->${path.to}`} className={`atlas-path is-${path.kind}`}>
+                    <span className="atlas-path-what">
+                      <strong>{path.sentence}</strong>
+                      <em>{PATH_NOTE[path.kind]}</em>
+                    </span>
+                    <span className="atlas-star-actions">
+                      {from ? (
+                        <button className="btn ghost" type="button" onClick={() => jump(from)}>
+                          From
+                        </button>
+                      ) : null}
+                      <button className="btn ghost" type="button" onClick={() => jump(path.target)}>
+                        To
+                      </button>
+                      {path.target.pages?.length ? (
+                        <button
+                          className="btn"
+                          type="button"
+                          title="Open it here, in the space: its landing page, its other pages, and its links running between them"
+                          onClick={() => {
+                            flyTo(path.target.id);
+                            setSelected(path.target);
+                            remember(path.target);
+                            engine.current?.openInside(path.target.id);
+                          }}
+                        >
+                          Go in
+                        </button>
+                      ) : null}
+                      {hasRoom(path.target) ? (
+                        <button
+                          className="btn ghost"
+                          type="button"
+                          title={path.target.kind === "project" ? roomLine(path.target) : "Its own room, cut into the City"}
+                          onClick={() => {
+                            flyTo(path.target.id);
+                            setSelected(path.target);
+                            remember(path.target);
+                            setSpace(path.target);
+                          }}
+                        >
+                          Room
+                        </button>
+                      ) : null}
+                      {dest.kind === "none" ? (
+                        <span className="muted small">no address yet</span>
+                      ) : (
+                        <a
+                          className="btn ghost"
+                          href={dest.href}
+                          target={dest.kind === "site" ? "_blank" : undefined}
+                          rel={dest.kind === "site" ? "noreferrer" : undefined}
+                          title={`${path.target.label} — ${dest.href}`}
+                        >
+                          {dest.label}
+                        </a>
+                      )}
                     </span>
                   </li>
                 );
@@ -1573,6 +1992,7 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             >
               ↓
             </button>
+            <AimPad engine={engine} aim={aim} onAim={setAim} />
             <button
               className={`atlas-pad is-boost${boosting ? " is-on" : ""}`}
               type="button"
@@ -1602,11 +2022,15 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
       <div className="atlas-hud atlas-help">
         <p>
           {touch ? (
-            <>Drag to look · pinch to zoom · tap a node to inspect · tap ☰ to bring the menu back</>
+            <>
+              Drag to look · the ▲▼ buttons aim up and down · pinch to zoom · tap a node to inspect · tap ☰ for the
+              menu
+            </>
           ) : (
             <>
-              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly · <kbd>Q</kbd><kbd>E</kbd> down/up · <kbd>Shift</kbd> boost ·
-              drag to look · click a node to inspect · <kbd>F</kbd> fly to it · <kbd>Z</kbd><kbd>C</kbd> turn · <kbd>H</kbd> menu
+              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly · <kbd>Q</kbd><kbd>E</kbd> down/up ·
+              <kbd>R</kbd><kbd>V</kbd> aim up/down · <kbd>X</kbd> aim flight / level · <kbd>Shift</kbd> boost · drag to look ·
+              click a node to inspect · <kbd>F</kbd> fly to it · <kbd>Z</kbd><kbd>C</kbd> turn · <kbd>H</kbd> menu
             </>
           )}
         </p>
@@ -1692,7 +2116,49 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             </button>
           </div>
           <h2>{selected.label}</h2>
+          {(selected.category || chain.length > 0) && (
+            <nav className="atlas-crumbs" aria-label="Where this is filed">
+              {selected.category && (
+                <button
+                  type="button"
+                  className={`atlas-crumb is-category${categoryOpen ? " is-open" : ""}`}
+                  onClick={() => setCategoryOpen(!categoryOpen)}
+                  title={`${categoryNodes.length} more in ${selected.category}`}
+                >
+                  {selected.category}
+                  <span>{categoryNodes.length}</span>
+                </button>
+              )}
+              {chain.map((node) => (
+                <button key={node.id} type="button" className="atlas-crumb" onClick={() => flyTo(node.id)}>
+                  {node.label}
+                </button>
+              ))}
+              <span className="atlas-crumb is-here">{selected.label}</span>
+            </nav>
+          )}
+          {categoryOpen && categoryNodes.length > 0 && (
+            <ul className="atlas-category-list">
+              {categoryNodes.slice(0, 24).map((node) => (
+                <li key={node.id}>
+                  <button type="button" onClick={() => flyTo(node.id)}>
+                    {node.label}
+                  </button>
+                  <span>{node.kind}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="atlas-detail-line">{selected.line}</p>
+          {/* What the Open button will do, said before it is pressed: a place with
+              no address and a page in another window are different promises. */}
+          <p className={`atlas-detail-link${selected.href ? "" : " is-none"}`}>
+            {selected.href
+              ? selected.href.startsWith("#")
+                ? `Opens here, in this Studio · ${selected.href}`
+                : `Opens in a new tab · ${selected.href.replace(/^https?:\/\//, "")}`
+              : "No address: this is a place in the space, not a page."}
+          </p>
           {selected.kind === "page" && selected.href && (
             <button
               className="btn atlas-read-it"
@@ -1775,8 +2241,13 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
                           <span className={`atlas-part-shape is-${partShape(part)}`} title={PART_SHAPE_LABEL[partShape(part)]}>
                             {PART_SHAPE_GLYPH[partShape(part)]}
                           </span>{" "}
-                          <strong>{part.label}</strong>
-                          {part.note ? <span className="muted"> — {part.note}</span> : null}
+                          {part.note && atlas.nodes.some((node) => node.id === part.note) ? (
+                            <button type="button" className="atlas-linkish" onClick={() => flyTo(part.note!)}>
+                              <strong>{part.label}</strong>
+                            </button>
+                          ) : (
+                            <strong>{part.label}</strong>
+                          )}
                         </li>
                       ))}
                   </ul>
@@ -1893,11 +2364,25 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
             <button className="btn ghost" type="button" onClick={() => void copyLink(selected)}>
               {copied ? "Copied" : "Copy link"}
             </button>
-            {selected.href && (
-              <a className="btn ghost" href={selected.href} target="_blank" rel="noopener noreferrer">
-                Open
-              </a>
-            )}
+            {selected.href &&
+              /* A hash opens something in this Studio, so it opens here, in this
+                 window: a new tab for `#tab=bench` is a copy of the app to close
+                 again. Anything with an address gets the new tab it needs. */
+              (selected.href.startsWith("#") ? (
+                <button
+                  className="btn ghost"
+                  type="button"
+                  onClick={() => {
+                    window.location.hash = selected.href!.slice(1);
+                  }}
+                >
+                  Open
+                </button>
+              ) : (
+                <a className="btn ghost" href={selected.href} target="_blank" rel="noopener noreferrer">
+                  Open
+                </a>
+              ))}
           </div>
         </aside>
       )}
@@ -2388,8 +2873,150 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
         </div>
       )}
 
+      {/* Everything in the Atlas, in one list. The space is a place you fly
+          through; this is the index at the back of the book, and it is the only way
+          to reach a star you cannot see from where you are standing. */}
+      {menuOpen && (
+        <Everything
+          title="Everything in the Atlas"
+          note="Every project, every star, every room, and the controls that change what you are looking at."
+          entries={atlasMenu(atlas)}
+          onClose={() => setMenuOpen(false)}
+          onChoose={(entry) => {
+            setMenuOpen(false);
+            if (!entry.href) return;
+            if (entry.href.startsWith("#atlas/")) {
+              const id = entry.href.replace("#atlas/", "");
+              const node = atlas.nodes.find((candidate) => candidate.id === id);
+              if (node) {
+                setSpace(node);
+                setStatus(`${node.label} — ${node.line}`);
+              }
+              return;
+            }
+            if (entry.href.startsWith("#tab=")) {
+              window.location.hash = entry.href.slice(1);
+              return;
+            }
+            window.location.href = entry.href;
+          }}
+          onControl={(entry) => {
+            setMenuOpen(false);
+            if (entry.id === "control-chalkboard") {
+              const board = chalkboard(TODOS);
+              engine.current?.setChalkboard(board);
+              setChalk(true);
+              setStatus(`The board is standing in front of you: ${board.line}`);
+            }
+            if (entry.id === "control-car") {
+              setStatus("Parking the car…");
+              void engine.current?.setCar().then((result) => {
+                setParked(result.ok);
+                setStatus(result.ok ? `${CAR.name}.gltf is parked on the right.` : `The car would not load: ${result.because}`);
+              });
+            }
+            if (entry.id === "control-blueprint") {
+              const sheet = blueprintSheet(atlas);
+              engine.current?.setBlueprint(sheet);
+              setTheme("blueprint");
+              engine.current?.setTheme("blueprint");
+              setStatus(`The sheet is up: ${sheet.line}`);
+            }
+            if (entry.id === "control-legibility") {
+              setDensity((current) => (current === "calm" ? "balanced" : current === "balanced" ? "dense" : "calm"));
+            }
+            if (entry.id === "control-tour") setTour(0);
+          }}
+        />
+      )}
+
       {!ready && !failed && <div className="atlas-hud atlas-loading">Building the space…</div>}
     </div>
+  );
+}
+
+/**
+ * The aim, as two buttons and a mode.
+ *
+ * Same three changes the keys make — up a step, down a step, and switch between
+ * flying where you look and flying level — because a control that only exists on a
+ * keyboard is a control half the visitors cannot use. A held button repeats at
+ * about eight steps a second, which is the same sweep a held key gives.
+ */
+function AimPad({
+  engine,
+  aim,
+  onAim,
+  inline = false,
+}: {
+  engine: React.RefObject<AtlasEngine | null>;
+  aim: { pitch: number; followAim: boolean };
+  onAim: (next: { pitch: number; followAim: boolean }) => void;
+  inline?: boolean;
+}) {
+  const timer = useRef<number | null>(null);
+
+  const stop = () => {
+    if (timer.current !== null) {
+      window.clearInterval(timer.current);
+      timer.current = null;
+    }
+  };
+
+  const nudge = (direction: -1 | 1) => {
+    const pitch = engine.current?.aim(direction);
+    onAim({ pitch: typeof pitch === "number" ? pitch : aim.pitch, followAim: aim.followAim });
+  };
+
+  const hold = (direction: -1 | 1) => {
+    nudge(direction);
+    stop();
+    timer.current = window.setInterval(() => nudge(direction), 120);
+  };
+
+  useEffect(() => stop, []);
+
+  return (
+    <span className={`atlas-aim${inline ? " is-inline" : ""}`}>
+      <button
+        className="atlas-pad is-aim"
+        type="button"
+        aria-label="Aim up"
+        title={`Aim up — ${FLIGHT_KEYS.aimUp.join(" / ")}`}
+        onPointerDown={() => hold(1)}
+        onPointerUp={stop}
+        onPointerLeave={stop}
+        onPointerCancel={stop}
+      >
+        ▲
+      </button>
+      <button
+        className="atlas-pad is-aim"
+        type="button"
+        aria-label="Aim down"
+        title={`Aim down — ${FLIGHT_KEYS.aimDown.join(" / ")}`}
+        onPointerDown={() => hold(-1)}
+        onPointerUp={stop}
+        onPointerLeave={stop}
+        onPointerCancel={stop}
+      >
+        ▼
+      </button>
+      <button
+        className={`atlas-aim-mode${aim.followAim ? " is-on" : ""}`}
+        type="button"
+        aria-pressed={aim.followAim}
+        title={flightLine(aim.pitch, aim.followAim)}
+        onClick={() => {
+          const followAim = engine.current?.setFollowAim(!aim.followAim) ?? !aim.followAim;
+          onAim({ pitch: aim.pitch, followAim });
+          writeFeel({ aim: followAim });
+        }}
+      >
+        {aim.followAim ? "Aim flight" : "Level flight"}
+        <span className="atlas-aim-deg">{pitchLabel(aim.pitch)}</span>
+      </button>
+    </span>
   );
 }
 

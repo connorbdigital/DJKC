@@ -149,11 +149,16 @@ export function Resources() {
               <p className="muted small">{LINK_GROUP_NOTE[group]}</p>
               <ul>
                 {linksByGroup(group).map((link) => (
-                  <li key={link.href}>
+                  <li key={link.href} className={link.down ? "is-down" : undefined}>
                     <a href={link.href} target="_blank" rel="noopener noreferrer">
                       {link.label}
                     </a>
                     <span className="shelf-host">{host(link.href)}</span>
+                    {link.down ? (
+                      <span className="shelf-down" title={link.down}>
+                        down — {link.down}
+                      </span>
+                    ) : null}
                     <p>{link.note}</p>
                   </li>
                 ))}

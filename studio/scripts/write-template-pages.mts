@@ -13,20 +13,25 @@ import { TEMPLATE_ORIGIN, TEMPLATE_STYLE, buildTemplateIndex, buildTemplateSite 
    build has to be told. It defaults to the Studio's own address. */
 const origin = process.env.TEMPLATE_ORIGIN || TEMPLATE_ORIGIN;
 
-const root = join(process.cwd(), "public", "templates");
-await mkdir(root, { recursive: true });
-await writeFile(join(root, "style.css"), TEMPLATE_STYLE, "utf8");
-
-const index = buildTemplateIndex(SITE_TEMPLATES, origin);
-await writeFile(join(root, index.file), index.html, "utf8");
-
-let written = 1;
-for (const template of SITE_TEMPLATES) {
-  const folder = join(root, template.id);
-  await mkdir(folder, { recursive: true });
-  for (const page of buildTemplateSite(template, origin)) {
-    await writeFile(join(folder, page.file), page.html, "utf8");
-    written += 1;
+/* Written twice on purpose. `public/` is the source vite copies; `dist/` is what
+   is actually served, and the build writes these pages *after* vite has run — so
+   a run that wrote only `public/` would serve the previous build's templates while
+   the sweep read them. One page, two places, same bytes. */
+const roots = [join(process.cwd(), "public", "templates"), join(process.cwd(), "dist", "templates")];
+let written = 0;
+for (const root of roots) {
+  await mkdir(root, { recursive: true });
+  await writeFile(join(root, "style.css"), TEMPLATE_STYLE, "utf8");
+  const index = buildTemplateIndex(SITE_TEMPLATES, origin);
+  await writeFile(join(root, index.file), index.html, "utf8");
+  written = 1;
+  for (const template of SITE_TEMPLATES) {
+    const folder = join(root, template.id);
+    await mkdir(folder, { recursive: true });
+    for (const page of buildTemplateSite(template, origin)) {
+      await writeFile(join(folder, page.file), page.html, "utf8");
+      written += 1;
+    }
   }
 }
 

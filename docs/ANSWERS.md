@@ -1,4 +1,4 @@
-## The pages this repository builds — AEO and GEO — 2026-12-12
+## The pages this repository builds — AEO and GEO — 2026-12-23
 
 ### studio
 
@@ -99,7 +99,7 @@
 ### process-booking-form-deposits-html
 
 - [ ] **process-booking-form-deposits-html: The answer comes before the pitch** (S, now)
-      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 5 words in the first paragraph: “Bookings & enquiries · v1.0.1”
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 5 words in the first paragraph: “Bookings & enquiries · v1.0.2”
       `aeo:process-booking-form-deposits-html:answer-first`
 - [ ] **process-booking-form-deposits-html: Every question heading has its answer** (S, next)
       Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 2 of 5 answered in 20–80 words
@@ -387,103 +387,145 @@
       Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 1 external link: https://github.com/connorbdigital/DJKC/blob/main/studio
       `geo:process-wordpress-bridge-html:sources`
 
+### snapshots
+
+- [ ] **snapshots: The answer comes before the pitch** (S, now)
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 1 words in the first paragraph: “Questions” (9 of 93 pages)
+      `aeo:snapshots:answer-first`
+- [ ] **snapshots: Every question heading has its answer** (S, next)
+      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 15 of 16 answered in 20–80 words (10 of 93 pages)
+      `aeo:snapshots:questions-answered`
+- [ ] **snapshots: Somebody is accountable for it** (S, next)
+      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (8 of 93 pages)
+      `geo:snapshots:publisher`
+- [ ] **snapshots: A comparison a machine can read** (L, next)
+      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (6 of 93 pages)
+      `geo:snapshots:table`
+- [ ] **snapshots: Headings phrased the way people ask** (S, next)
+      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 1 headings are questions (7 of 93 pages)
+      `aeo:snapshots:question-headings`
+- [ ] **snapshots: A FAQ, in markup and on the page** (M, next)
+      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (6 of 93 pages)
+      `aeo:snapshots:faq`
+- [ ] **snapshots: Passages short enough to lift** (M, next)
+      Keep answer paragraphs to 40–80 words, full sentences, and start them with the subject rather than “it” or “this”. A pronoun at the start is a sentence that needs the one before it. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 1 of 2 paragraphs can stand alone (5 of 93 pages)
+      `aeo:snapshots:quotable`
+- [ ] **snapshots: Claims have somewhere to point** (M, next)
+      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (6 of 93 pages)
+      `geo:snapshots:sources`
+- [ ] **snapshots: The most specific type that is true** (M, next)
+      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: WebSite (5 of 93 pages)
+      `geo:snapshots:schema-types`
+- [ ] **snapshots: The text is there without running anything** (L, now)
+      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 132 words in the HTML (5 of 93 pages)
+      `geo:snapshots:readable`
+- [ ] **snapshots: The contact facts are on the page** (S, next)
+      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (5 of 93 pages)
+      `geo:snapshots:contact-facts`
+- [ ] **snapshots: One sentence that defines the thing** (S, now)
+      State what the thing is in one plain sentence near the top. It is the sentence a model lifts when somebody asks “what is …”. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no definitional sentence (X is Y) (4 of 93 pages)
+      `aeo:snapshots:definition`
+- [ ] **snapshots: Prices, with a currency and a number** (S, next)
+      State prices as an amount with a currency, in text. A model asked “how much” will answer from the number it can find — or leave the answer to a competitor. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no price anywhere on the page (4 of 93 pages)
+      `geo:snapshots:prices`
+
 ### templates-accountant
 
 - [ ] **templates-accountant: The answer comes before the pitch** (S, now)
-      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 14 words in the first paragraph: “Fixed monthly fees, a deadline calendar, and a first call that is genuinely free…” (6 of 73 pages)
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 14 words in the first paragraph: “Fixed monthly fees, a deadline calendar, and a first call that is genuinely free…” (6 of 93 pages)
       `aeo:templates-accountant:answer-first`
 - [ ] **templates-accountant: Headings phrased the way people ask** (S, next)
-      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (5 of 73 pages)
+      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (5 of 93 pages)
       `aeo:templates-accountant:question-headings`
 - [ ] **templates-accountant: A FAQ, in markup and on the page** (M, next)
-      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (7 of 73 pages)
+      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (7 of 93 pages)
       `aeo:templates-accountant:faq`
 - [ ] **templates-accountant: Every question heading has its answer** (S, next)
-      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no question headings to check (7 of 73 pages)
+      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no question headings to check (7 of 93 pages)
       `aeo:templates-accountant:questions-answered`
 - [ ] **templates-accountant: The contact facts are on the page** (S, next)
-      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (8 of 73 pages)
+      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (8 of 93 pages)
       `geo:templates-accountant:contact-facts`
 - [ ] **templates-accountant: Claims have somewhere to point** (M, next)
-      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (8 of 73 pages)
+      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (8 of 93 pages)
       `geo:templates-accountant:sources`
 - [ ] **templates-accountant: Somebody is accountable for it** (S, next)
-      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (8 of 73 pages)
+      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (8 of 93 pages)
       `geo:templates-accountant:publisher`
 - [ ] **templates-accountant: The most specific type that is true** (M, next)
-      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no JSON-LD (8 of 73 pages)
+      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no JSON-LD (8 of 93 pages)
       `geo:templates-accountant:schema-types`
 - [ ] **templates-accountant: A comparison a machine can read** (L, next)
-      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (7 of 73 pages)
+      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (7 of 93 pages)
       `geo:templates-accountant:table`
 - [ ] **templates-accountant: The text is there without running anything** (L, now)
-      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 136 words in the HTML (5 of 73 pages)
+      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 136 words in the HTML (5 of 93 pages)
       `geo:templates-accountant:readable`
 
 ### templates-emergency-plumber
 
 - [ ] **templates-emergency-plumber: The answer comes before the pitch** (S, now)
-      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 19 words in the first paragraph: “One phone number, a postcode list, and a call-out price that is on the page befo…” (6 of 73 pages)
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 19 words in the first paragraph: “One phone number, a postcode list, and a call-out price that is on the page befo…” (6 of 93 pages)
       `aeo:templates-emergency-plumber:answer-first`
 - [ ] **templates-emergency-plumber: A FAQ, in markup and on the page** (M, next)
-      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 1 question headings, no FAQPage markup (7 of 73 pages)
+      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 1 question headings, no FAQPage markup (7 of 93 pages)
       `aeo:templates-emergency-plumber:faq`
 - [ ] **templates-emergency-plumber: Every question heading has its answer** (S, next)
-      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 1 answered in 20–80 words (7 of 73 pages)
+      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 1 answered in 20–80 words (7 of 93 pages)
       `aeo:templates-emergency-plumber:questions-answered`
 - [ ] **templates-emergency-plumber: The contact facts are on the page** (S, next)
-      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (8 of 73 pages)
+      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (8 of 93 pages)
       `geo:templates-emergency-plumber:contact-facts`
 - [ ] **templates-emergency-plumber: Claims have somewhere to point** (M, next)
-      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (8 of 73 pages)
+      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (8 of 93 pages)
       `geo:templates-emergency-plumber:sources`
 - [ ] **templates-emergency-plumber: Somebody is accountable for it** (S, next)
-      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (8 of 73 pages)
+      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (8 of 93 pages)
       `geo:templates-emergency-plumber:publisher`
 - [ ] **templates-emergency-plumber: A comparison a machine can read** (L, next)
-      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (7 of 73 pages)
+      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (7 of 93 pages)
       `geo:templates-emergency-plumber:table`
 - [ ] **templates-emergency-plumber: Headings phrased the way people ask** (S, next)
-      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (4 of 73 pages)
+      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (4 of 93 pages)
       `aeo:templates-emergency-plumber:question-headings`
 - [ ] **templates-emergency-plumber: The most specific type that is true** (M, next)
-      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: Service (6 of 73 pages)
+      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: Service (6 of 93 pages)
       `geo:templates-emergency-plumber:schema-types`
 - [ ] **templates-emergency-plumber: The text is there without running anything** (L, now)
-      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 147 words in the HTML (3 of 73 pages)
+      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 147 words in the HTML (3 of 93 pages)
       `geo:templates-emergency-plumber:readable`
 
 ### templates-hair-and-beauty
 
 - [ ] **templates-hair-and-beauty: The answer comes before the pitch** (S, now)
-      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 18 words in the first paragraph: “A price list by stylist, a diary that takes its own bookings, and a cancellation…” (5 of 73 pages)
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 18 words in the first paragraph: “A price list by stylist, a diary that takes its own bookings, and a cancellation…” (5 of 93 pages)
       `aeo:templates-hair-and-beauty:answer-first`
 - [ ] **templates-hair-and-beauty: Headings phrased the way people ask** (S, next)
-      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (4 of 73 pages)
+      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (4 of 93 pages)
       `aeo:templates-hair-and-beauty:question-headings`
 - [ ] **templates-hair-and-beauty: A FAQ, in markup and on the page** (M, next)
-      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (7 of 73 pages)
+      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (7 of 93 pages)
       `aeo:templates-hair-and-beauty:faq`
 - [ ] **templates-hair-and-beauty: Every question heading has its answer** (S, next)
-      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no question headings to check (6 of 73 pages)
+      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no question headings to check (6 of 93 pages)
       `aeo:templates-hair-and-beauty:questions-answered`
 - [ ] **templates-hair-and-beauty: The contact facts are on the page** (S, next)
-      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (7 of 73 pages)
+      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (7 of 93 pages)
       `geo:templates-hair-and-beauty:contact-facts`
 - [ ] **templates-hair-and-beauty: Claims have somewhere to point** (M, next)
-      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (7 of 73 pages)
+      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (7 of 93 pages)
       `geo:templates-hair-and-beauty:sources`
 - [ ] **templates-hair-and-beauty: Somebody is accountable for it** (S, next)
-      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (7 of 73 pages)
+      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (7 of 93 pages)
       `geo:templates-hair-and-beauty:publisher`
 - [ ] **templates-hair-and-beauty: The most specific type that is true** (M, next)
-      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: only ReservationAction (7 of 73 pages)
+      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: only ReservationAction (7 of 93 pages)
       `geo:templates-hair-and-beauty:schema-types`
 - [ ] **templates-hair-and-beauty: A comparison a machine can read** (L, next)
-      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (6 of 73 pages)
+      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (6 of 93 pages)
       `geo:templates-hair-and-beauty:table`
 - [ ] **templates-hair-and-beauty: The text is there without running anything** (L, now)
-      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 137 words in the HTML (4 of 73 pages)
+      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 137 words in the HTML (4 of 93 pages)
       `geo:templates-hair-and-beauty:readable`
 
 ### templates
@@ -516,133 +558,175 @@
 ### templates-neighbourhood-cafe
 
 - [ ] **templates-neighbourhood-cafe: The answer comes before the pitch** (S, now)
-      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 17 words in the first paragraph: “The menu, the hours, the map, and a table booking that does not need a table pla…” (5 of 73 pages)
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 17 words in the first paragraph: “The menu, the hours, the map, and a table booking that does not need a table pla…” (5 of 93 pages)
       `aeo:templates-neighbourhood-cafe:answer-first`
 - [ ] **templates-neighbourhood-cafe: Headings phrased the way people ask** (S, next)
-      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (5 of 73 pages)
+      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (5 of 93 pages)
       `aeo:templates-neighbourhood-cafe:question-headings`
 - [ ] **templates-neighbourhood-cafe: A FAQ, in markup and on the page** (M, next)
-      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (7 of 73 pages)
+      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (7 of 93 pages)
       `aeo:templates-neighbourhood-cafe:faq`
 - [ ] **templates-neighbourhood-cafe: Every question heading has its answer** (S, next)
-      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no question headings to check (6 of 73 pages)
+      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no question headings to check (6 of 93 pages)
       `aeo:templates-neighbourhood-cafe:questions-answered`
 - [ ] **templates-neighbourhood-cafe: The contact facts are on the page** (S, next)
-      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (7 of 73 pages)
+      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (7 of 93 pages)
       `geo:templates-neighbourhood-cafe:contact-facts`
 - [ ] **templates-neighbourhood-cafe: Claims have somewhere to point** (M, next)
-      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (7 of 73 pages)
+      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (7 of 93 pages)
       `geo:templates-neighbourhood-cafe:sources`
 - [ ] **templates-neighbourhood-cafe: Somebody is accountable for it** (S, next)
-      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (7 of 73 pages)
+      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (7 of 93 pages)
       `geo:templates-neighbourhood-cafe:publisher`
 - [ ] **templates-neighbourhood-cafe: The most specific type that is true** (M, next)
-      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no JSON-LD (7 of 73 pages)
+      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no JSON-LD (7 of 93 pages)
       `geo:templates-neighbourhood-cafe:schema-types`
 - [ ] **templates-neighbourhood-cafe: A comparison a machine can read** (L, next)
-      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (6 of 73 pages)
+      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (6 of 93 pages)
       `geo:templates-neighbourhood-cafe:table`
 - [ ] **templates-neighbourhood-cafe: The text is there without running anything** (L, now)
-      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 139 words in the HTML (4 of 73 pages)
+      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 139 words in the HTML (4 of 93 pages)
       `geo:templates-neighbourhood-cafe:readable`
 
 ### templates-personal-trainer
 
 - [ ] **templates-personal-trainer: The answer comes before the pitch** (S, now)
-      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 21 words in the first paragraph: “A before-and-after that is not a lie, a price per block, and a first session tha…” (5 of 73 pages)
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 21 words in the first paragraph: “A before-and-after that is not a lie, a price per block, and a first session tha…” (5 of 93 pages)
       `aeo:templates-personal-trainer:answer-first`
 - [ ] **templates-personal-trainer: Headings phrased the way people ask** (S, next)
-      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (5 of 73 pages)
+      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (5 of 93 pages)
       `aeo:templates-personal-trainer:question-headings`
 - [ ] **templates-personal-trainer: A FAQ, in markup and on the page** (M, next)
-      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (7 of 73 pages)
+      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (7 of 93 pages)
       `aeo:templates-personal-trainer:faq`
 - [ ] **templates-personal-trainer: Every question heading has its answer** (S, next)
-      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no question headings to check (6 of 73 pages)
+      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no question headings to check (6 of 93 pages)
       `aeo:templates-personal-trainer:questions-answered`
 - [ ] **templates-personal-trainer: The contact facts are on the page** (S, next)
-      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (7 of 73 pages)
+      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (7 of 93 pages)
       `geo:templates-personal-trainer:contact-facts`
 - [ ] **templates-personal-trainer: Claims have somewhere to point** (M, next)
-      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (7 of 73 pages)
+      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (7 of 93 pages)
       `geo:templates-personal-trainer:sources`
 - [ ] **templates-personal-trainer: Somebody is accountable for it** (S, next)
-      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (7 of 73 pages)
+      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (7 of 93 pages)
       `geo:templates-personal-trainer:publisher`
 - [ ] **templates-personal-trainer: The most specific type that is true** (M, next)
-      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no JSON-LD (7 of 73 pages)
+      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no JSON-LD (7 of 93 pages)
       `geo:templates-personal-trainer:schema-types`
 - [ ] **templates-personal-trainer: A comparison a machine can read** (L, next)
-      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (6 of 73 pages)
+      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (6 of 93 pages)
       `geo:templates-personal-trainer:table`
 - [ ] **templates-personal-trainer: The text is there without running anything** (L, now)
-      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 146 words in the HTML (3 of 73 pages)
+      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 146 words in the HTML (3 of 93 pages)
       `geo:templates-personal-trainer:readable`
 
 ### templates-small-maker
 
 - [ ] **templates-small-maker: The answer comes before the pitch** (S, now)
-      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 18 words in the first paragraph: “A shop with twenty products, a story, and a postage price that is honest about t…” (6 of 73 pages)
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 18 words in the first paragraph: “A shop with twenty products, a story, and a postage price that is honest about t…” (6 of 93 pages)
       `aeo:templates-small-maker:answer-first`
 - [ ] **templates-small-maker: A FAQ, in markup and on the page** (M, next)
-      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 2 question headings, no FAQPage markup (8 of 73 pages)
+      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 2 question headings, no FAQPage markup (8 of 93 pages)
       `aeo:templates-small-maker:faq`
 - [ ] **templates-small-maker: Every question heading has its answer** (S, next)
-      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 2 answered in 20–80 words (7 of 73 pages)
+      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 2 answered in 20–80 words (7 of 93 pages)
       `aeo:templates-small-maker:questions-answered`
 - [ ] **templates-small-maker: The contact facts are on the page** (S, next)
-      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (8 of 73 pages)
+      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (8 of 93 pages)
       `geo:templates-small-maker:contact-facts`
 - [ ] **templates-small-maker: Claims have somewhere to point** (M, next)
-      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (8 of 73 pages)
+      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (8 of 93 pages)
       `geo:templates-small-maker:sources`
 - [ ] **templates-small-maker: Somebody is accountable for it** (S, next)
-      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (8 of 73 pages)
+      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (8 of 93 pages)
       `geo:templates-small-maker:publisher`
 - [ ] **templates-small-maker: The most specific type that is true** (M, next)
-      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: LocalBusiness (8 of 73 pages)
+      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: LocalBusiness (8 of 93 pages)
       `geo:templates-small-maker:schema-types`
 - [ ] **templates-small-maker: A comparison a machine can read** (L, next)
-      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (7 of 73 pages)
+      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (7 of 93 pages)
       `geo:templates-small-maker:table`
 - [ ] **templates-small-maker: Headings phrased the way people ask** (S, next)
-      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (4 of 73 pages)
+      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (4 of 93 pages)
       `aeo:templates-small-maker:question-headings`
 - [ ] **templates-small-maker: The text is there without running anything** (L, now)
-      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 145 words in the HTML (3 of 73 pages)
+      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 145 words in the HTML (3 of 93 pages)
       `geo:templates-small-maker:readable`
 
 ### templates-wedding-venue
 
 - [ ] **templates-wedding-venue: The answer comes before the pitch** (S, now)
-      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 19 words in the first paragraph: “Capacity, dates, a gallery that shows the room empty and full, and an enquiry th…” (6 of 73 pages)
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 19 words in the first paragraph: “Capacity, dates, a gallery that shows the room empty and full, and an enquiry th…” (6 of 93 pages)
       `aeo:templates-wedding-venue:answer-first`
 - [ ] **templates-wedding-venue: Headings phrased the way people ask** (S, next)
-      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (5 of 73 pages)
+      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 of 3 headings are questions (5 of 93 pages)
       `aeo:templates-wedding-venue:question-headings`
 - [ ] **templates-wedding-venue: A FAQ, in markup and on the page** (M, next)
-      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (8 of 73 pages)
+      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (8 of 93 pages)
       `aeo:templates-wedding-venue:faq`
 - [ ] **templates-wedding-venue: Every question heading has its answer** (S, next)
-      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no question headings to check (7 of 73 pages)
+      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no question headings to check (7 of 93 pages)
       `aeo:templates-wedding-venue:questions-answered`
 - [ ] **templates-wedding-venue: The contact facts are on the page** (S, next)
-      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (8 of 73 pages)
+      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (8 of 93 pages)
       `geo:templates-wedding-venue:contact-facts`
 - [ ] **templates-wedding-venue: Claims have somewhere to point** (M, next)
-      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (8 of 73 pages)
+      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (8 of 93 pages)
       `geo:templates-wedding-venue:sources`
 - [ ] **templates-wedding-venue: Somebody is accountable for it** (S, next)
-      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (8 of 73 pages)
+      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (8 of 93 pages)
       `geo:templates-wedding-venue:publisher`
 - [ ] **templates-wedding-venue: The most specific type that is true** (M, next)
-      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: only Event (8 of 73 pages)
+      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: only Event (8 of 93 pages)
       `geo:templates-wedding-venue:schema-types`
 - [ ] **templates-wedding-venue: A comparison a machine can read** (L, next)
-      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (7 of 73 pages)
+      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (7 of 93 pages)
       `geo:templates-wedding-venue:table`
 - [ ] **templates-wedding-venue: The text is there without running anything** (L, now)
       Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 148 words in the HTML
       `geo:templates-wedding-venue:readable`
 
-188 items · 36 that block the rest. Ids are stable: a second audit updates these rather than adding more.
+### https
+
+- [ ] **https: The answer comes before the pitch** (S, now)
+      Open with 40–80 words that answer the page's question outright. A model quotes the first thing that answers, not the thing that warms up. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 4 words in the first paragraph: “Price guide · GBP” (9 of 93 pages)
+      `aeo:https:answer-first`
+- [ ] **https: Every question heading has its answer** (S, next)
+      Put the answer directly under the question, 20–80 words, then the detail. An answer that starts three paragraphs later is an answer a model may miss. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 1 of 4 answered in 20–80 words (10 of 93 pages)
+      `aeo:https:questions-answered`
+- [ ] **https: Somebody is accountable for it** (S, next)
+      Name the business or the person in Organization markup and on the page. Unattributed facts are facts a model hedges. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no author and no publisher (8 of 93 pages)
+      `geo:https:publisher`
+- [ ] **https: Headings phrased the way people ask** (S, next)
+      Write section headings as the question: “How much does a wedding DJ cost in Leeds?” rather than “Pricing”. Each one is a slot an answer engine can fill. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 1 of 6 headings are questions — “What a night with KC costs” (7 of 93 pages)
+      `aeo:https:question-headings`
+- [ ] **https: A FAQ, in markup and on the page** (M, next)
+      Add a FAQ section with FAQPage markup for the six questions customers actually ask. On-page text without the markup is a quote a crawler has to guess at. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 0 question headings, no FAQPage markup (6 of 93 pages)
+      `aeo:https:faq`
+- [ ] **https: A comparison a machine can read** (L, next)
+      Put options side by side in a table — package, price, what is included. Tables are the shape a generative answer copies most accurately. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 0 lists, no table (6 of 93 pages)
+      `geo:https:table`
+- [ ] **https: Passages short enough to lift** (M, next)
+      Keep answer paragraphs to 40–80 words, full sentences, and start them with the subject rather than “it” or “this”. A pronoun at the start is a sentence that needs the one before it. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: 1 of 2 paragraphs can stand alone (5 of 93 pages)
+      `aeo:https:quotable`
+- [ ] **https: Claims have somewhere to point** (M, next)
+      Cite the source of any claim that is not yours — a regulation, a statistic, a warranty. A model trusts a page that shows its working. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no links off the page (6 of 93 pages)
+      `geo:https:sources`
+- [ ] **https: The most specific type that is true** (M, next)
+      Use the specific types — LocalBusiness, Product, Service, FAQPage, HowTo — not just WebSite. The type is how a model decides what kind of thing it is reading. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: WebSite (5 of 93 pages)
+      `geo:https:schema-types`
+- [ ] **https: The text is there without running anything** (L, now)
+      Render the words in the HTML, not from a script. A model that receives an empty shell quotes nothing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: 132 words in the HTML (5 of 93 pages)
+      `geo:https:readable`
+- [ ] **https: One sentence that defines the thing** (S, now)
+      State what the thing is in one plain sentence near the top. It is the sentence a model lifts when somebody asks “what is …”. An answer engine quotes the first passage that answers the question, so this is the shape it looks for. What the page does now: no definitional sentence (X is Y) (4 of 93 pages)
+      `aeo:https:definition`
+- [ ] **https: Prices, with a currency and a number** (S, next)
+      State prices as an amount with a currency, in text. A model asked “how much” will answer from the number it can find — or leave the answer to a competitor. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no price anywhere on the page (4 of 93 pages)
+      `geo:https:prices`
+- [ ] **https: The contact facts are on the page** (S, next)
+      Put the phone number and the email in text, not only in a button. It is the fact most often looked up and most often missing. A generative engine repeats facts it can check and hedges the rest, so this is what makes the facts usable. What the page does now: no phone number or email address (5 of 93 pages)
+      `geo:https:contact-facts`
+
+214 items · 42 that block the rest. Ids are stable: a second audit updates these rather than adding more.

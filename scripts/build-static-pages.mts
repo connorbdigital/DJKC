@@ -8,7 +8,7 @@
  *
  * Runs after `vite build` (see package.json "postbuild") and writes into dist/.
  */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   CANONICAL_DESCRIPTION,
@@ -62,7 +62,7 @@ a:hover{color:#fff}
 nav{display:flex;flex-wrap:wrap;gap:13px 15px;font-size:13px}
 nav a{color:#C9BBD8;text-decoration:none}
 nav a:hover,nav a[aria-current]{color:#FF2BD6}
-.eyebrow{font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.35em;text-transform:uppercase;color:#FF2BD6;margin:0 0 14px}
+.eyebrow{display:block;font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.35em;text-transform:uppercase;color:#FF2BD6;margin:0 0 14px}
 h1{font:800 clamp(30px,6vw,50px)/1.05 Manrope,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 18px;text-transform:uppercase}
 h2{font:800 22px/1.2 Manrope,system-ui,sans-serif;margin:40px 0 12px}
 h3{font:700 17px/1.3 Manrope,system-ui,sans-serif;margin:22px 0 8px}
@@ -120,6 +120,7 @@ function shell(opts: { title: string; description: string; slug: string; body: s
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DJ KC","item":"${SITE}/"},{"@type":"ListItem","position":2,"name":"${esc(opts.title.split('—')[0].trim())}","item":"${url}"}]}</script>
+<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, url, name: opts.title, isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'DJ KC', url: `${SITE}/` }, publisher: { '@type': 'Organization', name: 'DJ KC', url: `${SITE}/`, email: BOOKING_EMAIL }, author: { '@type': 'Person', name: 'DJ KC', url: `${SITE}/about.html` } })}</script>
 ${(opts.schema ?? []).map((block) => json(block)).join('\n')}
 <style>${STYLES}</style>
 </head>
@@ -176,10 +177,14 @@ const pricesHtml = shell({
   description: 'What DJ KC costs: club nights from £650, the Signature Live DJ plus live vocal show from £1,100, festival and takeover sets quoted in 24 hours. Travel across the North West is included; a 50% deposit holds the date.',
   slug: '/prices.html',
   body: `
-      <p class="eyebrow">Prices · GBP</p>
+      <div class="eyebrow">Prices · GBP</div>
       <h1>What a night with KC costs</h1>
-      <p class="lede">Straight numbers, no enquiry wall. Club nights start at £650, the full DJ-plus-live-vocals show starts at £1,100, and bigger takeovers are quoted within 24 hours. All prices are in pounds sterling and include travel across the North West of England.</p>
+      <p class="lede">Club nights start at £650 and the full DJ-plus-live-vocals show starts at £1,100. Both prices are in pounds sterling, include travel across the North West of England, and are confirmed in writing within 24 hours of an enquiry. Bigger takeovers, festivals and multi-room events are quoted individually.</p>
+      <h2>How much does a DJ cost for a club night?</h2>
+      <p>A standard club night with KC is £650 for a two-hour headline or warm-up set. That covers the pre-show call, crowd profiling, the promo pack of one reel and three story cuts, the kit and the travel across the North West. The full show, with live vocals over her own productions, starts at £1,100.</p>
       ${tierBody}
+      <h2>What is included in each price?</h2>
+      <p>Every price covers the set itself, the pre-show call, a promo pack and travel inside the North West. The Signature Live price adds the vocal rig, live moments on KC's originals and a custom edit of your event's anthem. Anything beyond that — extra hours, a second room, a festival slot — is quoted before you pay, never after.</p>
       <h2>Paying</h2>
       <p>A ${DEPOSIT_PERCENT}% deposit holds your date, with the balance due before the event; you can also pay the fee in full up front. Card payments run through Stripe at the end of the booking form, and refund terms are set out in the one-page contract KC sends before you pay.</p>
       <p>Have a number in mind? The booking form lets you suggest your own budget for a custom or unsure package, and KC confirms or counters within 24 hours. Nothing is fixed until she replies in writing.</p>
@@ -197,10 +202,34 @@ const pricesHtml = shell({
     },
     {
       '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      url: `${SITE}/prices.html`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How much does a DJ cost for a club night?',
+          acceptedAnswer: { '@type': 'Answer', text: 'A standard club night with DJ KC is £650 for a two-hour headline or warm-up set, including the pre-show call, crowd profiling, a promo pack, kit and travel across the North West.' },
+        },
+        {
+          '@type': 'Question',
+          name: 'What is included in the price?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Every price covers the set, the pre-show call, a promo pack and travel inside the North West. The Signature Live price from £1,100 adds the vocal rig, live moments on KC\'s originals and a custom edit of your event anthem.' },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does travel cost extra?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Travel is included across Manchester, Liverpool, Preston, Blackpool, Bolton, Chester, Warrington and Stockport. Elsewhere in the UK, in Ireland and internationally, travel and accommodation are quoted at cost before you pay.' },
+        },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'Service',
       name: 'DJ KC — house DJ and live vocalist for hire',
       serviceType: 'House DJ, live vocalist and event entertainment',
       provider: { '@type': 'PerformingGroup', name: 'DJ KC', url: `${SITE}/` },
+      publisher: { '@type': 'Organization', name: 'DJ KC', url: `${SITE}/`, email: BOOKING_EMAIL },
+      author: { '@type': 'Person', name: 'DJ KC', url: `${SITE}/about.html` },
       areaServed: [
         { '@type': 'AdministrativeArea', name: 'North West England' },
         { '@type': 'Country', name: 'United Kingdom' },
@@ -218,7 +247,7 @@ const faqHtml = shell({
   description: 'Answers to the questions promoters and couples ask DJ KC: what kit she needs, which genres she plays, whether the vocals are live, how far ahead to book, how far she travels, and how deposits work.',
   slug: '/faq.html',
   body: `
-      <p class="eyebrow">Questions</p>
+      <div class="eyebrow">Questions</div>
       <h1>Everything asked before booking</h1>
       <p class="lede">The short answers, in plain English. If yours isn't here, email <a href="mailto:${BOOKING_EMAIL}">${BOOKING_EMAIL}</a> and you'll hear back within 24 hours.</p>
       ${FAQS.map((f, i) => `
@@ -251,7 +280,7 @@ const showsHtml = shell({
   description: 'Where DJ KC is playing next: club nights, live vocal sets and festival slots across the North West, London, Ireland and Ibiza, with venue, city and ticket notes.',
   slug: '/shows.html',
   body: `
-      <p class="eyebrow">Live dates</p>
+      <div class="eyebrow">Live dates</div>
       <h1>Where KC is playing next</h1>
       <p class="lede">Club nights, live vocal sets and festival stages across the UK, Ireland and beyond. Want her on your date? <a href="/#book">Send a request</a> — unlisted nights are usually still open.</p>
       <table>
@@ -287,7 +316,7 @@ const coverageHtml = shell({
   description: 'DJ KC covers the North West of England as home turf, plus London, the rest of the UK, Ireland (Cork, Dublin, Limerick, Galway, Belfast) and international dates. Travel is included across the North West and quoted at cost elsewhere.',
   slug: '/coverage.html',
   body: `
-      <p class="eyebrow">Where KC plays</p>
+      <div class="eyebrow">Where KC plays</div>
       <h1>UK, Ireland and international dates</h1>
       <p class="lede">Based in the North West of England, on the road most weekends. Manchester and Liverpool anchor the month; London, Ireland and Europe sit on the same routing, which keeps travel quotes sensible.</p>
 ${AREA_GROUPS.map((a) => `
@@ -322,7 +351,7 @@ const aboutHtml = shell({
   description: 'DJ KC is a house DJ, live vocalist and producer based in the North West of England. Club-ready house sets, live vocals over her own productions, and a promo pack with every booking.',
   slug: '/about.html',
   body: `
-      <p class="eyebrow">About</p>
+      <div class="eyebrow">About</div>
       <h1>One artist, three acts</h1>
       <p class="lede">DJ KC is a house DJ, live vocalist and producer based in the North West of England. She plays club nights, festivals and private events across the UK and Ireland, with international dates on the same routing.</p>
       <p>Her sets sit in house in its best forms — piano and vocal house, tech house, Afro house and disco-leaning grooves — read live off the room rather than planned in advance. Mid-set she steps off the decks and sings over her own productions, which is the moment most crowds film.</p>
@@ -367,7 +396,7 @@ const costHtml = shell({
   description: 'What a DJ actually costs in the UK: typical ranges for party DJs (£450–£900), wedding DJs (£600–£1,400) and DJs who sing live (£1,000–£1,900), what changes the price, and what DJ KC charges from the North West.',
   slug: '/how-much-does-a-dj-cost.html',
   body: `
-      <p class="eyebrow">Price guide · GBP</p>
+      <div class="eyebrow">Price guide · GBP</div>
       <h1>How much does a DJ cost in the UK?</h1>
       <p class="lede">Short answer: most UK party DJs charge <strong>£450–£900</strong> a night, wedding DJs <strong>£600–£1,400</strong>, and a DJ who also sings live <strong>£1,000–£1,900</strong>. The spread is real — it reflects experience, hours, distance, the day of the week and how much equipment is included.</p>
       <p>These ranges are the published averages from UK booking platforms and agency price guides. They are useful as a benchmark, not a quote: what matters is comparing like with like.</p>
@@ -458,7 +487,7 @@ const weddingHtml = shell({
   description: 'Wedding DJ with live vocals for Manchester, Liverpool, Lancashire and the North West. Drinks reception through to last dance, mic for speeches, first dance handled, travel included. From £1,100.',
   slug: '/wedding-dj.html',
   body: `
-      <p class="eyebrow">Weddings · North West</p>
+      <div class="eyebrow">Weddings · North West</div>
       <h1>Wedding DJ with live vocals</h1>
       <p class="lede">A wedding DJ who reads the room rather than a playlist — and, if you want it, steps out from behind the decks to sing. Based in the North West, playing Manchester, Liverpool, Lancashire, Cheshire and beyond, with travel included across the region.</p>
 
@@ -541,7 +570,7 @@ const manchesterHtml = shell({
   description: 'Hire DJ KC in Manchester, Liverpool and across the North West: club-ready house sets with live vocals, parties from £650, weddings from £1,100, corporate and Christmas parties. Travel included, replies within 24 hours.',
   slug: '/dj-hire-manchester.html',
   body: `
-      <p class="eyebrow">DJ hire · Manchester & North West</p>
+      <div class="eyebrow">DJ hire · Manchester & North West</div>
       <h1>DJ hire in Manchester and the North West</h1>
       <p class="lede">Manchester is home turf. KC plays the warehouse floors and late licences here regularly — Freight Island, 24 Kitchen Street over in Liverpool — so quotes are sharp, travel is included and she knows the rooms before she walks in.</p>
 
@@ -607,7 +636,7 @@ const servicePage = (entry: EventType) => {
   const url = `${SITE}/${entry.id}.html`;
   const siblings = siblingsOf(entry.id);
   const body = `
-      <p class="eyebrow">${esc(entry.eyebrow)}</p>
+      <div class="eyebrow">${esc(entry.eyebrow)}</div>
       <h1>${esc(entry.h1)}</h1>
       <p class="lede">${esc(entry.answer)}</p>
       <p class="muted">Written by KC · updated ${esc(STAMP_HUMAN)} · <a href="/event-types.html">all occasions</a></p>
@@ -708,7 +737,7 @@ const hubHtml = shell({
     'The kinds of booking DJ KC takes: weddings, birthdays, corporate and Christmas parties, club nights, festivals and proms, each with its own page, its own price and the questions buyers actually ask. From £650.',
   slug: `/${EVENT_HUB.id}.html`,
   body: `
-      <p class="eyebrow">Occasions</p>
+      <div class="eyebrow">Occasions</div>
       <h1>Every kind of booking, and what each one costs</h1>
       <p class="lede">${esc(CANONICAL_DESCRIPTION)} Club nights and parties start at £650; the Signature Live show with live vocals starts at £1,100; festivals and takeovers are quoted within 24 hours. Each occasion below has its own page with the real numbers.</p>
       <h2>Which occasion are you booking for?</h2>
@@ -761,7 +790,7 @@ const bookHtml = shell({
   description: 'How booking DJ KC works: send the date, venue and timings; get a written quote within 24 hours; hold the date with a 50% deposit by card. Club nights from £650, the live vocal show from £1,100.',
   slug: '/book.html',
   body: `
-      <p class="eyebrow">Booking</p>
+      <div class="eyebrow">Booking</div>
       <h1>Check a date with KC</h1>
       <p class="lede">One form, one reply within 24 hours, and nothing charged until you have a written quote you are happy with.</p>
       <p><a class="cta" href="/#book">Open the booking form →</a></p>
@@ -810,7 +839,7 @@ const termsHtml = shell({
   description: 'The terms behind a DJ KC booking: the written quote, the 50% deposit, the balance, cancellation, what is included, what the venue has to provide, travel, footage and liability.',
   slug: '/terms.html',
   body: `
-      <p class="eyebrow">Terms</p>
+      <div class="eyebrow">Terms</div>
       <h1>Booking terms</h1>
       <p class="lede">Plain terms for a plain booking. The one-page contract KC sends before payment repeats these and is the version that counts; this page is here so you can read them before you ask.</p>
 
@@ -860,7 +889,7 @@ const privacyHtml = shell({
   description: `What DJ KC does with the details you send: the fields the booking form collects, why, who processes them (Stripe, Vercel), how long they are kept, and how to have them deleted. Contact ${BOOKING_EMAIL}.`,
   slug: '/privacy.html',
   body: `
-      <p class="eyebrow">Privacy</p>
+      <div class="eyebrow">Privacy</div>
       <h1>What happens to your details</h1>
       <p class="lede">Short version: the form collects what is needed to quote and to play the date, it is not sold, cards are handled by Stripe, and you can ask for it to be deleted.</p>
 
@@ -970,6 +999,43 @@ ${EVENT_TYPES.map((entry) => `- [${entry.nav}](${SITE}/${entry.id}.html): ${entr
 
 ${SOCIALS.map((s) => `- ${s.name}: ${s.href}`).join('\n')}
 `;
+
+
+/* ---------- the front page's answer carrier ----------
+   The home page is a React app, so the only text a crawler gets without running
+   JavaScript is its <noscript> block. That block is where the price answer, the
+   venues and the dates have to live — so the build stamps the next dates from the
+   same SHOWS array the app renders, and nothing goes stale in a second place. */
+const nextShows = SHOWS.slice(0, 2);
+const nextShowLine = (show: (typeof SHOWS)[number]) =>
+  `${show.venue}, ${show.city} on ${show.day.charAt(0)}${show.day.slice(1).toLowerCase()} ${show.date.toLowerCase()}`;
+
+const nextShowBlock = `
+        <h2>Where is KC playing next?</h2>
+        <p style="line-height:1.6">
+          The next dates are ${esc(nextShowLine(nextShows[0]!))}, then ${esc(nextShowLine(nextShows[1]!))}.
+          The full list, with ticket notes and venue-local times, is on the
+          <a href="/shows.html" style="color:#FF2BD6">live dates page</a>.
+        </p>`;
+
+const nextShowSchema = nextShows.map((show) => ({
+  '@context': 'https://schema.org',
+  '@type': 'MusicEvent',
+  name: show.event,
+  startDate: isoOf(show),
+  eventStatus: 'https://schema.org/EventScheduled',
+  performer: { '@type': 'PerformingGroup', name: 'DJ KC', url: `${SITE}/` },
+  location: { '@type': 'MusicVenue', name: show.venue, address: { '@type': 'PostalAddress', addressLocality: show.city } },
+  url: `${SITE}/shows.html`,
+}));
+
+const homePath = path.join(OUT, 'index.html');
+const homeHtml = await readFile(homePath, 'utf8')
+  .then((html) => html
+    .replace('<!--NEXT-SHOW-->', nextShowBlock)
+    .replace('</head>', `${nextShowSchema.map((block) => `<script type="application/ld+json">${json(block)}</script>`).join('\n')}\n</head>`))
+  .catch(() => null);
+if (homeHtml) await writeFile(homePath, homeHtml);
 
 await mkdir(OUT, { recursive: true });
 await Promise.all([

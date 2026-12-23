@@ -1,0 +1,276 @@
+// @ts-nocheck
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+/* Illustrative only. This page is a design study of hero layouts; the five
+   "clients" that used to sit here — a fintech with £890K ARR, a gym chain saving
+   £240K — were invented to fill the cards, and a result with a company name
+   attached reads as a claim even on a demo page. Nothing renders until there is
+   something real to render. */
+const sampleCards = [];
+
+function AnimatedNumber({ target, prefix = "", suffix = "" }) {
+  const [display, setDisplay] = useState("0");
+  const ref = useRef(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && !started.current) {
+          started.current = true;
+          const duration = 1800;
+          const start = Date.now();
+          const tick = () => {
+            const p = Math.min((Date.now() - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            setDisplay(Math.round(target * eased).toLocaleString());
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.4 },
+    );
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [target]);
+
+  return (
+    <span ref={ref}>
+      {prefix}
+      {display}
+      {suffix}
+    </span>
+  );
+}
+
+export default function ResultsHero() {
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "#030308",
+        fontFamily: "var(--font-body, 'Plus Jakarta Sans', sans-serif)",
+        overflowX: "hidden",
+      }}
+    >
+      {/* Back */}
+      <div style={{ position: "fixed", top: "16px", left: "16px", zIndex: 50 }}>
+        <a
+          href="/hero-examples"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            background: "rgba(255,255,255,0.08)",
+            border: "1px solid rgba(255,255,255,0.15)",
+            borderRadius: "100px",
+            padding: "8px 16px",
+            fontSize: "13px",
+            color: "rgba(255,255,255,0.7)",
+            backdropFilter: "blur(12px)",
+            textDecoration: "none",
+          }}
+        >
+          ← All Heroes
+        </a>
+      </div>
+      <div
+        style={{
+          position: "fixed",
+          top: "16px",
+          right: "16px",
+          zIndex: 50,
+          background: "rgba(16,185,129,0.2)",
+          border: "1px solid rgba(16,185,129,0.4)",
+          borderRadius: "100px",
+          padding: "6px 14px",
+          fontSize: "12px",
+          color: "#6ee7b7",
+          backdropFilter: "blur(12px)",
+        }}
+      >
+        📈 Variant 2: Results First
+      </div>
+
+      {/* Hero */}
+      <div
+        style={{
+          maxWidth: "1100px",
+          margin: "0 auto",
+          padding: "120px 24px 60px",
+          textAlign: "center",
+        }}
+      >
+        <p
+          style={{
+            fontSize: "13px",
+            color: "rgba(255,255,255,0.4)",
+            textTransform: "uppercase",
+            letterSpacing: "3px",
+            marginBottom: "24px",
+          }}
+        >
+          The numbers behind the promise
+        </p>
+
+        {/* THE big number */}
+        <div style={{ marginBottom: "16px" }}>
+          <span
+            style={{
+              fontFamily: "var(--font-heading, 'Syne', sans-serif)",
+              fontSize: "clamp(72px, 14vw, 180px)",
+              fontWeight: 800,
+              lineHeight: 1,
+              background:
+                "linear-gradient(135deg, #22c55e 0%, #10b981 50%, #06b6d4 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              display: "inline-block",
+            }}
+          >
+            <AnimatedNumber target={4.2} prefix="£" suffix="M" />
+          </span>
+        </div>
+        <h1
+          style={{
+            fontFamily: "var(--font-heading, 'Syne', sans-serif)",
+            fontSize: "clamp(24px, 3.5vw, 40px)",
+            fontWeight: 700,
+            color: "#fff",
+            marginBottom: "16px",
+            lineHeight: 1.2,
+          }}
+        >
+          revenue generated for UK businesses
+          <br />
+          by websites, apps & automation we built
+        </h1>
+        <p
+          style={{
+            fontSize: "17px",
+            color: "rgba(255,255,255,0.55)",
+            maxWidth: "560px",
+            margin: "0 auto 40px",
+            lineHeight: 1.7,
+          }}
+        >
+          Every project below is a real business with a real outcome. No vanity
+          metrics — just revenue, growth and time saved.
+        </p>
+
+        <div
+          style={{
+            display: "flex",
+            gap: "16px",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            marginBottom: "80px",
+          }}
+        >
+          <a
+            href="/book-consultation"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              background: "linear-gradient(135deg, #10b981, #059669)",
+              borderRadius: "16px",
+              padding: "18px 36px",
+              fontSize: "17px",
+              fontWeight: 700,
+              color: "#fff",
+              textDecoration: "none",
+              boxShadow: "0 8px 40px rgba(16,185,129,0.35)",
+            }}
+          >
+            Get These Results →
+          </a>
+          <a
+            href="/portfolio"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              background: "rgba(255,255,255,0.06)",
+              border: "1px solid rgba(255,255,255,0.15)",
+              borderRadius: "16px",
+              padding: "18px 36px",
+              fontSize: "17px",
+              fontWeight: 600,
+              color: "#fff",
+              textDecoration: "none",
+            }}
+          >
+            See the Case Studies
+          </a>
+        </div>
+
+        {/* Secondary stats */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: "16px",
+            maxWidth: "800px",
+            margin: "0 auto 80px",
+          }}
+        >
+          {[
+            { v: 2019, s: "", l: "Founded" },
+            { v: 13, s: "", l: "Services" },
+            { v: 33, s: "", l: "Published prices" },
+            { v: 795, s: "", l: "Websites from (£)" },
+          ].map((st) => (
+            <div
+              key={st.l}
+              style={{
+                background: "rgba(255,255,255,0.03)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: "16px",
+                padding: "20px 12px",
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: "var(--font-heading, 'Syne', sans-serif)",
+                  fontSize: "32px",
+                  fontWeight: 800,
+                  color: "#fff",
+                }}
+              >
+                <AnimatedNumber target={st.v} suffix={st.s} />
+              </div>
+              <div
+                style={{
+                  fontSize: "12px",
+                  color: "rgba(255,255,255,0.45)",
+                  marginTop: "4px",
+                }}
+              >
+                {st.l}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Case study cards */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+            gap: "20px",
+            textAlign: "left",
+          }}
+        >
+          {/* Empty on purpose — see the note at the top of this file. */}
+          <p style={{ opacity: 0.6, fontSize: "15px", lineHeight: 1.6 }}>
+            No results published. Ask on the call and we will show you the work
+            itself, and put you in touch with clients who will tell you how it went.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

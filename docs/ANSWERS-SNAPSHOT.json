@@ -1,5 +1,5 @@
 {
-  "taken": "2026-12-12T20:45:49.398Z",
+  "taken": "2026-12-23T20:56:45.225Z",
   "kind": "site",
   "source": "the pages this repository builds",
   "pages": [
@@ -225,6 +225,125 @@
         "geo:prices",
         "geo:contact-facts",
         "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/faq.html",
+      "score": 74,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/how-much-does-a-dj-cost.html",
+      "score": 78,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/",
+      "score": 36,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/prices.html",
+      "score": 60,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/djkc/wedding-dj.html",
+      "score": 78,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/ecommerce/",
+      "score": 63,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/about.html",
+      "score": 47,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/",
+      "score": 52,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/pricing.html",
+      "score": 52,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/snapshots/sitebuildup/services-website-design.html",
+      "score": 47,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
       ]
     },
     {
@@ -1004,6 +1123,125 @@
         "geo:publisher",
         "geo:schema-types",
         "geo:table"
+      ]
+    },
+    {
+      "url": "https://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html",
+      "score": 78,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://kaysie.sitebuildup.co.uk/prices.html",
+      "score": 60,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://kaysie.sitebuildup.co.uk/faq.html",
+      "score": 74,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://kaysie.sitebuildup.co.uk/wedding-dj.html",
+      "score": 78,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:publisher"
+      ]
+    },
+    {
+      "url": "https://kaysie.sitebuildup.co.uk/",
+      "score": 36,
+      "failed": [
+        "aeo:question-headings",
+        "aeo:faq",
+        "aeo:quotable",
+        "aeo:questions-answered",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table",
+        "geo:readable"
+      ]
+    },
+    {
+      "url": "https://www.sitebuildup.co.uk/pricing",
+      "score": 52,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://www.sitebuildup.co.uk/services/website-design",
+      "score": 47,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://www.sitebuildup.co.uk/about",
+      "score": 47,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:faq",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://www.sitebuildup.co.uk/",
+      "score": 52,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:sources",
+        "geo:publisher",
+        "geo:schema-types",
+        "geo:table"
+      ]
+    },
+    {
+      "url": "https://ecommerce-two-psi-13.vercel.app/",
+      "score": 63,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:question-headings",
+        "aeo:questions-answered",
+        "geo:contact-facts",
+        "geo:sources"
       ]
     }
   ]

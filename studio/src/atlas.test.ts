@@ -3,7 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { BRIEFS, briefsByService, briefsMarkdown } from "./atlasBriefs";
 import { SITE_TEMPLATES } from "./siteTemplates";
+import { templatesFromRepos } from "./templatesFromRepos";
 import { STUDIO_PAGES } from "./studioPages";
+import { PLACES } from "./studioAtlas";
+import { studioParts } from "./studioParts";
 import { SITE_PACKS } from "./sitePacks";
 import {
   BUILT,
@@ -53,7 +56,14 @@ describe("the space", () => {
     expect(atlas.nodes.filter((node) => node.kind === "link")).toHaveLength(LINKS.length);
     expect(atlas.nodes.filter((node) => node.kind === "built")).toHaveLength(BUILT.length);
     expect(atlas.nodes.filter((node) => node.kind === "component")).toHaveLength(STUDIO_COMPONENTS.length);
-    expect(atlas.nodes.filter((node) => node.kind === "template")).toHaveLength(SITE_TEMPLATES.length);
+    /* The Studio's rooms and their parts: every tab, and everything in every tab. */
+    expect(atlas.nodes.filter((node) => node.kind === "room")).toHaveLength(PLACES.length);
+    expect(atlas.nodes.filter((node) => node.kind === "part")).toHaveLength(studioParts().length + PROJECTS.length);
+    /* The eight written templates, plus the ones read off the account's own
+       repositories — a template is a template whichever way it was arrived at. */
+    expect(atlas.nodes.filter((node) => node.kind === "template")).toHaveLength(
+      SITE_TEMPLATES.length + templatesFromRepos().templates.length,
+    );
     expect(atlas.nodes.filter((node) => node.kind === "page")).toHaveLength(STUDIO_PAGES.length);
     expect(atlas.nodes.length).toBe(
       CAPABILITIES.length +
@@ -67,7 +77,11 @@ describe("the space", () => {
         LINKS.length +
         BUILT.length +
         STUDIO_COMPONENTS.length +
+        PLACES.length +
+        studioParts().length +
+        PROJECTS.length +
         SITE_TEMPLATES.length +
+        templatesFromRepos().templates.length +
         STUDIO_PAGES.length
     );
   });
@@ -121,7 +135,9 @@ describe("the space", () => {
       "link",
       "pack",
       "page",
+      "part",
       "project",
+      "room",
       "site",
       "step",
       "template",
@@ -240,7 +256,9 @@ describe("projects you add yourself", () => {
   it("adds them to the same district without moving the authored three", () => {
     const before = buildAtlas();
     const after = buildAtlas([{ id: "project-own-test", label: "Test project", line: "A thing", href: "https://example.com" }]);
-    expect(after.nodes.length).toBe(before.nodes.length + 1);
+    /* A project you add yourself brings its own space with it, so it is two nodes:
+       the plinth and the room inside it. */
+    expect(after.nodes.length).toBe(before.nodes.length + 2);
     const added = after.nodes.find((node) => node.id === "project-own-test");
     expect(added?.district).toBe("projects");
     expect(added?.href).toBe("https://example.com");
@@ -558,7 +576,15 @@ describe("the pages a project opens", () => {
   const projects = atlas.nodes.filter((node) => node.kind === "project");
 
   it("gives every project somewhere to go", () => {
-    expect(projects.map((node) => node.id)).toEqual(["project-djkc", "project-studio", "project-commerce"]);
+    /* SiteBuildup is the fifth: the agency site at the apex, which is not in this
+       repository but is a project all the same, so it gets a space and a room. */
+    expect(projects.map((node) => node.id)).toEqual([
+      "project-djkc",
+      "project-studio",
+      "project-commerce",
+      "project-crm",
+      "project-sitebuildup",
+    ]);
     for (const node of projects) {
       expect(node.href).toMatch(/^https:\/\//);
       expect(node.pages!.length).toBeGreaterThan(4);
