@@ -1,4 +1,4 @@
-## The pages this repository builds — AEO and GEO — 2026-12-22
+## The pages this repository builds — AEO and GEO — 2026-12-23
 
 ### studio
 

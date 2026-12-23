@@ -2,49 +2,18 @@
 "use client";
 import { useState, useEffect } from "react";
 
-const clients = [
-  "ASOS",
-  "Deliveroo",
-  "Monzo",
-  "Gymshark",
-  "Depop",
-  "Bulb",
-  "Octopus",
-  "Bloom & Wild",
-];
+/* Example gallery: no client names are shown until a client agrees to be
+   named (the ASOS/Monzo/Gymshark wall that stood here was invented), and the
+   stats are studio facts, not invented results. */
+const clients = [];
 const stats = [
-  { value: "£4.2M", label: "Revenue generated" },
-  { value: "127", label: "Projects delivered" },
-  { value: "98%", label: "Client retention" },
-  { value: "4.9★", label: "Average rating" },
+  { value: "2019", label: "Founded" },
+  { value: "13", label: "Services" },
+  { value: "33", label: "Published prices" },
+  { value: "£795", label: "Websites from" },
 ];
 
-const notifications = [
-  {
-    name: "Tech startup in London",
-    action: "just booked a consultation",
-    time: "2m ago",
-    avatar: "🚀",
-  },
-  {
-    name: "E-commerce brand",
-    action: "launched their new site",
-    time: "8m ago",
-    avatar: "🛍️",
-  },
-  {
-    name: "Fintech company",
-    action: "signed a 12-month retainer",
-    time: "15m ago",
-    avatar: "💳",
-  },
-  {
-    name: "SaaS founder",
-    action: "got their app approved on App Store",
-    time: "22m ago",
-    avatar: "📱",
-  },
-];
+const notifications = []; // Live-activity theatre removed: no bookings to announce.
 
 export default function AgencyProofHero() {
   const [notifIdx, setNotifIdx] = useState(0);

@@ -13,7 +13,7 @@ const TEAM = [
     skills: ["React", "Node.js", "Mobile Apps", "AI Integration"],
     linkedin: null,
     twitter: null,
-    email: "hello@sitebuildup.com",
+    email: "hello@sitebuildup.co.uk",
     avatar: null,
     initials: "SB",
   },
@@ -83,11 +83,9 @@ export default function TeamPage() {
         <section className="py-20 px-4 text-center relative overflow-hidden">
           {/* Team image as subtle background */}
           <div className="absolute inset-0 overflow-hidden">
-            <img
-              src="/anything-uploads/70b03bd7-d9ba-40cd-992a-c8a6125db494.jpg"
-              alt="SiteBuildUp team"
-              className="w-full h-full object-cover opacity-10"
-            />
+            {/* No team photo is published yet: the uploads folder is not in
+                this repo, so a photo here would be a broken image. Real photos
+                go in TEAM (data/business.ts) with names and LinkedIn URLs. */}
             <div className="absolute inset-0 bg-linear-to-b from-[#070714]/50 via-[#070714]/70 to-[#070714]" />
           </div>
           <div className="max-w-4xl mx-auto relative">
@@ -243,8 +241,8 @@ export default function TeamPage() {
                 Our Journey
               </h2>
               <p className="text-white/60 text-center mb-16 text-lg">
-                From a solo freelancer to a specialist digital agency trusted by
-                500+ businesses worldwide.
+                From a one-person practice in 2019 to a small specialist studio —
+                same founder overseeing every project.
               </p>
               <div className="relative">
                 <div className="absolute left-6 top-0 bottom-0 w-px bg-linear-to-b from-[#9333EA] via-[#4F46E5] to-transparent" />

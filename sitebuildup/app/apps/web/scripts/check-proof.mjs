@@ -45,10 +45,42 @@ const BANNED = [
   /\d+% success rate/i,
 ];
 
+/**
+ * The stat-strip labels. These arrived as numbers, not sentences — "750+
+ * Projects Delivered", "98% Client Satisfaction", "312% Average ROI" animated
+ * in the home hero — so a checker that only reads prose walked straight past
+ * them. The labels are banned wherever they appear outside long-form blog
+ * posts, which may discuss satisfaction and ROI as concepts.
+ */
+const BANNED_LABELS = [
+  /Projects Delivered/i,
+  /Projects shipped/i,
+  /Projects Completed/i,
+  /Client Satisfaction/i,
+  /Customer Satisfaction/i,
+  /Satisfaction Rate/i,
+  /Happy Clients/i,
+  /Businesses Served/i,
+  /Clients Served/i,
+  /Successful Projects/i,
+  /Average ROI/i,
+  /ROI Delivered/i,
+  /Project Success Rate/i,
+  /Client retention/i,
+  /Average review score/i,
+  /Google Rating/i,
+  /\b\d+\+ (businesses|clients|projects completed|successful projects)\b/i,
+  /trusted by \d/i,
+  /rating:\s*[45]\.\d/i,
+  /5\.0 Rating/,
+  /£4\.2M/,
+  /127 (projects|businesses|websites)/i,
+  /2,500\+ UK business owners/i,
+];
+
 /** Where the claims are discussed rather than made. */
 const ALLOWED_FILES = new Set([
   // Comments explaining the removal, and the check itself.
-  path.join(srcRoot, "components/homepage/TrustCredibilitySection.tsx"),
   path.join(srcRoot, "app/portfolio/[slug]/page.tsx"),
   path.join(srcRoot, "components/case-studies/ProofSection.tsx"),
 ]);
@@ -75,7 +107,9 @@ for (const file of walk(srcRoot)) {
     /* A line that is only a comment is discussing the removal, not making a claim. */
     const trimmed = line.trim();
     if (trimmed.startsWith("//") || trimmed.startsWith("*") || trimmed.startsWith("/*")) return;
-    for (const pattern of BANNED) {
+    const inBlog = file.includes(`${path.sep}blog${path.sep}`);
+    const patterns = inBlog ? BANNED : [...BANNED, ...BANNED_LABELS];
+    for (const pattern of patterns) {
       const hit = line.match(pattern);
       if (hit) hits.push(`${path.relative(appRoot, file)}:${index + 1}  ${hit[0]}`);
     }

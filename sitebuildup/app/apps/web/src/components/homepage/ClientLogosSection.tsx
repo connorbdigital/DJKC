@@ -22,11 +22,9 @@ const STATS = [
   { value: "30 min", label: "Free strategy call", icon: Award },
 ];
 
-const REVIEWS = [
-  { platform: "Google", rating: 4.9, count: "127 reviews" },
-  { platform: "Trustpilot", rating: 4.8, count: "89 reviews" },
-  { platform: "Clutch", rating: 5.0, count: "43 reviews" },
-];
+/* No review numbers: Google 4.9 / Trustpilot 4.8 / Clutch 5.0 stood here as
+   dead data. They were never sourced, and dead proof data is how it comes
+   back. See REVIEWS in data/business.ts — no link, no number. */
 
 export default function ClientLogosSection() {
   return (

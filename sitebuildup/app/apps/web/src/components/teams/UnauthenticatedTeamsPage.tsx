@@ -50,27 +50,27 @@ export default function UnauthenticatedTeamsPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 max-w-4xl mx-auto">
             <div className="text-center">
               <div className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                500+
+                2019
               </div>
-              <div className="text-white/60 text-sm">Teams Active</div>
+              <div className="text-white/60 text-sm">Founded</div>
             </div>
             <div className="text-center">
               <div className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                2,000+
+                13
               </div>
-              <div className="text-white/60 text-sm">Projects Managed</div>
+              <div className="text-white/60 text-sm">Services</div>
             </div>
             <div className="text-center">
               <div className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                98%
+                33
               </div>
-              <div className="text-white/60 text-sm">Client Satisfaction</div>
+              <div className="text-white/60 text-sm">Published prices</div>
             </div>
             <div className="text-center">
               <div className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                24/7
+                30 min
               </div>
-              <div className="text-white/60 text-sm">Support</div>
+              <div className="text-white/60 text-sm">Free strategy call</div>
             </div>
           </div>
         </div>

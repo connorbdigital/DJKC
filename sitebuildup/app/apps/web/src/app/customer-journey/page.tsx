@@ -228,7 +228,7 @@ export default function CustomerJourneyPage() {
         "Upsell opportunities",
         "Referral incentives"
       ],
-      impact: "Increase CLV by 300%"
+      impact: "Grow customer lifetime value"
     }
   ];
 

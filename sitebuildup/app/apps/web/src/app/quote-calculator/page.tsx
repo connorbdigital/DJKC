@@ -45,7 +45,7 @@ export default function QuoteCalculatorPage() {
               {
                 icon: "🚀",
                 title: "Fast Delivery",
-                description: "Most projects delivered in 2-4 weeks",
+                description: "Typical builds take 2-4 weeks, confirmed in your fixed quote",
               },
               {
                 icon: "💰",

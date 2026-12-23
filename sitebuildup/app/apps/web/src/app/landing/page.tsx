@@ -80,32 +80,12 @@ export default function HighConvertingLanding() {
     }
   ];
 
-  const testimonials = [
-    {
-      name: "Sarah Mitchell",
-      company: "TechStart Solutions",
-      result: "+340% qualified leads",
-      quote: "We went from 12 leads per month to over 50. The ROI has been incredible.",
-      avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b547?w=100&h=100&fit=crop&crop=face&q=80"
-    },
-    {
-      name: "James Parker",
-      company: "Green Garden Centre",
-      result: "+120% revenue growth",
-      quote: "The new website and automation saved our business during lockdown.",
-      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face&q=80"
-    },
-    {
-      name: "Lisa Morgan",
-      company: "Morgan Consulting",
-      result: "+85% conversion rate",
-      quote: "Professional, fast delivery, and the results speak for themselves.",
-      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face&q=80"
-    }
-  ];
+  /* No testimonials: none are published until a client agrees to be named
+     (the three that stood here — names, results, five stars — were invented,
+     along with a "£2.3M Revenue Increase" video case study). See /portfolio. */
 
   const trustIndicators = [
-    { icon: Award, text: "500+ Successful Projects" },
+    { icon: Award, text: "Trading since 2019" },
     { icon: Star, text: "Fixed-price quotes" },
     { icon: Shield, text: "Money-Back Guarantee" },
     { icon: Clock, text: "48hr Response Time" }
@@ -230,75 +210,17 @@ export default function HighConvertingLanding() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Don't just take my word for it...
+              No testimonials yet — and we won&apos;t invent any
             </h2>
-            <p className="text-xl text-white/80">
-              See what happened when I solved these exact problems for other businesses
+            <p className="text-xl text-white/80 max-w-2xl mx-auto">
+              We publish a review when it links to a live profile, and a case
+              study when the client is named and the result was measured. Until
+              then, here is what you can check: 13 services, 33 published
+              prices, websites from £795, and a free 30-minute call with the
+              person who will actually do the work.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6"
-              >
-                <div className="flex items-center space-x-4 mb-4">
-                  <img 
-                    src={testimonial.avatar} 
-                    alt={testimonial.name}
-                    className="w-12 h-12 rounded-full object-cover"
-                  />
-                  <div>
-                    <h4 className="text-white font-semibold">{testimonial.name}</h4>
-                    <p className="text-white/60 text-sm">{testimonial.company}</p>
-                  </div>
-                </div>
-                
-                <div className="bg-linear-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 rounded-lg p-3 mb-4">
-                  <p className="text-green-400 font-bold text-lg">{testimonial.result}</p>
-                </div>
-                
-                <blockquote className="text-white/80 italic">
-                  "{testimonial.quote}"
-                </blockquote>
-                
-                <div className="flex text-yellow-400 mt-3">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-current" />
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Video Testimonial */}
-          <div className="relative max-w-3xl mx-auto">
-            <div className="relative bg-linear-to-r from-[#9333EA]/20 to-[#4F46E5]/20 rounded-2xl p-8 border border-[#9333EA]/30">
-              <div className="aspect-video bg-black/50 rounded-xl flex items-center justify-center relative overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=450&fit=crop&q=80"
-                  alt="Client Success Story"
-                  className="absolute inset-0 w-full h-full object-cover opacity-70"
-                />
-                <button
-                  onClick={() => setShowVideoModal(true)}
-                  className="relative z-10 bg-white/20 backdrop-blur-xs rounded-full p-6 hover:bg-white/30 transition-all duration-200 group"
-                >
-                  <PlayCircle className="w-12 h-12 text-white group-hover:scale-110 transition-transform" />
-                </button>
-              </div>
-              <div className="text-center mt-6">
-                <p className="text-white/80 mb-2">
-                  "Watch how we transformed Sarah's business in just 6 weeks"
-                </p>
-                <p className="text-[#9333EA] font-semibold">Case Study: £2.3M Revenue Increase</p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 

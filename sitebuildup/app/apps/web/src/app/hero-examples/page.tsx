@@ -16,7 +16,7 @@ const heroVariants = [
     slug: "results",
     label: "Results First",
     description:
-      "Lead with a massive outcome number — '£4.2M generated for clients'. Numbers do the selling.",
+      "Lead with a massive outcome number. Numbers do the selling — which is exactly why they have to be real ones.",
     tag: "📈 ROI",
     emoji: "📈",
     color: "#10b981",

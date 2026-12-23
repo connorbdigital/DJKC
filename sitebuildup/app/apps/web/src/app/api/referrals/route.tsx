@@ -172,7 +172,7 @@ async function POST(request) {
                 </div>
                 <div style="padding:32px">
                   <p style="color:rgba(255,255,255,0.8);font-size:16px;line-height:1.7;margin-bottom:24px">
-                    <strong style="color:#c084fc">${referrerName}</strong> referred you to SiteBuildUp — the UK digital agency behind £4.2M in client revenue.
+                    <strong style="color:#c084fc">${referrerName}</strong> referred you to SiteBuildUp — a UK digital agency trading since 2019.
                   </p>
                   <p style="color:rgba(255,255,255,0.8);font-size:16px;line-height:1.7;margin-bottom:24px">
                     You'll both get <strong style="color:#34d399">£100 off</strong> when you book your first project.

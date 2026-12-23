@@ -74,7 +74,7 @@ async function GET(request) {
       },
       {
         title: "Portfolio & Case Studies",
-        description: "127 projects shipped, £4.2M generated for clients",
+        description: "Work we can show, with the client named and the result measured",
         href: "/portfolio",
         type: "page",
       },

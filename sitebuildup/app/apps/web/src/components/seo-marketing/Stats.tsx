@@ -1,10 +1,12 @@
 // @ts-nocheck
 export default function Stats() {
+  /* Facts, not outcomes: the traffic/lead/ROI percentages that stood here
+     were invented. SEO pricing is in the price list (£499/month from). */
   const stats = [
-    { value: "275%", label: "Avg Traffic Growth" },
-    { value: "340%", label: "Lead Increase" },
-    { value: "90 Days", label: "To See Results" },
-    { value: "500%", label: "Average ROI" },
+    { value: "£499", label: "SEO retainer from /month" },
+    { value: "33", label: "Published prices" },
+    { value: "2019", label: "Founded" },
+    { value: "30 min", label: "Free strategy call" },
   ];
 
   return (

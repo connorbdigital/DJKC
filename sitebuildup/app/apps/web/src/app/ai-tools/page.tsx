@@ -154,31 +154,31 @@ export default function AIToolsPage() {
         {/* Success Stories */}
         <div className="bg-linear-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 rounded-2xl p-8">
           <h2 className="text-2xl font-bold text-white mb-8 text-center">
-            AI Success Stories
+            What AI automation is for
           </h2>
           
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-white/5 rounded-xl p-6">
-              <div className="text-3xl font-bold text-green-400 mb-2">300%</div>
-              <h3 className="text-white font-semibold mb-2">Content Production Increase</h3>
+              <div className="text-3xl font-bold text-green-400 mb-2">Drafts</div>
+              <h3 className="text-white font-semibold mb-2">Content Production</h3>
               <p className="text-white/60 text-sm">
-                Clients report 3x faster content creation with maintained quality
+                Draft, summarise and repurpose content with AI — reviewed by a person before it ships
               </p>
             </div>
             
             <div className="bg-white/5 rounded-xl p-6">
-              <div className="text-3xl font-bold text-blue-400 mb-2">85%</div>
-              <h3 className="text-white font-semibold mb-2">Time Savings</h3>
+              <div className="text-3xl font-bold text-blue-400 mb-2">Hours</div>
+              <h3 className="text-white font-semibold mb-2">Time Back</h3>
               <p className="text-white/60 text-sm">
-                Average time saved on marketing tasks through AI automation
+                Automate the repetitive marketing tasks so your week goes to the work only you can do
               </p>
             </div>
             
             <div className="bg-white/5 rounded-xl p-6">
-              <div className="text-3xl font-bold text-purple-400 mb-2">150%</div>
-              <h3 className="text-white font-semibold mb-2">ROI Improvement</h3>
+              <div className="text-3xl font-bold text-purple-400 mb-2">Measured</div>
+              <h3 className="text-white font-semibold mb-2">ROI, Proven Properly</h3>
               <p className="text-white/60 text-sm">
-                Clients see 1.5x better ROI on AI-optimized campaigns
+                We agree the metric and the baseline before we build, then report against it — no invented percentages
               </p>
             </div>
           </div>

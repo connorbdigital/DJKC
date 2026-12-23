@@ -160,7 +160,7 @@ const STACKS = [
       {
         name: "PayPal",
         desc: "Alternative payment gateway",
-        why: "Trusted by 400M+ buyers",
+        why: "Used by hundreds of millions of buyers",
       },
     ],
   },

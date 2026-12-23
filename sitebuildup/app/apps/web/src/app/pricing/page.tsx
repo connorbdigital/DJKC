@@ -521,7 +521,7 @@ const MONTHLY_RETAINERS = [
       "Weekly calls",
       "Competitor monitoring",
     ],
-    results: "Avg +300% traffic in 12 months",
+    results: "Full-funnel growth retainer",
     badge: "Max Growth",
   },
   {

@@ -169,11 +169,13 @@ const TIMELINE = [
   },
 ];
 
+/* Facts about the offer, not invented outcomes — the traffic/ranking/lead
+   percentages that stood here were never measured. */
 const RESULTS = [
-  { metric: "+300%", label: "Organic Traffic", timeframe: "in 12 months" },
-  { metric: "#1", label: "Google Rankings", timeframe: "target keywords" },
-  { metric: "4x", label: "Lead Generation", timeframe: "vs pre-SEO" },
-  { metric: "-60%", label: "Cost Per Lead", timeframe: "vs paid ads" },
+  { metric: "£499", label: "SEO retainer from", timeframe: "per month" },
+  { metric: "30 min", label: "Free strategy call", timeframe: "no obligation" },
+  { metric: "2019", label: "Founded", timeframe: "UK based" },
+  { metric: "33", label: "Published prices", timeframe: "no hourly billing" },
 ];
 
 export default function SEOStrategyPage() {

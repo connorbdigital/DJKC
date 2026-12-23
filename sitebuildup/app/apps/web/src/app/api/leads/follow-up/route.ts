@@ -19,12 +19,12 @@ const emailSequences = {
     },
     {
       day: 3,
-      subject: "Case Study: How We Increased Conversions by 300%",
+      subject: "What a conversion-focused rebuild actually includes",
       template: "case-study",
     },
     {
       day: 7,
-      subject: "Limited Time: Free Strategy Session (Worth £500)",
+      subject: "Limited Time: Free Strategy Session",
       template: "consultation-offer",
     },
   ],
@@ -98,12 +98,12 @@ Want us to implement these for you? Book a free consultation.`,
 • Conversion funnel optimization
 • Live chat integration
 
-**Results After 3 Months**:
-✅ 300% increase in conversions (1.2% → 3.8%)
-✅ 150% more organic traffic
-✅ £25,000 additional monthly revenue
+**How we'd approach yours**:
+• Baseline first: agree the number that matters before building
+• Fixed price for the build, agreed upfront
+• Report against that baseline after launch
 
-**Your Turn**: Want similar results? Let's talk.`,
+No invented case-study numbers — when we publish results, they'll be named, dated and measured.`,
     cta: "See How We Can Help You",
     ctaLink: "/book-consultation",
   },

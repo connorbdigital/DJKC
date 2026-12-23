@@ -48,29 +48,12 @@ import {
   SERVICE_CATEGORIES,
 } from "@/data/allServicesPricing";
 
-// ─── ANIMATED COUNTER HOOK ───────────────────────────────────────────────────
-function useCountUp(target, duration = 2200, active = false) {
-  // Start at the target so SSR and the first paint show the real number —
-  // counters only animate up from a lower value when activated, never "0+".
-  const [val, setVal] = useState(target);
-  useEffect(() => {
-    if (!active) return;
-    let start = null;
-    const step = (ts) => {
-      if (!start) start = ts;
-      const p = Math.min((ts - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(Math.floor(eased * target));
-      if (p < 1) requestAnimationFrame(step);
-      else setVal(target);
-    };
-    requestAnimationFrame(step);
-  }, [active, target, duration]);
-  return val;
-}
+/* No count-up hook any more: the counters it animated were invented figures.
+   The hero strip below renders METRICS from data/business.ts, statically. */
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 import { fromPrice } from "@/data/priceList";
+import { METRICS } from "@/data/business";
 
 const SERVICES = [
   {
@@ -394,27 +377,6 @@ function ParticleCanvas() {
 
 // ─── HERO ────────────────────────────────────────────────────────────────────
 function Hero() {
-  const [active, setActive] = useState(false);
-  const ref = useRef(null);
-  const projects = useCountUp(750, 2000, active);
-  const satisfaction = useCountUp(98, 1800, active);
-  const roi = useCountUp(312, 2400, active);
-  const clients = useCountUp(500, 2000, active);
-
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setActive(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, []);
-
   const go = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -566,27 +528,20 @@ function Hero() {
           </button>
         </div>
 
-        {/* Animated stat strip */}
-        <div
-          ref={ref}
-          className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 mb-14"
-        >
-          {[
-            { val: projects, suf: "+", label: "Projects Delivered" },
-            { val: satisfaction, suf: "%", label: "Client Satisfaction" },
-            { val: roi, suf: "%", label: "Average ROI" },
-            { val: clients, suf: "+", label: "Businesses Served" },
-          ].map(({ val, suf, label }) => (
+        {/* Fact strip — METRICS from data/business.ts: only numbers the owner can
+            verify, rendered as final values, not animated from invented ones. */}
+        <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 mb-14">
+          {METRICS.map((m) => (
             <div
-              key={label}
+              key={m.label}
               className="bg-white/3 border border-white/6 rounded-2xl p-5 sm:p-6 hover:bg-white/5 transition-all"
             >
               <div className="text-3xl sm:text-4xl font-black text-white tabular-nums">
-                {val.toLocaleString()}
-                {suf}
+                {m.value}
+                {m.suffix}
               </div>
               <div className="text-white/30 text-xs sm:text-sm mt-1">
-                {label}
+                {m.label}
               </div>
             </div>
           ))}

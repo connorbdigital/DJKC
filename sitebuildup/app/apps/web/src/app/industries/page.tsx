@@ -35,16 +35,6 @@ const INDUSTRIES = [
       "Review Management",
       "Website Design",
     ],
-    results: [
-      "+300% online bookings",
-      "Avg 45% revenue increase",
-      "90% reduction in no-shows",
-    ],
-    caseStudy: {
-      metric: "+300%",
-      label: "Revenue Growth",
-      client: "London Restaurant",
-    },
   },
   {
     id: "healthcare",
@@ -59,16 +49,6 @@ const INDUSTRIES = [
       "Before/After Gallery",
       "Local SEO",
     ],
-    results: [
-      "#1 Google rankings",
-      "150+ monthly new patients",
-      "92% online booking rate",
-    ],
-    caseStudy: {
-      metric: "£30k",
-      label: "Monthly Revenue",
-      client: "Glasgow Dental Practice",
-    },
   },
   {
     id: "ecommerce",
@@ -83,16 +63,6 @@ const INDUSTRIES = [
       "Amazon Integration",
       "Payment Processing",
     ],
-    results: [
-      "£250k+ annual sales",
-      "4.2% conversion rate",
-      "£25k saved in fees",
-    ],
-    caseStudy: {
-      metric: "£250k",
-      label: "Annual Sales",
-      client: "Birmingham Retailer",
-    },
   },
   {
     id: "legal",
@@ -107,16 +77,6 @@ const INDUSTRIES = [
       "Document Automation",
       "SEO for Legal Terms",
     ],
-    results: [
-      "+180% lead capture",
-      "30 hrs/week saved",
-      "£1,800/month cost savings",
-    ],
-    caseStudy: {
-      metric: "+180%",
-      label: "Lead Increase",
-      client: "Leeds Law Firm",
-    },
   },
   {
     id: "education",
@@ -131,16 +91,6 @@ const INDUSTRIES = [
       "Certification System",
       "Payment Integration",
     ],
-    results: [
-      "10x more enrollments",
-      "90% reduction in admin",
-      "24/7 course access",
-    ],
-    caseStudy: {
-      metric: "10x",
-      label: "Enrollment Growth",
-      client: "Online Training Provider",
-    },
   },
   {
     id: "construction",
@@ -155,16 +105,6 @@ const INDUSTRIES = [
       "Client Portal",
       "Invoice Automation",
     ],
-    results: [
-      "+200% website leads",
-      "50% faster quoting",
-      "Fully paperless workflow",
-    ],
-    caseStudy: {
-      metric: "+200%",
-      label: "Online Leads",
-      client: "Manchester Builder",
-    },
   },
   {
     id: "fitness",
@@ -179,16 +119,6 @@ const INDUSTRIES = [
       "Push Notifications",
       "In-App Payments",
     ],
-    results: [
-      "10,000+ app downloads",
-      "85% class attendance",
-      "£50k in-app revenue",
-    ],
-    caseStudy: {
-      metric: "10k+",
-      label: "App Downloads",
-      client: "Manchester Gym Chain",
-    },
   },
   {
     id: "property",
@@ -203,16 +133,6 @@ const INDUSTRIES = [
       "Lead Qualification",
       "Automated Valuations",
     ],
-    results: [
-      "3x more viewings",
-      "60% faster sales",
-      "40% lower marketing costs",
-    ],
-    caseStudy: {
-      metric: "3x",
-      label: "More Viewings",
-      client: "London Property Agent",
-    },
   },
   {
     id: "startup",
@@ -228,11 +148,6 @@ const INDUSTRIES = [
       "Investor Demo",
     ],
     results: ["£500k funding raised", "£50k MRR achieved", "8 weeks to launch"],
-    caseStudy: {
-      metric: "£500k",
-      label: "Funding Raised",
-      client: "Bristol SaaS Startup",
-    },
   },
 ];
 
@@ -342,40 +257,19 @@ export default function IndustriesPage() {
                     </ul>
                   </div>
                   <div className="space-y-6">
-                    <div>
-                      <h3 className="text-white font-bold text-lg mb-4">
-                        Typical results:
-                      </h3>
-                      <div className="space-y-3">
-                        {active.results.map((r) => (
-                          <div
-                            key={r}
-                            className="flex items-center gap-3 bg-green-500/10 border border-green-500/20 rounded-xl px-4 py-3"
-                          >
-                            <Star
-                              size={16}
-                              className="text-green-400 shrink-0"
-                            />
-                            <span className="text-green-300 font-semibold text-sm">
-                              {r}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
                     <div className="bg-linear-to-br from-[#9333EA]/20 to-[#4F46E5]/20 border border-[#9333EA]/30 rounded-2xl p-6">
                       <p className="text-white/60 text-sm mb-2">
-                        Real client result:
+                        Sector work, honestly stated:
                       </p>
-                      <div className="text-5xl font-black text-white mb-1">
-                        {active.caseStudy.metric}
-                      </div>
-                      <div className="text-white/60 mb-1">
-                        {active.caseStudy.label}
-                      </div>
-                      <div className="text-[#9333EA] text-sm font-medium">
-                        {active.caseStudy.client}
-                      </div>
+                      <p className="text-white font-semibold mb-2">
+                        No published results for this sector yet.
+                      </p>
+                      <p className="text-white/60 text-sm">
+                        We publish a sector result when the client is named and
+                        the number was measured a way we can explain. Ask on
+                        the free call what we would build for you, at a fixed
+                        price agreed upfront.
+                      </p>
                     </div>
                     <a
                       href="/book-consultation"

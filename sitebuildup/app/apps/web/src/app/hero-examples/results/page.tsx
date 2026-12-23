@@ -218,10 +218,10 @@ export default function ResultsHero() {
           }}
         >
           {[
-            { v: 127, s: "", l: "Projects shipped" },
-            { v: 98, s: "%", l: "Client retention" },
-            { v: 31, s: "×", l: "Average ROI" },
-            { v: 49, s: "★", l: "Rating (×10)" },
+            { v: 2019, s: "", l: "Founded" },
+            { v: 13, s: "", l: "Services" },
+            { v: 33, s: "", l: "Published prices" },
+            { v: 795, s: "", l: "Websites from (£)" },
           ].map((st) => (
             <div
               key={st.l}

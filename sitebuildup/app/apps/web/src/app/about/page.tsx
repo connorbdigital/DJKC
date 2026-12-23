@@ -31,7 +31,7 @@ export default function AboutPage() {
       icon: Target,
       title: "Results-Driven",
       description:
-        "Every project is measured by real business outcomes - increased revenue, improved efficiency, and customer satisfaction.",
+        "Every project is measured by real business outcomes - increased revenue, improved efficiency, and how your own customers respond.",
     },
     {
       icon: Users,
@@ -53,11 +53,13 @@ export default function AboutPage() {
     },
   ];
 
+  /* METRICS from data/business.ts — the only figures the owner can verify.
+     The 200+ projects / 98% satisfaction strip that stood here was invented. */
   const stats = [
-    { number: "200+", label: "Projects Completed" },
-    { number: "98%", label: "Client Satisfaction" },
-    { number: "5+", label: "Years Experience" },
-    { number: "24/7", label: "Support Available" },
+    { number: "2019", label: "Founded" },
+    { number: "6", label: "Core services" },
+    { number: "33", label: "Free guides published" },
+    { number: "30 min", label: "Free strategy call" },
   ];
 
   return (

@@ -353,11 +353,13 @@ const BUNDLES = [
   },
 ];
 
+/* Facts only — the 300% ROI / 150+ clients / 98% / 5-star strip that stood
+   here was invented. Same four numbers as METRICS in data/business.ts. */
 const STATS = [
-  { value: "300%", label: "Average ROI" },
-  { value: "150+", label: "Clients Served" },
-  { value: "98%", label: "Satisfaction Rate" },
-  { value: "5★", label: "Google Rating" },
+  { value: "2019", label: "Founded" },
+  { value: "13", label: "Services" },
+  { value: "33", label: "Published prices" },
+  { value: "£795", label: "Websites from" },
 ];
 
 export default function PricingBrochure() {
@@ -501,8 +503,8 @@ export default function PricingBrochure() {
               },
               {
                 icon: Award,
-                title: "Proven Results",
-                desc: "Average 300% ROI for our clients.",
+                title: "Transparent Pricing",
+                desc: "Every price published. Fixed quotes, no hourly billing.",
                 color: "#9333EA",
               },
               {

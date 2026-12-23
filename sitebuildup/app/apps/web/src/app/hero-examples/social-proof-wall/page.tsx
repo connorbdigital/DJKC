@@ -7,56 +7,56 @@ const projects = [
     type: "Web App",
     emoji: "💳",
     color: "#3b82f6",
-    metric: "+£890K ARR",
+    metric: "Web app build",
   },
   {
     title: "Fashion Brand",
     type: "E-Commerce",
     emoji: "👗",
     color: "#ec4899",
-    metric: "+312% CVR",
+    metric: "E-commerce build",
   },
   {
     title: "SaaS Platform",
     type: "Product",
     emoji: "⚙️",
     color: "#9333ea",
-    metric: "10K users",
+    metric: "Product build",
   },
   {
     title: "Delivery App",
     type: "Mobile",
     emoji: "🛵",
     color: "#f59e0b",
-    metric: "4.9★ App Store",
+    metric: "Mobile build",
   },
   {
     title: "Law Firm",
     type: "Website",
     emoji: "⚖️",
     color: "#10b981",
-    metric: "3× leads",
+    metric: "Website build",
   },
   {
     title: "Gym Chain",
     type: "Booking App",
     emoji: "💪",
     color: "#ef4444",
-    metric: "£240K saved",
+    metric: "Booking app build",
   },
   {
     title: "Edu Platform",
     type: "LMS",
     emoji: "🎓",
     color: "#6366f1",
-    metric: "50K students",
+    metric: "Learning platform",
   },
   {
     title: "Restaurant Group",
     type: "Ordering App",
     emoji: "🍽️",
     color: "#f97316",
-    metric: "+28% AOV",
+    metric: "Ordering app build",
   },
   {
     title: "Accounting SaaS",
@@ -88,26 +88,10 @@ const projects = [
   },
 ];
 
-const testimonials = [
-  {
-    name: "Alex M.",
-    role: "Founder, FinTech startup",
-    text: "The team delivered in half the time we expected. Our ARR jumped £890K in 8 months.",
-    avatar: "👨‍💼",
-  },
-  {
-    name: "Sarah K.",
-    role: "CEO, Fashion brand",
-    text: "312% increase in conversion. We were sceptical but the numbers speak for themselves.",
-    avatar: "👩‍💼",
-  },
-  {
-    name: "James T.",
-    role: "CTO, SaaS platform",
-    text: "React Native app got approved first try. Users can't tell it's not fully native.",
-    avatar: "👨‍💻",
-  },
-];
+/* No testimonials on this example wall: the three quotes that stood here
+   (named people, results, five stars) were invented. Real ones appear when a
+   client agrees to be named — see REVIEWS in data/business.ts. */
+const testimonials = [];
 
 export default function SocialProofWallHero() {
   return (
@@ -268,7 +252,7 @@ export default function SocialProofWallHero() {
               display: "inline-block",
             }}
           />
-          127 projects shipped • £4.2M generated
+          Est. 2019 • 13 services • websites from £795
         </div>
         <h1
           style={{
@@ -281,7 +265,7 @@ export default function SocialProofWallHero() {
             maxWidth: "800px",
           }}
         >
-          Join 127 businesses
+          Meet the studio
           <br />
           <span
             style={{
@@ -290,7 +274,7 @@ export default function SocialProofWallHero() {
               WebkitTextFillColor: "transparent",
             }}
           >
-            we've helped grow
+            no invented numbers
           </span>
         </h1>
         <p

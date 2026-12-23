@@ -110,7 +110,7 @@ export default function ExitIntentNewsletter() {
                 Wait! Don't Miss Out 🚀
               </h2>
               <p className="text-white/70 text-center mb-8 max-w-lg mx-auto">
-                Join 2,500+ UK business owners getting weekly tips on web
+                Join UK business owners getting weekly tips on web
                 design, marketing, and growth strategies.
               </p>
 

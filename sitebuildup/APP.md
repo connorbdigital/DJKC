@@ -93,21 +93,35 @@ rather than described:
 
 ## What is still wrong
 
-- **599 hardcoded `£` figures remain** across ~100 components and posts. The price
-  list fixes the surfaces that sell; the blog posts quote historical prices in prose
-  and were left alone. `grep -rn "£[0-9]" src` counts them, and
-  `scripts/check-prices.mjs` only guards the list against `/services`.
-- **The live site is behind this code.** `sitebuildup.co.uk` is still serving the
-  build that predates `llms.txt`, the price fix and the proof removal. Nothing here
-  reaches anyone until it is deployed.
-- **`/team` has no people** — `TEAM` in `business.ts` is empty, so the page has
-  nothing to name.
-- **The counters** on the home page still start at `0+` before the client-side count
-  animates.
-- **`components/AppPage/ProjectOverview.tsx`** is demo data inside the signed-in
-  dashboard. The invented client names are gone, but the percentages are still
-  placeholder, and the portal as a whole needs a real database before it means
-  anything.
+- **`/pricing` runs a second catalogue.** `src/data/allServicesPricing.ts` (18
+  services, ~65 tiers, up to £1,000,000 enterprise builds) is what `/pricing` and
+  parts of the home page render; `priceList.ts` (13 services, 33 tiers) is what
+  `/services`, the hero cards, the footer and `llms.txt` read. Where they overlap
+  they mostly agree (websites from £795, stores from £1,995, SEO from £499/month,
+  custom apps from £6,995) but the middle tiers differ, and only the
+  priceList↔masterServices pair is guarded by `scripts/check-prices.mjs`.
+  **Owner decision needed:** confirm the enterprise catalogue is a real offer, or
+  fold `/pricing` onto the one list. Until then it is documented, not merged.
+- **680 hardcoded `£` figures remain** across 91 files (212 of them in blog posts,
+  which quote historical prices in prose and were left alone). The selling surfaces
+  read the list; the rest is prose, examples and the second catalogue above.
+  `scripts/check-prices.mjs` guards the list against `/services` only.
+- **The live site is behind this code.** `sitebuildup.co.uk` still serves the build
+  that predates `llms.txt`, the price fix and the proof removal. A preview of this
+  branch is green on Vercel; nothing reaches anyone until PR #148 is merged and
+  DNS is flipped (see "Deployment on Vercel").
+- **`/team` names no person.** The page is honest — one founder card, no invented
+  names, photos or LinkedIn URLs — but `TEAM` in `business.ts` is empty until the
+  owner supplies a real name, photo and LinkedIn profile for each member.
+- **The portal is still a shell.** `ProjectOverview` now shows an honest empty
+  state instead of demo progress bars, but sign-in, projects, bookings, invoices
+  and chat all need the production database and secrets listed under "Deployment
+  on Vercel" before any of it means anything.
+- **No case studies or reviews are published.** By design: `CASE_STUDIES` and
+  `REVIEWS` stay empty until a client agrees to be named and the result was
+  measured. `scripts/check-proof.mjs` now also bans the numeric stat-strip claims
+  (750+ projects, 98% satisfaction, 300% ROI and their labels) that survived the
+  first pass because they were counters, not sentences.
 
 ## The domain
 

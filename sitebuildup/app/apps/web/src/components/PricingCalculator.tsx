@@ -265,22 +265,16 @@ export default function PricingCalculator({ services, title = "Project Pricing C
             <div className="mt-6 pt-6 border-t border-white/20">
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div>
-                  <div className="flex items-center justify-center space-x-1 text-yellow-400 mb-1">
-                    <Star size={12} className="fill-current" />
-                    <Star size={12} className="fill-current" />
-                    <Star size={12} className="fill-current" />
-                    <Star size={12} className="fill-current" />
-                    <Star size={12} className="fill-current" />
-                  </div>
-                  <div className="text-white/60 text-xs">5.0 Rating</div>
+                  <div className="text-white font-semibold text-sm">£795</div>
+                  <div className="text-white/60 text-xs">Websites from</div>
                 </div>
                 <div>
-                  <div className="text-white font-semibold text-sm">98%</div>
-                  <div className="text-white/60 text-xs">Satisfaction</div>
+                  <div className="text-white font-semibold text-sm">13</div>
+                  <div className="text-white/60 text-xs">Services</div>
                 </div>
                 <div>
-                  <div className="text-white font-semibold text-sm">500+</div>
-                  <div className="text-white/60 text-xs">Projects</div>
+                  <div className="text-white font-semibold text-sm">2019</div>
+                  <div className="text-white/60 text-xs">Founded</div>
                 </div>
               </div>
             </div>

@@ -55,7 +55,7 @@ export default function FAQSection() {
     {
       question: "What happens if I'm not satisfied with the work?",
       answer:
-        "Client satisfaction is our priority. We offer unlimited revisions during development and won't consider a project complete until you're 100% happy. We also provide a 30-day money-back guarantee if we don't meet the agreed deliverables. Your success is our success.",
+        "Your satisfaction is our priority. We offer unlimited revisions during development and won't consider a project complete until you're 100% happy. We also provide a 30-day money-back guarantee if we don't meet the agreed deliverables. Your success is our success.",
     },
   ];
 

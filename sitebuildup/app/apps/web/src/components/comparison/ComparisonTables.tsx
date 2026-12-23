@@ -109,9 +109,9 @@ export default function ComparisonTables() {
                   diy: "£150-£400 + your time",
                 },
                 {
-                  feature: "Average ROI in year 1",
-                  agency: "300%+",
-                  diy: "Often negative",
+                  feature: "Pricing model",
+                  agency: "Fixed price, agreed upfront",
+                  diy: "Subscription + your time",
                 },
               ].map((row, idx) => (
                 <tr

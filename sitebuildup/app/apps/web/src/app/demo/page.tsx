@@ -33,9 +33,9 @@ const tourSteps = [
   },
   {
     id: "results",
-    title: "Proven Results",
+    title: "Results, Measured Properly",
     description:
-      "Real outcomes from real clients. £4.2M generated, 127 projects shipped.",
+      "Baselines agreed before the build, reported after launch — no invented numbers.",
     screen: "results",
   },
   {
@@ -111,11 +111,13 @@ const processSteps = [
   },
 ];
 
+/* Sample-build page, real studio facts — the revenue/projects/retention/
+   rating figures that stood here were invented. */
 const results = [
-  { metric: "£4.2M+", label: "Client revenue generated", color: "#22c55e" },
-  { metric: "127", label: "Projects shipped", color: "#3b82f6" },
-  { metric: "98%", label: "Client retention rate", color: "#a855f7" },
-  { metric: "4.9★", label: "Average review score", color: "#f59e0b" },
+  { metric: "2019", label: "Founded", color: "#22c55e" },
+  { metric: "13", label: "Services", color: "#3b82f6" },
+  { metric: "33", label: "Published prices", color: "#a855f7" },
+  { metric: "£795", label: "Websites from", color: "#f59e0b" },
 ];
 
 function ScreenHome() {
@@ -161,7 +163,7 @@ function ScreenHome() {
           justifyContent: "center",
         }}
       >
-        {["127 Projects", "£4.2M Generated", "98% Retention", "UK Based"].map(
+        {["UK based", "Est. 2019", "13 services", "33 published prices"].map(
           (t) => (
             <span
               key={t}

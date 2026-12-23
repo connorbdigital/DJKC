@@ -57,7 +57,7 @@ export default function GuaranteeBadge({ variant = "default" }) {
           <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">
             <Award className="w-4 h-4 text-blue-500" />
           </div>
-          <span className="font-medium">98% Customer Satisfaction</span>
+          <span className="font-medium">Fixed-price quotes, agreed upfront</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center">
