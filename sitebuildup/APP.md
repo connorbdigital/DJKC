@@ -106,10 +106,10 @@ rather than described:
   which quote historical prices in prose and were left alone). The selling surfaces
   read the list; the rest is prose, examples and the second catalogue above.
   `scripts/check-prices.mjs` guards the list against `/services` only.
-- **The live site is behind this code.** `sitebuildup.co.uk` still serves the build
-  that predates `llms.txt`, the price fix and the proof removal. A preview of this
-  branch is green on Vercel; nothing reaches anyone until PR #148 is merged and
-  DNS is flipped (see "Deployment on Vercel").
+- **The new build is on Vercel; the domain is not flipped yet.** PR #148 is merged
+  and production is READY (see "Deployment on Vercel"), but `sitebuildup.co.uk` still
+  serves the build that predates `llms.txt`, the price fix and the proof removal
+  until DNS is switched at Cloudflare.
 - **`/team` names no person.** The page is honest — one founder card, no invented
   names, photos or LinkedIn URLs — but `TEAM` in `business.ts` is empty until the
   owner supplies a real name, photo and LinkedIn profile for each member.
@@ -166,6 +166,12 @@ Cloudflare, which is deliberate (chosen: deploy first, switch after). The produc
 branch is `main`, so merging the PR produces the production deployment; deployments
 until then are triggered manually from the branch.
 
+PR #148 merged 2026-12-23 (merge commit `6f4ea6e`) and the production deployment
+built READY (`dpl_Dd2wULWsPPkfJfJLoiRjsEqFfuwP`, aliases `sitebuildup.vercel.app`
+etc.) — the first production build to go green, since the root directory did not
+exist on `main` before the merge. The custom domains still await the DNS switch
+below; until then the apex serves the previous build from Cloudflare.
+
 ### DNS switch (when ready)
 
 At Cloudflare, for `sitebuildup.co.uk`:
@@ -183,9 +189,14 @@ proxy (orange cloud) stays on, use SSL mode Full (Strict) so the chain validates
 Set in Vercel (production; the values never go in this repo):
 
 - Already set: `APP_URL`, `BETTER_AUTH_URL` (both the apex URL).
-- Still needed for the portal, auth and payments — see `.env.example` for the full
-  list: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `STRIPE_SECRET_KEY`,
-  `STRIPE_WEBHOOK_SECRET`, the publishable key, and any OAuth provider secrets in use.
+- Still needed for the portal, auth and payments (checked in Vercel 2026-12-23 —
+  only `APP_URL` and `BETTER_AUTH_URL` are set): `DATABASE_URL`,
+  `BETTER_AUTH_SECRET` (use the existing secrets export's value, not a new one),
+  `LEGACY_ANYTHING_INTEGRATIONS_SECRET`, `STRIPE_SECRET_KEY`,
+  `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` for mail, and — only if those features
+  are used — `OPENAI_API_KEY`, `RAPIDAPI_KEY`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`,
+  and `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` for Google sign-in. Full list with
+  comments in `.env.example`.
 
 The marketing pages need none of these; they build and serve without any env at all,
 which the preview deployment demonstrates.
