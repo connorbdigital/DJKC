@@ -252,7 +252,7 @@ export default function SocialProofWallHero() {
               display: "inline-block",
             }}
           />
-          Est. 2019 • 13 services • websites from £795
+          Est. 2019 • 15 services • websites from £795
         </div>
         <h1
           style={{

@@ -115,8 +115,8 @@ const processSteps = [
    rating figures that stood here were invented. */
 const results = [
   { metric: "2019", label: "Founded", color: "#22c55e" },
-  { metric: "13", label: "Services", color: "#3b82f6" },
-  { metric: "33", label: "Published prices", color: "#a855f7" },
+  { metric: "15", label: "Services", color: "#3b82f6" },
+  { metric: "37", label: "Published prices", color: "#a855f7" },
   { metric: "£795", label: "Websites from", color: "#f59e0b" },
 ];
 
@@ -163,7 +163,7 @@ function ScreenHome() {
           justifyContent: "center",
         }}
       >
-        {["UK based", "Est. 2019", "13 services", "33 published prices"].map(
+        {["UK based", "Est. 2019", "15 services", "37 published prices"].map(
           (t) => (
             <span
               key={t}

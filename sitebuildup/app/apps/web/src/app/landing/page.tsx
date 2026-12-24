@@ -215,7 +215,7 @@ export default function HighConvertingLanding() {
             <p className="text-xl text-white/80 max-w-2xl mx-auto">
               We publish a review when it links to a live profile, and a case
               study when the client is named and the result was measured. Until
-              then, here is what you can check: 13 services, 33 published
+              then, here is what you can check: 15 services, 37 published
               prices, websites from £795, and a free 30-minute call with the
               person who will actually do the work.
             </p>

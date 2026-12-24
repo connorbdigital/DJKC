@@ -236,8 +236,8 @@ export default function VideoBgHero() {
         >
           {[
             { v: "2019", l: "Founded" },
-            { v: "13", l: "Services" },
-            { v: "33", l: "Published prices" },
+            { v: "15", l: "Services" },
+            { v: "37", l: "Published prices" },
             { v: "£795", l: "Websites from" },
           ].map((s) => (
             <div key={s.l} style={{ textAlign: "center" }}>

@@ -4,7 +4,7 @@ export default function Stats() {
      were invented. SEO pricing is in the price list (£499/month from). */
   const stats = [
     { value: "£499", label: "SEO retainer from /month" },
-    { value: "33", label: "Published prices" },
+    { value: "37", label: "Published prices" },
     { value: "2019", label: "Founded" },
     { value: "30 min", label: "Free strategy call" },
   ];

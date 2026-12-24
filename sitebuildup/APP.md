@@ -38,8 +38,8 @@ without them.
 Four things, all of them findings from the audit that could be fixed in the code
 rather than described:
 
-1. **One price list.** `src/data/priceList.ts` now holds the 13 services and 33
-   tiers that `/services` renders, and the pages that quote a price read it: the
+1. **One price list.** `src/data/priceList.ts` now holds the 15 services and 37
+   tiers (AEO and GEO added 2026-12-23) that `/services` renders, and the pages that quote a price read it: the
    hero cards (`components/Hero/HeroServicesShowcase.tsx`), the homepage sections
    (`components/homepage/ExpandableServicesSection.tsx`), `PRICING` in
    `src/data/business.ts` and the generated `llms.txt`. Before, the home page sold a
@@ -93,16 +93,16 @@ rather than described:
 
 ## What is still wrong
 
-- **`/pricing` runs a second catalogue.** `src/data/allServicesPricing.ts` (18
-  services, ~65 tiers, up to £1,000,000 enterprise builds) is what `/pricing` and
-  parts of the home page render; `priceList.ts` (13 services, 33 tiers) is what
+- **`/pricing` runs a second catalogue.** `src/data/allServicesPricing.ts` (20
+  services, ~69 tiers, up to £1,000,000 enterprise builds) is what `/pricing` and
+  parts of the home page render; `priceList.ts` (15 services, 37 tiers) is what
   `/services`, the hero cards, the footer and `llms.txt` read. Where they overlap
   they mostly agree (websites from £795, stores from £1,995, SEO from £499/month,
   custom apps from £6,995) but the middle tiers differ, and only the
   priceList↔masterServices pair is guarded by `scripts/check-prices.mjs`.
   **Owner decision needed:** confirm the enterprise catalogue is a real offer, or
   fold `/pricing` onto the one list. Until then it is documented, not merged.
-- **680 hardcoded `£` figures remain** across 91 files (212 of them in blog posts,
+- **690 hardcoded `£` figures remain** across 92 files (212 of them in blog posts,
   which quote historical prices in prose and were left alone). The selling surfaces
   read the list; the rest is prose, examples and the second catalogue above.
   `scripts/check-prices.mjs` guards the list against `/services` only.

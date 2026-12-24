@@ -1,7 +1,8 @@
 // THE PRICE LIST — the only place a number lives.
 //
 // `masterServices.ts` is what `/services` renders: 13 services, 33 tiers, read off
-// the live page on 21 December 2026. It carries icons, features and long copy, so
+// the live page on 21 December 2026, plus AEO and GEO added 23 December 2026 —
+// 15 services, 37 tiers. It carries icons, features and long copy, so
 // it cannot be imported by a build step that has no React. This file is the same
 // numbers with nothing else attached: a script (`scripts/check-prices.mjs`) fails
 // the build when the two disagree, so the site can quote a price and be wrong, or
@@ -34,7 +35,7 @@ export type PriceService = {
   tiers: PriceTier[];
 };
 
-/** The 13 services and 33 tiers, in the order `/services` lists them. */
+/** The 15 services and 37 tiers, in the order `/services` lists them. */
 export const PRICE_LIST: PriceService[] = [
   {
     id: "web-development",
@@ -136,6 +137,24 @@ export const PRICE_LIST: PriceService[] = [
       { name: "SEO Monthly Retainer", price: 499, basis: "monthly", display: "£499" },
       { name: "Google Ads Management", price: 240, basis: "monthly", display: "£240" },
       { name: "Social Media Management", price: 280, basis: "monthly", display: "£280" },
+    ],
+  },
+  {
+    id: "answer-engine-optimisation",
+    name: "Answer Engine Optimisation (AEO)",
+    category: "Marketing",
+    tiers: [
+      { name: "AEO Audit & Roadmap", price: 395, basis: "starting from", display: "£395" },
+      { name: "AEO Retainer", price: 795, basis: "monthly", display: "£795" },
+    ],
+  },
+  {
+    id: "generative-engine-optimisation",
+    name: "Generative Engine Optimisation (GEO)",
+    category: "Marketing",
+    tiers: [
+      { name: "GEO Audit & Roadmap", price: 395, basis: "starting from", display: "£395" },
+      { name: "GEO Retainer", price: 795, basis: "monthly", display: "£795" },
     ],
   },
   {

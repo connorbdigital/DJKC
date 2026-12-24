@@ -56,13 +56,13 @@ export default function UnauthenticatedTeamsPage() {
             </div>
             <div className="text-center">
               <div className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                13
+                15
               </div>
               <div className="text-white/60 text-sm">Services</div>
             </div>
             <div className="text-center">
               <div className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                33
+                37
               </div>
               <div className="text-white/60 text-sm">Published prices</div>
             </div>

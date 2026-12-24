@@ -12,7 +12,7 @@ The projects, in plan. Every project in the Atlas, its contents and its depth. S
 
 - scale: 1:200 at the sheet
 - sheets: 1 of 1
-- drawn: 2026-12-23
+- drawn: 2026-12-24
 - nodes: 324
 
 Dimension lines are the numbers, not decoration: a project's frame is the same size for every project, and

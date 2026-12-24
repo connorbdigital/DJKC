@@ -27,7 +27,7 @@ import {
 const tiers = SERVICES.reduce((sum, service) => sum + service.tiers.length, 0);
 
 describe("the catalogue, as the site sells it", () => {
-  it("is the 13 services and 33 tiers the services page counts", () => {
+  it("is the 15 services and 37 tiers the services page counts", () => {
     expect(SERVICES).toHaveLength(CATALOGUE_COUNTS.services);
     expect(tiers).toBe(CATALOGUE_COUNTS.tiers);
     expect(priceLine()).toContain(`${SERVICES.length} services`);

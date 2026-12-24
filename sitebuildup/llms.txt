@@ -17,6 +17,8 @@
 - Mobile App Development: Mobile App Add-On £1,595 per project; Custom Mobile App £6,995 per project
 - AI Chatbot Integration: Basic Chatbot £395 per project; Advanced Chatbot £995 per project
 - SEO & Digital Marketing: SEO Monthly Retainer £499 per month; Google Ads Management £240 per month; Social Media Management £280 per month
+- Answer Engine Optimisation (AEO): AEO Audit & Roadmap £395 one-off; AEO Retainer £795 per month
+- Generative Engine Optimisation (GEO): GEO Audit & Roadmap £395 one-off; GEO Retainer £795 per month
 - E-Commerce Development: E-Commerce Website £1,995 one-off; Professional Store £4,995 one-off; Enterprise Store £9,995 one-off
 - Automation Workflows: Basic Automation £315 per project; Advanced Automation £795 per project
 - Backend Development: Basic Backend £795 per project; Advanced Backend £1,595 per project

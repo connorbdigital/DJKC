@@ -175,7 +175,7 @@ const RESULTS = [
   { metric: "£499", label: "SEO retainer from", timeframe: "per month" },
   { metric: "30 min", label: "Free strategy call", timeframe: "no obligation" },
   { metric: "2019", label: "Founded", timeframe: "UK based" },
-  { metric: "33", label: "Published prices", timeframe: "no hourly billing" },
+  { metric: "37", label: "Published prices", timeframe: "no hourly billing" },
 ];
 
 export default function SEOStrategyPage() {

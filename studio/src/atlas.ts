@@ -453,16 +453,16 @@ export const PROJECTS = [
        its space is built from its live pages and from what the audit read there. */
     id: "project-sitebuildup",
     label: "SiteBuildup — the agency site",
-    line: "The agency site at sitebuildup.co.uk: 13 services, 33 tiers, 31 routes and 32 posts, published from an Anything project called “digital solutions agency”. The export is in this repository now, at sitebuildup/app/.",
+    line: "The agency site at sitebuildup.co.uk: 15 services, 37 tiers, 31 routes and 32 posts, published from an Anything project called “digital solutions agency”. The export is in this repository now, at sitebuildup/app/.",
     detail:
       "The property the client work sells from. The Anything export arrived on 22 December and is in this repository: a Next.js app with 13 services and 33 tiers on /services, 31 routes, 32 posts, and a business.ts that already carries one identity and the trading address. What the code does not yet do is agree with itself — the home page quotes £1,595 for a site /services sells from £795, an app from £7,997 against a list that starts at £1,595, and a £1,495 cybersecurity service nobody sells — and its case studies are invented: six made-up clients with five-star quotes, which since 2024 is not just a trust problem but an illegal one. Three of those are now fixed in the export itself: one price list that every card reads, robots/sitemap/llms generated at build time from one route table, and a portfolio that says plainly it has nothing to show rather than inventing it. The live site still runs the old build, which is why llms.txt is a 404 and the home page still quotes the old numbers.",
     bullets: [
       "Anything project “digital solutions agency”, published to the apex",
-      "The export: sitebuildup/app/ — 13 services, 33 tiers, 31 routes, 32 posts",
+      "The export: sitebuildup/app/ — 15 services, 37 tiers, 31 routes, 32 posts",
       "Six service pages and both portfolio routes no longer invent case studies",
       "21 December: robots.txt and sitemap.xml now serve; llms.txt still missing, because the live build predates it",
       "Audit: docs/sitebuildup-apex-audit-2026-11-20.md",
-      "The kit: sitebuildup/ — 13 services, 33 tiers, 31 routes",
+      "The kit: sitebuildup/ — 15 services, 37 tiers, 31 routes",
     ],
     /* The site itself lives on Anything; what lives here is the handover — the kit
        that produces the files the audit's brief asks for. So the folder is real and
@@ -485,7 +485,7 @@ export const PROJECTS = [
       { group: "The record", label: "One identity", note: "One name, one email, one phone, one address — the first of the six fixes" },
       { group: "The record", label: "/privacy, /terms, /cookies", note: "Unfilled templates with [Your Business Address] in them on 20 November" },
       { group: "The record", label: "Trust signals", note: "Every invented client, quote and rating is gone, and check-proof.mjs fails the build if one comes back" },
-      { group: "The source", label: "sitebuildup/app/apps/web/src/data/priceList.ts", note: "The one price list: 13 services, 33 tiers, and the script that fails the build when /services disagrees" },
+      { group: "The source", label: "sitebuildup/app/apps/web/src/data/priceList.ts", note: "The one price list: 15 services, 37 tiers, and the script that fails the build when /services disagrees" },
       { group: "The source", label: "sitebuildup/app/apps/web/src/lib/siteFiles.ts", note: "robots.txt, sitemap.xml and llms.txt as functions of the route table, not three files that drift" },
       { group: "The kit", label: "sitebuildup/src/data/business.ts", note: "One identity, one price list: every price on the site renders from it" },
       { group: "The kit", label: "sitebuildup/src/data/routes.ts", note: "23 routes, each with its own title and description, none repeated" },
@@ -497,7 +497,7 @@ export const PROJECTS = [
       { label: "Built on", value: "Anything — the “digital solutions agency” project" },
       { label: "Audit", value: "34/100, read 20 Nov 2026" },
       { label: "Crawler files", value: "robots.txt and sitemap.xml serve (60 URLs); llms.txt missing" },
-      { label: "Prices", value: "13 services, 33 tiers, from £40 (read 21 Dec 2026)" },
+      { label: "Prices", value: "15 services, 37 tiers, from £40 (read 21 Dec 2026)" },
       { label: "Source", value: "sitebuildup/app/ — the Anything export, in this repository" },
       { label: "Address", value: "71-75 Shelton Street, Covent Garden, London WC2H 9JQ (from the export)" },
       { label: "Prices", value: "One list: apps/web/src/data/priceList.ts, checked against /services at build" },

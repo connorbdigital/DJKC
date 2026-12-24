@@ -8,7 +8,7 @@ import RouteMeta from "@/components/RouteMeta";
 const SITE_TITLE =
   "SiteBuildUp | Website Design, Mobile Apps & AI Automation for UK Businesses — From £795";
 const SITE_DESCRIPTION =
-  "UK digital agency building conversion-focused websites from £795, e-commerce from £1,995, apps from £1,595 and AI automation from £395 — 13 services, 33 fixed-price tiers, all published. Book a free 30-minute call.";
+  "UK digital agency building conversion-focused websites from £795, e-commerce from £1,995, apps from £1,595 and AI automation from £395 — 15 services, 37 fixed-price tiers, all published. Book a free 30-minute call.";
 const SITE_KEYWORDS =
   "website design UK, web design agency UK, custom website development, small business website UK, mobile app development UK, app developers UK, React Native app developers, AI automation for business, AI automation agency UK, business process automation, e-commerce website development, Shopify developer UK, SEO services UK, local SEO UK, digital agency UK, website design cost UK";
 

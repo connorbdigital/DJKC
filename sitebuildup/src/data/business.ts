@@ -78,6 +78,26 @@ export const SERVICES: Service[] = [
     ],
   },
   {
+    id: "answer-engine-optimisation",
+    name: "Answer Engine Optimisation (AEO)",
+    category: "Marketing",
+    href: null,
+    tiers: [
+      { name: "AEO Audit & Roadmap", price: 395, unit: "one-off", lead: "2 weeks" },
+      { name: "AEO Retainer", price: 795, unit: "month", lead: "ongoing" },
+    ],
+  },
+  {
+    id: "generative-engine-optimisation",
+    name: "Generative Engine Optimisation (GEO)",
+    category: "Marketing",
+    href: null,
+    tiers: [
+      { name: "GEO Audit & Roadmap", price: 395, unit: "one-off", lead: "2 weeks" },
+      { name: "GEO Retainer", price: 795, unit: "month", lead: "ongoing" },
+    ],
+  },
+  {
     id: "e-commerce",
     name: "E-Commerce Development",
     category: "E-Commerce",

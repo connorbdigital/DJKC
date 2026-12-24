@@ -542,6 +542,85 @@ export const ALL_SERVICES = [
   },
 
   // ─────────────────────────────────────────────
+  // ─────────────────────────────────────────────
+  // AEO & GEO — AI SEARCH VISIBILITY
+  // ─────────────────────────────────────────────
+  {
+    id: "aeo",
+    category: "marketing",
+    name: "Answer Engine Optimisation (AEO)",
+    tagline: "Be the answer search gives: snippets, panels and AI Overviews",
+    gradient: "from-[#8B5CF6] to-[#D946EF]",
+    href: "/services",
+    tiers: [
+      {
+        name: "AEO Audit & Roadmap",
+        price: 395,
+        priceNote: "one-off",
+        badge: "New",
+        timeline: "2 weeks",
+        features: [
+          "Hand-checked answer visibility",
+          "Featured snippet & panel gaps",
+          "Competitor answer analysis",
+          "Schema & entity fixes, prioritised",
+          "90-day answer roadmap",
+        ],
+      },
+      {
+        name: "AEO Retainer",
+        price: 795,
+        priceNote: "/month",
+        badge: "New",
+        timeline: "Monthly",
+        features: [
+          "Direct-answer content",
+          "FAQ & schema implementation",
+          "Entity & knowledge panel upkeep",
+          "AI Overviews tracking",
+          "Monthly visibility report",
+        ],
+      },
+    ],
+  },
+  {
+    id: "geo",
+    category: "marketing",
+    name: "Generative Engine Optimisation (GEO)",
+    tagline: "Get cited inside ChatGPT, Gemini and Perplexity answers",
+    gradient: "from-[#EC4899] to-[#F43F5E]",
+    href: "/services",
+    tiers: [
+      {
+        name: "GEO Audit & Roadmap",
+        price: 395,
+        priceNote: "one-off",
+        badge: "New",
+        timeline: "2 weeks",
+        features: [
+          "AI visibility audit across 4 engines",
+          "What AI says about you today",
+          "llms.txt & AI-crawler review",
+          "Citation gaps vs competitors",
+          "90-day AI visibility roadmap",
+        ],
+      },
+      {
+        name: "GEO Retainer",
+        price: 795,
+        priceNote: "/month",
+        badge: "New",
+        timeline: "Monthly",
+        features: [
+          "Content written to be cited by AI",
+          "llms.txt & structured-data upkeep",
+          "Third-party citation building",
+          "Monthly citation-share report",
+          "Competitor visibility tracking",
+        ],
+      },
+    ],
+  },
   // SEO & MARKETING
   // ─────────────────────────────────────────────
   {

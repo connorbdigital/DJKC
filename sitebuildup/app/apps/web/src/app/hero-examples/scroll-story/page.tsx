@@ -43,7 +43,7 @@ const chapters = [
     id: "results",
     label: "05 — Results",
     eyebrow: "The outcome",
-    headline: "Est. 2019. 13 services. Fixed prices published.",
+    headline: "Est. 2019. 15 services. Fixed prices published.",
     body: "No invented metrics: every price is published, the quote is fixed before work starts, and results are reported against a baseline we agree with you.",
     visual: "📈",
     color: "#f59e0b",

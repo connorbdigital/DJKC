@@ -550,7 +550,7 @@ function Hero() {
         {/* No client strip: only facts a reader can check. */}
         <div className="w-full">
           <p className="text-white/15 text-xs tracking-[0.18em] uppercase">
-            13 services · 33 published prices · trading since 2019
+            15 services · 37 published prices · trading since 2019
           </p>
         </div>
 

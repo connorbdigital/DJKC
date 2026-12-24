@@ -219,8 +219,8 @@ export default function ResultsHero() {
         >
           {[
             { v: 2019, s: "", l: "Founded" },
-            { v: 13, s: "", l: "Services" },
-            { v: 33, s: "", l: "Published prices" },
+            { v: 15, s: "", l: "Services" },
+            { v: 37, s: "", l: "Published prices" },
             { v: 795, s: "", l: "Websites from (£)" },
           ].map((st) => (
             <div

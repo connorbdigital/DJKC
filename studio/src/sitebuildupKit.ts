@@ -12,8 +12,8 @@
  *     `llms.txt` is the one still missing;
  *   - `legal/` copy that is not a template, built from the config (step 3).
  *
- * Everything here is read off the live site on 21 December 2026 — the 13 services
- * and 33 tiers on `/services`, the six service pages linked from the home page, the
+ * Everything here is read off the live site on 21 December 2026 — the 15 services
+ * and 37 tiers on `/services` (AEO and GEO added 23 December 2026), the six service pages linked from the home page, the
  * one email and one mobile number in the footer — and every number is carried with
  * the page it was read on, so a later change shows up as a difference rather than a
  * silent rewrite. `docs/SITEBUILDUP-KIT.md` is generated from this file and
@@ -78,9 +78,10 @@ export const UNIT_LABEL: Record<Unit, string> = {
 };
 
 /**
- * The catalogue: 13 services, 33 tiers, read from `/services` on 21 December 2026.
+ * The catalogue: 15 services, 37 tiers - 13 read from `/services` on 21 December
+ * 2026, plus AEO and GEO added 23 December 2026.
  *
- * The counts are the page's own — "13 Total Services, 33 Total Tiers, £795 Starting
+ * The counts are the page's own — "15 Total Services, 37 Total Tiers, £795 Starting
  * From, 25% Bundle Savings" — and a test keeps them equal, so a tier that is added
  * here and not there, or the reverse, fails loudly instead of drifting.
  */
@@ -125,6 +126,26 @@ export const SERVICES: Service[] = [
       { name: "SEO Monthly Retainer", price: 499, unit: "month", lead: "ongoing" },
       { name: "Google Ads Management", price: 240, unit: "month", lead: "ongoing, ad spend separate" },
       { name: "Social Media Management", price: 280, unit: "month", lead: "3–5 posts a week" },
+    ],
+  },
+  {
+    id: "answer-engine-optimisation",
+    name: "Answer Engine Optimisation (AEO)",
+    category: "Marketing",
+    href: null,
+    tiers: [
+      { name: "AEO Audit & Roadmap", price: 395, unit: "one-off", lead: "2 weeks" },
+      { name: "AEO Retainer", price: 795, unit: "month", lead: "ongoing" },
+    ],
+  },
+  {
+    id: "generative-engine-optimisation",
+    name: "Generative Engine Optimisation (GEO)",
+    category: "Marketing",
+    href: null,
+    tiers: [
+      { name: "GEO Audit & Roadmap", price: 395, unit: "one-off", lead: "2 weeks" },
+      { name: "GEO Retainer", price: 795, unit: "month", lead: "ongoing" },
     ],
   },
   {
@@ -225,7 +246,7 @@ export const SERVICES: Service[] = [
 ];
 
 /** The page's own counts, so the two can be compared rather than believed. */
-export const CATALOGUE_COUNTS = { services: 13, tiers: 33, startingFrom: 795, bundleSaving: 25 };
+export const CATALOGUE_COUNTS = { services: 15, tiers: 37, startingFrom: 795, bundleSaving: 25 };
 
 /** The bundle discounts as the page states them. */
 export const BUNDLES = [
@@ -296,7 +317,7 @@ export const ROUTES: Route[] = [
   route("/services/seo-marketing", "SEO and marketing", "Services", "SEO and marketing from £499 a month | SiteBuildUp", "Monthly SEO from £499, Google Ads management from £240 plus ad spend, and social media management from £280. Keyword work, on-page changes and a monthly report."),
   route("/services/e-commerce", "E-commerce", "Services", "Online shops from £1,995, fixed price | SiteBuildUp", "A working shop from £1,995 with payments, shipping and up to 100 products; £4,995 for an unlimited catalogue; £9,995 for multi-warehouse and B2B wholesale."),
   route("/services/business-automation", "Automation workflows", "Services", "Business automation from £315, fixed price | SiteBuildUp", "The repetitive work, wired up: basic workflows from £315, multi-app automation with conditional logic from £795, tested before handover."),
-  route("/pricing", "Pricing", "What it costs", "Every price, in public, with VAT stated | SiteBuildUp", "The whole catalogue on one page: 13 services, 33 tiers, bundle discounts of 10, 15 and 25 per cent, and a statement of whether each price includes VAT."),
+  route("/pricing", "Pricing", "What it costs", "Every price, in public, with VAT stated | SiteBuildUp", "The whole catalogue on one page: 15 services, 37 tiers, bundle discounts of 10, 15 and 25 per cent, and a statement of whether each price includes VAT."),
   route("/pricing-pdf", "The pricing guide", "What it costs", "Download the full pricing guide (PDF) | SiteBuildUp", "The complete service catalogue as a PDF: every tier, every delivery window, every bundle discount, so it can be read without a call or an email address."),
   route("/quote-calculator", "Quote calculator", "What it costs", "Work out what your project costs | SiteBuildUp", "Pick the services and tiers you need and see the list total, the bundle discount and the total before you speak to anyone. No email required to see a number."),
   route("/comparison", "Compare the routes", "What it costs", "DIY, freelancer or agency: what each costs | SiteBuildUp", "What a site really costs each way in 2026: a builder at £240–£360 a year, a freelancer at £1,000–£3,000, an agency at £3,000–£12,000, and us."),
@@ -710,7 +731,7 @@ export function kitAsMarkdown(lastmod = "2026-12-21"): string {
   const lines = ["# The SiteBuildup kit", "", kitLine(), ""];
   lines.push("## What is in it", "");
   lines.push("| File | What it does | Where it goes |", "| --- | --- | --- |");
-  lines.push("| `src/data/business.ts` | One identity, one price list: 13 services, 33 tiers | the Anything project, replacing the scattered prices |");
+  lines.push("| `src/data/business.ts` | One identity, one price list: 15 services, 37 tiers | the Anything project, replacing the scattered prices |");
   lines.push("| `src/data/routes.ts` | Every route with its own title and description | the router, so each page serves its own head |");
   lines.push("| `src/data/legal.ts` | Privacy, terms and cookies, written from the config | `/privacy`, `/terms`, `/cookies` |");
   lines.push("| `robots.txt` | Allows the AI crawlers by name, points at the sitemap | the site root — **already served**; keep it |");
