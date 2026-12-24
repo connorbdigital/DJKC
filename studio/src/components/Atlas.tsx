@@ -747,7 +747,17 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
     const worker = async (job: Job) => {
       if (cancelled) return;
       const plate = await loadPlate(job.url);
-      if (!plate || cancelled) return;
+      if (cancelled) return;
+      if (!plate) {
+        /* Unreadable from here (the preview's server cannot reach the site, most
+           often): an image element needs no CORS to *display*, so a render of the page
+           still fills the panel, captioned as what it is. Funnel steps have no
+           fallback — a missing step says less than a wrong picture would. */
+        if (job.step === undefined) {
+          instance.setPanelPlate(job.siteId, screenshotUrl(job.url), `A screenshot render of ${job.url.replace(/^https?:\/\//, "")} — the page itself could not be read from here.`);
+        }
+        return;
+      }
       /* No drawn chrome here: the panel's own head is the browser bar, and two
          bars on one window reads as a mistake rather than a window. */
       const canvas = await plateCanvas(plateLayout(plate, { chrome: false }), plate.image);

@@ -5,7 +5,7 @@ import type { AtlasNode } from "../atlas";
 import { buildSpace, mergeLive, type Space } from "../atlasSpace";
 import { knownPlate, loadPlate } from "../plateClient";
 import { plateLayout } from "../plate";
-import { plateTexture } from "../plateDraw";
+import { plateTexture, screenshotWindowTexture } from "../plateDraw";
 import { arcPoints, framingFor, PLATE_HEIGHT, PLATE_WIDTH, ringLayout, ringRadius, toneFor, type Vec3 } from "../space3d";
 import { anatomyStack, disposeStack } from "../anatomyScene";
 import { holoFor, noteFor, type Holo } from "../projectHologram";
@@ -475,7 +475,18 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       await Promise.all(
         withHref.map(async (node) => {
           const plate = knownPlate(node.href) || (await loadPlate(node.href));
-          if (!live || !plate) return;
+          if (!live) return;
+          if (!plate) {
+            /* The page could not be read from here — a sandbox server that cannot
+               reach it, a slow answer, a refusal. The visitor's own browser can
+               still fetch a render of the page, so the window shows the actual
+               page as a picture rather than staying bare glass. */
+            const fallback = await screenshotWindowTexture(node.href);
+            if (!live || !fallback) return;
+            paintPlate(node.id, fallback);
+            setPlated((count) => count + 1);
+            return;
+          }
           /* The parts first: they are read from the page itself and arrive with
              the plate, so the room shows a shape before it shows a picture. */
           if (plate.anatomy) buildStack(node.id, plate);
