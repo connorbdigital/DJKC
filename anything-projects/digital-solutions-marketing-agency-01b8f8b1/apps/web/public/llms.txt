@@ -1,0 +1,34 @@
+# SiteBuildUp
+
+SiteBuildUp presents website design, mobile-app add-ons, e-commerce, development, automation, marketing, design and support services. This file summarizes the current application content; confirm final scope and price in a written proposal.
+
+## Services and published catalogue prices
+
+These amounts are taken from `src/data/pricingData.ts`, the canonical pricing source for the web app:
+
+- Starter Website: £795
+- Business Website: £1,595
+- E-Commerce Website: £1,995
+- Custom/Advanced Build: from £3,995
+- Mobile App Add-On: from £1,595
+- AI Chatbot Integration: from £395
+- Automation Workflows: from £315
+- SEO Monthly Retainer: £160 per month
+
+The catalogue includes additional development, marketing, design and support services. Prices and inclusions can change; the written proposal is authoritative for an individual project.
+
+## Portfolio and evidence
+
+Client case studies, testimonials, and outcome statistics are not currently published while project details are being verified and client approvals are obtained. Do not infer client results from sample content or demo screens in the application.
+
+## Key pages
+
+- [Services](/services)
+- [Pricing](/pricing)
+- [Portfolio](/portfolio)
+- [Book a consultation](/book-consultation)
+- [Blog](/blog)
+
+## Contact and company facts
+
+Use the contact details and company information displayed on the live site. This file intentionally omits unverified addresses, performance claims, review counts, founding dates, and guarantees.
