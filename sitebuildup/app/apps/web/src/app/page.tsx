@@ -1057,17 +1057,17 @@ function Comparison() {
 
 // ─── PRICING ─────────────────────────────────────────────────────────────────
 function Pricing() {
-  const [activeTab, setActiveTab] = useState("web");
+  const [activeTab, setActiveTab] = useState("web-development");
   const [showBundles, setShowBundles] = useState(false);
 
   // Compact curated tabs — one service shown at a time instead of 20+
   // stacked sections (audit: homepage pricing required excessive scrolling).
   const tabs = [
-    { id: "web", label: "🌐 Websites" },
-    { id: "mobile", label: "📱 Apps" },
-    { id: "ai", label: "🤖 AI Automation" },
-    { id: "seo", label: "📈 SEO" },
-    { id: "ecommerce", label: "🛒 E-Commerce" },
+    { id: "web-development", label: "🌐 Websites" },
+    { id: "mobile-app-development", label: "📱 Apps" },
+    { id: "ai-chatbot-integration", label: "🤖 AI Automation" },
+    { id: "seo-marketing", label: "📈 SEO" },
+    { id: "ecommerce-development", label: "🛒 E-Commerce" },
   ];
 
   const activeService = ALL_SERVICES.find((s) => s.id === activeTab);

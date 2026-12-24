@@ -14,9 +14,9 @@ import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function BusinessAutomationPage() {
   const bizAutoService = ALL_SERVICES.find(
-    (s) => s.id === "business-automation",
+    (s) => s.id === "automation-workflows",
   );
-  const aiService = ALL_SERVICES.find((s) => s.id === "ai");
+  const aiService = ALL_SERVICES.find((s) => s.id === "ai-chatbot-integration");
 
   return (
     <div className="min-h-screen bg-[#050510]">

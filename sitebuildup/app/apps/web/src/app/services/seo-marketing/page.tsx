@@ -23,7 +23,7 @@ import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function SEOMarketingPage() {
   const [selectedService, setSelectedService] = useState("seo");
-  const seoService = ALL_SERVICES.find((s) => s.id === "seo");
+  const seoService = ALL_SERVICES.find((s) => s.id === "seo-marketing");
 
   return (
     <div className="min-h-screen bg-[#050510] pt-20">

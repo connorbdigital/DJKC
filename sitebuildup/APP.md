@@ -93,24 +93,25 @@ rather than described:
 
 ## What is still wrong
 
-- **`/pricing` runs a second catalogue.** `src/data/allServicesPricing.ts` (20
-  services, ~69 tiers, up to £1,000,000 enterprise builds) is what `/pricing` and
-  parts of the home page render; `priceList.ts` (15 services, 37 tiers) is what
-  `/services`, the hero cards, the footer and `llms.txt` read. Where they overlap
-  they mostly agree (websites from £795, stores from £1,995, SEO from £499/month,
-  custom apps from £6,995) but the middle tiers differ, and only the
-  priceList↔masterServices pair is guarded by `scripts/check-prices.mjs`.
-  **Owner decision needed:** confirm the enterprise catalogue is a real offer, or
-  fold `/pricing` onto the one list. Until then it is documented, not merged.
-- **729 hardcoded `£` figures remain** across 97 files (212 of them in blog posts,
+- **Catalogues unified (was: two price lists).** `/pricing` and the home
+  page used to render `allServicesPricing.ts`, a second hand-kept catalogue
+  (20 services, ~65 tiers) whose prices disagreed with `/services`. That file
+  is now a derived adapter over `priceList.ts` + `masterServices.ts` (numbers
+  from the list, features/timelines from `/services`), `/pricing`'s own local
+  package/support/add-on arrays are gone, the premade bundles are repriced
+  from the canonical tiers they include, and `scripts/check-prices.mjs` fails
+  if the adapter ever hard-codes a price again. One list: 15 services, 37 tiers.
+- **756 hardcoded `£` figures remain** across 104 files (212 of them in blog posts,
   which quote historical prices in prose and were left alone). The selling surfaces
-  read the list; the rest is prose, examples and the second catalogue above.
-  `scripts/check-prices.mjs` guards the list against `/services` only.
+  read the list; the rest is prose and examples.
+  `scripts/check-prices.mjs` guards the list against `/services` and the adapter.
 - **Visitors see their own currency; pounds stay canonical.** Prices are stored
   in GBP (`priceList.ts`) and converted for display by browser locale region
   (`src/lib/currency.ts`, indicative rates in one table). Stripe and PayPal
   charge in that same converted currency, so the number shown is the number
-  paid. Review the rates table periodically; it is not a live feed.
+  paid, and completed PayPal captures are recorded into `payment_records`
+  by `/api/payments/paypal/capture-order` just like Stripe sales. Review
+  the rates table periodically; it is not a live feed.
 - **The new build is on Vercel; the domain is not flipped yet.** PR #148 is merged
   and production is READY (see "Deployment on Vercel"), but `sitebuildup.co.uk` still
   serves the build that predates `llms.txt`, the price fix and the proof removal
@@ -206,6 +207,48 @@ Set in Vercel (production; the values never go in this repo):
 
 The marketing pages need none of these; they build and serve without any env at all,
 which the preview deployment demonstrates.
+
+## Go-live links and account steps
+
+Everything that needs the owner's own accounts (clicks and secret values
+cannot be done from the repo — paste values only into Vercel, never chat):
+
+1. **Merge PR #158** on GitHub, wait for the production deployment.
+2. **Vercel env vars** (Production): https://vercel.com/connorbdigital/sitebuildup/settings/environment-variables
+   Required: `DATABASE_URL`, `BETTER_AUTH_SECRET`,
+   `LEGACY_ANYTHING_INTEGRATIONS_SECRET`, `STRIPE_SECRET_KEY`,
+   `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`,
+   `RESEND_API_KEY`. Optional: `PAYPAL_BASE_URL` (live:
+   `https://api-m.paypal.com`; leave empty for sandbox),
+   `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`,
+   `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
+3. **Stripe**: API keys https://dashboard.stripe.com/apikeys ;
+   webhooks https://dashboard.stripe.com/developers/webhooks — endpoint
+   `https://sitebuildup.co.uk/api/webhooks/stripe` with the six events in
+   `src/app/api/webhooks/stripe/route.tsx`. Test with `4242 4242 4242 4242`.
+4. **PayPal**: https://developer.paypal.com/dashboard/applications
+   (create an app; sandbox first, then live credentials + PAYPAL_BASE_URL).
+5. **Database**: https://console.neon.tech — create a free Postgres project,
+   copy its connection string into `DATABASE_URL`, then restore with
+   `yarn db:setup --production` in `sitebuildup/app` (see MIGRATION.md).
+6. **Cloudflare DNS**: https://dash.cloudflare.com — select
+   `sitebuildup.co.uk` > DNS > Records. Add the two `_vercel` TXT records
+   and the `A @` records listed in the DNS section below; SSL/TLS set to
+   Full (Strict). Vercel then verifies at
+   https://vercel.com/connorbdigital/sitebuildup/settings/domains
+7. **Google Search Console**: https://search.google.com/search-console —
+   Add property > Domain > `sitebuildup.co.uk`; verify by DNS TXT (value
+   shown there, add in Cloudflare) or HTML tag (paste into
+   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel and redeploy). Then
+   Sitemaps > `sitemap.xml`, and URL Inspection > Request indexing for `/`.
+8. **Bing Webmaster Tools**: https://www.bing.com/webmasters/home —
+   add the site (it can import the Search Console property), verify by
+   DNS TXT or the `msvalidate.01` HTML tag
+   (`NEXT_PUBLIC_BING_SITE_VERIFICATION`), submit `sitemap.xml`.
+9. **Google Analytics** (optional): https://analytics.google.com — create a
+   GA4 property, copy the `G-…` Measurement ID into
+   `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel and redeploy.
+10. **Resend** (transactional email): https://resend.com/api-keys
 
 ## SEO and GEO per service
 

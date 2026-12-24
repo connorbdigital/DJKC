@@ -24,7 +24,7 @@ import CtaSection from "@/components/mobile-apps/CtaSection";
 import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function MobileAppsPage() {
-  const mobileService = ALL_SERVICES.find((s) => s.id === "mobile");
+  const mobileService = ALL_SERVICES.find((s) => s.id === "mobile-app-development");
   const pwaService = ALL_SERVICES.find((s) => s.id === "pwa");
 
   return (

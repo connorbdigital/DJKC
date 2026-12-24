@@ -17,6 +17,14 @@ export const metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
+  // Search Console / Bing Webmaster verification tags, rendered only when
+  // the env values are set (see "Go-live links" in sitebuildup/APP.md).
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
 };
 
 const LIGHT_THEME_CSS = `

@@ -22,7 +22,7 @@ import { ProofSection } from "@/components/case-studies/ProofSection";
 export { metadata };
 
 export default function WebsiteDesignPage() {
-  const webService = ALL_SERVICES.find((s) => s.id === "web");
+  const webService = ALL_SERVICES.find((s) => s.id === "web-development");
   const wordpressService = ALL_SERVICES.find((s) => s.id === "wordpress");
 
   // Structured Data for SEO

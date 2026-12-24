@@ -40,9 +40,9 @@ import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function AIAutomationPage() {
   const [selectedService, setSelectedService] = useState("chatbot");
-  const aiService = ALL_SERVICES.find((s) => s.id === "ai");
+  const aiService = ALL_SERVICES.find((s) => s.id === "ai-chatbot-integration");
   const bizAutoService = ALL_SERVICES.find(
-    (s) => s.id === "business-automation",
+    (s) => s.id === "automation-workflows",
   );
   const [selectedCalculatorOption, setSelectedCalculatorOption] =
     useState("chatbot");

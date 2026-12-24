@@ -103,6 +103,24 @@ for (const entry of list) {
 
 const tiers = services.reduce((sum, service) => sum + service.tiers.length, 0);
 
+// The homepage / /pricing catalogue (allServicesPricing.ts) must DERIVE its
+// numbers from priceList.ts + masterServices.ts, never restate them: that
+// file used to be a second hand-kept catalogue quoting different prices.
+const adapter = fs.readFileSync(
+  path.join(appRoot, "src/data/allServicesPricing.ts"),
+  "utf8",
+);
+if (!adapter.includes('from "./priceList"') || !adapter.includes('from "./masterServices"')) {
+  problems.push(
+    "allServicesPricing.ts does not derive from priceList.ts + masterServices.ts (see its header)",
+  );
+}
+if (/^\s{4}price: \d+/m.test(adapter)) {
+  problems.push(
+    "allServicesPricing.ts hard-codes tier prices again; derive them from priceList.ts",
+  );
+}
+
 if (problems.length > 0) {
   console.error(`prices disagree (${problems.length}):`);
   for (const problem of problems) console.error(`  - ${problem}`);

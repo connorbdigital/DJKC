@@ -12,6 +12,31 @@ import { BUSINESS } from "@/data/business";
  * from the price list too: cost, contents, how to start, and working
  * worldwide in your currency. No results are claimed.
  */
+/** The four buyer questions, answered from the price list itself. */
+export function buildServiceFaqs(service) {
+  const tierList = service.tiers
+    .map((t) => `${t.name} ${gbp(t.price)} ${basisWords(t.basis)}`)
+    .join("; ");
+  return [
+    {
+      q: `How much does ${service.name} cost?`,
+      a: `Our published ${service.name} prices are: ${tierList}. Prices include VAT and are set in GBP; visitors see the same prices converted into their own currency, and checkout charges that currency.`,
+    },
+    {
+      q: `What is included in ${service.name}?`,
+      a: `The ${service.tiers.length} options are ${service.tiers.map((t) => t.name).join(", ")}. Each is itemised with features and timelines on our services page, and we confirm a fixed scope and price before any work starts.`,
+    },
+    {
+      q: `How do I start with ${service.name}?`,
+      a: `Book a free 30-minute strategy call, or build your own bundle online and check out with Stripe, PayPal or bank transfer. We confirm the fixed price and timeline before work begins.`,
+    },
+    {
+      q: `Do you work with clients outside the UK?`,
+      a: `Yes. SiteBuildUp is based in the UK and serves clients worldwide. Prices are set in GBP and shown in your currency wherever you are.`,
+    },
+  ];
+}
+
 export default function ServiceSchema({ serviceId, url, faqOnly = false }) {
   const service = findService(serviceId);
   if (!service) return null;
@@ -48,24 +73,7 @@ export default function ServiceSchema({ serviceId, url, faqOnly = false }) {
     },
   };
 
-  const faqs = [
-    {
-      q: `How much does ${service.name} cost?`,
-      a: `Our published ${service.name} prices are: ${tierList}. Prices include VAT and are set in GBP; visitors see the same prices converted into their own currency, and checkout charges that currency.`,
-    },
-    {
-      q: `What is included in ${service.name}?`,
-      a: `The ${service.tiers.length} options are ${service.tiers.map((t) => t.name).join(", ")}. Each is itemised with features and timelines on our services page, and we confirm a fixed scope and price before any work starts.`,
-    },
-    {
-      q: `How do I start with ${service.name}?`,
-      a: `Book a free 30-minute strategy call, or build your own bundle online and check out with Stripe, PayPal or bank transfer. We confirm the fixed price and timeline before work begins.`,
-    },
-    {
-      q: `Do you work with clients outside the UK?`,
-      a: `Yes. SiteBuildUp is based in the UK and serves clients worldwide. Prices are set in GBP and shown in your currency wherever you are.`,
-    },
-  ];
+  const faqs = buildServiceFaqs(service);
 
   const faqSchema = {
     "@context": "https://schema.org",

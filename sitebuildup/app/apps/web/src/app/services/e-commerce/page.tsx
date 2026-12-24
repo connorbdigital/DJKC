@@ -22,7 +22,7 @@ import { ALL_SERVICES } from "@/data/allServicesPricing";
 import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function EcommercePage() {
-  const ecomService = ALL_SERVICES.find((s) => s.id === "ecommerce");
+  const ecomService = ALL_SERVICES.find((s) => s.id === "ecommerce-development");
 
   const features = [
     {
