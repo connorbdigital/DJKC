@@ -80,7 +80,7 @@ export default function BlogPost() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="how-much-does-custom-website-cost-uk-2025"
         title="How Much Does a Custom Website Cost in the UK? (2025 Pricing Guide)"

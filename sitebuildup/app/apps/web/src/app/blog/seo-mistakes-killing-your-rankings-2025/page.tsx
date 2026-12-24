@@ -97,7 +97,7 @@ export default function BlogPost() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="seo-mistakes-killing-your-rankings-2025"
         title="10 SEO Mistakes That Are Killing Your Rankings in 2025"

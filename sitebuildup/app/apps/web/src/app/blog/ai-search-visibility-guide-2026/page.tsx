@@ -91,7 +91,7 @@ export default function AiSearchVisibilityGuidePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="ai-search-visibility-guide-2026"
         title="AI Search Visibility Guide 2026: How to Get Cited by ChatGPT, Perplexity & AI Overviews"

@@ -117,7 +117,7 @@ export default function NotificationBell() {
             right: 0,
             width: "340px",
             maxHeight: "420px",
-            background: "#0f0f20",
+            background: "#050510",
             border: "1px solid rgba(255,255,255,0.12)",
             borderRadius: "18px",
             overflow: "hidden",

@@ -153,7 +153,7 @@ export default function PortfolioPage() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25]">
+      <div className="min-h-screen bg-[#050510]">
         {/* Background decoration */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#9333EA]/10 rounded-full blur-3xl" />
@@ -247,7 +247,7 @@ export default function PortfolioPage() {
                     <option
                       key={tech.value}
                       value={tech.value}
-                      className="bg-[#1a1a3e] text-white"
+                      className="bg-white/5 text-white"
                     >
                       {tech.label}
                     </option>

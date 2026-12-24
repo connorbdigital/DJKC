@@ -4,7 +4,7 @@ import { TrendingUp, ArrowRight, DollarSign, Users, Clock } from "lucide-react";
 
 export default function CaseStudyCard({ study }) {
   return (
-    <div className="bg-linear-to-br from-[#0a0a1e] to-[#1a1a3e] border border-white/10 rounded-2xl p-6 hover:border-[#9333EA]/50 transition-all group">
+    <div className="bg-[#050510] border border-white/10 rounded-2xl p-6 hover:border-[#9333EA]/50 transition-all group">
       {/* Client Info */}
       <div className="flex items-start justify-between mb-4">
         <div>

@@ -25,6 +25,13 @@ const LIGHT_THEME_CSS = `
   :root {
     --font-heading: 'Space Grotesk', system-ui, sans-serif;
     --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* Bundle Builder theme tokens: flat #050510 ground, purple -> indigo accents */
+    --sb-bg: #050510;
+    --sb-accent: #9333EA;
+    --sb-accent-2: #4F46E5;
+    --sb-accent-3: #06B6D4;
+    --sb-card: rgba(255,255,255,0.03);
+    --sb-border: rgba(255,255,255,0.10);
   }
   body {
     font-family: var(--font-body);
@@ -38,6 +45,9 @@ const LIGHT_THEME_CSS = `
   ::-webkit-scrollbar-thumb { background: linear-gradient(135deg,#9333EA,#4F46E5); border-radius: 10px; border: 2px solid rgba(7,7,20,0.95); }
   * { scrollbar-width: thin; scrollbar-color: #9333EA rgba(7,7,20,0.95); }
   h1, h2, h3, h4, h5, h6, .font-heading { font-family: var(--font-heading); letter-spacing: -0.01em; }
+  h1, h2 { font-weight: 800; }
+  ::selection { background: #9333EA; color: #ffffff; }
+  :focus-visible { outline: 2px solid rgba(147,51,234,0.75); outline-offset: 2px; }
 
   [data-theme="light"] body { background: #f4f5fb; color: #0a0a1a; }
   [data-theme="light"] .bg-\\[\\#050510\\],

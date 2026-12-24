@@ -65,7 +65,7 @@ export default function ProjectDetailPage({ params }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-[#9333EA] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
@@ -73,7 +73,7 @@ export default function ProjectDetailPage({ params }) {
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white mb-4">
             No case study published
@@ -96,7 +96,7 @@ export default function ProjectDetailPage({ params }) {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#9333EA]/10 rounded-full blur-3xl" />

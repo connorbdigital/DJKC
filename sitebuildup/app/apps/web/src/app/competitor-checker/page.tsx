@@ -57,7 +57,7 @@ function ScoreRing({ score }) {
         background: `conic-gradient(${color} ${angle}deg, rgba(255,255,255,0.08) ${angle}deg)`,
       }}
     >
-      <div className="w-28 h-28 rounded-full bg-[#0a0a1a] flex flex-col items-center justify-center">
+      <div className="w-28 h-28 rounded-full bg-white/5 flex flex-col items-center justify-center">
         <span className="text-4xl font-black text-white">{score}</span>
         <span className="text-white/40 text-xs">/ 100</span>
       </div>
@@ -102,7 +102,7 @@ export default function CompetitorCheckerPage() {
     : null;
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <Header />
 
       <div className="max-w-4xl mx-auto px-4 py-16">

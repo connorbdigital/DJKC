@@ -59,7 +59,7 @@ export default function ReactVsNextJSPage() {
         {/* Hero image placeholder */}
         <div
           className="w-full h-64 sm:h-80 rounded-2xl mb-12 flex items-center justify-center"
-          style={{ background: "linear-gradient(135deg, #1a1a3e, #262654)" }}
+          style={{ background: "linear-gradient(135deg, #050510, #050510)" }}
         >
           <div className="text-center">
             <div className="text-6xl mb-4">⚛️</div>

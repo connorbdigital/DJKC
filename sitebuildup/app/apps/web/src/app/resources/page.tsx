@@ -55,7 +55,7 @@ function DownloadGate({ resource, onClose, onProceed }) {
       className="fixed inset-0 bg-black/80 backdrop-blur-xs z-[100] flex items-center justify-center p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-[#0f0f20] border border-white/15 rounded-3xl p-8 max-w-md w-full shadow-2xl">
+      <div className="bg-white/5 border border-white/15 rounded-3xl p-8 max-w-md w-full shadow-2xl">
         <div className="text-center mb-6">
           <div className="w-14 h-14 mx-auto bg-linear-to-br from-[#9333EA] to-[#4F46E5] rounded-2xl flex items-center justify-center mb-4">
             <Download size={24} className="text-white" />
@@ -282,7 +282,7 @@ export default function ResourcesPage() {
   const featuredResources = resources.filter((resource) => resource.featured);
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       {/* Header Section */}
       <section className="py-12 sm:py-20 px-4 sm:px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-linear-to-br from-[#9333EA]/5 to-[#4F46E5]/5 pointer-events-none" />

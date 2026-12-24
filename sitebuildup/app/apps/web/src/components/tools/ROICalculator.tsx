@@ -104,7 +104,7 @@ export default function ROICalculator() {
   const results = calculateROI();
 
   return (
-    <div className="bg-linear-to-br from-[#0a0a1e] to-[#1a1a3e] border border-white/10 rounded-3xl p-6 sm:p-8 md:p-10">
+    <div className="bg-[#050510] border border-white/10 rounded-3xl p-6 sm:p-8 md:p-10">
       <div className="flex items-center gap-3 mb-6">
         <div className="w-12 h-12 bg-linear-to-r from-[#9333EA] to-[#4F46E5] rounded-xl flex items-center justify-center">
           <Calculator size={24} className="text-white" />
@@ -137,7 +137,7 @@ export default function ROICalculator() {
               className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-hidden focus:border-[#9333EA]"
             >
               {Object.entries(services).map(([key, service]) => (
-                <option key={key} value={key} className="bg-[#0a0a1e]">
+                <option key={key} value={key} className="bg-[#050510]">
                   {service.name} - £{service.cost.toLocaleString()}
                   {service.recurring ? "/mo" : ""}
                 </option>
@@ -282,7 +282,7 @@ export default function ROICalculator() {
             {/* CTA */}
             <a
               href="/book-consultation"
-              className="w-full flex items-center justify-center gap-2 bg-white text-[#0a0a1e] px-6 py-4 rounded-xl font-bold hover:bg-white/90 transition-all shadow-xl"
+              className="w-full flex items-center justify-center gap-2 bg-white text-[#050510] px-6 py-4 rounded-xl font-bold hover:bg-white/90 transition-all shadow-xl"
             >
               <span>Get This ROI - Book Free Consultation</span>
               <ArrowRight size={20} />

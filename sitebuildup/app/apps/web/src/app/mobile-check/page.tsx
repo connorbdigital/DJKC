@@ -122,7 +122,7 @@ export default function MobileOptimizationCheck() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] p-6">
+    <div className="min-h-screen bg-[#050510] p-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">

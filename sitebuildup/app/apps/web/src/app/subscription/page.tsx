@@ -198,7 +198,7 @@ export default function SubscriptionPage() {
 
   if (userLoading || loading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-[#9333EA]/30 border-t-[#9333EA] rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-white/80">Loading subscription details...</p>
@@ -209,7 +209,7 @@ export default function SubscriptionPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center px-4">
         <div className="text-center max-w-md">
           <h1 className="text-2xl font-bold text-white mb-4">Access Denied</h1>
           <p className="text-white/70 mb-6">
@@ -227,7 +227,7 @@ export default function SubscriptionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] py-12 px-4">
+    <div className="min-h-screen bg-[#050510] py-12 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">

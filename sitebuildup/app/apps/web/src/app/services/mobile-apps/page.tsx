@@ -26,7 +26,7 @@ export default function MobileAppsPage() {
   const pwaService = ALL_SERVICES.find((s) => s.id === "pwa");
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       <HeroSection />
       <AppDemosSection appDemos={appDemos} />
       <PlatformStrategySection />

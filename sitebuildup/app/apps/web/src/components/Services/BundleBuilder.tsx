@@ -219,7 +219,7 @@ export function BundleBuilder({ services, isOpen, onClose, onPurchase }) {
 
       {showGuestCheckout && (
         <div className="absolute inset-0 flex items-center justify-center z-60 p-4">
-          <div className="bg-linear-to-br from-[#1a1a3e] to-[#262654] border-2 border-[#9333EA] rounded-2xl p-8 max-w-md w-full shadow-2xl">
+          <div className="bg-[#050510] border-2 border-[#9333EA] rounded-2xl p-8 max-w-md w-full shadow-2xl">
             <h3 className="text-2xl font-bold text-white mb-2">
               Quick Checkout
             </h3>
@@ -298,8 +298,8 @@ export function BundleBuilder({ services, isOpen, onClose, onPurchase }) {
         </div>
       )}
 
-      <div className="relative w-full max-w-7xl max-h-[95vh] overflow-y-auto bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] border border-white/20 rounded-3xl shadow-2xl">
-        <div className="sticky top-0 bg-linear-to-r from-[#050510]/95 via-[#0f0f25]/95 to-[#1a0d30]/95 backdrop-blur-xl border-b border-white/10 p-6">
+      <div className="relative w-full max-w-7xl max-h-[95vh] overflow-y-auto bg-[#050510] border border-white/20 rounded-3xl shadow-2xl">
+        <div className="sticky top-0 bg-[#050510]/95 backdrop-blur-xl border-b border-white/10 p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="w-12 h-12 bg-linear-to-r from-[#9333EA] to-[#4F46E5] rounded-xl flex items-center justify-center">

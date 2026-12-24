@@ -181,7 +181,7 @@ export default function GlobalSearch() {
           {/* Search Box */}
           <div
             ref={searchRef}
-            className="relative z-10 bg-[#0a0a1e]/95 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl max-w-2xl w-full mx-4 overflow-hidden animate-slideDown"
+            className="relative z-10 bg-[#050510]/95 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl max-w-2xl w-full mx-4 overflow-hidden animate-slideDown"
           >
             {/* Search Input */}
             <div className="flex items-center gap-3 p-4 border-b border-white/10">

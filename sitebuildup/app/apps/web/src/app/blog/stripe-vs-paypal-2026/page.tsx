@@ -7,7 +7,7 @@ import { Calendar, User, Clock, ArrowLeft, Share2 } from "lucide-react";
 
 export default function StripeVsPayPalBlog() {
   return (
-    <div className="min-h-screen bg-[#070714]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="stripe-vs-paypal-2026"
         title="Stripe vs PayPal in 2026: Which Payment Gateway is Best for UK Businesses?"

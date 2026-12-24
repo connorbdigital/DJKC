@@ -7,7 +7,7 @@ import { Calendar, User, Clock, ArrowLeft, Share2 } from "lucide-react";
 
 export default function ReactNativeVsFlutterBlog() {
   return (
-    <div className="min-h-screen bg-[#070714]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="react-native-vs-flutter-2026"
         title="React Native vs Flutter in 2026: Which Framework Wins?"

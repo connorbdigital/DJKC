@@ -182,7 +182,7 @@ export default function StripeTestPage() {
     <>
       <Header />
 
-      <div className="min-h-screen bg-linear-to-br from-[#0a0a1e] via-[#1a1a3e] to-[#0a0a1e] pt-32 pb-20 px-4">
+      <div className="min-h-screen bg-[#050510] pt-32 pb-20 px-4">
         <div className="max-w-5xl mx-auto">
           {/* Header */}
           <div className="text-center mb-12">

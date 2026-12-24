@@ -59,16 +59,16 @@ export default function CreateTeamModal({
               }
               className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
             >
-              <option value="starter" className="bg-[#1a0d30] text-white">
+              <option value="starter" className="bg-[#050510] text-white">
                 Starter (5 members)
               </option>
               <option
                 value="professional"
-                className="bg-[#1a0d30] text-white"
+                className="bg-[#9333EA]/10 text-white"
               >
                 Professional (15 members)
               </option>
-              <option value="enterprise" className="bg-[#1a0d30] text-white">
+              <option value="enterprise" className="bg-[#050510] text-white">
                 Enterprise (50 members)
               </option>
             </select>

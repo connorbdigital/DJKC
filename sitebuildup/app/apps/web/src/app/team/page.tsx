@@ -76,7 +76,7 @@ export default function TeamPage() {
   const [activeTab, setActiveTab] = useState("team");
 
   return (
-    <div className="min-h-screen bg-[#070714]">
+    <div className="min-h-screen bg-[#050510]">
       <Header />
       <main className="pt-24">
         {/* Hero */}
@@ -86,7 +86,7 @@ export default function TeamPage() {
             {/* No team photo is published yet: the uploads folder is not in
                 this repo, so a photo here would be a broken image. Real photos
                 go in TEAM (data/business.ts) with names and LinkedIn URLs. */}
-            <div className="absolute inset-0 bg-linear-to-b from-[#070714]/50 via-[#070714]/70 to-[#070714]" />
+            <div className="absolute inset-0 bg-[#050510]" />
           </div>
           <div className="max-w-4xl mx-auto relative">
             <div className="inline-flex items-center gap-2 bg-[#9333EA]/20 border border-[#9333EA]/30 rounded-full px-4 py-2 mb-6">
@@ -125,7 +125,7 @@ export default function TeamPage() {
         </section>
 
         {/* Tab nav */}
-        <section className="py-4 px-4 border-b border-white/10 sticky top-16 z-30 bg-[#070714]/95 backdrop-blur-sm">
+        <section className="py-4 px-4 border-b border-white/10 sticky top-16 z-30 bg-[#050510]/95 backdrop-blur-sm">
           <div className="max-w-6xl mx-auto flex gap-6">
             {["team", "story", "values"].map((t) => (
               <button

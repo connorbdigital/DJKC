@@ -2,7 +2,7 @@
 "use client";
 export default function OfflinePage() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] flex items-center justify-center text-center px-4">
+    <div className="min-h-screen bg-[#050510] flex items-center justify-center text-center px-4">
       <div className="max-w-md w-full">
         <div className="w-24 h-24 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-8 text-4xl">
           📡

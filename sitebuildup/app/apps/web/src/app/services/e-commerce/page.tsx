@@ -117,7 +117,7 @@ export default function EcommercePage() {
 
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       {/* Hero Section */}
       <section className="py-12 sm:py-20 px-4 sm:px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-linear-to-br from-[#9333EA]/5 to-[#4F46E5]/5 pointer-events-none" />

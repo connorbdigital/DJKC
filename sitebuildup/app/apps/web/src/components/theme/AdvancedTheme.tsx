@@ -33,7 +33,7 @@ export function AdvancedTheme({ children }) {
       {/* Dynamic Background Layer */}
       <div className="fixed inset-0 z-0 overflow-hidden">
         {/* Animated Gradient Mesh */}
-        <div className="absolute inset-0 bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+        <div className="absolute inset-0 bg-[#050510]">
           {/* Mesh Pattern */}
           <div
             className="absolute inset-0 opacity-[0.03]"
@@ -197,7 +197,7 @@ export function AdvancedTheme({ children }) {
         }
 
         ::-webkit-scrollbar-track {
-          background: #0f0f25;
+          background: #050510;
         }
 
         ::-webkit-scrollbar-thumb {

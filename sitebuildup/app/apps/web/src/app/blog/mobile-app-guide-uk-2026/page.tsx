@@ -89,7 +89,7 @@ export default function MobileAppGuidePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="mobile-app-guide-uk-2026"
         title="Mobile App Guide 2026: How to Take an App from Idea to App Store"

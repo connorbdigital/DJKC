@@ -180,7 +180,7 @@ const RESULTS = [
 
 export default function SEOStrategyPage() {
   return (
-    <div className="min-h-screen bg-[#070714]">
+    <div className="min-h-screen bg-[#050510]">
       <Header />
       <main className="pt-24">
         {/* Hero */}

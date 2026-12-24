@@ -573,7 +573,7 @@ export default function UnifiedChat() {
                 <div className="w-9 h-9 rounded-xl bg-linear-to-br from-[#9333EA] to-[#4F46E5] flex items-center justify-center">
                   <Sparkles size={16} className="text-white" />
                 </div>
-                <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 rounded-full border-2 border-[#070714]" />
+                <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 rounded-full border-2 border-[#050510]" />
               </div>
               <div>
                 <div className="text-white font-bold text-sm">

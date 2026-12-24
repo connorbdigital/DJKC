@@ -217,7 +217,7 @@ export function LanguageSwitcher({ compact = false }) {
             top: "100%",
             right: 0,
             marginTop: "6px",
-            background: "#0f0f20",
+            background: "#050510",
             border: "1px solid rgba(255,255,255,0.12)",
             borderRadius: "12px",
             padding: "6px",

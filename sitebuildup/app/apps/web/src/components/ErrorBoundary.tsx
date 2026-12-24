@@ -31,7 +31,7 @@ class ErrorBoundary extends Component {
       const isDev = process.env.NODE_ENV === "development";
 
       return (
-        <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] flex items-center justify-center px-4">
+        <div className="min-h-screen bg-[#050510] flex items-center justify-center px-4">
           <div className="text-center max-w-2xl">
             <div className="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
               <svg

@@ -74,7 +74,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#070714] border-t border-white/5 relative overflow-hidden">
+    <footer className="bg-[#050510] border-t border-white/5 relative overflow-hidden">
       {/* Top gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-linear-to-r from-transparent via-[#9333EA]/50 to-transparent" />
 

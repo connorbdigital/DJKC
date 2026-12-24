@@ -61,7 +61,7 @@ export default function ImageOptimizer({
       className={`relative overflow-hidden ${className}`}
       style={{
         aspectRatio: width && height ? `${width}/${height}` : "auto",
-        backgroundColor: "#1a1a2e", // Prevent layout shift with placeholder color
+        backgroundColor: "#050510", // Prevent layout shift with placeholder color
       }}
     >
       {(isInView || priority) && (
@@ -84,7 +84,7 @@ export default function ImageOptimizer({
 
       {/* Loading placeholder */}
       {!isLoaded && (
-        <div className="absolute inset-0 bg-linear-to-br from-[#1a1a3e] to-[#262654] animate-pulse" />
+        <div className="absolute inset-0 bg-[#050510] animate-pulse" />
       )}
     </div>
   );

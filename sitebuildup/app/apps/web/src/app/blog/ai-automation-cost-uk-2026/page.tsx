@@ -8,7 +8,7 @@ import { Clock, Calendar, Bot, CheckCircle } from "lucide-react";
 
 export default function AIAutomationCostUKPage() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="ai-automation-cost-uk-2026"
         title="AI Automation Cost UK 2026: Pricing, ROI & What's Worth It"

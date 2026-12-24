@@ -392,8 +392,8 @@ function generateHTML(resource) {
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', Arial, sans-serif; background: #f7f7fb; color: #1a1a2e; }
-    .cover { background: linear-gradient(135deg, #050510, #1a0d30); color: white; padding: 60px 48px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; }
+    body { font-family: 'Inter', Arial, sans-serif; background: #f7f7fb; color: #050510; }
+    .cover { background: linear-gradient(135deg, #050510, #050510); color: white; padding: 60px 48px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; }
     .cover-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #C084FC; margin-bottom: 12px; }
     .cover-title { font-size: 28px; font-weight: 900; line-height: 1.2; color: white; margin-bottom: 12px; }
     .cover-meta { font-size: 13px; color: rgba(255,255,255,0.6); }

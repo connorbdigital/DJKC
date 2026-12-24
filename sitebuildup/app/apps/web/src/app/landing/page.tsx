@@ -92,7 +92,7 @@ export default function HighConvertingLanding() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       {/* Urgency Bar */}
       <div className="bg-linear-to-r from-red-600 to-orange-600 text-white py-2 px-4 text-center text-sm font-medium">
         🔥 Limited Time: Free Strategy Session Worth £497 - Only {visitorCount} people have seen this today

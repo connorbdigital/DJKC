@@ -165,7 +165,7 @@ export default function ServiceComparison() {
   const current = comparisons[selectedCategory];
 
   return (
-    <div className="bg-linear-to-br from-[#0a0a1e] to-[#1a1a3e] border border-white/10 rounded-3xl p-6 sm:p-8 md:p-10">
+    <div className="bg-[#050510] border border-white/10 rounded-3xl p-6 sm:p-8 md:p-10">
       <div className="text-center mb-8">
         <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">
           Compare Our{" "}

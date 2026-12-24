@@ -4,7 +4,7 @@ import { Zap, Eye } from "lucide-react";
 
 export function UnauthenticatedView({ onEnterDemoMode }) {
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#050510] flex items-center justify-center px-4">
       <div className="text-center max-w-md">
         <div className="w-20 h-20 bg-linear-to-r from-[#9333EA] to-[#4F46E5] rounded-2xl flex items-center justify-center mx-auto mb-6">
           <Zap size={40} className="text-white" />

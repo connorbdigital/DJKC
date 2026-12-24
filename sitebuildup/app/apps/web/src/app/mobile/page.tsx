@@ -10,7 +10,7 @@ export default function MobileRedirectPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0f0f25] flex items-center justify-center">
+    <div className="min-h-screen bg-white/5 flex items-center justify-center">
       <div className="text-center">
         <div className="w-16 h-16 bg-linear-to-br from-[#9333EA] to-[#4F46E5] rounded-xl flex items-center justify-center mx-auto mb-4">
           <span className="text-white font-bold text-2xl">DS</span>

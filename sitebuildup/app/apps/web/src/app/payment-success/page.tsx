@@ -51,7 +51,7 @@ export default function PaymentSuccessPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-[#9333EA]/30 border-t-[#9333EA] rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-white/80">Confirming your payment...</p>
@@ -62,7 +62,7 @@ export default function PaymentSuccessPage() {
 
   if (error || !paymentData) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center px-4">
         <div className="max-w-md text-center">
           <div className="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
             <span className="text-red-400 text-2xl">✕</span>
@@ -84,7 +84,7 @@ export default function PaymentSuccessPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] py-12 px-4">
+    <div className="min-h-screen bg-[#050510] py-12 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Success Header */}
         <div className="text-center mb-12">

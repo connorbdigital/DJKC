@@ -57,7 +57,7 @@ export default function BookConsultationPage() {
   const calendarDays = generateCalendarDays();
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       <BackgroundDecoration />
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 py-12">

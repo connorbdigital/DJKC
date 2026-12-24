@@ -52,7 +52,7 @@ export default function ClientPortalPage() {
 
   if (userLoading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20 flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] pt-20 flex items-center justify-center">
         <div className="text-center">
           <RefreshCw className="w-8 h-8 text-[#9333EA] animate-spin mx-auto mb-4" />
           <p className="text-white/80">Loading...</p>
@@ -63,7 +63,7 @@ export default function ClientPortalPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20 flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] pt-20 flex items-center justify-center">
         <div className="text-center max-w-md mx-auto px-4">
           <User className="w-16 h-16 text-[#9333EA] mx-auto mb-6" />
           <h1 className="text-2xl font-bold text-white mb-4">
@@ -119,7 +119,7 @@ export default function ClientPortalPage() {
   const stats = getProjectStats();
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       {/* Header */}
       <div className="bg-white/5 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">

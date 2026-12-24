@@ -1731,7 +1731,7 @@ function Contact() {
                       }
                       className="w-full px-4 py-3 bg-white/5 border border-white/8 rounded-xl text-white text-sm focus:outline-hidden focus:border-[#9333EA]/40 transition-all"
                     >
-                      <option value="" className="bg-[#0d0d20]">
+                      <option value="" className="bg-[#050510]">
                         Select a service...
                       </option>
                       {[
@@ -1743,7 +1743,7 @@ function Contact() {
                         "Business Automation",
                         "Not sure yet",
                       ].map((s) => (
-                        <option key={s} value={s} className="bg-[#0d0d20]">
+                        <option key={s} value={s} className="bg-[#050510]">
                           {s}
                         </option>
                       ))}

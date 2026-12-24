@@ -94,7 +94,7 @@ export function ServiceCheckout({ item, isOpen, onClose, onSubmit }) {
           onClick={onClose}
         />
 
-        <div className="relative w-full max-w-7xl max-h-[95vh] overflow-y-auto bg-linear-to-br from-[#0a0a1e] via-[#1a1a3e] to-[#1a1245] border border-white/20 rounded-3xl shadow-2xl">
+        <div className="relative w-full max-w-7xl max-h-[95vh] overflow-y-auto bg-[#050510] border border-white/20 rounded-3xl shadow-2xl">
           <CheckoutHeader />
 
           <div className="p-8">

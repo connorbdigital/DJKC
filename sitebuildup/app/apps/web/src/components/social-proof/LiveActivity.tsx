@@ -80,7 +80,7 @@ export default function LiveActivity() {
 
   return (
     <div className="fixed bottom-6 left-6 z-50 max-w-sm animate-slideIn">
-      <div className="bg-linear-to-br from-[#0a0a1e]/95 to-[#1a1a3e]/95 backdrop-blur-xl border border-green-500/30 rounded-xl p-4 shadow-2xl">
+      <div className="bg-[#050510]/95 backdrop-blur-xl border border-green-500/30 rounded-xl p-4 shadow-2xl">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 bg-linear-to-r from-green-400 to-emerald-500 rounded-full flex items-center justify-center shrink-0">
             <CheckCircle size={20} className="text-white" />

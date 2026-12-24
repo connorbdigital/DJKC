@@ -8,8 +8,8 @@ async function GET() {
       <defs>
         <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" style="stop-color:#050510;stop-opacity:1" />
-          <stop offset="50%" style="stop-color:#0f0f25;stop-opacity:1" />
-          <stop offset="100%" style="stop-color:#1a0d30;stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#050510;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#050510;stop-opacity:1" />
         </linearGradient>
         <linearGradient id="purple-grad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" style="stop-color:#9333EA;stop-opacity:1" />

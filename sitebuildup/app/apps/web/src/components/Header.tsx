@@ -89,7 +89,7 @@ export default function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "bg-[#070714]/95 backdrop-blur-xl shadow-2xl shadow-black/40 border-b border-white/5"
+            ? "bg-[#050510]/95 backdrop-blur-xl shadow-2xl shadow-black/40 border-b border-white/5"
             : "bg-transparent"
         }`}
       >
@@ -127,7 +127,7 @@ export default function Header() {
                         {item.label}
                         <ChevronDown className="w-3 h-3 opacity-60" />
                       </button>
-                      <div className="absolute top-full left-0 mt-2 bg-[#0d0d2a]/98 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl py-2 min-w-[240px] opacity-0 invisible group-hover/services:opacity-100 group-hover/services:visible transition-all duration-300 delay-150 pointer-events-none group-hover/services:pointer-events-auto z-50">
+                      <div className="absolute top-full left-0 mt-2 bg-[#050510]/98 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl py-2 min-w-[240px] opacity-0 invisible group-hover/services:opacity-100 group-hover/services:visible transition-all duration-300 delay-150 pointer-events-none group-hover/services:pointer-events-auto z-50">
                         {SERVICE_LINKS.map((s) => (
                           <a
                             key={s.href}
@@ -150,7 +150,7 @@ export default function Header() {
                         {item.label}
                         <ChevronDown className="w-3 h-3 opacity-60" />
                       </button>
-                      <div className="absolute top-full right-0 mt-2 bg-[#0d0d2a]/98 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl py-2 min-w-[180px] opacity-0 invisible group-hover/company:opacity-100 group-hover/company:visible transition-all duration-300 delay-150 pointer-events-none group-hover/company:pointer-events-auto z-50">
+                      <div className="absolute top-full right-0 mt-2 bg-[#050510]/98 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl py-2 min-w-[180px] opacity-0 invisible group-hover/company:opacity-100 group-hover/company:visible transition-all duration-300 delay-150 pointer-events-none group-hover/company:pointer-events-auto z-50">
                         {COMPANY_LINKS.map((s) => (
                           <a
                             key={s.href}
@@ -224,7 +224,7 @@ export default function Header() {
             className="absolute inset-0 bg-black/70 backdrop-blur-xs"
             onClick={() => setMenuOpen(false)}
           />
-          <div className="absolute top-16 sm:top-20 left-0 right-0 bg-[#070714]/98 backdrop-blur-xl border-b border-white/10 max-h-[80vh] overflow-y-auto">
+          <div className="absolute top-16 sm:top-20 left-0 right-0 bg-[#050510]/98 backdrop-blur-xl border-b border-white/10 max-h-[80vh] overflow-y-auto">
             <nav className="px-4 py-6 space-y-1">
               <a
                 href="/book-consultation"

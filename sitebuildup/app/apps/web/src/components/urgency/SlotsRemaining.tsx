@@ -64,7 +64,7 @@ export default function SlotsRemaining({
 
         <a
           href="/book-consultation"
-          className="bg-white text-[#0a0a1e] px-6 py-2 rounded-lg font-bold text-sm hover:scale-105 transition-transform"
+          className="bg-white text-[#050510] px-6 py-2 rounded-lg font-bold text-sm hover:scale-105 transition-transform"
         >
           Book Now
         </a>

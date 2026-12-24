@@ -102,7 +102,7 @@ async function POST(request) {
                 <div style="background: linear-gradient(135deg, #9333EA, #4F46E5); padding: 32px; border-radius: 16px 16px 0 0; text-align: center;">
                   <h1 style="color: white; margin: 0; font-size: 24px;">Thanks, ${name}! 🎉</h1>
                 </div>
-                <div style="background: #0f0f25; padding: 32px; border-radius: 0 0 16px 16px; color: rgba(255,255,255,0.85);">
+                <div style="background: #050510; padding: 32px; border-radius: 0 0 16px 16px; color: rgba(255,255,255,0.85);">
                   <p style="font-size: 16px; line-height: 1.6;">We've received your enquiry about <strong>${marketing_service || "our services"}</strong> and our team will be in touch within 24 hours.</p>
                   <div style="background: rgba(147,51,234,0.1); border: 1px solid rgba(147,51,234,0.3); border-radius: 12px; padding: 20px; margin: 20px 0;">
                     <p style="margin: 0; font-size: 15px;">In the meantime, book a <strong>free strategy session</strong> to speak with our team sooner:</p>

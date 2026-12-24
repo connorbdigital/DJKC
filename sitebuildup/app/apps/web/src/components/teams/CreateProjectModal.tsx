@@ -34,14 +34,14 @@ export default function CreateProjectModal({
               className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
               required
             >
-              <option value="" className="bg-[#1a0d30] text-white">
+              <option value="" className="bg-[#050510] text-white">
                 Select a team
               </option>
               {teams.map((team) => (
                 <option
                   key={team.id}
                   value={team.id}
-                  className="bg-[#1a0d30] text-white"
+                  className="bg-[#9333EA]/10 text-white"
                 >
                   {team.name}
                 </option>
@@ -95,13 +95,13 @@ export default function CreateProjectModal({
                 }
                 className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
               >
-                <option value="low" className="bg-[#1a0d30] text-white">
+                <option value="low" className="bg-[#050510] text-white">
                   Low
                 </option>
-                <option value="medium" className="bg-[#1a0d30] text-white">
+                <option value="medium" className="bg-[#050510] text-white">
                   Medium
                 </option>
-                <option value="high" className="bg-[#1a0d30] text-white">
+                <option value="high" className="bg-[#050510] text-white">
                   High
                 </option>
               </select>

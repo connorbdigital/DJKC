@@ -788,7 +788,7 @@ export default function PricingPage() {
   const showAddOns = activeCategory === "all" && !showBundles;
 
   return (
-    <div className="min-h-screen bg-[#070714]">
+    <div className="min-h-screen bg-[#050510]">
       <Header />
 
       <main className="pt-24 pb-32">
@@ -827,7 +827,7 @@ export default function PricingPage() {
         </section>
 
         {/* Filters */}
-        <div className="sticky top-16 z-30 bg-[#070714]/95 backdrop-blur-sm border-y border-white/5 py-4 px-4 mb-12">
+        <div className="sticky top-16 z-30 bg-[#050510]/95 backdrop-blur-sm border-y border-white/5 py-4 px-4 mb-12">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-wrap gap-2 justify-center">
               {CATEGORIES.map((cat) => (
