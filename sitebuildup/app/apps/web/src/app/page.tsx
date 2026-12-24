@@ -60,7 +60,7 @@ const SERVICES = [
   {
     id: "web",
     icon: Globe,
-    gradient: "from-[#4F46E5] to-[#06B6D4]",
+    gradient: "from-[#4F46E5] to-[#7C3AED]",
     title: "Website Design",
     desc: "Fast, beautiful websites that turn visitors into paying customers.",
     from: fromPrice("web-development"),
@@ -78,7 +78,7 @@ const SERVICES = [
   {
     id: "ai",
     icon: Bot,
-    gradient: "from-[#06B6D4] to-[#9333EA]",
+    gradient: "from-[#9333EA] to-[#4F46E5]",
     title: "AI Automation",
     desc: "Save 20+ hours a week with intelligent business automation.",
     from: fromPrice("ai-chatbot-integration"),
@@ -87,7 +87,7 @@ const SERVICES = [
   {
     id: "seo",
     icon: TrendingUp,
-    gradient: "from-[#10B981] to-[#06B6D4]",
+    gradient: "from-[#7C3AED] to-[#9333EA]",
     title: "SEO & Marketing",
     desc: "Rank higher, get more traffic, and generate more qualified leads.",
     from: fromPrice("seo-marketing"),
@@ -97,7 +97,7 @@ const SERVICES = [
   {
     id: "ecom",
     icon: BarChart2,
-    gradient: "from-[#F59E0B] to-[#EF4444]",
+    gradient: "from-[#9333EA] to-[#6366F1]",
     title: "E-Commerce",
     desc: "Online stores engineered to convert browsers into loyal buyers.",
     from: fromPrice("ecommerce-development"),
@@ -106,7 +106,7 @@ const SERVICES = [
   {
     id: "auto",
     icon: Zap,
-    gradient: "from-[#8B5CF6] to-[#EC4899]",
+    gradient: "from-[#A855F7] to-[#9333EA]",
     title: "Business Automation",
     desc: "Eliminate repetitive tasks and scale without extra headcount.",
     from: fromPrice("automation-workflows"),
@@ -243,7 +243,7 @@ function ParticleCanvas() {
     const initTimeout = setTimeout(() => {
       resize();
 
-      const COLORS = ["#9333EA", "#4F46E5", "#06B6D4", "#8B5CF6", "#C084FC"];
+      const COLORS = ["#9333EA", "#4F46E5", "#7C3AED", "#A855F7", "#C084FC"];
       const count = Math.min(
         45,
         Math.floor((canvas.width * canvas.height) / 22000),
@@ -465,7 +465,7 @@ function Hero() {
             left: "15%",
             width: 400,
             height: 400,
-            background: "rgba(6,182,212,0.05)",
+            background: "rgba(79,70,229,0.05)",
             borderRadius: "50%",
             filter: "blur(100px)",
           }}
@@ -486,13 +486,13 @@ function Hero() {
         <h1 className="text-4xl sm:text-7xl lg:text-[88px] font-black text-white leading-[1.02] sm:leading-[0.88] tracking-[-0.025em] mb-7 max-w-5xl">
           Websites, apps &amp;
           <br />
-          <span className="bg-linear-to-br from-[#9333EA] via-[#6366F1] to-[#06B6D4] bg-clip-text text-transparent">
+          <span className="bg-linear-to-br from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
             AI that pays for itself.
           </span>
         </h1>
 
         {/* Subline */}
-        <p className="text-lg sm:text-xl lg:text-2xl text-white/45 max-w-2xl mb-3 leading-relaxed font-light">
+        <p className="text-lg sm:text-xl lg:text-2xl text-white/60 max-w-2xl mb-3 leading-relaxed font-light">
           Fixed prices from <span className="text-white/80">£795</span>.{" "}
           <span className="text-white/80">1-week delivery available</span>. No
           hourly billing, ever — what we quote is what you pay.
@@ -505,7 +505,7 @@ function Hero() {
         </p>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-3 mb-18">
+        <div className="flex flex-col sm:flex-row gap-3 mb-8">
           <a
             href="/book-consultation"
             onClick={() => trackCTAClick("Get Free Strategy Session", "hero")}
@@ -524,6 +524,25 @@ function Hero() {
             <Package className="w-5 h-5 text-[#9333EA]" />
             Build Your Bundle — Save up to 25%
           </a>
+        </div>
+
+        {/* Quick links — the flagship services, no scrolling to find them */}
+        <div className="flex flex-wrap justify-center gap-2 mb-12">
+          {[
+            ["Websites", "/services/website-design"],
+            ["Apps", "/services/mobile-apps"],
+            ["AI Automation", "/services/ai-automation"],
+            ["E-Commerce", "/services/e-commerce"],
+            ["SEO", "/services/seo-marketing"],
+          ].map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              className="px-4 py-2 rounded-full bg-white/3 border border-white/8 text-white/50 text-sm font-medium hover:border-[#9333EA]/50 hover:text-white transition-all"
+            >
+              {label}
+            </a>
+          ))}
         </div>
 
         {/* Fact strip — METRICS from data/business.ts: only numbers the owner can
@@ -776,7 +795,7 @@ function FeaturedWork() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#9333EA]/10 border border-[#9333EA]/20 mb-4">
           <Rocket className="w-4 h-4 text-[#9333EA]" />
-          <span className="text-[#C084FC] text-sm font-medium">Our work</span>
+          <span className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase">Our work</span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
           Work we can{" "}
@@ -1097,7 +1116,7 @@ function Pricing() {
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
             Every service.
             <br />
-            <span className="bg-linear-to-r from-[#9333EA] to-[#06B6D4] bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
               Every budget.
             </span>
           </h2>
@@ -1147,7 +1166,7 @@ function Pricing() {
                   className="relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#9333EA]/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="absolute -top-3 left-5">
-                    <span className="bg-linear-to-r from-[#F59E0B] to-[#EF4444] text-white text-xs font-bold px-3 py-1 rounded-full">
+                    <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white text-xs font-bold px-3 py-1 rounded-full">
                       {bundle.badge}
                     </span>
                   </div>
@@ -1246,7 +1265,7 @@ function Pricing() {
                         <span
                           className={`text-white text-[10px] font-bold px-3 py-1.5 rounded-full whitespace-nowrap ${
                             isBespoke
-                              ? "bg-linear-to-r from-[#F59E0B] to-[#EF4444]"
+                              ? "bg-linear-to-r from-[#9333EA] to-[#4F46E5]"
                               : "bg-linear-to-r from-[#9333EA] to-[#4F46E5]"
                           }`}
                         >
@@ -1295,7 +1314,7 @@ function Pricing() {
                           isPopular
                             ? "bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white hover:opacity-90"
                             : isBespoke
-                              ? "bg-linear-to-r from-[#F59E0B] to-[#EF4444] text-white hover:opacity-90"
+                              ? "bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white hover:opacity-90"
                               : "bg-white/8 text-white hover:bg-white/15 border border-white/10"
                         }`}
                       >
@@ -1543,7 +1562,7 @@ function Contact() {
           <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-[0.88] mb-5">
             Let's build something
             <br />
-            <span className="bg-linear-to-br from-[#9333EA] via-[#6366F1] to-[#06B6D4] bg-clip-text text-transparent">
+            <span className="bg-linear-to-br from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
               extraordinary.
             </span>
           </h2>

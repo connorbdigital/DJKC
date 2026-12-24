@@ -32,7 +32,7 @@ const SERVICES = [
     icon: Globe,
     label: "Website Design",
     color: "#4F46E5",
-    gradient: "from-[#4F46E5] to-[#06B6D4]",
+    gradient: "from-[#4F46E5] to-[#7C3AED]",
     desc: "High-converting custom website",
     tiers: [
       {
@@ -113,8 +113,8 @@ const SERVICES = [
     id: "ai",
     icon: Bot,
     label: "AI Automation",
-    color: "#06B6D4",
-    gradient: "from-[#06B6D4] to-[#9333EA]",
+    color: "#7C3AED",
+    gradient: "from-[#9333EA] to-[#4F46E5]",
     desc: "Intelligent business automation",
     tiers: [
       {
@@ -155,7 +155,7 @@ const SERVICES = [
     icon: Settings,
     label: "Workflow Automation",
     color: "#10B981",
-    gradient: "from-[#10B981] to-[#06B6D4]",
+    gradient: "from-[#7C3AED] to-[#9333EA]",
     desc: "End-to-end process automation",
     tiers: [
       {
@@ -198,7 +198,7 @@ const SERVICES = [
     icon: ShoppingCart,
     label: "E-Commerce",
     color: "#F59E0B",
-    gradient: "from-[#F59E0B] to-[#EF4444]",
+    gradient: "from-[#9333EA] to-[#4F46E5]",
     desc: "Full online store with payments",
     tiers: [
       {
@@ -239,7 +239,7 @@ const SERVICES = [
     icon: TrendingUp,
     label: "SEO & Marketing",
     color: "#10B981",
-    gradient: "from-[#10B981] to-[#06B6D4]",
+    gradient: "from-[#7C3AED] to-[#9333EA]",
     desc: "Organic growth & paid campaigns",
     tiers: [
       {
@@ -270,7 +270,7 @@ const SERVICES = [
     icon: Settings,
     label: "Business Automation",
     color: "#8B5CF6",
-    gradient: "from-[#8B5CF6] to-[#EC4899]",
+    gradient: "from-[#A855F7] to-[#9333EA]",
     desc: "Workflow & operations automation",
     tiers: [
       {
@@ -334,7 +334,7 @@ const PRESET_BUNDLES = [
   {
     name: "Full Stack",
     desc: "Everything you need to dominate",
-    color: "#06B6D4",
+    color: "#7C3AED",
     services: { website: 1, mobile: 1, ai: 1, seo: 1 },
     badge: "Enterprise",
   },
@@ -515,7 +515,7 @@ export default function BundleBuilderPage() {
             Build Your Perfect{" "}
             <span
               style={{
-                background: "linear-gradient(90deg, #9333EA, #06B6D4)",
+                background: "linear-gradient(90deg, #9333EA, #4F46E5)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}

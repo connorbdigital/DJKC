@@ -49,7 +49,7 @@ const LIGHT_THEME_CSS = `
     --sb-bg: #050510;
     --sb-accent: #9333EA;
     --sb-accent-2: #4F46E5;
-    --sb-accent-3: #06B6D4;
+    --sb-accent-3: #7C3AED;
     --sb-card: rgba(255,255,255,0.03);
     --sb-border: rgba(255,255,255,0.10);
   }

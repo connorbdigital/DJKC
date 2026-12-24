@@ -35,7 +35,7 @@ export const masterServices = [
     title: "Web Development",
     category: "Development",
     icon: Globe,
-    color: "from-blue-500 to-cyan-500",
+    color: "from-indigo-600 to-violet-500",
     description:
       "Professional website development with modern technologies and responsive design.",
     detailedDescription:
@@ -124,7 +124,7 @@ export const masterServices = [
     title: "E-Commerce Development",
     category: "E-Commerce",
     icon: ShoppingCart,
-    color: "from-green-500 to-emerald-500",
+    color: "from-violet-500 to-purple-600",
     description:
       "Full-featured online stores to start selling immediately with secure payment processing.",
     detailedDescription:
@@ -212,7 +212,7 @@ export const masterServices = [
     title: "AI Chatbot Integration",
     category: "AI & Automation",
     icon: Bot,
-    color: "from-purple-500 to-pink-500",
+    color: "from-purple-500 to-violet-600",
     description:
       "Custom AI chatbot for sales, support, and lead generation trained on your data.",
     detailedDescription:
@@ -276,7 +276,7 @@ export const masterServices = [
     title: "Backend Development",
     category: "Development",
     icon: Database,
-    color: "from-indigo-500 to-purple-500",
+    color: "from-indigo-600 to-purple-500",
     description:
       "Databases, APIs, automation systems, and secure server setup.",
     detailedDescription:
@@ -339,7 +339,7 @@ export const masterServices = [
     title: "Frontend Development",
     category: "Development",
     icon: Code,
-    color: "from-cyan-500 to-blue-500",
+    color: "from-violet-600 to-indigo-600",
     description:
       "Pixel-perfect custom code for advanced website/app interfaces.",
     detailedDescription:
@@ -402,7 +402,7 @@ export const masterServices = [
     title: "Booking System Integration",
     category: "Business Tools",
     icon: Calendar,
-    color: "from-teal-500 to-cyan-500",
+    color: "from-purple-600 to-indigo-500",
     description:
       "Appointment calendars, payment integration, automated reminders.",
     detailedDescription:
@@ -465,7 +465,7 @@ export const masterServices = [
     title: "CRM Setup & Configuration",
     category: "Business Tools",
     icon: Users,
-    color: "from-orange-500 to-red-500",
+    color: "from-fuchsia-600 to-purple-500",
     description:
       "Customer relationship management system setup & automation (HubSpot, Zoho, or custom).",
     detailedDescription:
@@ -527,7 +527,7 @@ export const masterServices = [
     title: "Automation Workflows",
     category: "Business Tools",
     icon: Workflow,
-    color: "from-emerald-500 to-teal-500",
+    color: "from-purple-500 to-indigo-600",
     description:
       "Linking apps & platforms (Zapier, Make, or custom API integrations).",
     detailedDescription:
@@ -653,7 +653,7 @@ export const masterServices = [
     title: "Mobile App Development",
     category: "Mobile",
     icon: Smartphone,
-    color: "from-purple-500 to-pink-500",
+    color: "from-purple-500 to-violet-600",
     description: "Native and cross-platform mobile apps for iOS and Android.",
     detailedDescription:
       "Professional mobile app development using React Native, Flutter, or native technologies. From MVP to full-featured apps.",
@@ -714,7 +714,7 @@ export const masterServices = [
     title: "SEO & Digital Marketing",
     category: "Marketing",
     icon: Search,
-    color: "from-green-500 to-emerald-500",
+    color: "from-violet-500 to-purple-600",
     description:
       "Keyword research, on-page SEO, backlinks, and comprehensive digital marketing.",
     detailedDescription:
@@ -863,7 +863,7 @@ export const masterServices = [
     title: "Generative Engine Optimisation (GEO)",
     category: "Marketing",
     icon: Bot,
-    color: "from-fuchsia-500 to-pink-500",
+    color: "from-purple-400 to-fuchsia-600",
     description:
       "Get cited and recommended inside AI answers: ChatGPT, Gemini, Perplexity and AI Overviews.",
     detailedDescription:
@@ -924,7 +924,7 @@ export const masterServices = [
     title: "Design & Creative Services",
     category: "Design",
     icon: Palette,
-    color: "from-pink-500 to-rose-500",
+    color: "from-fuchsia-600 to-violet-500",
     description:
       "Professional design services including branding, graphics, and UX/UI design.",
     detailedDescription:
@@ -1060,7 +1060,7 @@ export const masterServices = [
     title: "Hosting & Support Services",
     category: "Support",
     icon: Cloud,
-    color: "from-blue-500 to-indigo-500",
+    color: "from-indigo-600 to-purple-600",
     description:
       "Reliable hosting, maintenance, and ongoing support for your digital assets.",
     detailedDescription:
