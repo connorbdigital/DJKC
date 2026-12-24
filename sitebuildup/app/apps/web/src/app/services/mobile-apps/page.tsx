@@ -1,6 +1,7 @@
+"use client";
 // @ts-nocheck
 import ServiceSchema from "@/components/seo/ServiceSchema";
-"use client";
+
 
 import PricingCalculator from "@/components/PricingCalculator";
 import ServicePricingSection from "@/components/Pricing/ServicePricingSection";
