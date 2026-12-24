@@ -19,6 +19,7 @@ import { partsOf } from "./studioParts";
 import { SITE_PACKS, SEVERITY_LABEL, STUDIO_ORIGIN } from "./sitePacks";
 import { wallLayout } from "./rooms";
 import type { AnythingApp } from "./anythingClient";
+import { categoryOrder, classifyPart } from "./anythingCategories";
 import { LINKS, LINK_GROUP_LABEL, TODOS, type Effort, type StudioTodo, type TodoState, type TodoWhere } from "./resources";
 
 export type NodeKind =
@@ -1353,7 +1354,11 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     const ring = Math.floor(index / PER_RING);
     const inRing = Math.min(PER_RING, apps.length - ring * PER_RING);
     const position = ringPoint(index % PER_RING, Math.max(inRing, 3), 17 + ring * 11, 0, Math.PI / 4);
-    const modules = app.modules.length ? `${app.modules.length} module${app.modules.length === 1 ? "" : "s"}` : "no modules read";
+    /* The true size of the app, not the scan's capped list: the scan stores the
+       first 400 names and the full count beside them, and the line quotes the
+       full count so "400 modules" never masquerades as the whole inventory. */
+    const totalModules = app.moduleCount ?? app.modules.length;
+    const modules = totalModules ? `${totalModules} module${totalModules === 1 ? "" : "s"}` : "no modules read";
     const where = app.url ? app.url.replace(/^https:\/\//, "").replace(/\/$/, "") : "not published";
     const updated = app.updatedAt ? new Date(app.updatedAt) : null;
     const stamp = updated && !Number.isNaN(updated.getTime())
@@ -1374,14 +1379,44 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
         `Platform: ${app.platform}`,
         /* The parts have their own list in the panel; the bullet says the size
            of it, not the first twelve names of it. */
-        modules ? `${app.moduleCount ?? app.modules.length} parts, listed below` : "Nothing read from inside it yet",
+        totalModules
+          ? totalModules > app.modules.length
+            ? `${totalModules} parts — the scan lists the first ${app.modules.length}, grouped by shelf below`
+            : `${totalModules} parts, listed below by shelf`
+          : "Nothing read from inside it yet",
         ...(app.url ? [app.url] : []),
         `Last changed ${stamp}`,
       ],
       position: [round(anythingArm.centre[0] + position[0]), round(anythingArm.centre[1] + position[1]), round(anythingArm.centre[2] + position[2])],
       size: SIZE.large,
       ...(app.modules.length
-        ? { modules: app.modules, parts: app.modules.map((module) => ({ group: "Inside it", label: module })) }
+        ? {
+            modules: app.modules,
+            /* Grouped by shelf, like everything else in the space: a flat list of
+               400 file names is an inventory nobody reads, but twelve bookings,
+               forty store parts and a pile of page copy is a shape. What matched
+               no rule keeps the Anything tab's own words for it. */
+            parts: (() => {
+              const seen = new Set<string>();
+              const readings = app.modules
+                .map((name) => classifyPart(name))
+                .filter((reading) => {
+                  const key = reading.name.trim().toLowerCase();
+                  if (!key || seen.has(key)) return false;
+                  seen.add(key);
+                  return true;
+                });
+              const byShelf = categoryOrder.flatMap((category) =>
+                readings
+                  .filter((reading) => reading.weight > 0 && reading.category === category)
+                  .map((reading) => ({ group: categoryInfo(category)?.label ?? category, label: reading.name }))
+              );
+              const unshelved = readings
+                .filter((reading) => reading.weight === 0)
+                .map((reading) => ({ group: "Page copy", label: reading.name }));
+              return [...byShelf, ...unshelved];
+            })(),
+          }
         : {}),
       ...(app.url ? { href: app.url } : {}),
     });

@@ -503,7 +503,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
     const moduleNames = !project.pages?.length && project.modules?.length ? project.modules : null;
     /* An app's parts are sheets to read, so its ring closes in: the same radius
        that keeps nine posters apart puts twelve names too far away to read. */
-    const ring = moduleNames ? Math.min(ringRadius(seed.nodes.length), 11) : partsMode ? Math.min(ringRadius(seed.nodes.length) * 1.7, 42) : ringRadius(seed.nodes.length);
+    const ring = partsMode ? Math.min(ringRadius(seed.nodes.length) * 1.7, 42) : moduleNames ? Math.min(ringRadius(seed.nodes.length), 11) : ringRadius(seed.nodes.length);
     const framing = framingFor(ring);
     const camera = new THREE.PerspectiveCamera(framing.fov, 1, 0.1, 600);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
@@ -614,7 +614,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
         /* A hologram above the star, and a hairline down to it, so the sheet
            belongs to the star it is hanging over. Parts ring their name the
            same way; a part that is also a page keeps its poster below. */
-        const partName = moduleNames?.[index] ?? node.label;
+        const partName = partsMode ? node.label : moduleNames?.[index] ?? node.label;
         const sprite = holoCard(partName, tone, index, noteFor(project, partName));
         /* Two heights, alternating: on one ring the sheets read as a fence. */
         const lift = item.radius + (index % 2 === 0 ? 1.15 : 1.95);
