@@ -89,7 +89,7 @@ function StatCard({ title, value, change, icon: Icon, trend, prefix = "", suffix
             </div>
           )}
         </div>
-        <div className={`p-3 rounded-lg bg-linear-to-br from-purple-500 to-blue-600`}>
+        <div className={`p-3 rounded-lg bg-[#050510]`}>
           <Icon size={24} className="text-white" />
         </div>
       </div>

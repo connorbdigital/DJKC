@@ -1,6 +1,7 @@
 // @ts-nocheck
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ServiceSchema from "@/components/seo/ServiceSchema";
 import {
   CheckCircle,
   ArrowRight,
@@ -17,54 +18,38 @@ import {
 export const metadata = {
   title: "Generative Engine Optimisation UK — Get Cited by AI | SiteBuildUp",
   description:
-    "GEO services from £499/month. Get your business cited by ChatGPT, Perplexity and Google AI Overviews. Prompt tracking, content rewrites and citation monitoring.",
+    "GEO services: audit & roadmap £395 one-off, retainer £795/month. Get your business cited by ChatGPT, Perplexity and Google AI Overviews, tracked with real prompt evidence.",
   keywords:
     "generative engine optimisation uk, geo services uk, aeo agency uk, generative engine optimization agency, get cited by chatgpt, ai search visibility, llm optimisation uk, ai overviews optimisation, answer engine optimisation uk, geo vs seo",
 };
 
 const PACKAGES = [
   {
-    name: "GEO Starter",
-    price: "£499",
-    period: "/month",
-    tagline: "Get your baseline and first citations",
+    name: "GEO Audit & Roadmap",
+    price: "£395",
+    period: "one-off",
+    tagline: "See exactly what AI engines say about you today",
     popular: false,
     features: [
-      "10 buyer-prompt tracking set",
-      "AI visibility baseline report",
-      "3 pages rewritten AEO-style",
-      "Monthly citation monitoring",
-      "Monthly report with prompt evidence",
+      "AI visibility audit: ChatGPT, Gemini, Perplexity, AI Overviews",
+      "Current AI descriptions of your business, checked by hand",
+      "llms.txt, robots & AI-crawler setup review",
+      "Citation gaps vs competitors",
+      "90-day AI visibility roadmap",
     ],
   },
   {
-    name: "GEO Growth",
-    price: "£997",
+    name: "GEO Retainer",
+    price: "£795",
     period: "/month",
-    tagline: "For businesses serious about AI search",
+    tagline: "Earn citations month by month, measured weekly",
     popular: true,
     features: [
-      "25 buyer-prompt tracking set",
-      "6 pages rewritten AEO-style",
-      "Digital PR: 2 third-party mentions/month",
-      "Review & directory consistency audit",
-      "Competitor citation gap analysis",
-      "Bi-weekly reporting",
-    ],
-  },
-  {
-    name: "GEO Dominate",
-    price: "£1,997",
-    period: "/month",
-    tagline: "Own the answers in your category",
-    popular: false,
-    features: [
-      "50 buyer-prompt tracking set",
-      "Unlimited AEO content rewrites",
-      "Digital PR: 5 third-party mentions/month",
-      "Original research asset per quarter",
-      "Multi-platform citation tracking",
-      "Weekly reporting + strategy calls",
+      "Factual content written to be cited by AI",
+      "llms.txt & structured-data upkeep",
+      "Third-party citation & mention building",
+      "Monthly AI citation-share report",
+      "Competitor AI visibility tracking",
     ],
   },
 ];
@@ -76,7 +61,7 @@ const FAQS = [
   },
   {
     q: "Does llms.txt help with GEO?",
-    a: "There's no good evidence it does. A 2026 study of nearly 300,000 domains found no meaningful relationship between having an llms.txt file and how often ChatGPT cites a site, and Google says it doesn't use the file for Search. We include one because it's free, but we don't pretend it's a strategy.",
+    a: "There's no good evidence it does. Having an llms.txt file has no meaningful relationship with how often ChatGPT cites a site, and Google has said it doesn't use the file for Search. We include one because it's free, but we don't pretend it's a strategy.",
   },
   {
     q: "How long does GEO take to work?",
@@ -84,11 +69,11 @@ const FAQS = [
   },
   {
     q: "GEO vs SEO — which do I need?",
-    a: "Both, and they overlap heavily. About 37% of pages cited in Google's AI Overviews also rank in the organic top 10, so strong SEO is the foundation GEO builds on. If your site has no organic visibility yet, fix SEO first. GEO then adds: evidence-rich content, answers placed early on the page, and mentions on the third-party sites AI engines trust.",
+    a: "Both, and they overlap heavily. Many of the pages cited in Google's AI Overviews also rank in the organic top 10, so strong SEO is the foundation GEO builds on. If your site has no organic visibility yet, fix SEO first. GEO then adds: evidence-rich content, answers placed early on the page, and mentions on the third-party sites AI engines trust.",
   },
   {
     q: "What actually improves AI citations?",
-    a: "The 2026 research is clear: adding quotations to your content lifted AI visibility by about 41%, adding statistics by 31%, and citing credible sources by 28%. Keyword stuffing made visibility 8% worse. Branded mentions across the web correlate strongly with AI visibility (0.664 in Ahrefs' study). That's why our packages combine content rewrites with digital PR.",
+    a: "The published GEO research points the same way: content that adds quotations, statistics and credible sources gets cited more, and keyword stuffing makes visibility worse. Branded mentions across the web correlate strongly with AI visibility. That's why our packages combine content rewrites with digital PR.",
   },
   {
     q: "How do you measure GEO results?",
@@ -100,6 +85,7 @@ export default function GeoServicePage() {
   return (
     <div className="min-h-screen bg-[#050510]">
       <Header />
+      <ServiceSchema serviceId="generative-engine-optimisation" url="https://sitebuildup.co.uk/services/generative-engine-optimisation" />
 
       {/* Hero — direct answer in the first two sentences (AEO pattern) */}
       <section className="pt-32 pb-16 px-4 sm:px-6">
@@ -119,14 +105,14 @@ export default function GeoServicePage() {
           <p className="text-lg sm:text-xl text-white/70 max-w-3xl mx-auto mb-4 leading-relaxed">
             Generative Engine Optimisation (GEO) gets your business named and
             cited when buyers ask ChatGPT, Perplexity or Google AI for
-            recommendations in your category. UK packages from £499/month,
-            tracked with real prompt evidence every month.
+            recommendations in your category. Audit &amp; roadmap £395
+            one-off, then a £795/month retainer — tracked with real prompt
+            evidence every month.
           </p>
           <p className="text-white/50 text-sm mb-10">
-            When an AI Overview appears, cited brands get roughly{" "}
-            <span className="text-white font-semibold">2× the clicks</span> of
-            uncited brands. If you&apos;re not in the answer, you can&apos;t win
-            the click at all.
+            When an AI Overview appears, the brands it cites capture the
+            click. If you&apos;re not in the answer, you can&apos;t win it at
+            all.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
@@ -153,10 +139,10 @@ export default function GeoServicePage() {
       <section className="pb-16 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { val: "2×", label: "clicks when cited vs uncited" },
-            { val: "60%", label: "of question searches now show AI answers" },
-            { val: "+41%", label: "visibility lift from adding quotes" },
-            { val: "−8%", label: "from keyword stuffing (it backfires)" },
+            { val: "£395", label: "audit & roadmap, one-off" },
+            { val: "£795", label: "retainer per month" },
+            { val: "4", label: "AI engines checked weekly" },
+            { val: "Monthly", label: "citation-share report" },
           ].map(({ val, label }) => (
             <div
               key={label}
@@ -236,7 +222,7 @@ export default function GeoServicePage() {
             Fixed monthly pricing, no lock-in contracts. Every package includes
             the raw prompt evidence — you can verify every citation we claim.
           </p>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {PACKAGES.map((p) => (
               <div
                 key={p.name}
@@ -347,6 +333,17 @@ export default function GeoServicePage() {
                 </div>
                 <div className="text-white/50 text-xs">
                   The foundation GEO builds on
+                </div>
+              </a>
+              <a
+                href="/services/answer-engine-optimisation"
+                className="flex-1 bg-white/5 border border-white/10 rounded-xl p-4 hover:border-[#9333EA]/40 transition-all"
+              >
+                <div className="text-white font-semibold text-sm mb-1">
+                  Answer Engine Optimisation
+                </div>
+                <div className="text-white/50 text-xs">
+                  Be the featured snippet and the knowledge panel answer
                 </div>
               </a>
             </div>

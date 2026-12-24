@@ -1,4 +1,5 @@
 // @ts-nocheck
+import ServiceSchema from "@/components/seo/ServiceSchema";
 "use client";
 import { useState } from "react";
 import PricingCalculator from "@/components/PricingCalculator";
@@ -25,6 +26,7 @@ export default function SEOMarketingPage() {
 
   return (
     <div className="min-h-screen bg-[#050510] pt-20">
+      <ServiceSchema serviceId="seo-marketing" url="https://sitebuildup.co.uk/services/seo-marketing" />
       <HeroSection />
       <ServicesOverview
         serviceCategories={serviceCategories}

@@ -47,6 +47,8 @@ export default function Footer() {
         { label: "Business Automation", href: "/services/business-automation" },
         { label: "E-Commerce", href: "/services/e-commerce" },
         { label: "SEO & Marketing", href: "/services/seo-marketing" },
+        { label: "AI Search Visibility (GEO)", href: "/services/generative-engine-optimisation" },
+        { label: "Answer Engine Optimisation", href: "/services/answer-engine-optimisation" },
         { label: "Bundle Builder", href: "/bundle-builder" },
       ],
     },

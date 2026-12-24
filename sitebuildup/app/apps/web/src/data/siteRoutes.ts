@@ -35,6 +35,12 @@ export const SITE_ROUTES: SiteRoute[] = [
     changefreq: "monthly",
     line: "Being quoted by AI assistants: generative engine optimisation",
   },
+  {
+    path: "/services/answer-engine-optimisation",
+    priority: 0.8,
+    changefreq: "monthly",
+    line: "Being the answer: featured snippets, panels and AI Overviews (AEO)",
+  },
   { path: "/pricing", priority: 0.9, changefreq: "monthly", line: "The whole price list on one page" },
   { path: "/pricing-pdf", priority: 0.6, changefreq: "monthly", line: "The price list as a PDF" },
   { path: "/quote-calculator", priority: 0.7, changefreq: "monthly", line: "A quote from six questions" },

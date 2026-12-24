@@ -91,7 +91,7 @@ export default function AdminProjects() {
 
   if (loading || loadingProjects) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-white/60">Loading projects...</p>
@@ -101,7 +101,7 @@ export default function AdminProjects() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="min-h-screen bg-[#050510]">
       {/* Header */}
       <div className="border-b border-white/10 bg-black/20 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -119,7 +119,7 @@ export default function AdminProjects() {
               </a>
               <button
                 onClick={() => setShowCreateModal(true)}
-                className="flex items-center px-4 py-2 bg-linear-to-r from-purple-500 to-purple-600 text-white rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-200"
+                className="flex items-center px-4 py-2 bg-[#050510] text-white rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-200"
               >
                 <Plus className="w-4 h-4 mr-2" />
                 New Project
@@ -168,7 +168,7 @@ export default function AdminProjects() {
             <p className="text-white/40 mb-6">Get started by creating your first project</p>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="bg-linear-to-r from-purple-500 to-purple-600 text-white px-6 py-3 rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-200"
+              className="bg-[#050510] text-white px-6 py-3 rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-200"
             >
               Create Project
             </button>
@@ -234,7 +234,7 @@ export default function AdminProjects() {
                 <div className="flex space-x-2 pt-4 border-t border-white/10">
                   <a
                     href={`/client-portal/projects/${project.id}`}
-                    className="flex-1 text-center py-2 px-3 bg-linear-to-r from-purple-500/20 to-purple-600/20 border border-purple-500/30 text-purple-300 rounded-lg hover:from-purple-500/30 hover:to-purple-600/30 transition-all duration-200 text-sm font-medium"
+                    className="flex-1 text-center py-2 px-3 bg-[#050510] border border-purple-500/30 text-purple-300 rounded-lg hover:from-purple-500/30 hover:to-purple-600/30 transition-all duration-200 text-sm font-medium"
                   >
                     View Details
                   </a>
@@ -266,7 +266,7 @@ export default function AdminProjects() {
               </button>
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="px-4 py-2 bg-linear-to-r from-purple-500 to-purple-600 text-white rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-200"
+                className="px-4 py-2 bg-[#050510] text-white rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-200"
               >
                 Create
               </button>

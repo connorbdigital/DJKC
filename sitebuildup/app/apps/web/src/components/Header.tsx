@@ -25,6 +25,8 @@ const SERVICE_LINKS = [
   { name: "Business Automation", href: "/services/business-automation" },
   { name: "E-Commerce", href: "/services/e-commerce" },
   { name: "SEO & Marketing", href: "/services/seo-marketing" },
+  { name: "AI Search Visibility (GEO)", href: "/services/generative-engine-optimisation" },
+  { name: "Answer Engine Optimisation", href: "/services/answer-engine-optimisation" },
   { name: "🏭 Industries We Serve", href: "/industries" },
   { name: "⚙️ Technology Stack", href: "/technology" },
   { name: "🛒 Bundle Builder", href: "/bundle-builder" },

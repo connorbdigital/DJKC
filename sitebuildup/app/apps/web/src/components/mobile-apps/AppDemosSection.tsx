@@ -74,7 +74,7 @@ export default function AppDemosSection({ appDemos }) {
               </div>
 
               <div className="lg:text-center">
-                <div className="inline-block bg-linear-to-br from-gray-800 to-gray-900 rounded-3xl p-4 shadow-2xl">
+                <div className="inline-block bg-[#050510] rounded-3xl p-4 shadow-2xl">
                   <div className="bg-black rounded-2xl w-64 h-96 flex items-center justify-center relative overflow-hidden">
                     <div className="absolute top-4 left-1/2 transform -translate-x-1/2 w-12 h-1 bg-gray-600 rounded-full"></div>
                     <div className="text-white/60 text-center">

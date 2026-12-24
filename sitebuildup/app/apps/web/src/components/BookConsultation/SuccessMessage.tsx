@@ -39,7 +39,7 @@ export function SuccessMessage({ formData, services }) {
               </p>
             </div>
           </div>
-          <div className="bg-linear-to-r from-blue-500/20 to-purple-500/20 rounded-lg p-4 mb-6">
+          <div className="bg-[#050510] rounded-lg p-4 mb-6">
             <p className="text-white font-semibold">What happens next?</p>
             <ul className="text-white/80 text-left mt-2 space-y-1 text-sm">
               <li>✅ You'll receive a confirmation email within 5 minutes</li>

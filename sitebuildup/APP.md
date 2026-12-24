@@ -102,7 +102,7 @@ rather than described:
   priceList↔masterServices pair is guarded by `scripts/check-prices.mjs`.
   **Owner decision needed:** confirm the enterprise catalogue is a real offer, or
   fold `/pricing` onto the one list. Until then it is documented, not merged.
-- **682 hardcoded `£` figures remain** across 91 files (212 of them in blog posts,
+- **729 hardcoded `£` figures remain** across 97 files (212 of them in blog posts,
   which quote historical prices in prose and were left alone). The selling surfaces
   read the list; the rest is prose, examples and the second catalogue above.
   `scripts/check-prices.mjs` guards the list against `/services` only.
@@ -206,6 +206,29 @@ Set in Vercel (production; the values never go in this repo):
 
 The marketing pages need none of these; they build and serve without any env at all,
 which the preview deployment demonstrates.
+
+## SEO and GEO per service
+
+Every service page now carries the same basics, generated from the price
+list rather than typed per page:
+
+- **Metadata** — unique title, description and canonical URL per service
+  page (segment layouts for the client-rendered pages).
+- **Structured data** — Service schema with priced offers from
+  `priceList.ts`, plus FAQPage schema generated from the same list, on
+  every service detail page (`components/seo/ServiceSchema.tsx`), on top
+  of the site-wide LocalBusiness/WebSite schema in the root layout.
+- **Dedicated GEO and AEO pages** aligned to the canonical prices
+  (audit £395 one-off, retainer £795/month), each written answer-first
+  with honest FAQs — no promised placements, no invented statistics.
+- **llms.txt** lists every service with a one-line summary and its
+  prices, generated at build time next to robots.txt and sitemap.xml
+  (which includes both AI-search pages).
+
+Still outside the code: submit the sitemap in Google Search Console and
+Bing Webmaster Tools after the DNS switch, keep earning mentions and
+links (digital PR is inside the GEO retainer), and publish real case
+studies as clients agree — never invented ones.
 
 ## What the database is for
 

@@ -307,7 +307,7 @@ export default function AIImageAnalyzer() {
 
       {/* Feature Highlights */}
       <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-linear-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/20 rounded-xl p-4 text-center">
+        <div className="bg-[#050510] to-cyan-500/10 border border-blue-500/20 rounded-xl p-4 text-center">
           <ImageIcon size={24} className="text-blue-400 mx-auto mb-2" />
           <h4 className="text-white font-medium text-sm">Object Detection</h4>
           <p className="text-white/60 text-xs">Identify objects and people</p>
@@ -319,7 +319,7 @@ export default function AIImageAnalyzer() {
           <p className="text-white/60 text-xs">Brand and audience analysis</p>
         </div>
         
-        <div className="bg-linear-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-xl p-4 text-center">
+        <div className="bg-[#050510] to-pink-500/10 border border-purple-500/20 rounded-xl p-4 text-center">
           <AlertCircle size={24} className="text-purple-400 mx-auto mb-2" />
           <h4 className="text-white font-medium text-sm">Accessibility</h4>
           <p className="text-white/60 text-xs">Alt text and compliance</p>

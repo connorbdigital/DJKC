@@ -1,4 +1,5 @@
 // @ts-nocheck
+import ServiceSchema from "@/components/seo/ServiceSchema";
 import HeroSection from "@/components/business-automation/HeroSection";
 import ServicesOverview from "@/components/business-automation/ServicesOverview";
 import BenefitsSection from "@/components/business-automation/BenefitsSection";
@@ -18,7 +19,8 @@ export default function BusinessAutomationPage() {
   const aiService = ALL_SERVICES.find((s) => s.id === "ai");
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-900 via-indigo-900 to-slate-900">
+    <div className="min-h-screen bg-[#050510]">
+      <ServiceSchema serviceId="automation-workflows" url="https://sitebuildup.co.uk/services/business-automation" />
       <HeroSection />
       <ServicesOverview />
       <BenefitsSection />
@@ -48,7 +50,7 @@ export const metadata = {
   title:
     "Business Automation Services | CRM, Workflow & AI Integration | SiteBuildUp",
   description:
-    "Transform your business with intelligent automation. CRM systems, workflow optimisation, and AI integrations. From £895. Save up to 70% on manual tasks.",
+    "Business automation for UK companies: CRM setup from £555 and workflow automation from £315, plus AI integration. Fixed prices, quoted before we start.",
   keywords:
     "business automation, CRM, workflow automation, AI integration, business process automation, UK automation services",
 };

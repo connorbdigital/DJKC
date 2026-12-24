@@ -169,7 +169,7 @@ export default function PaymentPlanSelector({
 
       {/* Context Messages */}
       {selectedPlan === "upfront" && (
-        <div className="bg-linear-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-xl p-4 sm:p-6">
+        <div className="bg-[#050510] to-pink-500/10 border border-purple-500/20 rounded-xl p-4 sm:p-6">
           <div className="flex items-start gap-3 sm:gap-4">
             <div className="bg-purple-500 p-2 sm:p-3 rounded-lg sm:rounded-xl shrink-0">
               <Crown size={20} className="sm:w-6 sm:h-6 text-white" />

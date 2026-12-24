@@ -12,10 +12,12 @@
 
 ## Prices
 
-Thirteen services, thirty-three tiers, all including VAT. This is the same
+15 services, 37 tiers, all including VAT. This is the same
 list /services renders (scripts/check-prices.mjs fails the build if it is not).
 
 ### Web Development
+
+Custom websites from a £795 starter site to advanced builds — mobile-responsive, SEO set up, fixed-price.
 
 - Starter Website: £795 one-off inc VAT
 - Business Website: £1,595 one-off inc VAT
@@ -23,57 +25,93 @@ list /services renders (scripts/check-prices.mjs fails the build if it is not).
 
 ### E-Commerce Development
 
+Online stores from £1,995 with checkout, payments and stock management set up for you.
+
 - E-Commerce Website: £1,995 one-off inc VAT
 - Professional Store: £4,995 one-off inc VAT
 - Enterprise Store: £9,995 one-off inc VAT
 
 ### AI Chatbot Integration
 
+Chatbots for your website that answer customer questions and capture leads, from £395.
+
 - Basic Chatbot: £395 from inc VAT
 - Advanced Chatbot: £995 from inc VAT
 
 ### Backend Development
+
+Server-side systems: databases, APIs, accounts and integrations for your application.
 
 - Basic Backend: £795 from inc VAT
 - Advanced Backend: £1,595 from inc VAT
 
 ### Frontend Development
 
+The user-facing side of your product — fast, accessible interfaces built in modern frameworks.
+
 - Basic Frontend: £595 from inc VAT
 - Advanced Frontend: £1,295 from inc VAT
 
 ### Booking System Integration
+
+Online booking and scheduling for appointments, classes and services, integrated with your site.
 
 - Basic Booking: £395 per project inc VAT
 - Professional Booking: £1,195 per project inc VAT
 
 ### CRM Setup & Configuration
 
+CRM configured around how you sell: pipelines, automation and reporting your team will use.
+
 - CRM Setup: £555 from inc VAT
 - Advanced CRM: £1,295 from inc VAT
 
 ### Automation Workflows
+
+Repetitive admin automated: workflows that move data between your tools and do the busywork.
 
 - Basic Automation: £315 from inc VAT
 - Advanced Automation: £795 from inc VAT
 
 ### Membership/Portal Systems
 
+Members-only areas and portals with accounts, permissions and gated content.
+
 - Basic Membership: £1,195 from inc VAT
 - Advanced Membership: £2,995 from inc VAT
 
 ### Mobile App Development
+
+iOS and Android apps, from a £1,595 add-on to a custom build with backend and dashboard.
 
 - Mobile App Add-On: £1,595 from inc VAT
 - Custom Mobile App: £6,995 from inc VAT
 
 ### SEO & Digital Marketing
 
+SEO retainers, Google Ads and social media management that compound, measured monthly.
+
 - SEO Monthly Retainer: £499 per month inc VAT
 - Google Ads Management: £240 per month inc VAT
 - Social Media Management: £280 per month inc VAT
 
+### Answer Engine Optimisation (AEO)
+
+Win the answer box: featured snippets, knowledge panels and direct answers in Google and AI Overviews.
+
+- AEO Audit & Roadmap: £395 from inc VAT
+- AEO Retainer: £795 per month inc VAT
+
+### Generative Engine Optimisation (GEO)
+
+Get cited and recommended inside AI answers — ChatGPT, Gemini, Perplexity and Google AI Overviews.
+
+- GEO Audit & Roadmap: £395 from inc VAT
+- GEO Retainer: £795 per month inc VAT
+
 ### Design & Creative Services
+
+Branding, landing pages, UX/UI and content that make your offer look as good as it is.
 
 - Branding Pack: £315 one-off inc VAT
 - Landing Page Design: £395 per page inc VAT
@@ -82,6 +120,8 @@ list /services renders (scripts/check-prices.mjs fails the build if it is not).
 - Custom Graphics: £40 each inc VAT
 
 ### Hosting & Support Services
+
+Hosting, maintenance and express delivery add-ons that keep your site fast and safe.
 
 - Website Hosting: £20 per month inc VAT
 - Website Maintenance: £60 per month inc VAT
@@ -105,6 +145,7 @@ list /services renders (scripts/check-prices.mjs fails the build if it is not).
 - [E-commerce stores](https://sitebuildup.co.uk/services/e-commerce)
 - [SEO and digital marketing](https://sitebuildup.co.uk/services/seo-marketing)
 - [Being quoted by AI assistants: generative engine optimisation](https://sitebuildup.co.uk/services/generative-engine-optimisation)
+- [Being the answer: featured snippets, panels and AI Overviews (AEO)](https://sitebuildup.co.uk/services/answer-engine-optimisation)
 - [The whole price list on one page](https://sitebuildup.co.uk/pricing)
 - [The price list as a PDF](https://sitebuildup.co.uk/pricing-pdf)
 - [A quote from six questions](https://sitebuildup.co.uk/quote-calculator)

@@ -90,6 +90,7 @@ export function priceText(price: number, period: string, note: string): string {
  * prices are read from `PRICING`, so this file cannot go stale on its own.
  */
 export function llmsFile(origin: string, blogSlugs: string[]): string {
+  const tierCount = PRICE_LIST.reduce((sum, s) => sum + s.tiers.length, 0);
   const lines: string[] = [
     `# ${BUSINESS.name}`,
     "",
@@ -105,13 +106,13 @@ export function llmsFile(origin: string, blogSlugs: string[]): string {
     "",
     "## Prices",
     "",
-    "Thirteen services, thirty-three tiers, all including VAT. This is the same",
+    `${PRICE_LIST.length} services, ${tierCount} tiers, all including VAT. This is the same`,
     "list /services renders (scripts/check-prices.mjs fails the build if it is not).",
     "",
   ];
 
   for (const service of PRICE_LIST) {
-    lines.push(`### ${service.name}`, "");
+    lines.push(`### ${service.name}`, "", service.summary, "");
     for (const tier of service.tiers) {
       lines.push(`- ${tier.name}: ${gbp(tier.price)} ${basisWords(tier.basis)} inc VAT`);
     }

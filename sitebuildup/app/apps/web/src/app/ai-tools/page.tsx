@@ -68,13 +68,13 @@ export default function AIToolsPage() {
             <p className="text-white/70 text-sm">Generate content and insights in seconds, not hours</p>
           </div>
           
-          <div className="bg-linear-to-r from-blue-500/20 to-cyan-500/20 border border-blue-500/30 rounded-xl p-6 text-center">
+          <div className="bg-[#050510] to-cyan-500/20 border border-blue-500/30 rounded-xl p-6 text-center">
             <Target size={32} className="text-blue-400 mx-auto mb-4" />
             <h3 className="text-white font-semibold mb-2">Precision Targeting</h3>
             <p className="text-white/70 text-sm">AI algorithms trained on industry best practices</p>
           </div>
           
-          <div className="bg-linear-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 rounded-xl p-6 text-center">
+          <div className="bg-[#050510] to-pink-500/20 border border-purple-500/30 rounded-xl p-6 text-center">
             <TrendingUp size={32} className="text-purple-400 mx-auto mb-4" />
             <h3 className="text-white font-semibold mb-2">Continuous Learning</h3>
             <p className="text-white/70 text-sm">Improves over time based on your feedback and results</p>
@@ -152,7 +152,7 @@ export default function AIToolsPage() {
         </div>
 
         {/* Success Stories */}
-        <div className="bg-linear-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 rounded-2xl p-8">
+        <div className="bg-[#050510] border border-indigo-500/20 rounded-2xl p-8">
           <h2 className="text-2xl font-bold text-white mb-8 text-center">
             What AI automation is for
           </h2>

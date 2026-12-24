@@ -1,4 +1,5 @@
 // @ts-nocheck
+import ServiceSchema from "@/components/seo/ServiceSchema";
 "use client";
 
 import PricingCalculator from "@/components/PricingCalculator";
@@ -27,6 +28,7 @@ export default function MobileAppsPage() {
 
   return (
     <div className="min-h-screen bg-[#050510] pt-20">
+      <ServiceSchema serviceId="mobile-app-development" url="https://sitebuildup.co.uk/services/mobile-apps" />
       <HeroSection />
       <AppDemosSection appDemos={appDemos} />
       <PlatformStrategySection />

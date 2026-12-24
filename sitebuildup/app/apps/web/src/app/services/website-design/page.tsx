@@ -1,4 +1,5 @@
 // @ts-nocheck
+import ServiceSchema from "@/components/seo/ServiceSchema";
 import PricingCalculator from "@/components/PricingCalculator";
 import { HeroSection } from "@/components/website-design/HeroSection";
 import { PackagesSection } from "@/components/website-design/PackagesSection";
@@ -65,6 +66,7 @@ export default function WebsiteDesignPage() {
 
   return (
     <div className="min-h-screen bg-[#050510] pt-20">
+      <ServiceSchema serviceId="web-development" url="https://sitebuildup.co.uk/services/website-design" faqOnly />
       {/* Structured Data */}
       <script
         type="application/ld+json"

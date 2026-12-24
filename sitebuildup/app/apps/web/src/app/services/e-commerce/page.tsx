@@ -1,4 +1,5 @@
 // @ts-nocheck
+import ServiceSchema from "@/components/seo/ServiceSchema";
 "use client";
 import { useState } from "react";
 import {
@@ -118,6 +119,7 @@ export default function EcommercePage() {
 
   return (
     <div className="min-h-screen bg-[#050510] pt-20">
+      <ServiceSchema serviceId="ecommerce-development" url="https://sitebuildup.co.uk/services/e-commerce" />
       {/* Hero Section */}
       <section className="py-12 sm:py-20 px-4 sm:px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-linear-to-br from-[#9333EA]/5 to-[#4F46E5]/5 pointer-events-none" />

@@ -248,13 +248,13 @@ export default function OptimizationGuide() {
           <p className="text-2xl font-bold text-green-400">12/16</p>
         </div>
         
-        <div className="bg-linear-to-r from-blue-500/20 to-cyan-500/20 border border-blue-500/30 rounded-xl p-6 text-center">
+        <div className="bg-[#050510] to-cyan-500/20 border border-blue-500/30 rounded-xl p-6 text-center">
           <TrendingUp size={32} className="text-blue-400 mx-auto mb-3" />
           <h3 className="text-white font-semibold mb-2">Performance Gain</h3>
           <p className="text-2xl font-bold text-blue-400">+45%</p>
         </div>
         
-        <div className="bg-linear-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 rounded-xl p-6 text-center">
+        <div className="bg-[#050510] to-pink-500/20 border border-purple-500/30 rounded-xl p-6 text-center">
           <Clock size={32} className="text-purple-400 mx-auto mb-3" />
           <h3 className="text-white font-semibold mb-2">Load Time Reduced</h3>
           <p className="text-2xl font-bold text-purple-400">-2.3s</p>
