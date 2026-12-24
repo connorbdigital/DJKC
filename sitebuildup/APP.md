@@ -102,10 +102,15 @@ rather than described:
   priceList↔masterServices pair is guarded by `scripts/check-prices.mjs`.
   **Owner decision needed:** confirm the enterprise catalogue is a real offer, or
   fold `/pricing` onto the one list. Until then it is documented, not merged.
-- **690 hardcoded `£` figures remain** across 92 files (212 of them in blog posts,
+- **682 hardcoded `£` figures remain** across 91 files (212 of them in blog posts,
   which quote historical prices in prose and were left alone). The selling surfaces
   read the list; the rest is prose, examples and the second catalogue above.
   `scripts/check-prices.mjs` guards the list against `/services` only.
+- **Visitors see their own currency; pounds stay canonical.** Prices are stored
+  in GBP (`priceList.ts`) and converted for display by browser locale region
+  (`src/lib/currency.ts`, indicative rates in one table). Stripe and PayPal
+  charge in that same converted currency, so the number shown is the number
+  paid. Review the rates table periodically; it is not a live feed.
 - **The new build is on Vercel; the domain is not flipped yet.** PR #148 is merged
   and production is READY (see "Deployment on Vercel"), but `sitebuildup.co.uk` still
   serves the build that predates `llms.txt`, the price fix and the proof removal
@@ -193,7 +198,8 @@ Set in Vercel (production; the values never go in this repo):
   only `APP_URL` and `BETTER_AUTH_URL` are set): `DATABASE_URL`,
   `BETTER_AUTH_SECRET` (use the existing secrets export's value, not a new one),
   `LEGACY_ANYTHING_INTEGRATIONS_SECRET`, `STRIPE_SECRET_KEY`,
-  `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` for mail, and — only if those features
+  `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` for mail,
+  `PAYPAL_CLIENT_ID`/`PAYPAL_CLIENT_SECRET` for PayPal checkout, and — only if those features
   are used — `OPENAI_API_KEY`, `RAPIDAPI_KEY`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`,
   and `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` for Google sign-in. Full list with
   comments in `.env.example`.

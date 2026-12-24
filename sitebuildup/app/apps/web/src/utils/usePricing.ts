@@ -1,83 +1,62 @@
 // @ts-nocheck
 "use client";
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
+import {
+  SUPPORTED_CURRENCIES,
+  CURRENCY_SYMBOLS,
+  RATES_FROM_GBP,
+  detectCurrencyCode,
+  normalizeCurrencyCode,
+  formatMoney,
+} from "@/lib/currency";
 
+/**
+ * Visitor-currency pricing, GBP-canonical.
+ *
+ * Prices everywhere on the site are GBP numbers. This hook converts them
+ * for display in the visitor's own currency (detected from their browser
+ * locale region on first visit, GBP default) using the shared table in
+ * lib/currency.ts - the same rates Stripe and PayPal charge with.
+ * It used to default to USD and treat stored prices as dollars; prices
+ * are pounds here, so formatPrice() now takes a GBP amount (number or
+ * formatted string) and returns it in the visitor's currency.
+ */
 export default function usePricing() {
-  const [userLocation, setUserLocation] = useState(null);
-  const [currency, setCurrency] = useState('USD');
-  const [exchangeRate, setExchangeRate] = useState(1);
+  const [currency, setCurrency] = useState("GBP");
   const [loading, setLoading] = useState(true);
 
-  // Currency settings
-  const currencies = {
-    USD: { symbol: '$', rate: 1, name: 'USD' },
-    GBP: { symbol: '£', rate: 0.79, name: 'GBP' }, // Approximate exchange rate
-    EUR: { symbol: '€', rate: 0.85, name: 'EUR' },
-    CAD: { symbol: 'C$', rate: 1.25, name: 'CAD' },
-    AUD: { symbol: 'A$', rate: 1.35, name: 'AUD' }
-  };
-
   useEffect(() => {
-    detectUserLocation();
+    setCurrency(detectCurrencyCode());
+    setLoading(false);
   }, []);
 
-  const detectUserLocation = async () => {
-    try {
-      // Try to get location from IP-based geolocation service
-      const response = await fetch('https://ipapi.co/json/');
-      const data = await response.json();
-      
-      setUserLocation(data);
-      
-      // Set currency based on country
-      const countryToCurrency = {
-        'GB': 'GBP', // United Kingdom
-        'US': 'USD', // United States
-        'CA': 'CAD', // Canada
-        'AU': 'AUD', // Australia
-        'DE': 'EUR', // Germany
-        'FR': 'EUR', // France
-        'IT': 'EUR', // Italy
-        'ES': 'EUR', // Spain
-        'NL': 'EUR', // Netherlands
-        // Add more countries as needed
-      };
+  const currencies = Object.fromEntries(
+    SUPPORTED_CURRENCIES.map((code) => [
+      code,
+      { symbol: CURRENCY_SYMBOLS[code] || code, rate: RATES_FROM_GBP[code], name: code },
+    ]),
+  );
 
-      const detectedCurrency = countryToCurrency[data.country_code] || 'USD';
-      setCurrency(detectedCurrency);
-      setExchangeRate(currencies[detectedCurrency]?.rate || 1);
-      
-    } catch (error) {
-      console.error('Error detecting location:', error);
-      // Fallback to USD if detection fails
-      setCurrency('USD');
-      setExchangeRate(1);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const formatPrice = (usdPrice) => {
-    // Remove currency symbol and convert to number
-    const numericPrice = parseFloat(usdPrice.replace(/[$,]/g, ''));
-    const convertedPrice = numericPrice * exchangeRate;
-    const currencyInfo = currencies[currency];
-    
-    // Format the price with appropriate currency symbol
-    return `${currencyInfo.symbol}${Math.round(convertedPrice).toLocaleString()}`;
+  const formatPrice = (price) => {
+    const numeric =
+      typeof price === "number"
+        ? price
+        : parseFloat(String(price).replace(/[^0-9.]/g, ""));
+    if (Number.isNaN(numeric)) return String(price ?? "");
+    return formatMoney(numeric, currency);
   };
 
   const changeCurrency = (newCurrency) => {
-    setCurrency(newCurrency);
-    setExchangeRate(currencies[newCurrency]?.rate || 1);
+    const code = normalizeCurrencyCode(newCurrency);
+    if (code) setCurrency(code);
   };
 
   return {
-    userLocation,
+    userLocation: null,
     currency,
     currencies,
     formatPrice,
     changeCurrency,
-    loading
+    loading,
   };
 }

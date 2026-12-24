@@ -1,11 +1,14 @@
 // @ts-nocheck
 "use client";
 import { useState, useEffect, createContext, useContext } from "react";
+import { detectCurrencyCode, formatMoney } from "@/lib/currency";
 
 /**
  * Lightweight multi-language foundation.
  * Supports en-GB (default), en-US, en-AU.
- * Stores preference in localStorage, exposes t() helper.
+ * Stores preference in localStorage, exposes t() helper, and converts GBP
+ * prices into the visitor's currency (detected from their browser locale
+ * region on first visit, GBP default) via lib/currency.ts.
  */
 
 const LOCALES = {
@@ -108,15 +111,23 @@ const LocaleContext = createContext(null);
 
 export function LocaleProvider({ children }) {
   const [locale, setLocaleState] = useState("en-GB");
+  const [currencyCode, setCurrencyCode] = useState("GBP");
 
   useEffect(() => {
     const saved = localStorage.getItem("locale");
-    if (saved && LOCALES[saved]) setLocaleState(saved);
+    if (saved && LOCALES[saved]) {
+      setLocaleState(saved);
+      setCurrencyCode(LOCALES[saved].currency || "GBP");
+    } else {
+      // First visit: currency follows the visitor's locale region.
+      setCurrencyCode(detectCurrencyCode());
+    }
   }, []);
 
   const setLocale = (newLocale) => {
     if (!LOCALES[newLocale]) return;
     setLocaleState(newLocale);
+    setCurrencyCode(LOCALES[newLocale].currency || "GBP");
     localStorage.setItem("locale", newLocale);
     document.documentElement.setAttribute("lang", newLocale);
   };
@@ -124,16 +135,11 @@ export function LocaleProvider({ children }) {
   const t = (key) =>
     LOCALES[locale]?.strings[key] || LOCALES["en-GB"].strings[key] || key;
 
-  const formatPrice = (gbpAmount) => {
-    const rates = { "en-GB": 1, "en-US": 1.27, "en-AU": 1.92 };
-    const symbols = { "en-GB": "£", "en-US": "$", "en-AU": "A$" };
-    const converted = Math.round(gbpAmount * (rates[locale] || 1));
-    return `${symbols[locale] || "£"}${converted.toLocaleString()}`;
-  };
+  const formatPrice = (gbpAmount) => formatMoney(gbpAmount, currencyCode);
 
   return (
     <LocaleContext.Provider
-      value={{ locale, setLocale, t, formatPrice, locales: LOCALES }}
+      value={{ locale, setLocale, t, formatPrice, currencyCode, locales: LOCALES }}
     >
       {children}
     </LocaleContext.Provider>
@@ -149,6 +155,7 @@ export function useLocale() {
       setLocale: () => {},
       t: (k) => k,
       formatPrice: (p) => `£${p.toLocaleString()}`,
+      currencyCode: "GBP",
       locales: LOCALES,
     };
   }

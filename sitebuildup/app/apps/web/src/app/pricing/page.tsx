@@ -1,6 +1,8 @@
 // @ts-nocheck
 "use client";
 import { useState } from "react";
+import { useLocale } from "@/components/LocaleProvider";
+import { formatMoneyShort } from "@/lib/currency";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -766,6 +768,7 @@ function PriceCard({ pkg, onSelect }) {
 // ─── PAGE ─────────────────────────────────────────────────────────────────────
 
 export default function PricingPage() {
+  const { formatPrice, currencyCode } = useLocale();
   const [activeCategory, setActiveCategory] = useState("all");
   const [billingType, setBillingType] = useState("all");
   const [showBundles, setShowBundles] = useState(false);
@@ -916,14 +919,14 @@ export default function PricingPage() {
                     </p>
                     <div className="flex items-end gap-3 mb-1">
                       <div className="text-4xl font-black text-white">
-                        £{bundle.bundlePrice.toLocaleString()}
+                        {formatPrice(bundle.bundlePrice)}
                       </div>
                       <div className="text-white/30 text-xs line-through mb-1">
-                        £{bundle.originalPrice.toLocaleString()}
+                        {formatPrice(bundle.originalPrice)}
                       </div>
                     </div>
                     <div className="inline-flex items-center gap-1 bg-green-500/15 border border-green-500/25 text-green-400 text-xs px-2.5 py-1 rounded-full font-semibold mb-5">
-                      Save £{bundle.saving.toLocaleString()}
+                      Save {formatPrice(bundle.saving)}
                     </div>
                     <ul className="space-y-2 mb-4">
                       {bundle.includes.map((item) => (
@@ -1061,7 +1064,7 @@ export default function PricingPage() {
                     </p>
                     <p className="text-[#9333EA] font-black">
                       {typeof addon.price === "number"
-                        ? `£${addon.price}`
+                        ? formatPrice(addon.price)
                         : addon.price}
                     </p>
                   </div>
@@ -1082,7 +1085,7 @@ export default function PricingPage() {
                     </span>
                   </div>
                   <h2 className="text-3xl font-black text-white mb-3">
-                    £50k – £1M+ Bespoke Projects
+                    {formatMoneyShort(50000, currencyCode)} – {formatMoneyShort(1000000, currencyCode)}+ Bespoke Projects
                   </h2>
                   <p className="text-white/60 max-w-2xl mx-auto">
                     Full digital transformations, platform-scale apps, and
@@ -1098,10 +1101,7 @@ export default function PricingPage() {
                       (t) => t.price >= 50000,
                     );
                     return enterpriseTiers.map((tier) => {
-                      const displayPrice =
-                        tier.price >= 1000000
-                          ? `£${(tier.price / 1000000).toFixed(1)}M`
-                          : `£${(tier.price / 1000).toFixed(0)}k`;
+                      const displayPrice = formatMoneyShort(tier.price, currencyCode);
                       return (
                         <div
                           key={`${service.id}-${tier.name}`}
@@ -1180,10 +1180,7 @@ export default function PricingPage() {
                 Global clients welcome
               </h3>
               <p className="text-white/60 text-sm">
-                Prices shown in GBP (£). We work with clients in the USA,
-                Australia, Canada, EU, and worldwide. Invoices available in USD
-                ($), EUR (€), AUD (A$) — ask on your consultation call. Payments
-                via Stripe, bank transfer, or SWIFT.
+                Prices are set in GBP and shown in your currency wherever you are — currently {currencyCode}, at indicative rates. Checkout charges in your currency via Stripe or PayPal, or pay by bank transfer or SWIFT. Invoices available in GBP, USD and EUR.
               </p>
             </div>
           </div>
