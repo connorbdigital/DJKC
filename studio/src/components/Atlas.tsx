@@ -748,7 +748,9 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
       if (cancelled) return;
       const plate = await loadPlate(job.url);
       if (!plate || cancelled) return;
-      const canvas = await plateCanvas(plateLayout(plate), plate.image);
+      /* No drawn chrome here: the panel's own head is the browser bar, and two
+         bars on one window reads as a mistake rather than a window. */
+      const canvas = await plateCanvas(plateLayout(plate, { chrome: false }), plate.image);
       if (!canvas || cancelled) return;
       const picture = canvas.toDataURL("image/png");
       if (job.step === undefined) {
@@ -1418,16 +1420,16 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
                 });
                 engine.current?.setShots(plates);
                 setStatus(
-                  `${plates.length} homepages hung over their own stars — third-party renders, each saying which page it is.`
+                  `${plates.length} browser windows hung over their own stars — each with its address bar showing the page it is.`
                 );
               } else {
                 engine.current?.clearShots();
-                setStatus("Screenshots put away.");
+                setStatus("Browser windows put away.");
               }
             }}
-            title="A picture of every homepage in the space, on plates in front of you"
+            title="Every homepage in the space as a browser window, hanging over its own star"
           >
-            {shotsOn ? "Screenshots on" : "Screenshots"}
+            {shotsOn ? "Browser windows on" : "Browser windows"}
           </button>
           <button
             className="btn ghost"

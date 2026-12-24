@@ -7,6 +7,7 @@ import {
   normaliseHex,
   pageFacts,
   paletteFrom,
+  BROWSER_CHROME_HEIGHT,
   PLATE,
   plateLayout,
   wrapText,
@@ -105,6 +106,21 @@ describe("layout", () => {
     expect(texts.some((op) => op.kind === "text" && op.text.includes("Bamboo folding"))).toBe(true);
     expect(texts.some((op) => op.kind === "text" && op.text.includes("cut from the page's own HTML"))).toBe(true);
     expect(layout.imageSlot).not.toBeNull();
+  });
+
+  it("draws its browser chrome — three dots and the address it was cut from", () => {
+    const layout = plateLayout(facts);
+    expect(layout.ops.filter((op) => op.kind === "circle")).toHaveLength(3);
+    const texts = layout.ops.filter((op) => op.kind === "text").map((op) => (op as { text: string }).text);
+    expect(texts.some((text) => text.includes("shop.example/product/bamboo.html"))).toBe(true);
+    /* The palette band moves under the chrome, still twelve tall. */
+    const band = layout.ops.filter((op) => op.kind === "fill" && op.h === 12);
+    expect(band.length).toBeGreaterThan(0);
+    expect(band.every((op) => op.y === BROWSER_CHROME_HEIGHT)).toBe(true);
+    /* A panel that carries its own chrome asks for the plate without it. */
+    const bare = plateLayout(facts, { chrome: false });
+    expect(bare.ops.some((op) => op.kind === "circle")).toBe(false);
+    expect(bare.ops.filter((op) => op.kind === "fill" && op.h === 12).every((op) => op.y === 0)).toBe(true);
   });
 
   it("gives the text the whole plate when the page has no picture", () => {

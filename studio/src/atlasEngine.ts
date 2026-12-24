@@ -922,8 +922,44 @@ function partThing(shape: PartShape, accent: THREE.Color): THREE.Object3D {
   return group;
 }
 
-/** The plate before the screenshot arrives: the address, a frame, and "waiting". */
-function blankPlate(url: string) {
+const SHOT_CHROME_HEIGHT = 84;
+
+/** The address as an address bar shows it: no scheme, no trailing slash, cut with an ellipsis rather than wrapped. */
+function addressBarText(url: string): string {
+  const stripped = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return stripped.length > 58 ? `${stripped.slice(0, 57)}…` : stripped;
+}
+
+/**
+ * Browser chrome on a canvas: the traffic-light dots and the address bar, in the
+ * Studio's own dark purple so the window belongs to the room it hangs in.
+ */
+function drawShotChrome(context: CanvasRenderingContext2D, url: string) {
+  context.fillStyle = "#17102a";
+  context.fillRect(0, 0, 1200, SHOT_CHROME_HEIGHT);
+  ["#ff5f57", "#febc2e", "#28c840"].forEach((colour, index) => {
+    context.fillStyle = colour;
+    context.beginPath();
+    context.arc(48 + index * 48, SHOT_CHROME_HEIGHT / 2, 16, 0, Math.PI * 2);
+    context.fill();
+  });
+  context.fillStyle = "rgba(255,255,255,0.10)";
+  context.beginPath();
+  context.roundRect(190, 20, 970, 44, 22);
+  context.fill();
+  context.fillStyle = "#e6def7";
+  context.font = "500 28px 'IBM Plex Mono', ui-monospace, monospace";
+  context.textBaseline = "middle";
+  context.fillText(`🔒 ${addressBarText(url)}`, 216, SHOT_CHROME_HEIGHT / 2 + 1);
+  context.textBaseline = "alphabetic";
+}
+
+/**
+ * A homepage as a browser window: the screenshot drawn under drawn chrome, or —
+ * before it arrives, and if it never does — the chrome, the address, and
+ * "loading", so even the waiting state is a window somebody might open.
+ */
+function browserWindowTexture(url: string, image?: HTMLImageElement) {
   const canvas = document.createElement("canvas");
   canvas.width = 1200;
   canvas.height = 800;
@@ -931,22 +967,41 @@ function blankPlate(url: string) {
   if (context) {
     context.fillStyle = "#0d0a14";
     context.fillRect(0, 0, 1200, 800);
+    if (image) {
+      const box = { x: 0, y: SHOT_CHROME_HEIGHT, w: 1200, h: 800 - SHOT_CHROME_HEIGHT };
+      const ratio = Math.max(box.w / image.width, box.h / image.height);
+      const w = image.width * ratio;
+      const h = image.height * ratio;
+      context.save();
+      context.beginPath();
+      context.rect(box.x, box.y, box.w, box.h);
+      context.clip();
+      context.drawImage(image, box.x + (box.w - w) / 2, box.y + (box.h - h) / 2, w, h);
+      context.restore();
+    } else {
+      context.fillStyle = "#7dd3fc";
+      context.font = "600 40px 'IBM Plex Mono', monospace";
+      context.fillText("LOADING THE PAGE…", 60, 360);
+      context.fillStyle = "#cfc2e0";
+      context.font = "500 30px Manrope, system-ui, sans-serif";
+      context.fillText(addressBarText(url), 60, 430);
+      context.fillStyle = "#8d81a4";
+      context.font = "400 24px Manrope, system-ui, sans-serif";
+      context.fillText("a third-party screenshot — it may be a day old, or never arrive", 60, 490);
+    }
+    drawShotChrome(context, url);
     context.strokeStyle = "#ffffff22";
     context.lineWidth = 6;
     context.strokeRect(3, 3, 1194, 794);
-    context.fillStyle = "#7dd3fc";
-    context.font = "600 40px 'IBM Plex Mono', monospace";
-    context.fillText("WAITING FOR A RENDER", 60, 360);
-    context.fillStyle = "#cfc2e0";
-    context.font = "500 30px Manrope, system-ui, sans-serif";
-    context.fillText(url.replace(/^https?:\/\//, "").slice(0, 52), 60, 430);
-    context.fillStyle = "#8d81a4";
-    context.font = "400 24px Manrope, system-ui, sans-serif";
-    context.fillText("a third-party screenshot — it may be a day old, or never arrive", 60, 490);
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
+}
+
+/** The window before the screenshot arrives: chrome, the address, and "loading". */
+function blankPlate(url: string) {
+  return browserWindowTexture(url);
 }
 
 export interface HologramEntry {
@@ -2080,11 +2135,12 @@ export class AtlasEngine {
       element.className = "atlas-panel";
       element.style.width = "900px";
       element.style.height = "620px";
+      const address = (node.href ?? "").replace(/^https?:\/\//, "").replace(/\/$/, "");
       element.innerHTML = `
         <div class="atlas-panel-head">
-          <span class="dot"></span>
+          <span class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="bw-address">🔒 ${escapeHtml(address)}</span>
           <strong>${escapeHtml(node.label)}</strong>
-          <span class="atlas-panel-url">${escapeHtml(node.href ?? "")}</span>
         </div>
         <div class="atlas-panel-body">
           <div class="atlas-panel-plate">
@@ -2861,9 +2917,11 @@ export class AtlasEngine {
   }
 
   /**
-   * Hang a picture of each homepage over the thing it is a picture of.
+   * Hang a browser window for each homepage over the thing it is a picture of.
    *
-   * A screenshot is a *render* from a service that keeps a headless browser, so it
+   * The window's chrome — dots and address bar — is drawn here and the screenshot
+   * is drawn into the window under it, so the render reads as a page in a browser
+   * rather than a floating picture. A screenshot is a *render* from a service that keeps a headless browser, so it
    * arrives late, it may never arrive, and it is a day old at best. Each plate is
    * therefore born with its own address on it: a picture with no address is a
    * picture you cannot check, and a blank plate that says which page it is waiting
@@ -2874,8 +2932,6 @@ export class AtlasEngine {
   setShots(entries: { label: string; shot: string; url: string; position: [number, number, number] }[]) {
     this.clearShots();
     if (!entries.length) return;
-    const loader = new THREE.TextureLoader();
-    loader.setCrossOrigin("anonymous");
     for (const entry of entries) {
       const width = 16;
       const height = width * (800 / 1200);
@@ -2892,23 +2948,20 @@ export class AtlasEngine {
       this.scene.add(sprite);
       this.shots.push(sprite);
 
-      loader.load(
-        entry.shot,
-        (texture) => {
-          texture.colorSpace = THREE.SRGBColorSpace;
-          if (!this.shots.includes(sprite)) {
-            texture.dispose();
-            return;
-          }
-          material.map?.dispose();
-          material.map = texture;
-          material.needsUpdate = true;
-        },
-        undefined,
-        /* A renderer that refuses is not an error the visitor should hear about
-           twice: the plate already says which page it is and that it is waiting. */
-        () => undefined
-      );
+      /* Drawn into the window rather than used raw: the chrome stays on top of
+         the render whatever the render itself looks like. A renderer that refuses
+         leaves the window as it was born — chrome, address, and loading. */
+      const image = new Image();
+      image.crossOrigin = "anonymous";
+      image.onload = () => {
+        if (!this.shots.includes(sprite)) return;
+        const texture = browserWindowTexture(entry.url, image);
+        material.map?.dispose();
+        material.map = texture;
+        material.needsUpdate = true;
+      };
+      image.onerror = () => undefined;
+      image.src = entry.shot;
     }
   }
 
@@ -3192,9 +3245,14 @@ export class AtlasEngine {
     this.inside = { id, group, targets, curves, stream: null, panel: null, links: 0, drawn: new Set(), labels: [] };
     label(landing.label, origin.clone().add(new THREE.Vector3(0, -node.size * 2.8, 0)), true);
 
-    /* The landing page itself, hanging above the middle. */
+    /* The landing page itself, hanging above the middle — in its own browser
+       window, chrome and all, so it reads as a page you could open. */
     const frame = document.createElement("div");
     frame.className = "atlas-inside-page";
+    const chrome = document.createElement("div");
+    chrome.className = "bw-chrome";
+    chrome.innerHTML = `<span class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bw-address">🔒 ${escapeHtml(landing.href.replace(/^https?:\/\//, ""))}</span><span class="bw-live">LIVE</span>`;
+    frame.appendChild(chrome);
     const iframe = document.createElement("iframe");
     iframe.setAttribute("sandbox", "");
     iframe.setAttribute("referrerpolicy", "no-referrer");

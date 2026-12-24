@@ -715,6 +715,23 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       frame.className = "space3d-live";
       frame.style.width = `${LIVE_W}px`;
       frame.style.height = `${LIVE_H}px`;
+      /* The browser window around the page: dots, the address it is showing, and
+         a LIVE tag — the CSS lays the frame out as chrome over body, so the page
+         itself takes whatever height is left. */
+      const chrome = document.createElement("div");
+      chrome.className = "bw-chrome";
+      const dots = document.createElement("span");
+      dots.className = "bw-dots";
+      dots.setAttribute("aria-hidden", "true");
+      dots.innerHTML = "<i></i><i></i><i></i>";
+      const address = document.createElement("span");
+      address.className = "bw-address";
+      address.textContent = `🔒 ${node.href.replace(/^https?:\/\//, "")}`;
+      const liveTag = document.createElement("span");
+      liveTag.className = "bw-live";
+      liveTag.textContent = "LIVE";
+      chrome.append(dots, address, liveTag);
+      frame.appendChild(chrome);
       const iframe = document.createElement("iframe");
       /* The page's own markup, fetched and made safe by /api/site?page=, so it can
          be shown even where the site refuses to be framed. Sandboxed with no
@@ -728,7 +745,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       iframe.setAttribute("referrerpolicy", "no-referrer");
       iframe.setAttribute("title", `${node.label}, the page itself`);
       iframe.style.width = "100%";
-      iframe.style.height = "100%";
+      /* No height of its own: the flex column gives it the space under the chrome. */
       iframe.style.border = "0";
       iframe.style.background = "#0b0714";
       iframe.addEventListener("load", () => {
@@ -1118,7 +1135,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       <p className="space3d-legend">
         {isApp
           ? "Drag to turn, wheel to fly in · every star is a part of the app · every sheet is that part's own name, lit"
-          : "Drag to turn, wheel to fly in · a star is a page · a panel is that page itself, fetched and made safe, not a drawing of it · a stream is a link read off the page"}
+          : "Drag to turn, wheel to fly in · a star is a page · a browser window is that page itself, fetched and made safe, not a drawing of it · a stream is a link read off the page"}
       </p>
     </div>
   );

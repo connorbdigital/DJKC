@@ -91,6 +91,13 @@ export async function plateCanvas(
       ctx.globalAlpha = 1;
       continue;
     }
+    if (op.kind === "circle") {
+      ctx.fillStyle = op.colour;
+      ctx.beginPath();
+      ctx.arc(op.x, op.y, op.r, 0, Math.PI * 2);
+      ctx.fill();
+      continue;
+    }
     ctx.font = fontFor(op.size, op.weight, op.mono);
     ctx.fillStyle = op.colour;
     ctx.fillText(op.text, op.x, op.y);
