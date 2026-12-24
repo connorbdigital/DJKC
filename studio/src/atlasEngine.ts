@@ -75,12 +75,12 @@ export interface EngineHandlers {
   /** A node's insides opened in the space, or closed again. */
   onInside?: (node: AtlasNode | null) => void;
   /**
-   * A star was double-clicked: open the room, not the card.
+   * A project was clicked: open the room, not the card.
    *
    * Selecting is a single click and it happens constantly — while looking
    * around, while dragging, by accident. Asking the same gesture to also mean
    * "go in" is how a person ends up inside a project they were only pointing at.
-   * A double click is deliberate, so it is the one that opens the door.
+   * One click opens it; a double click still does, for anything else with a room.
    */
   onEnter?: (node: AtlasNode) => void;
 }
@@ -573,6 +573,28 @@ function chalkboardTexture(board: Chalkboard) {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
   return texture;
+}
+
+/** The heat a kind keeps in the sky. Projects are stars; everything else is a
+ * marker that happens to glow a little, so the eye lands on the five doors. */
+function kindHeatFor(kind: AtlasNode["kind"]): number {
+  switch (kind) {
+    case "project":
+      return 1;
+    case "site":
+    case "app":
+      return 0.55;
+    case "pack":
+    case "template":
+      return 0.42;
+    case "capability":
+    case "room":
+      return 0.4;
+    case "page":
+      return 0.36;
+    default:
+      return 0.3;
+  }
 }
 
 function labelSprite(text: string, options: { size?: number; colour?: string; weight?: number; max?: number } = {}) {
@@ -1071,6 +1093,8 @@ export class AtlasEngine {
     base: THREE.Color;
     /** What was last written into the instance, so an unchanged heat is not rewritten. */
     heat: number;
+    /** How star-like this kind is allowed to be: projects burn, the rest smoulder. */
+    kindHeat: number;
   }[] = [];
   /** The whole sky as two instanced batches; null in the city, where it is blocks. */
   private sunField: SunField | null = null;
@@ -1146,6 +1170,32 @@ export class AtlasEngine {
     this.fitCamera();
     if (start) {
       this.rig.position.set(start[0], start[1], start[2]);
+    } else if (!this.city && this.atlas.nodes.some((n) => n.kind === "project")) {
+      /* Arrive at the projects: five stars in a quiet sky, everything else
+         present but dim. The doors first; the map is there when you fly out. */
+      const projects = this.atlas.nodes.filter((n) => n.kind === "project");
+      const centre = [0, 0, 0];
+      for (const p of projects) {
+        centre[0] += p.position[0];
+        centre[1] += p.position[1];
+        centre[2] += p.position[2];
+      }
+      centre[0] /= projects.length;
+      centre[1] /= projects.length;
+      centre[2] /= projects.length;
+      let spread = 0;
+      for (const p of projects) {
+        spread = Math.max(spread, Math.hypot(p.position[0] - centre[0], p.position[2] - centre[2]));
+      }
+      const dist = Math.min(Math.max(spread * 2.1 + 34, 74), 210);
+      this.rig.position.set(centre[0], centre[1] + dist * 0.36, centre[2] + dist);
+      const dir = new THREE.Vector3(
+        centre[0] - this.rig.position.x,
+        centre[1] - this.rig.position.y,
+        centre[2] - this.rig.position.z
+      ).normalize();
+      this.yaw = Math.atan2(-dir.x, -dir.z);
+      this.pitch = Math.asin(Math.min(1, Math.max(-1, dir.y)));
     } else if (this.camera.aspect < 0.85) {
       /* Portrait gets an overview: from down here the space is a horizontal
          band in a tall black screen. */
@@ -1376,6 +1426,9 @@ export class AtlasEngine {
 
   private buildDistrictLabels() {
     for (const district of this.atlas.districts) {
+      /* In the sky only the projects district is signposted; in the city every
+         district keeps its name, being streets rather than weather. */
+      if (!this.city && district.id !== "projects") continue;
       const sprite = labelSprite(district.label, { size: 34, colour: "#c9b8ff", weight: 700, max: 22 });
       /* Signage sits above the arm, not in the middle of it: you look up to read
          where you are, rather than walking into the words. */
@@ -1799,7 +1852,7 @@ export class AtlasEngine {
         group.add(ring);
       }
       if (!isSite) {
-        this.suns.push({ id: node.id, base: colour.clone(), heat: -1 });
+        this.suns.push({ id: node.id, base: colour.clone(), heat: -1, kindHeat: kindHeatFor(node.kind) });
       }
       /* Bloom, tuned rather than cranked, and now part of the sky's light rather
          than two sprites per star: a tight hot corona that belongs to the star,
@@ -1814,6 +1867,12 @@ export class AtlasEngine {
          both is how "the look has not changed" stays true. */
       const coronaColour = colour.clone().lerp(new THREE.Color(0xffffff), 0.5);
       const haloScale = node.kind === "link" ? 2.1 : node.kind === "todo" ? 2.5 : node.kind === "built" ? 2.8 : 3.1;
+      /* Stars are for projects. A site keeps a dimmer blaze (it is a place, not
+         a door); everything else gets a marker's worth of light, so five project
+         stars read instantly instead of hiding in a field of 322 suns. */
+      const bloomScale = node.kind === "project" ? 1 : isSite ? 0.5 : 0.3;
+      const glowScale = node.kind === "project" ? 1 : isSite ? 0.55 : 0.45;
+      const glowOpacityScale = node.kind === "project" ? 1 : isSite ? 0.5 : 0.22;
       this.sunBloom.push({
         id: node.id,
         position: node.position,
@@ -1822,15 +1881,15 @@ export class AtlasEngine {
            forms arrived, because a plinth and a hologram next to an unchanged star
            made the sky look like scenery with lights on it. */
         corona: {
-          size: node.size * (isSite ? 4.8 : haloScale * 1.35),
+          size: node.size * (isSite ? 4.8 : haloScale * 1.35) * bloomScale,
           colour: coronaColour,
-          opacity: 0.78,
+          opacity: node.kind === "project" ? 0.78 : isSite ? 0.5 : 0.3,
           fadeBase: isSite ? 0.2 : 0.46,
         },
         glow: {
-          size: node.size * (isSite ? 7.4 : haloScale * 2.9),
+          size: node.size * (isSite ? 7.4 : haloScale * 2.9) * glowScale,
           colour: colour.clone(),
-          opacity: isSite ? 0.46 : 0.34,
+          opacity: isSite ? 0.46 * bloomScale : 0.34 * glowOpacityScale,
           fadeBase: isSite ? 0.24 : 0.2,
         },
       });
@@ -1843,10 +1902,10 @@ export class AtlasEngine {
          the node's own group, so it moves, hides and is disposed with the node. */
       this.buildForm(node, group, colour);
 
-      /* A room keeps its name: the Studio's rooms are the one layer of the sky a
-         person navigates by, and an unlabelled ring of doors is a maze. Parts stay
-         quiet — they are labels when you get close, not signs from a distance. */
-      const showLabel = node.kind === "project" || node.kind === "capability" || node.kind === "pack" || node.kind === "room";
+      /* Only projects wear their name in the sky. Everything else is findable by
+         search, by its panel, and inside its project — signage for all of it was
+         the noise that made the sky unreadable. Hover still names a thing. */
+      const showLabel = node.kind === "project";
       if (showLabel) {
         const sprite = labelSprite(node.label, { size: 26, max: 40 });
         sprite.position.y = node.size + 2.2;
@@ -2351,6 +2410,13 @@ export class AtlasEngine {
     const node = this.nodeAt(event.clientX, event.clientY);
     if (!node) {
       this.select(null);
+      return;
+    }
+    /* A project is a door, not a card: one click steps inside its own space,
+       alone. Everything else frames first, then dives on the second click. */
+    if (node.kind === "project") {
+      this.select(node.id);
+      this.handlers.onEnter?.(node);
       return;
     }
     /* First click frames the star; clicking the same star again flies inside
@@ -3681,7 +3747,7 @@ export class AtlasEngine {
          keeps a little extra heat so it still reads once the camera is inside its
          corona. Heat is an instance attribute now, so it is written when it
          changes rather than every frame for every star. */
-      const heat = (hot && this.highlight.has(sun.id) ? 1.5 : 1) + (sun.id === this.selected ? 0.25 : 0);
+      const heat = (hot && this.highlight.has(sun.id) ? 1.5 : sun.kindHeat) + (sun.id === this.selected ? 0.25 : 0);
       if (heat !== sun.heat) {
         sun.heat = heat;
         this.sunField?.setHeat(sun.id, heat);

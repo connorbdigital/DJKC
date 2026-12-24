@@ -635,9 +635,9 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
           /* A node opened *in the space*: the HUD shows which one, and how to
              get back out of it. */
           onInside: (node) => setInsideNode(node),
-          /* A deliberate double click is the same door, louder: it opens the room
-             even when the first click has already opened it, and it works on a
-             star that is small enough to have been missed. */
+          /* A project is a door: one click steps inside (the engine calls this
+             on any project click). A double click reaches the same door on
+             anything else that has a room. */
           onEnter: (node) => {
             if (hasRoom(node)) setSpace(node);
             else setStatus(`“${node.label}” has no room of its own — its panel is what there is.`);
