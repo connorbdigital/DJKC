@@ -21,6 +21,10 @@ import { sweepAnswers, sweepDiff, sweepSnapshot } from "../src/answerSweep.ts";
 import { todosFromAnswer } from "../src/answerTodos.ts";
 import { freshTodos, todosAsMarkdown } from "../src/auditTodos.ts";
 import { diffAsMarkdown, parseSnapshot } from "../src/auditDiff.ts";
+import { seoAsMarkdown, sweepSeo } from "../src/seoParity.ts";
+import { buildWorkbench, workbenchAsMarkdown } from "../src/workbench.ts";
+import { shellReport } from "../src/pageShell.ts";
+import { whyZeroAsMarkdown, zeroLine, zeroRows } from "../src/whyZero.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -49,13 +53,39 @@ if (pages.length === 0) {
   process.exit(1);
 }
 
+/*
+ * The three real sites, when the Snapshots workflow has saved them. They are read
+ * from the same files the AEO & GEO tab reads, so the ranking and the tab cannot
+ * disagree about what a page says — and a laptop with the network unplugged still
+ * gets the answer, because the copies are in the repository.
+ */
+const manifestPath = join(root, "public", "snapshots", "manifest.json");
+const saved = existsSync(manifestPath)
+  ? (JSON.parse(readFileSync(manifestPath, "utf8")) as { taken?: string; sites?: Record<string, { pages: { url: string; file: string }[] }> })
+  : null;
+if (saved?.sites) {
+  for (const site of Object.values(saved.sites)) {
+    for (const page of site.pages ?? []) {
+      const file = join(root, "public", page.file);
+      if (!existsSync(file)) continue;
+      pages.push({ url: page.url, html: readFileSync(file, "utf8") });
+    }
+  }
+  console.log(`including ${Object.keys(saved.sites).length} saved site(s) from ${saved.taken?.slice(0, 10) ?? "an earlier run"}`);
+}
+
 const sweep = sweepAnswers(pages);
 const snapshot = sweepSnapshot(sweep);
 const snapshotPath = new URL("../../docs/ANSWERS-SNAPSHOT.json", import.meta.url);
 const previous = existsSync(snapshotPath) ? parseSnapshot(readFileSync(snapshotPath, "utf8")) : null;
 const diff = previous ? sweepDiff(previous, sweep) : null;
 
-writeFileSync(new URL("../public/answers.json", import.meta.url), `${JSON.stringify({ sweep, diff }, null, 2)}\n`);
+/* Written to `public/` and, when a build has run, to `dist/` as well: vite copies
+   `public/` before this script runs, so a file written only to `public/` is one
+   build behind what the deployed tab actually fetches. */
+const answerJson = `${JSON.stringify({ sweep, diff }, null, 2)}\n`;
+writeFileSync(new URL("../public/answers.json", import.meta.url), answerJson);
+if (existsSync(join(root, "dist"))) writeFileSync(join(root, "dist", "answers.json"), answerJson);
 writeFileSync(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`);
 
 /* One project per page family, so a failure in the templates does not read as a
@@ -79,7 +109,46 @@ const markdown = todosAsMarkdown(
 );
 writeFileSync(new URL("../../docs/ANSWERS.md", import.meta.url), `${markdown}\n`);
 
+/* The same pages, for the third reader. One run, three verdicts: the tab reads
+   `public/seo.json` beside `public/answers.json`, so the search lane and the
+   answer lane can never be readings of two different builds. */
+const seo = sweepSeo(pages);
+const seoJson = `${JSON.stringify(seo, null, 2)}\n`;
+writeFileSync(new URL("../public/seo.json", import.meta.url), seoJson);
+if (existsSync(join(root, "dist"))) writeFileSync(join(root, "dist", "seo.json"), seoJson);
+writeFileSync(new URL("../../docs/SEO-SWEEP.md", import.meta.url), `${seoAsMarkdown(seo)}\n`);
+
+/* And the workbench, which is the sweep turned into work: every failure filed
+   against the file that writes the page. Written here so the tab reads a finished
+   reading of this build rather than fetching 90 pages in a browser. */
+const bench = buildWorkbench(sweep, seo);
+const benchJson = `${JSON.stringify(bench, null, 2)}\n`;
+writeFileSync(new URL("../public/workbench.json", import.meta.url), benchJson);
+if (existsSync(join(root, "dist"))) writeFileSync(join(root, "dist", "workbench.json"), benchJson);
+writeFileSync(new URL("../../docs/WORKBENCH.md", import.meta.url), `${workbenchAsMarkdown(bench)}\n`);
+
+/* And the explanation for the numbers that read like a verdict on the writing:
+   every page that renders in the browser, what a crawler gets, and which text the
+   score was actually measured on. */
+const zero = zeroRows(
+  pages.map((page) => {
+    const swept = sweep.pages.find((entry) => entry.url === page.url);
+    const seoPage = seo.pages.find((entry) => entry.url === page.url);
+    return {
+      url: page.url,
+      report: shellReport(page.html),
+      aeo: swept?.aeo ?? null,
+      geo: swept?.geo ?? null,
+      seo: seoPage?.score ?? null,
+    };
+  }),
+);
+writeFileSync(new URL("../../docs/WHY-ZERO.md", import.meta.url), `${whyZeroAsMarkdown(zero)}\n`);
+
 console.log(sweep.line);
+console.log(seo.line);
+console.log(bench.line);
+console.log(zeroLine(zero));
 console.log("");
 for (const page of sweep.ranked.slice(0, 10)) {
   console.log(`${String(page.aeo ?? "—").padStart(3)}% AEO ${String(page.geo ?? "—").padStart(3)}% GEO  ${page.url.replace(origin, "") || "/"}`);
@@ -94,4 +163,4 @@ if (diff) {
   console.log(diffAsMarkdown(diff, `Compared with the run on ${previous?.taken.slice(0, 10) || "an earlier date"}`));
 }
 console.log("");
-console.log(`wrote public/answers.json, docs/ANSWERS-SNAPSHOT.json and docs/ANSWERS.md — ${fresh.length} todos${known ? `, ${known} repeats collapsed` : ""}`);
+console.log(`wrote public/answers.json, public/seo.json, public/workbench.json, docs/ANSWERS-SNAPSHOT.json, docs/ANSWERS.md, docs/SEO-SWEEP.md, docs/WORKBENCH.md and docs/WHY-ZERO.md — ${fresh.length} todos${known ? `, ${known} repeats collapsed` : ""}`);

@@ -45,7 +45,7 @@ export interface SellerGap {
   why: string;
 }
 
-const LABELS: { field: keyof Seller; label: string; why: string }[] = [
+export const LABELS: { field: keyof Seller; label: string; why: string }[] = [
   { field: "legalName", label: "Registered company name", why: "A complaint, a claim and a letter before action all need the name on the invoice." },
   { field: "companyNumber", label: "Company number", why: "Required by the Companies Act on every business page, and what a customer checks before trusting a new shop." },
   { field: "registeredAddress", label: "Registered office", why: "The address a legal notice goes to, published by the same rule as the number." },

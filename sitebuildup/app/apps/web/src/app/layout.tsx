@@ -1,0 +1,229 @@
+// @ts-nocheck
+import ClientProviders from "./ClientProviders";
+import UnifiedChat from "@/components/UnifiedChat";
+import ExitIntentNewsletter from "@/components/ExitIntentNewsletter";
+import BundleBuilderPopout from "@/components/BundleBuilderPopout";
+import RouteMeta from "@/components/RouteMeta";
+
+const SITE_TITLE =
+  "SiteBuildUp | Website Design, Mobile Apps & AI Automation for UK Businesses — From £795";
+const SITE_DESCRIPTION =
+  "UK digital agency building conversion-focused websites from £795, e-commerce from £1,995, apps from £1,595 and AI automation from £395 — 15 services, 37 fixed-price tiers, all published. Book a free 30-minute call.";
+const SITE_KEYWORDS =
+  "website design UK, web design agency UK, custom website development, small business website UK, mobile app development UK, app developers UK, React Native app developers, AI automation for business, AI automation agency UK, business process automation, e-commerce website development, Shopify developer UK, SEO services UK, local SEO UK, digital agency UK, website design cost UK";
+
+export const metadata = {
+  metadataBase: process.env.APP_URL ? new URL(process.env.APP_URL) : null,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  // Search Console / Bing Webmaster verification tags, rendered only when
+  // the env values are set (see "Go-live links" in sitebuildup/APP.md).
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
+};
+
+const LIGHT_THEME_CSS = `
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  :root {
+    --font-heading: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* Bundle Builder theme tokens: flat #050510 ground, purple -> indigo accents */
+    --sb-bg: #050510;
+    --sb-accent: #9333EA;
+    --sb-accent-2: #4F46E5;
+    --sb-accent-3: #06B6D4;
+    --sb-card: rgba(255,255,255,0.03);
+    --sb-border: rgba(255,255,255,0.10);
+  }
+  body {
+    font-family: var(--font-body);
+    line-height: 1.6; background: #050510; color: #fff;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden;
+  }
+  img, video { max-width: 100%; height: auto; }
+  a { text-decoration: none; color: inherit; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: rgba(7,7,20,0.95); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(135deg,#9333EA,#4F46E5); border-radius: 10px; border: 2px solid rgba(7,7,20,0.95); }
+  * { scrollbar-width: thin; scrollbar-color: #9333EA rgba(7,7,20,0.95); }
+  h1, h2, h3, h4, h5, h6, .font-heading { font-family: var(--font-heading); letter-spacing: -0.01em; }
+  h1, h2 { font-weight: 800; }
+  ::selection { background: #9333EA; color: #ffffff; }
+  :focus-visible { outline: 2px solid rgba(147,51,234,0.75); outline-offset: 2px; }
+
+  [data-theme="light"] body { background: #f4f5fb; color: #0a0a1a; }
+  [data-theme="light"] .bg-\\[\\#050510\\],
+  [data-theme="light"] .bg-\\[\\#070714\\],
+  [data-theme="light"] .bg-\\[\\#030308\\],
+  [data-theme="light"] .bg-\\[\\#0f0f25\\],
+  [data-theme="light"] .bg-\\[\\#0d0d2a\\],
+  [data-theme="light"] .bg-\\[\\#0a0a1e\\],
+  [data-theme="light"] .bg-\\[\\#1a0d30\\] { background-color: #f4f5fb !important; }
+  [data-theme="light"] .from-\\[\\#050510\\],
+  [data-theme="light"] .from-\\[\\#070714\\] {
+    background-image: linear-gradient(to bottom right, #f4f5fb, #f0efff, #f4f5fb) !important;
+  }
+  [data-theme="light"] .bg-white\\/10,
+  [data-theme="light"] .bg-white\\/5,
+  [data-theme="light"] .bg-white\\/3 { background-color: rgba(10,10,26,0.04) !important; }
+  [data-theme="light"] .border-white\\/20,
+  [data-theme="light"] .border-white\\/10,
+  [data-theme="light"] .border-white\\/8,
+  [data-theme="light"] .border-white\\/5 { border-color: rgba(10,10,26,0.12) !important; }
+  [data-theme="light"] .text-white,
+  [data-theme="light"] .text-white\\/90,
+  [data-theme="light"] .text-white\\/80 { color: #0a0a1a !important; }
+  [data-theme="light"] .text-white\\/70,
+  [data-theme="light"] .text-white\\/60,
+  [data-theme="light"] .text-white\\/50 { color: rgba(10,10,26,0.65) !important; }
+  [data-theme="light"] .text-white\\/40,
+  [data-theme="light"] .text-white\\/30,
+  [data-theme="light"] .text-white\\/20 { color: rgba(10,10,26,0.45) !important; }
+  [data-theme="light"] footer.bg-\\[\\#070714\\] { background-color: #ffffff !important; }
+  [data-theme="light"] input, [data-theme="light"] textarea, [data-theme="light"] select { color: #0a0a1a; }
+`;
+
+export default function RootLayout({ children }) {
+  // Branded social share image (PNG, 1200x630) — social platforms require
+  // raster images; SVG is not supported for og:image.
+  const ogImageUrl =
+    "/anything-uploads/2cd50fb8-9f09-430d-94c4-e08b3968c5c3.jpg";
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const fbPixelId = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
+
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "SiteBuildUp",
+    description:
+      "UK digital agency specialising in custom website design, mobile app development, AI automation, e-commerce and SEO marketing.",
+    url: "https://sitebuildup.co.uk",
+    telephone: "+447842630368",
+    email: "hello@sitebuildup.co.uk",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "71-75 Shelton Street",
+      addressLocality: "London",
+      postalCode: "WC2H 9JQ",
+      addressCountry: "GB",
+    },
+    areaServed: ["GB", "US", "AU", "CA", "IE"],
+    priceRange: "££",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: "200",
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
+    ],
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "SiteBuildUp",
+    url: "https://sitebuildup.co.uk",
+  };
+
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=5"
+        />
+        <title>{SITE_TITLE}</title>
+        <meta name="description" content={SITE_DESCRIPTION} />
+        <meta name="keywords" content={SITE_KEYWORDS} />
+        <meta name="author" content="SiteBuildUp" />
+        <meta name="theme-color" content="#9333EA" />
+        <meta
+          name="robots"
+          content="index, follow, max-snippet:-1, max-image-preview:large"
+        />
+        <link rel="canonical" href="https://sitebuildup.co.uk" />
+        <link rel="llms" href="/llms.txt" type="text/plain" />
+        <link
+          rel="icon"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%239333EA'/><text y='.9em' font-size='72' x='14' font-family='system-ui,sans-serif' font-weight='900' fill='white'>S</text></svg>"
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="SiteBuildUp" />
+        <meta property="og:title" content={SITE_TITLE} />
+        <meta property="og:description" content={SITE_DESCRIPTION} />
+        <meta property="og:url" content="https://sitebuildup.co.uk" />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:locale" content="en_GB" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={SITE_TITLE} />
+        <meta name="twitter:description" content={SITE_DESCRIPTION} />
+        <meta name="twitter:image" content={ogImageUrl} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        />
+        {gaId ? (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`,
+              }}
+            />
+          </>
+        ) : null}
+        {fbPixelId ? (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${fbPixelId}');fbq('track','PageView');`,
+            }}
+          />
+        ) : null}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <style dangerouslySetInnerHTML={{ __html: LIGHT_THEME_CSS }} />
+      </head>
+      <body>
+        <ClientProviders>
+          <RouteMeta />
+          {children}
+          <UnifiedChat />
+          <BundleBuilderPopout />
+          <ExitIntentNewsletter />
+        </ClientProviders>
+      </body>
+    </html>
+  );
+}
+
+import './global.css';

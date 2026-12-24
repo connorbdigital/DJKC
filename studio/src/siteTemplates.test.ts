@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PACKS } from "./packs";
 import { SITE_TEMPLATES, TEMPLATE_TRADE_LABEL, templateSections, templatesByTrade } from "./siteTemplates";
 import { buildAtlas, kindColour } from "./atlas";
+import { templatesFromRepos } from "./templatesFromRepos";
 
 /**
  * A template is a promise about a business, so the tests are commercial: every
@@ -62,7 +63,9 @@ describe("business templates", () => {
 
   it("is in the space with its own colour, because a kind without a colour is invisible", () => {
     const nodes = atlas.nodes.filter((node) => node.kind === "template");
-    expect(nodes).toHaveLength(SITE_TEMPLATES.length);
+    /* The written templates plus the ones read off the account's repositories:
+       both are templates, and both have to be visible in the space. */
+    expect(nodes).toHaveLength(SITE_TEMPLATES.length + templatesFromRepos().templates.length);
     expect(kindColour.template).toMatch(/^#[0-9a-f]{6}$/i);
     for (const node of nodes) {
       expect(node.sections?.length, node.id).toBeGreaterThan(0);

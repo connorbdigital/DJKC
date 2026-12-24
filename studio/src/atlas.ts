@@ -12,7 +12,10 @@ import { CAPABILITIES, CATEGORIES, categoryInfo } from "./features";
 import { PACKS, resolvePack } from "./packs";
 import { BRIEFS } from "./atlasBriefs";
 import { SITE_TEMPLATES, templateSections } from "./siteTemplates";
+import { templatesFromRepos } from "./templatesFromRepos";
 import { STUDIO_PAGES, pageAddress } from "./studioPages";
+import { PLACES, STUDIO_DISTRICTS } from "./studioAtlas";
+import { partsOf } from "./studioParts";
 import { SITE_PACKS, SEVERITY_LABEL, STUDIO_ORIGIN } from "./sitePacks";
 import { wallLayout } from "./rooms";
 import type { AnythingApp } from "./anythingClient";
@@ -31,7 +34,11 @@ export type NodeKind =
   | "built"
   | "component"
   | "template"
-  | "page";
+  | "page"
+  /* The Studio's own rooms and their parts: every tab is a room, and what is in
+     it is a part, so neither is only reachable by knowing the tab already. */
+  | "room"
+  | "part";
 export type District =
   | "library"
   | "pages"
@@ -76,6 +83,14 @@ export interface AtlasNode {
   size: number;
   /** Where clicking "open" should go, if anywhere. */
   href?: string;
+  /** The node this one is a part of, so the panel can fly back up to it. */
+  parent?: string;
+  /**
+   * The category a node belongs to, in words: the Studio district for a room or a
+   * part, the district label for anything else that has one. The panel shows it and
+   * the menu lists by it, so a part is never just a shape with a name.
+   */
+  category?: string;
 }
 
 /* --------------------------------------------------------------- the lane */
@@ -387,7 +402,7 @@ export const PROJECTS = [
     href: "https://ecommerce-two-psi-13.vercel.app/",
     pages: [
       { label: "The shop", href: "https://ecommerce-two-psi-13.vercel.app/", group: "The shop" },
-      { label: "Where it ships from", href: "https://ecommerce-two-psi-13.vercel.app/where-it-ships-from.html", group: "The shop" },
+      { label: "Where it ships from", href: "https://ecommerce-two-psi-13.vercel.app/pages/where-it-ships-from.html", group: "The shop" },
       { label: "The framework (README)", href: `${REPO_DOCS}/commerce/README.md`, group: "How it is built" },
       { label: "What's missing (GAPS.md)", href: `${REPO_DOCS}/commerce/GAPS.md`, group: "How it is built" },
       { label: "Commission maths", href: `${REPO_DOCS}/commerce/COMMISSION.md`, group: "What the money is" },
@@ -396,6 +411,125 @@ export const PROJECTS = [
       { label: "The long-run plan", href: `${REPO_DOCS}/docs/aliexpress-to-stock-plan.md`, group: "What the money is" },
       { label: "Supplier research", href: `${REPO_DOCS}/docs/supplier-sourcing-2026-11-20.md`, group: "What the money is" },
       { label: "The todo", href: `${REPO_DOCS}/docs/TODO.md`, group: "The record" },
+    ],
+  },
+  {
+    id: "project-crm",
+    label: "The CRM — Wigan Leads",
+    line: "A small CRM for ringing businesses: leads, notes, site audits and market data, with a call-result webhook for an automated agent to post outcomes into.",
+    detail:
+      "Built for outreach, not for show: a lead list, a place to write what was said, the audits already done on each prospect, and the market data behind the pitch. The data is not in this repository — 118 real names and phone numbers were committed once, in public, and taken out again; it now arrives at deploy time from a private store, and a guard fails any push that tries to put it back.",
+    bullets: ["Static page, no framework", "Data injected at deploy time", "Lead data never committed", "Owner: connorbdigital"],
+    paths: ["crm/"],
+    parts: [
+      { group: "The desk", label: "index.html", note: "Dashboard, Leads & Notes, Site Audits, Market Data" },
+      { group: "The desk", label: "app.b64.js", note: "The app, packed into one file" },
+      { group: "The desk", label: "shim.b64.js", note: "Joins the six data parts and inflates them" },
+      { group: "The desk", label: "style.css", note: "The look, in one sheet" },
+      { group: "The line", label: "/api/call-result", note: "Where an agent posts what was said on a call" },
+      { group: "The line", label: "TPS/CTPS screening", note: "Applied before every campaign, not after" },
+      { group: "The boundary", label: "crm/data1–6.js", note: "Not in the repository: private store, injected at build" },
+      { group: "The boundary", label: "crm/README.md", note: "Why the data is not here, and where it belongs" },
+      { group: "The boundary", label: ".github/workflows/guard.yml", note: "Fails a push that puts it back" },
+    ],
+    facts: [
+      { label: "Leads", value: "118 records, private" },
+      { label: "Deploys from", value: "crm/ in this repository" },
+      { label: "Data", value: "injected, never committed" },
+    ],
+    href: "https://crm-connorbdigital.vercel.app",
+    pages: [
+      { group: "The desk", label: "The app", href: "https://crm-connorbdigital.vercel.app", note: "Behind Vercel's own login, not a password of ours" },
+      { group: "The desk", label: "The folder", href: "https://github.com/connorbdigital/DJKC/tree/main/crm", note: "What is in the repository, and what is not" },
+      { group: "The boundary", label: "Why the data is not here", href: "https://github.com/connorbdigital/DJKC/blob/main/crm/README.md", note: "The private store, and how the data gets in" },
+      { group: "The boundary", label: "The guard", href: "https://github.com/connorbdigital/DJKC/blob/main/.github/workflows/guard.yml", note: "The check that fails a push which puts the data back" },
+      { group: "The boundary", label: "The guard's runs", href: "https://github.com/connorbdigital/DJKC/actions/workflows/guard.yml", note: "Every push it has looked at" },
+    ],
+  },
+  {
+    /* The property the client work sells from. It is not the DJKC artist site on
+       kaysie.sitebuildup.co.uk — that is a subdomain with its own audit — and it is
+       not in this repository: it is an Anything project published to the apex, so
+       its space is built from its live pages and from what the audit read there. */
+    id: "project-sitebuildup",
+    label: "SiteBuildup — the agency site",
+    line: "The agency site at sitebuildup.co.uk: 15 services, 37 tiers, 31 routes and 32 posts, published from an Anything project called “digital solutions agency”. The export is in this repository now, at sitebuildup/app/.",
+    detail:
+      "The property the client work sells from. The Anything export arrived on 22 December and is in this repository: a Next.js app with 13 services and 33 tiers on /services, 31 routes, 32 posts, and a business.ts that already carries one identity and the trading address. What the code does not yet do is agree with itself — the home page quotes £1,595 for a site /services sells from £795, an app from £7,997 against a list that starts at £1,595, and a £1,495 cybersecurity service nobody sells — and its case studies are invented: six made-up clients with five-star quotes, which since 2024 is not just a trust problem but an illegal one. Three of those are now fixed in the export itself: one price list that every card reads, robots/sitemap/llms generated at build time from one route table, and a portfolio that says plainly it has nothing to show rather than inventing it. The live site still runs the old build, which is why llms.txt is a 404 and the home page still quotes the old numbers.",
+    bullets: [
+      "Anything project “digital solutions agency”, published to the apex",
+      "The export: sitebuildup/app/ — 15 services, 37 tiers, 31 routes, 32 posts",
+      "Six service pages and both portfolio routes no longer invent case studies",
+      "21 December: robots.txt and sitemap.xml now serve; llms.txt still missing, because the live build predates it",
+      "Audit: docs/sitebuildup-apex-audit-2026-11-20.md",
+      "The kit: sitebuildup/ — 15 services, 37 tiers, 31 routes",
+    ],
+    /* The site itself lives on Anything; what lives here is the handover — the kit
+       that produces the files the audit's brief asks for. So the folder is real and
+       the project is dated from it, rather than pretending the live code is in the
+       repository. */
+    paths: ["sitebuildup/app/", "sitebuildup/", "studio/src/sitebuildupKit.ts"],
+    parts: [
+      { group: "What it sells", label: "/services", note: "The six, and the shop window the whole site is" },
+      { group: "What it sells", label: "/services/seo-marketing", note: "An eight-pillar checklist the site itself fails on every pillar" },
+      { group: "What it sells", label: "/services/website-design", note: "The service page a model is most likely to quote" },
+      { group: "What it sells", label: "/pricing", note: "The number that has to be one number" },
+      { group: "What it sells", label: "/quote-calculator", note: "The price question, answered without a call" },
+      { group: "What it sells", label: "/comparison", note: "Where it sits against the other routes to a site" },
+      { group: "What it sells", label: "/bundle-builder", note: "Picking the parts, which is what an agency sells" },
+      { group: "The front door", label: "/", note: "Client-rendered; the counters show 0+ before the count arrives" },
+      { group: "The front door", label: "/book-consultation", note: "The one ask, and the page that has to earn it" },
+      { group: "The front door", label: "/demo", note: "Showing the thing rather than describing it" },
+      { group: "The writing", label: "/blog", note: "Genuinely good, no authors, nothing new since June" },
+      { group: "The writing", label: "/blog/seo-guide-uk-2026", note: "The pillar post the SEO page should be quoting" },
+      { group: "The record", label: "One identity", note: "One name, one email, one phone, one address — the first of the six fixes" },
+      { group: "The record", label: "/privacy, /terms, /cookies", note: "Unfilled templates with [Your Business Address] in them on 20 November" },
+      { group: "The record", label: "Trust signals", note: "Every invented client, quote and rating is gone, and check-proof.mjs fails the build if one comes back" },
+      { group: "The source", label: "sitebuildup/app/apps/web/src/data/priceList.ts", note: "The one price list: 15 services, 37 tiers, and the script that fails the build when /services disagrees" },
+      { group: "The source", label: "sitebuildup/app/apps/web/src/lib/siteFiles.ts", note: "robots.txt, sitemap.xml and llms.txt as functions of the route table, not three files that drift" },
+      { group: "The kit", label: "sitebuildup/src/data/business.ts", note: "One identity, one price list: every price on the site renders from it" },
+      { group: "The kit", label: "sitebuildup/src/data/routes.ts", note: "23 routes, each with its own title and description, none repeated" },
+      { group: "The kit", label: "sitebuildup/src/data/legal.ts", note: "Privacy, terms and cookies written from the config, no brackets" },
+      { group: "The kit", label: "sitebuildup/robots.txt · sitemap.xml · llms.txt", note: "Re-read 21 Dec: robots.txt and sitemap.xml now serve; llms.txt is the one still missing" },
+    ],
+    facts: [
+      { label: "Host", value: "sitebuildup.co.uk" },
+      { label: "Built on", value: "Anything — the “digital solutions agency” project" },
+      { label: "Audit", value: "34/100, read 20 Nov 2026" },
+      { label: "Crawler files", value: "robots.txt and sitemap.xml serve (60 URLs); llms.txt missing" },
+      { label: "Prices", value: "15 services, 37 tiers, from £40 (read 21 Dec 2026)" },
+      { label: "Source", value: "sitebuildup/app/ — the Anything export, in this repository" },
+      { label: "Address", value: "71-75 Shelton Street, Covent Garden, London WC2H 9JQ (from the export)" },
+      { label: "Prices", value: "One list: apps/web/src/data/priceList.ts, checked against /services at build" },
+    ],
+    href: "https://sitebuildup.co.uk/",
+    pages: [
+      { label: "Home", href: "https://sitebuildup.co.uk/", group: "The front door" },
+      { label: "Services", href: "https://sitebuildup.co.uk/services", group: "The front door" },
+      { label: "Book a consultation", href: "https://sitebuildup.co.uk/book-consultation", group: "The front door" },
+      { label: "Demo", href: "https://sitebuildup.co.uk/demo", group: "The front door" },
+      { label: "SEO and marketing", href: "https://sitebuildup.co.uk/services/seo-marketing", group: "What it sells" },
+      { label: "Website design", href: "https://sitebuildup.co.uk/services/website-design", group: "What it sells" },
+      { label: "Pricing", href: "https://sitebuildup.co.uk/pricing", group: "What it costs" },
+      { label: "Quote calculator", href: "https://sitebuildup.co.uk/quote-calculator", group: "What it costs" },
+      { label: "Comparison", href: "https://sitebuildup.co.uk/comparison", group: "What it costs" },
+      { label: "Bundle builder", href: "https://sitebuildup.co.uk/bundle-builder", group: "What it costs" },
+      { label: "About", href: "https://sitebuildup.co.uk/about", group: "Who says it" },
+      { label: "Team", href: "https://sitebuildup.co.uk/team", group: "Who says it" },
+      { label: "Contact", href: "https://sitebuildup.co.uk/contact", group: "Who says it" },
+      { label: "Blog", href: "https://sitebuildup.co.uk/blog", group: "The writing" },
+      { label: "The SEO guide", href: "https://sitebuildup.co.uk/blog/seo-guide-uk-2026", group: "The writing" },
+      { label: "Privacy", href: "https://sitebuildup.co.uk/privacy", group: "The small print" },
+      { label: "Terms", href: "https://sitebuildup.co.uk/terms", group: "The small print" },
+      { label: "Cookies", href: "https://sitebuildup.co.uk/cookies", group: "The small print" },
+      { label: "The audit (apex)", href: `${REPO_DOCS}/docs/sitebuildup-apex-audit-2026-11-20.md`, group: "The record" },
+      { label: "SEO, AEO and GEO", href: `${REPO_DOCS}/docs/sitebuildup-seo-aeo-geo-2026-11-20.md`, group: "The record" },
+      { label: "What it needs to get clients", href: `${REPO_DOCS}/docs/sitebuildup-clients-2026-11-20.md`, group: "The record" },
+      { label: "The prompt to Anything", href: `${REPO_DOCS}/docs/anything-prompt-digital-solutions-agency.md`, group: "The record" },
+      { label: "The kit, written down", href: `${REPO_DOCS}/docs/SITEBUILDUP-KIT.md`, group: "The kit" },
+      { label: "robots.txt", href: "https://sitebuildup.co.uk/robots.txt", group: "The kit" },
+      { label: "sitemap.xml", href: "https://sitebuildup.co.uk/sitemap.xml", group: "The kit" },
+      { label: "llms.txt", href: "https://sitebuildup.co.uk/llms.txt", group: "The kit" },
     ],
   },
 ] as const;
@@ -940,6 +1074,46 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     });
   });
 
+  /* ------------------------------------------------- templates from the account */
+  /* Five more, and a different kind of thing: each is read off a site that already
+     exists in the account — its own section list, its own services, its own phone
+     number. They stand behind the eight written ones, in their own rows, because a
+     template with a repository behind it is a stronger claim than a template with a
+     trade behind it. The link opens the repository, which is where the shape was
+     read from. */
+  const fromRepos = templatesFromRepos();
+  fromRepos.templates.forEach((template, index) => {
+    const column = index % 4;
+    const row = Math.ceil(SITE_TEMPLATES.length / 4) + Math.floor(index / 4);
+    const position: [number, number, number] = [(column - 1.5) * 12, 20 + row * 10, -ARM_RADIUS - 26 - row * 6];
+    nodes.push({
+      id: `template-${template.id}`,
+      kind: "template",
+      district: "projects",
+      label: `${template.repo}`,
+      line: template.line,
+      detail: `Read off \`${template.repo}\` on the account: ${template.sections.length} sections as its author built them, ${template.pages.length} pages those sections imply${template.phone ? `, the number it publishes (${template.phone})` : ""}.\n\nThe sections: ${template.sections.join(", ")}.`,
+      bullets: [
+        `${template.sections.length} sections read from the source`,
+        `${template.pages.length} pages implied by them`,
+        ...(template.phone ? [`Phone it publishes: ${template.phone}`] : []),
+        `Repository: connorbdigital/${template.repo}`,
+      ],
+      parts: template.pages.map((page) => ({ group: "Pages", label: page.title, note: page.because })),
+      sections: [
+        { title: "Sections, as built", lines: template.sections },
+        { title: "Pages that follow", lines: template.pages.map((page) => `${page.title} (${page.path}) — ${page.because}`) },
+        { title: "What the source site cares about", lines: template.cares },
+        { title: "Still needed before it can trade", lines: template.needs },
+        ...(template.services.length ? [{ title: "Services in its data file", lines: template.services }] : []),
+      ],
+      href: `https://github.com/connorbdigital/${template.repo}`,
+      position: [round(position[0]), round(position[1]), round(position[2])],
+      size: SIZE.medium,
+      date: latestDate(["studio/src/repoTemplates.json"]),
+    });
+  });
+
   /* ----------------------------------------------------------- templates */
   /* A business template stands with the projects, because that is what it is: a
      whole site for a trade, the same shape as the three below it. Its edge to a
@@ -1188,6 +1362,75 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     });
   });
 
+  /* ------------------------------------------------- the Studio, room by room */
+  /* One category per Studio district — laid out around the arm, a ring
+     of rooms inside each, and a ring of parts inside every room. So the arm is not
+     a ring of suns any more: it is a map of the Studio, and every part of every tab
+     is a thing in the sky that can be found, flown to and clicked rather than a
+     bullet that only exists after you have already found the room. */
+  const CATEGORY_RADIUS = 30;
+  STUDIO_DISTRICTS.forEach((district, index) => {
+    const angle = (index / STUDIO_DISTRICTS.length) * Math.PI * 2 - Math.PI / 2;
+    const centre: [number, number, number] = [
+      studioArm.centre[0] + Math.cos(angle) * CATEGORY_RADIUS,
+      studioArm.centre[1] + Math.sin(index * 1.7) * 5,
+      studioArm.centre[2] + Math.sin(angle) * CATEGORY_RADIUS,
+    ];
+    const rooms = PLACES.filter((place) => place.district === district.id);
+    rooms.forEach((place, roomIndex) => {
+      const roomAngle = (roomIndex / Math.max(rooms.length, 1)) * Math.PI * 2;
+      const spread = rooms.length > 1 ? 10 : 0;
+      const at: [number, number, number] = [
+        centre[0] + Math.cos(roomAngle) * spread,
+        centre[1] + 1.5,
+        centre[2] + Math.sin(roomAngle) * spread,
+      ];
+      const groupWord = place.group === "build" ? "Build" : place.group === "ask" ? "Ask and read" : "Look around";
+      nodes.push({
+        id: `room-${place.id}`,
+        kind: "room",
+        district: "studio",
+        category: district.label,
+        label: place.room,
+        line: `${place.label} — ${district.label} · ${groupWord}`,
+        detail: `${place.blurb}\n\nThe room is called ${place.room}, and it is where the ${place.label} tab stands. ${
+          place.holds.length ? `Inside: ${place.holds.join("; ")}.` : ""
+        }`,
+        bullets: [place.href, `Category: ${district.label}`, `Group: ${groupWord}`, ...place.holds],
+        position: [round(at[0]), round(at[1]), round(at[2])],
+        size: SIZE.medium,
+        href: place.href,
+        pages: [{ label: `Open ${place.label}`, href: place.href }],
+        parts: partsOf(place.id).map((part) => ({ group: part.categoryLabel, label: part.label, note: part.id })),
+      });
+
+      /* Its parts: small suns, close enough to the room to read as its contents. */
+      const parts = partsOf(place.id);
+      parts.forEach((part, partIndex) => {
+        const partAngle = (partIndex / Math.max(parts.length, 1)) * Math.PI * 2 + 0.6;
+        const radius = 3.6 + Math.floor(partIndex / 8) * 1.6;
+        nodes.push({
+          id: part.id,
+          kind: "part",
+          district: "studio",
+          category: part.categoryLabel,
+          label: part.label,
+          parent: `room-${place.id}`,
+          line: `${part.label} — part of ${place.room}`,
+          detail: `${part.what}\n\nIt is a part of ${place.room}, the room for ${place.label.toLowerCase()}, filed under ${part.categoryLabel}.`,
+          bullets: [part.opens, `Room: ${place.room}`, `Category: ${part.categoryLabel}`],
+          position: [
+            round(at[0] + Math.cos(partAngle) * radius),
+            round(at[1] + Math.sin(partIndex * 0.9) * 1.4),
+            round(at[2] + Math.sin(partAngle) * radius),
+          ],
+          size: SIZE.small * 0.8,
+          href: part.opens,
+        });
+      });
+    });
+  });
+
   /* --------------------------------------------------------------- shelf */
   /* Five rings, smallest first: what has shipped sits at the middle because it
      is the ground you stand on; the work waiting on you wraps around it; the
@@ -1245,8 +1488,8 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       district: "shelf",
       label: entry.label,
       line: entry.note,
-      detail: `${entry.note}\n\nGroup: ${LINK_GROUP_LABEL[entry.group]}. ${entry.href}`,
-      bullets: [LINK_GROUP_LABEL[entry.group], entry.href],
+      detail: `${entry.note}${entry.down ? `\n\nDown — ${entry.down}.` : ""}\n\nGroup: ${LINK_GROUP_LABEL[entry.group]}. ${entry.href}`,
+      bullets: [LINK_GROUP_LABEL[entry.group], entry.href, ...(entry.down ? [`Down — ${entry.down}`] : [])],
       position: [round(shelfArm.centre[0] + position[0]), round(shelfArm.centre[1] + position[1]), round(shelfArm.centre[2] + position[2])],
       size: SIZE.small,
       href: entry.href,
@@ -1381,6 +1624,28 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     });
   });
 
+  /* ------------------------------------------------------- the project space */
+  /* A project is not only a plinth: going in to it is a room of its own, with the
+     pages standing on a ring. That room had no star of its own, which is exactly
+     the gap the ask names — so every project gets one, beside it, opening the space. */
+  for (const project of nodes.filter((node) => node.kind === "project")) {
+    nodes.push({
+      id: `space-${project.id}`,
+      kind: "part",
+      district: "projects",
+      category: "The space inside a project",
+      label: `The space inside ${project.label}`,
+      parent: project.id,
+      line: `The project space — ${project.label}'s pages, standing on a ring`,
+      detail: `${project.label}'s own room. Every page it has stands on a ring around it and is read live when the room opens; a page that refuses to be read keeps its place and says so.\n\nThis is the space, not the site: what is inside the project as the Studio knows it.`,
+      bullets: [`#atlas/${project.id}`, "Pages on a ring, read when the room opens", "Unreadable pages keep their place and say so"],
+      position: [round(project.position[0] + 5), round(project.position[1] + 6), round(project.position[2] - 5)],
+      size: SIZE.small * 0.9,
+      href: `#atlas/${project.id}`,
+    });
+    project.parts = [...(project.parts ?? []), { group: "Inside it", label: "The space inside it", note: `#atlas/${project.id}` }];
+  }
+
   for (const node of nodes) {
     node.position = [round(node.position[0] * WORLD_SCALE), round(node.position[1] * WORLD_SCALE), round(node.position[2] * WORLD_SCALE)];
   }
@@ -1447,6 +1712,8 @@ export const kindColour: Record<NodeKind, string> = {
   site: "#fb923c",
   template: "#22d3ee",
   page: "#fda4af",
+  room: "#60a5fa",
+  part: "#93c5fd",
 };
 
 export const shelfOf = (capabilityId: string) => {
@@ -1499,12 +1766,15 @@ export interface TourStop {
 }
 
 export const TOUR: TourStop[] = [
-  { district: "library", caption: "Thirteen processes we can install, each one something that has already shipped." },
-  { district: "packs", caption: "Four pathways: several processes, resolved in dependency order, opened as one pull request." },
-  { district: "builder", caption: "The eight steps every build goes through — the reasons, not just the tasks." },
-  { district: "projects", caption: "The work itself: this site, the shop, and the build behind them." },
-  { district: "content", caption: "Fourteen posts for sitebuildup.co.uk, each arguing from a number we can show.", node: "brief-checkout-losing-money" },
-  { district: "gallery", caption: "Live sites as panels you can fly up to and open, when they allow being framed." },
+  { district: "library", caption: "The process library: what we can install, each one something that has already shipped." },
+  { district: "packs", caption: "Packs: several processes resolved in dependency order and opened as one pull request." },
+  { district: "builder", caption: "The steps every build goes through — the reasons, not just the tasks." },
+  { district: "projects", caption: "The work itself: the DJ site, the shop, and the Studio that builds both. Open one and its pages hang under it." },
+  { district: "content", caption: "The writing, each piece arguing from a number we can show.", node: "brief-checkout-losing-money" },
+  /* The tour ends where the building is: the chalkboard, the car, and the sheet.
+     They are the three things you can put in front of yourself, so the last stop
+     says so rather than leaving them to be found by accident. */
+  { district: "gallery", caption: "The building: live sites as panels, the chalkboard with every lane on it, the car parked on your right, and the blueprint — the projects as a drawing." },
 ];
 
 /** `#atlas/<node id>` opens the space already looking at that node. */

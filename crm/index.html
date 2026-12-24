@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0512">
+  <title>SiteBuildUp CRM — Wigan Leads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/cloud-ui.css">
+  <script>
+    (function () {
+      try {
+        var raw = JSON.parse(localStorage.getItem("wigan-crm-static-v1") || "{}");
+        var t = raw && raw.settings && raw.settings.theme;
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+<div id="crm-app" hidden>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">S</div>
+    <div>
+      <div class="brand-title">SiteBuildUp <span>CRM</span></div>
+      <div class="brand-sub">Wigan Leads · Cold Calling &amp; Audits</div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="CRM sections">
+    <button class="tab active" data-view="dashboard" role="tab">Dashboard</button>
+    <button class="tab" data-view="leads" role="tab">Leads &amp; Notes</button>
+    <button class="tab" data-view="audits" role="tab">Site Audits</button>
+    <button class="tab" data-view="market" role="tab">Market Data</button>
+    <button class="tab" data-view="agent" role="tab">Ringing Agent</button>
+  </nav>
+  <div class="topbar-actions">
+    <button class="btn ghost sm" id="btn-theme" type="button" title="Toggle dark/light theme">Light mode</button>
+    <button class="btn ghost sm" id="btn-settings" type="button" title="Settings &amp; JSON backup">Settings</button>
+  </div>
+</header>
+
+<main id="view-dashboard" class="view active">
+  <section class="kpis" id="kpis">
+    <div class="kpi loading-card"><div class="v">…</div><div class="l">Loading private workspace</div><div class="d">Waiting for authenticated cloud data</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>TPS / CTPS compliance pulse</h2>
+      <span class="muted small">28-day UK live-call screening window</span>
+    </div>
+    <div class="mini-stat-grid" id="dash-tps"></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="card-head">
+        <h2>Pipeline by status</h2>
+        <span class="muted small">Click any bar to filter</span>
+      </div>
+      <div id="pipeline" class="bars"></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>Conversion funnel</h2>
+        <span class="muted small">Live progression</span>
+      </div>
+      <div id="funnel" class="funnel"></div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="card-head">
+        <h2>Website need breakdown</h2>
+        <span class="muted small">Grouped opportunities</span>
+      </div>
+      <div id="by-needs" class="bars"></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>Top uncalled quick wins</h2>
+        <span class="muted small">Down / rebuild / no website</span>
+      </div>
+      <div id="quick-wins" class="list"></div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="card-head">
+        <h2>Leads by trade (top 12)</h2>
+        <span class="muted small">Click to open</span>
+      </div>
+      <div id="by-trade" class="bars"></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>Leads by area</h2>
+        <span class="muted small">Click to open</span>
+      </div>
+      <div id="by-area" class="bars"></div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="card-head">
+        <h2>Follow-ups scheduled</h2>
+        <span class="muted small">Due soonest first</span>
+      </div>
+      <div id="followups" class="list"></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>Recent calls</h2>
+        <span class="muted small">Latest 15 logged</span>
+      </div>
+      <div id="recent-calls" class="list"></div>
+    </section>
+  </div>
+</main>
+
+<main id="view-leads" class="view">
+  <section class="card">
+    <div class="screening-note"><b>Call safety gate:</b> the CRM stores your manual TPS / CTPS result but does not screen numbers. Only leads recorded as clear within 28 days can be dialled from this interface. Verify against the official service first.</div>
+    <div class="chip-row" id="quick-chips">
+      <button type="button" class="chip active" data-quick="">All</button>
+      <button type="button" class="chip" data-quick="prime">Prime targets</button>
+      <button type="button" class="chip" data-quick="uncalled">Uncalled</button>
+      <button type="button" class="chip" data-quick="due">Due / overdue</button>
+      <button type="button" class="chip" data-quick="hot">Hot</button>
+      <button type="button" class="chip" data-quick="phone">Has phone</button>
+      <button type="button" class="chip" data-quick="blocked">Blocks bots</button>
+      <button type="button" class="chip" data-quick="tps-clear">TPS clear</button>
+      <button type="button" class="chip" data-quick="interested">In play</button>
+    </div>
+
+    <div class="toolbar">
+      <input id="f-search" type="search" placeholder="Search name, phone, trade, area, postcode… (/)">
+      <select id="f-area"><option value="">All areas</option></select>
+      <select id="f-trade"><option value="">All trades</option></select>
+      <select id="f-status"><option value="">All statuses</option></select>
+      <select id="f-priority">
+        <option value="">All priorities</option>
+        <option value="Hot">Hot</option>
+        <option value="Warm">Warm</option>
+        <option value="Cold">Cold</option>
+      </select>
+      <select id="f-bucket">
+        <option value="">All need bands</option>
+        <option value="down">Website down</option>
+        <option value="nowebsite">No website</option>
+        <option value="rebuild">Needs rebuild (&lt;50)</option>
+        <option value="seo">Needs SEO (50–74)</option>
+        <option value="seo-unscored">Has site (audit)</option>
+        <option value="blocked">Blocks bots</option>
+        <option value="healthy">Healthy (75+)</option>
+        <option value="social">Facebook / social</option>
+      </select>
+      <select id="f-needs"><option value="">Exact need label</option></select>
+      <select id="f-sort">
+        <option value="priority_score">Priority + Opportunity</option>
+        <option value="score ASC">Audit score (worst first)</option>
+        <option value="score DESC">Audit score (best first)</option>
+        <option value="next_follow_up ASC">Follow-up soonest</option>
+        <option value="updated_at DESC">Recently updated</option>
+        <option value="name ASC">Name A–Z</option>
+        <option value="created_at DESC">Newest added</option>
+      </select>
+      <button class="btn ghost sm" id="f-clear" type="button">Reset</button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="btn primary sm" id="btn-queue" type="button">Launch Call Queue</button>
+      <button class="btn ghost sm" id="btn-add" type="button">+ Add lead</button>
+      <button class="btn ghost sm" id="btn-export" type="button">Export filtered CSV</button>
+      <div class="pager-right">
+        <select id="f-pagesize" aria-label="Rows per page">
+          <option value="50">50 / page</option>
+          <option value="100">100 / page</option>
+          <option value="99999">Show all</option>
+        </select>
+        <button class="btn ghost sm" id="page-prev" type="button">Prev</button>
+        <span class="mono small" id="page-info">1 / 1</span>
+        <button class="btn ghost sm" id="page-next" type="button">Next</button>
+      </div>
+    </div>
+
+    <div class="bulk-bar hidden" id="bulk-bar">
+      <b id="bulk-count">0 selected</b>
+      <select id="bulk-status">
+        <option value="">Set status…</option>
+        <option>New</option>
+        <option>Attempted</option>
+        <option>Left voicemail</option>
+        <option>Spoke - interested</option>
+        <option>Follow-up due</option>
+        <option>Quote sent</option>
+        <option>Won</option>
+        <option>Lost</option>
+        <option>Do not call</option>
+      </select>
+      <select id="bulk-priority">
+        <option value="">Set priority…</option>
+        <option>Hot</option>
+        <option>Warm</option>
+        <option>Cold</option>
+      </select>
+      <input id="bulk-next" type="date" aria-label="Bulk next follow-up">
+      <button class="btn sm primary" id="bulk-apply" type="button">Apply</button>
+      <button class="btn sm ghost" id="bulk-tps" type="button">Record screening date</button>
+      <button class="btn sm ghost" id="bulk-export" type="button">Export selected</button>
+      <button class="btn sm ghost" id="bulk-clear" type="button">Clear</button>
+    </div>
+
+    <div class="meta-line" id="leads-count"></div>
+    <div class="table-wrap">
+      <table id="leads-table">
+        <thead>
+          <tr>
+            <th class="col-check"><input type="checkbox" id="check-all" aria-label="Select visible leads"></th>
+            <th>Business</th>
+            <th>Trade</th>
+            <th>Area</th>
+            <th>Phone</th>
+            <th>Score</th>
+            <th>Website need</th>
+            <th>TPS</th>
+            <th>Status</th>
+            <th>Follow-up</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<main id="view-audits" class="view">
+  <section class="kpis" id="audit-kpis"></section>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="card-head">
+        <h2>CMS / platform breakdown</h2>
+        <span class="muted small">Click to filter table</span>
+      </div>
+      <div id="audit-tech-bars" class="bars"></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>Most common SEO issues</h2>
+        <span class="muted small">Pitch angles across Wigan</span>
+      </div>
+      <div id="audit-issue-bars" class="bars"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="chip-row" id="audit-chips">
+      <button type="button" class="chip active" data-band="" data-label="All">All</button>
+      <button type="button" class="chip" data-band="down" data-label="Down / offline">Down / offline</button>
+      <button type="button" class="chip" data-band="rebuild" data-label="Rebuild <50">Rebuild &lt;50</button>
+      <button type="button" class="chip" data-band="seo" data-label="SEO 50–74">SEO 50–74</button>
+      <button type="button" class="chip" data-band="blocked" data-label="Blocks bots">Blocks bots</button>
+      <button type="button" class="chip" data-band="healthy" data-label="Healthy 75+">Healthy 75+</button>
+    </div>
+    <div class="toolbar">
+      <input id="a-search" type="search" placeholder="Search business, trade, tech, issue, URL…">
+      <select id="a-area"><option value="">All areas</option></select>
+      <select id="a-tech"><option value="">All platforms</option></select>
+      <select id="a-sort">
+        <option value="score ASC">Score (worst first)</option>
+        <option value="score DESC">Score (best first)</option>
+        <option value="words ASC">Thin content first</option>
+        <option value="name ASC">Name A–Z</option>
+      </select>
+      <button class="btn ghost sm" id="a-export" type="button">Export filtered CSV</button>
+    </div>
+    <div class="meta-line" id="audit-count"></div>
+    <div class="table-wrap">
+      <table id="audit-table">
+        <thead>
+          <tr>
+            <th>Score</th>
+            <th>Business</th>
+            <th>Trade</th>
+            <th>URL</th>
+            <th>Platform</th>
+            <th>Top issues</th>
+            <th>Trading signal</th>
+            <th>Phone</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<main id="view-market" class="view">
+  <section class="kpis" id="market-kpis"></section>
+
+  <section class="card roi-card">
+    <div class="card-head">
+      <h2>ROI pitch calculator</h2>
+      <span class="muted small">Click any keyword row below to load its avg CPC</span>
+    </div>
+    <div class="roi-controls">
+      <div class="field"><label for="roi-label">Keyword / trade</label><input id="roi-label" value="emergency plumber Wigan"></div>
+      <div class="field"><label for="roi-cpc">Avg CPC (£)</label><input id="roi-cpc" type="number" step="0.1" min="0.1" value="4.50"></div>
+      <div class="field"><label for="roi-clicks">Monthly clicks goal</label><input id="roi-clicks" type="number" step="10" min="10" value="150"></div>
+      <div class="field roi-btn-wrap"><button class="btn primary sm" id="roi-copy" type="button">Copy pitch line</button></div>
+    </div>
+    <div id="roi-output"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>UK digital advertising by sector (2025–26)</h2>
+      <div class="inline-controls">
+        <input id="m-search" type="search" placeholder="Filter sectors &amp; keywords…">
+        <select id="m-sort">
+          <option value="share">Sort: share %</option>
+          <option value="cpc">Sort: CPC</option>
+          <option value="name">Sort: A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="sectors-table">
+        <thead><tr><th>Sector</th><th>Share</th><th>Spend / note</th><th>Growth</th><th>CPC range</th><th>Conv rate</th><th>Min budget</th><th>Why invest</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>High-intent keyword CPC benchmarks</h2>
+      <span class="muted small">Click a row to load into the ROI calculator</span>
+    </div>
+    <div class="table-wrap">
+      <table id="keywords-table">
+        <thead><tr><th>Sector</th><th>Keyword</th><th>CPC range</th><th>Intent</th><th>Note</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Sources</h2>
+    <ul class="sources" id="sources"></ul>
+  </section>
+</main>
+
+<main id="view-agent" class="view">
+  <section class="card">
+    <div class="card-head">
+      <h2>Live TPS / CTPS screening status</h2>
+      <span class="muted small">Mandatory every 28 days for UK live calls</span>
+    </div>
+    <div class="mini-stat-grid" id="agent-tps-stats"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Call scripts &amp; objection handlers</h2>
+      <button class="btn ghost sm" id="script-copy" type="button">Copy script</button>
+    </div>
+    <div class="chip-row" id="script-tabs"></div>
+    <div class="script-box" id="script-box"></div>
+  </section>
+
+  <section class="card">
+    <h2>How do I make an agent that rings clients?</h2>
+    <p class="muted">Three realistic routes, cheapest first. <b>UK law is the hard part, not the tech</b> — check the compliance rules before you dial.</p>
+    <div class="options">
+      <div class="option">
+        <h3>A · This CRM + your phone <span class="tag free">Free</span></h3>
+        <p>Launch the <b>Call Queue</b> in Leads &amp; Notes, tap to dial from your phone, time the call, log outcome + follow-up. Manually check TPS/CTPS. Best for &lt;30 calls/day.</p>
+      </div>
+      <div class="option">
+        <h3>B · AI voice agent platform <span class="tag paid">~$0.05–0.14/min</span></h3>
+        <p>Vapi, Retell, Bland, or ElevenLabs can connect an AI voice to the phone network. <b>This static CRM has no dialer or <code>/api/call-result</code> endpoint</b> — an authenticated backend integration would need to be built separately. Cold AI calls without prior consent breach PECR reg. 19.</p>
+      </div>
+      <div class="option">
+        <h3>C · Human-in-the-loop dialer <span class="tag paid">~$50–200/mo</span></h3>
+        <p>Power dialer calls down your TPS-screened list; when someone answers, <b>you</b> speak. Keeps you inside live-call rules while removing dead air.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card warn-card">
+      <h2>UK compliance — PECR, Ofcom &amp; GDPR</h2>
+      <ul class="checklist">
+        <li><b>Live marketing calls:</b> screen every number against <b>TPS + CTPS</b> within the last <b>28 days</b>. Publicly listed numbers are not exempt.</li>
+        <li><b>Automated / AI-only calls:</b> require <b>specific prior consent</b> (PECR reg. 19). Cold AI calls without consent are unlawful.</li>
+        <li><b>Fines:</b> since 5 Feb 2026 (Data (Use and Access) Act 2025) PECR breaches reach up to <b>£17.5m or 4% of global turnover</b>.</li>
+        <li><b>CLI &amp; opt-out:</b> never withhold your number, state who is calling, honour opt-outs permanently via <b>Do not call</b>.</li>
+        <li><b>Ofcom dialer rules:</b> abandoned calls ≤3%, info message within 2s, no redial of dropped calls inside 72 hours.</li>
+        <li><b>GDPR:</b> document legitimate interests (B2B), keep notes secure, erase upon request.</li>
+      </ul>
+      <p class="muted small">Summary only, not legal advice. Sources: ICO, Ofcom, PECR regs 19 &amp; 21, Data (Use and Access) Act 2025.</p>
+    </section>
+
+    <section class="card">
+      <h2>AI voice platform pricing (2026)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Price</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><b>Vapi</b></td><td>$0.05/min + models</td><td>~$82–129/1k min · $29/mo Core</td></tr>
+            <tr><td><b>Retell AI</b></td><td>$0.07–0.31/min all-in</td><td>$0 fee · 20 concurrent free</td></tr>
+            <tr><td><b>Bland AI</b></td><td>$0.14/min (Start)</td><td>$0.12/min + $299/mo (Build)</td></tr>
+            <tr><td><b>ElevenLabs</b></td><td>$0.08/min API</td><td>Best voice quality · 15m trial</td></tr>
+            <tr><td><b>Autocalls.ai</b></td><td>$34–129/mo</td><td>Turnkey · PECR still applies</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Realistic pilot: ~500 min/mo ≈ $70–150 + UK number (~£1–2/mo) + TPS API.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Outbound calling pipeline architecture</h2>
+    <svg viewBox="0 0 900 240" class="diagram" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Outbound calling pipeline diagram">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6" fill="none" stroke="#8c5bff" stroke-width="1.6"/>
+        </marker>
+      </defs>
+      <g font-size="13" font-family="Manrope, system-ui, sans-serif">
+        <rect x="10" y="84" width="150" height="72" rx="12" class="svg-box-violet"/>
+        <text x="85" y="114" text-anchor="middle" font-weight="700" class="svg-ink">Your lead list</text>
+        <text x="85" y="136" text-anchor="middle" font-size="11" class="svg-dim">Filtered CSV export</text>
+
+        <rect x="210" y="84" width="150" height="72" rx="12" class="svg-box-amber"/>
+        <text x="285" y="114" text-anchor="middle" font-weight="700" class="svg-ink">TPS / CTPS screen</text>
+        <text x="285" y="136" text-anchor="middle" font-size="11" class="svg-dim">Within 28 days</text>
+
+        <rect x="410" y="84" width="150" height="72" rx="12" class="svg-box-pink"/>
+        <text x="485" y="114" text-anchor="middle" font-weight="700" class="svg-ink">Dialer / AI agent</text>
+        <text x="485" y="136" text-anchor="middle" font-size="11" class="svg-dim">Twilio + Vapi / Retell</text>
+
+        <rect x="610" y="84" width="150" height="72" rx="12" class="svg-box-mint"/>
+        <text x="685" y="114" text-anchor="middle" font-weight="700" class="svg-ink">Backend integration</text>
+        <text x="685" y="136" text-anchor="middle" font-size="11" class="svg-dim">Not in this static CRM</text>
+
+        <rect x="805" y="84" width="85" height="72" rx="12" class="svg-box-cyan"/>
+        <text x="847" y="114" text-anchor="middle" font-weight="700" class="svg-ink">CRM</text>
+        <text x="847" y="136" text-anchor="middle" font-size="11" class="svg-dim">notes + log</text>
+
+        <line x1="160" y1="120" x2="206" y2="120" stroke="#8c5bff" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="360" y1="120" x2="406" y2="120" stroke="#8c5bff" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="560" y1="120" x2="606" y2="120" stroke="#8c5bff" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="760" y1="120" x2="801" y2="120" stroke="#8c5bff" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+        <text x="450" y="34" text-anchor="middle" font-size="15" font-weight="700" class="svg-ink">Outbound calling pipeline (human or AI)</text>
+        <text x="450" y="56" text-anchor="middle" font-size="12" class="svg-dim">Script -&gt; dial -&gt; talk -&gt; log outcome -&gt; schedule next follow-up</text>
+        <text x="450" y="192" text-anchor="middle" font-size="12" class="svg-bad">AI without human on line = automated call -&gt; explicit PECR consent required</text>
+        <text x="450" y="214" text-anchor="middle" font-size="12" class="svg-dim">Human speaking = live call -&gt; TPS/CTPS screening required every 28 days</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="card">
+    <h2>First pilot: practical rollout checklist</h2>
+    <ol class="steps">
+      <li><b>Work the Leads view manually first.</b> Use the call queue only after recording a current, external TPS / CTPS screening. The CRM is a record-keeping aid, not a screening service.</li>
+      <li><b>Start small and human-led.</b> Test the opener with a short, reviewed list, log outcomes consistently, and refine objections before automating anything.</li>
+      <li><b>Set up a business calling number.</b> Use a UK number with caller ID enabled and an inbound route so prospects can call back.</li>
+      <li><b>Choose any voice platform only after compliance review.</b> Confirm the applicable consent and screening rules with current ICO / Ofcom guidance; this page is not legal advice.</li>
+      <li><b>Build a separate backend before connecting a platform.</b> The example webhook below is illustrative only: this static deployment does not provide an API endpoint or shared server-side database.</li>
+      <li><b>Protect the integration.</b> If you build it, authenticate and validate webhook requests, prevent duplicate call logs, and store only the information you need.</li>
+      <li><b>Measure the funnel.</b> Track connect rate, conversations, callbacks, quotes and wins; pause campaigns when quality or compliance checks fail.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Illustrative webhook payload (endpoint not included)</h2>
+      <button class="btn ghost sm" id="webhook-copy" type="button">Copy JSON</button>
+    </div>
+    <pre id="webhook-pre">{
+  "phone": "01942 314039",
+  "outcome": "Spoke - interested",
+  "notes": "Wants quote for new site + Google Business Profile work. Owner is Dave.",
+  "duration_mins": 4,
+  "next_follow_up": "2026-12-16"
+}</pre>
+  </section>
+</main>
+
+<main id="view-client-profile" class="view">
+  <section class="card client-profile-header">
+    <div class="client-profile-head">
+      <div>
+        <p class="eyebrow">INTERNAL CLIENT REPORT</p>
+        <h1 id="client-page-name">Client</h1>
+        <p id="client-page-meta" class="muted"></p>
+      </div>
+      <div class="client-page-actions">
+        <button class="btn ghost sm" id="client-page-back" type="button">Back to leads</button>
+        <button class="btn primary sm" id="client-page-open-lead" type="button">Lead details &amp; call log</button>
+      </div>
+    </div>
+    <div class="chip-row" id="client-page-badges"></div>
+  </section>
+
+  <nav id="client-service-quickbar" class="client-service-quickbar" aria-label="Client audit and service shortcuts"></nav>
+
+  <section id="client-audit-section" class="card">
+    <div class="card-head">
+      <div>
+        <h2>Website audit record</h2>
+        <p class="muted small">All audit fields available in the CRM export are shown below. This is not a claim that every listed check was recently rerun.</p>
+      </div>
+      <span id="client-audit-status" class="client-audit-status">Not loaded</span>
+    </div>
+    <div id="client-audit-coverage" class="crm-safety-note"></div>
+    <dl id="client-audit-facts" class="client-fact-grid"></dl>
+    <h3>Stored issue details</h3>
+    <div id="client-audit-issues" class="client-audit-issues"></div>
+    <p id="client-audit-caveat" class="muted small"></p>
+  </section>
+
+  <div class="grid-2 client-profile-grid">
+    <section id="client-service-section" class="card">
+      <div class="card-head">
+        <div>
+          <h2>Service possibilities</h2>
+          <p class="muted small">Ranked prompts based on the recorded trade, website need and available technical signals—not promises or a confirmed diagnosis.</p>
+        </div>
+      </div>
+      <div id="client-page-offers" class="crm-service-catalog"></div>
+      <div class="detail-actions">
+        <button class="btn primary sm" id="client-page-save-offers" type="button">Save selected ideas</button>
+        <button class="btn ghost sm" id="client-page-copy-offers" type="button">Copy offer summary</button>
+      </div>
+      <p class="muted small">Listed services and proposed ideas are labelled separately. Confirm current scope and prices before quoting.</p>
+    </section>
+
+    <section id="client-evidence-section" class="card">
+      <div class="card-head">
+        <div>
+          <h2>Source-backed business checks</h2>
+          <p class="muted small">These are separate from the website scan. Each finding should retain its source URL, check date, status and any uncertainty.</p>
+        </div>
+      </div>
+      <div id="client-verification-coverage" class="crm-safety-note"></div>
+      <div id="client-page-verifications" class="client-evidence-list"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Proposed CRM changes</h2>
+        <p class="muted small">Proposals are review-only and are never applied automatically.</p>
+      </div>
+    </div>
+    <div id="client-page-proposals" class="client-evidence-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>What the audit checks</h2>
+        <p class="muted small">The legacy export has limited fields. The checklist below describes what to verify in a fresh manual review; it does not mean those checks have already been completed.</p>
+      </div>
+    </div>
+    <div class="client-check-grid">
+      <div><b>Site access</b><p>Confirm the recorded website URL, redirects and whether a normal browser can load it. A timeout, bot block or rate limit is not proof that a site is down.</p></div>
+      <div><b>Technical and on-page basics</b><p>Review mobile layout, loading/performance, page titles and descriptions, headings, indexability, sitemap/robots and structured data where available.</p></div>
+      <div><b>Usability and conversion</b><p>Check navigation, readability, accessibility basics, contact/enquiry paths, calls to action and whether key services and service areas are clear.</p></div>
+      <div><b>Business facts</b><p>Check identity, trading status, services, area, address, public phones/email, website and contact person against suitable sources. Record links, dates and conflicts.</p></div>
+    </div>
+    <p class="crm-safety-note">The stored legacy score is not a Google ranking. The current export does not include a source URL or checked date for those technical scans, and it does not contain a full page-by-page performance, accessibility or search-ranking report.</p>
+  </section>
+</main>
+
+<div id="modal-backdrop" class="hidden">
+  <div id="modal-detail" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="d-name">
+    <div class="modal-head">
+      <div>
+        <h2 id="d-name">Lead</h2>
+        <span class="mono small muted" id="d-step-info"></span>
+      </div>
+      <div class="modal-head-btns">
+        <button class="btn primary sm" id="crm-open-client-page" type="button">Client page</button>
+        <button class="btn ghost sm" id="d-prev" type="button" title="Previous lead (Left arrow)">Prev</button>
+        <button class="btn ghost sm" id="d-next" type="button" title="Next lead (Right arrow)">Next</button>
+        <button class="btn ghost sm" id="d-close" type="button" aria-label="Close">Close</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div id="d-dnc-warn" class="dnc-banner hidden">DO NOT CALL / TPS LISTED — verify consent before dialing.</div>
+      <div class="detail-actions">
+        <a class="btn primary sm" id="d-dial" href="#">Dial</a>
+        <a class="btn ghost sm" id="d-web" href="#" target="_blank" rel="noopener noreferrer">Open website</a>
+        <a class="btn ghost sm" id="d-google" href="#" target="_blank" rel="noopener noreferrer">Google</a>
+        <a class="btn ghost sm" id="d-ch" href="#" target="_blank" rel="noopener noreferrer">Companies House</a>
+        <button class="btn ghost sm" id="d-tps-today" type="button" title="Record only after checking against the official TPS / CTPS service">Record TPS check today</button>
+        <button class="btn primary sm" id="d-save" type="button">Save details</button>
+        <button class="btn danger sm" id="d-delete" type="button">Delete</button>
+      </div>
+
+      <div class="pitch-box" id="d-pitch"></div>
+
+      <section id="crm-lead-offers" class="card crm-lead-offers">
+        <div class="card-head"><div><h3>SiteBuildUp service ideas for this lead</h3><p class="muted small">Suggestions use the lead’s trade, website need and stored technical check where available. Legacy checks have no verified source URL or check date, so recheck findings before relying on them. These are prompts to qualify—not claims about the business. The older call pitch above may contain hard-coded prices; confirm all current packages before quoting.</p></div><button class="btn ghost sm" id="crm-offer-catalog-toggle" type="button">Show all services</button></div>
+        <div id="crm-offer-price-note" class="crm-offer-note">Site pages currently show different starting prices for some services. Confirm the live package before pitching.</div>
+        <div id="crm-offer-recommendations" class="crm-offer-grid"></div>
+        <div class="detail-actions"><button class="btn primary sm" id="crm-offers-save" type="button">Save selected ideas to this lead</button><button class="btn ghost sm" id="crm-offers-copy" type="button">Copy offer summary</button></div>
+      </section>
+
+      <div class="detail-grid">
+        <div class="field"><label for="d-f-name">Business name</label><input id="d-f-name"></div>
+        <div class="field"><label for="d-f-contact">Contact person</label><input id="d-f-contact" placeholder="Who you spoke to"></div>
+        <div class="field"><label for="d-f-trade">Trade</label><input id="d-f-trade" list="trade-list"></div>
+        <div class="field"><label for="d-f-area">Area</label><input id="d-f-area" list="area-list"></div>
+        <div class="field"><label for="d-f-address">Address</label><input id="d-f-address"></div>
+        <div class="field"><label for="d-f-postcode">Postcode</label><input id="d-f-postcode"></div>
+        <div class="field"><label for="d-f-phone">Phone</label><input id="d-f-phone"></div>
+        <div class="field"><label for="d-f-phone2">Phone 2</label><input id="d-f-phone2"></div>
+        <div class="field"><label for="d-f-email">Email</label><input id="d-f-email" type="email"></div>
+        <div class="field"><label for="d-f-website">Website</label><input id="d-f-website"></div>
+        <div class="field"><label for="d-f-source">Source</label><input id="d-f-source"></div>
+        <div class="field"><label for="d-f-needs">Website need</label><input id="d-f-needs" list="needs-list"></div>
+        <div class="field"><label for="d-f-status">Status</label><select id="d-f-status"></select></div>
+        <div class="field"><label for="d-f-priority">Priority</label><select id="d-f-priority"><option>Hot</option><option>Warm</option><option>Cold</option></select></div>
+        <div class="field"><label for="d-f-tps">TPS / CTPS status</label><select id="d-f-tps"><option>Unscreened</option><option>Clear</option><option>TPS Listed</option><option>DNC</option></select></div>
+        <div class="field"><label for="d-f-tps-date">TPS screened date</label><input id="d-f-tps-date" type="date"></div>
+        <div class="field"><label for="d-f-next">Next follow-up</label><input id="d-f-next" type="date"></div>
+        <div class="field"><label for="d-f-summary">Summary notes</label><input id="d-f-summary" placeholder="Anything about the account"></div>
+      </div>
+
+      <h3>Log a call</h3>
+      <div class="note-form">
+        <div class="note-row">
+          <select id="n-outcome">
+            <option>Spoke - interested</option>
+            <option>Callback requested</option>
+            <option>Left voicemail</option>
+            <option>No answer</option>
+            <option>Gatekeeper - details taken</option>
+            <option>Spoke - not interested</option>
+            <option>Booked meeting</option>
+            <option>Wrong number</option>
+            <option>Do not call</option>
+          </select>
+          <input id="n-duration" type="number" min="0" placeholder="Mins" style="width:82px">
+          <input id="n-next" type="date">
+          <button class="btn primary sm" id="n-save" type="button">Save call note</button>
+        </div>
+        <div class="preset-row">
+          <span class="muted small">Follow-up:</span>
+          <button type="button" class="chip sm fu-preset" data-days="1">+1d</button>
+          <button type="button" class="chip sm fu-preset" data-days="3">+3d</button>
+          <button type="button" class="chip sm fu-preset" data-days="7">+1w</button>
+          <button type="button" class="chip sm fu-preset" data-days="14">+2w</button>
+          <button type="button" class="chip sm fu-preset" data-days="clear">Clear</button>
+        </div>
+        <textarea id="n-notes" rows="3" placeholder="What was said? Objections, decision maker, budget, next step…"></textarea>
+      </div>
+
+      <h3>Call log</h3>
+      <div id="d-notes" class="timeline"></div>
+    </div>
+  </div>
+
+  <div id="modal-add" class="modal hidden" role="dialog" aria-modal="true" aria-label="Add lead">
+    <div class="modal-head">
+      <h2>Add lead</h2>
+      <button class="btn ghost sm" id="a-close" type="button">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid">
+        <div class="field"><label for="a-name">Business name *</label><input id="a-name"></div>
+        <div class="field"><label for="a-contact">Contact person</label><input id="a-contact"></div>
+        <div class="field"><label for="a-trade">Trade</label><input id="a-trade" list="trade-list"></div>
+        <div class="field"><label for="a-lead-area">Area</label><input id="a-lead-area" list="area-list"></div>
+        <div class="field"><label for="a-phone">Phone</label><input id="a-phone"></div>
+        <div class="field"><label for="a-email">Email</label><input id="a-email" type="email"></div>
+        <div class="field"><label for="a-website">Website</label><input id="a-website"></div>
+        <div class="field"><label for="a-priority">Priority</label><select id="a-priority"><option>Hot</option><option selected>Warm</option><option>Cold</option></select></div>
+        <div class="field"><label for="a-needs">Website need</label><input id="a-needs" list="needs-list"></div>
+        <div class="field"><label for="a-address">Address</label><input id="a-address"></div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn primary sm" id="a-save" type="button">Add lead</button>
+        <button class="btn ghost sm" id="a-cancel" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-queue" class="modal hidden modal-queue" role="dialog" aria-modal="true" aria-label="Call Queue">
+    <div class="modal-head">
+      <div>
+        <h2>Power Call Queue</h2>
+        <span class="mono small muted" id="q-progress">1 / 1</span>
+      </div>
+      <button class="btn ghost sm" id="q-close" type="button">Exit</button>
+    </div>
+    <div class="queue-bar"><span id="q-progress-fill"></span></div>
+    <div class="modal-body">
+      <div id="q-dnc" class="dnc-banner hidden">DO NOT CALL / TPS LISTED — skip unless consented.</div>
+      <div class="queue-lead">
+        <h3 id="q-name">Business</h3>
+        <div id="q-meta" class="queue-meta"></div>
+      </div>
+      <div class="queue-dial-row">
+        <a class="btn primary" id="q-dial" href="#">Dial</a>
+        <div class="timer-pill">
+          <span class="mono" id="q-timer">00:00</span>
+          <button class="btn ghost sm" id="q-timer-toggle" type="button">Start timer</button>
+        </div>
+        <button class="btn ghost sm" id="q-prev" type="button">Prev</button>
+        <button class="btn ghost sm" id="q-skip" type="button">Skip</button>
+      </div>
+      <div class="pitch-box compact">
+        <div class="pitch-head">
+          <span class="pitch-tag" id="q-pitch-tag">PITCH</span>
+          <button class="btn ghost sm" id="q-copy" type="button">Copy opener</button>
+        </div>
+        <p class="pitch-opener" id="q-pitch"></p>
+        <ul class="pitch-ev" id="q-evidence"></ul>
+      </div>
+      <div class="note-row">
+        <input id="q-note" placeholder="Quick call note…">
+        <input id="q-next" type="date" aria-label="Follow-up date">
+      </div>
+      <div class="queue-outcomes" id="q-outcomes">
+        <button type="button" class="btn sm ok-btn" data-outcome="Spoke - interested">Interested</button>
+        <button type="button" class="btn sm ok-btn" data-outcome="Booked meeting">Booked meeting</button>
+        <button type="button" class="btn sm warn-btn" data-outcome="Callback requested">Callback (+2d)</button>
+        <button type="button" class="btn sm ghost" data-outcome="Left voicemail">Voicemail (+2d)</button>
+        <button type="button" class="btn sm ghost" data-outcome="No answer">No answer</button>
+        <button type="button" class="btn sm ghost" data-outcome="Gatekeeper - details taken">Gatekeeper</button>
+        <button type="button" class="btn sm danger" data-outcome="Spoke - not interested">Not interested</button>
+        <button type="button" class="btn sm danger" data-outcome="Do not call">Do not call</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-settings" class="modal hidden modal-narrow" role="dialog" aria-modal="true" aria-label="Settings and backup">
+    <div class="modal-head">
+      <h2>Settings &amp; data backup</h2>
+      <button class="btn ghost sm" id="s-close" type="button">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid single">
+        <div class="field"><label for="s-sender">Your name (auto-fills scripts)</label><input id="s-sender" placeholder="e.g. Connor"></div>
+        <div class="field"><label for="s-goal">Daily call goal</label><input id="s-goal" type="number" min="1" max="500" value="20"></div>
+        <div class="field"><label for="s-theme">Theme</label><select id="s-theme"><option value="dark">Studio Dark (DJKC)</option><option value="light">Daylight Light</option></select></div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn primary sm" id="s-save" type="button">Save settings</button>
+      </div>
+      <hr class="sep">
+      <h3>Backup &amp; transfer</h3>
+      <p id="crm-backup-description" class="muted small">Lead records and CRM activity sync to your authenticated Supabase workspace. Export a private JSON backup before account or data changes; keep the downloaded file secure.</p>
+      <div class="detail-actions">
+        <button class="btn ghost sm" id="s-backup" type="button">Export JSON backup</button>
+        <button class="btn ghost sm" id="s-restore-btn" type="button">Import JSON backup</button>
+        <input id="s-restore-file" type="file" accept="application/json" class="hidden">
+        <button class="btn ghost sm" id="s-export-notes" type="button">Export call log CSV</button>
+        <button class="btn danger sm" id="s-reset" type="button">Reset local edits</button>
+      </div>
+      <p class="muted small">Shortcuts: <code>/</code> search · <code>1–5</code> switch tabs · <code>ArrowLeft / ArrowRight</code> step leads in modal · <code>Esc</code> close.</p>
+    </div>
+  </div>
+</div>
+
+<datalist id="trade-list"></datalist>
+<datalist id="area-list"></datalist>
+<datalist id="needs-list"></datalist>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</div>
+<div id="crm-auth-gate" class="auth-gate" role="main" aria-live="polite"></div>
+
+<script src="static/config.js"></script>
+<script src="static/cloud-boot.js"></script>
+<script src="static/local-workspace.js"></script>
+<script src="static/features.js"></script>
+<script src="static/shim.b64.js"></script>
+<script src="static/app.b64.js"></script>
+<script>
+(function () {
+  function b64ToBytes(b64) {
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function gunzipText(bytes) {
+    if (typeof DecompressionStream === "undefined") {
+      return Promise.reject(new Error("Browser lacks DecompressionStream (Safari 16.4+, Chrome 80+, or Firefox 113+ required)."));
+    }
+    var stream = (typeof Blob !== "undefined" && Blob.prototype && typeof Blob.prototype.stream === "function")
+      ? new Blob([bytes]).stream()
+      : new Response(bytes).body;
+    return new Response(stream.pipeThrough(new DecompressionStream("gzip"))).text();
+  }
+  function injectScript(code) {
+    var script = document.createElement("script");
+    script.textContent = code;
+    document.body.appendChild(script);
+    return Promise.resolve();
+  }
+  function fail(error) {
+    if (window.CRMCloudBoot && window.CRMCloudBoot.showError) window.CRMCloudBoot.showError(error);
+    else {
+      var gate = document.getElementById("crm-auth-gate");
+      if (gate) gate.textContent = "CRM startup failed: " + (error && error.message ? error.message : error);
+    }
+    if (window.CRMLocalWorkspace && window.CRMLocalWorkspace.mount) {
+      window.CRMLocalWorkspace.mount(error && error.message ? error.message : String(error || "CRM startup failed."));
+    }
+  }
+  function bootWorkspace(state) {
+    if (!state) return null;
+    if (!window.__SHIM_B64__ || !window.__APP_B64__) throw new Error("CRM application bundle is missing.");
+    var localMode = state.mode === "local";
+    window.__CRM_DATA__ = state.data;
+    return gunzipText(b64ToBytes(window.__SHIM_B64__))
+      .then(injectScript)
+      .then(function () {
+        if (localMode) window.CRMLocalWorkspace.attach();
+        else window.CRMCloudBoot.attachSync();
+        return gunzipText(b64ToBytes(window.__APP_B64__));
+      })
+      .then(injectScript)
+      .then(function () {
+        document.getElementById("crm-auth-gate").classList.add("hidden");
+        document.getElementById("crm-app").hidden = false;
+        setTimeout(function () {
+          if (localMode) window.CRMLocalWorkspace.onAppReady();
+          else window.CRMCloudBoot.onAppReady();
+          if (window.CRMFeatures) window.CRMFeatures.init();
+        }, 0);
+      });
+  }
+  if (window.CRMLocalWorkspace && window.CRMLocalWorkspace.isRequested()) {
+    Promise.resolve()
+      .then(function () { return window.CRMLocalWorkspace.start(); })
+      .then(bootWorkspace)
+      .catch(fail);
+  } else {
+    Promise.resolve()
+      .then(function () { return window.CRMCloudBoot.start(); })
+      .then(function (state) {
+        if (!state) {
+          if (window.CRMLocalWorkspace) window.CRMLocalWorkspace.mount();
+          return null;
+        }
+        return bootWorkspace(state);
+      })
+      .catch(fail);
+  }
+})();
+</script>
+</body>
+</html>

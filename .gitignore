@@ -8,6 +8,10 @@ coverage/
 commerce/feeds/*
 !commerce/feeds/README.md
 
+# Private CRM legacy data and migration exports; never commit or deploy.
+crm/private-data/
+crm/legacy-migration.json
+
 # Written by the build (scripts/scan-anything.mts), never committed.
 studio/src/generated/*.json
 # Except the dates: they are read from git (npm run dates) and the Atlas needs
@@ -18,7 +22,14 @@ studio/src/generated/*.json
 # Generated at build time from siteTemplates.ts (npm run pages:templates).
 studio/public/templates/
 studio/public/answers.json
+studio/public/seo.json
 
 # Screenshots are ours and belong in the repo: taken in CI, dated by the manifest.
 !studio/public/shots/
 !studio/public/shots/**
+
+# The shop owner's company details: filled in locally, never committed.
+commerce/seller.json
+
+# Local scratch (unzipped exports, temp files) — never committed
+.arena/

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# AI crawlers are welcome, and this is where to read
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://studio-connorbdigital.vercel.app/sitemap.xml

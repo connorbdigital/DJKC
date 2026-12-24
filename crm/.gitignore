@@ -1,0 +1,7 @@
+# The CRM's data lives here at deploy time and never in the repository.
+#
+# `data1.js … data6.js` hold the lead list — names and phone numbers of real
+# people. The repository this sits in is public, so they are ignored by name and
+# by shape, and `.github/workflows/guard.yml` fails the build if one slips in.
+data*.js
+!data.example.js
