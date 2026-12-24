@@ -635,9 +635,9 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
           /* A node opened *in the space*: the HUD shows which one, and how to
              get back out of it. */
           onInside: (node) => setInsideNode(node),
-          /* A deliberate double click is the same door, louder: it opens the room
-             even when the first click has already opened it, and it works on a
-             star that is small enough to have been missed. */
+          /* A project is a door: one click steps inside (the engine calls this
+             on any project click). A double click reaches the same door on
+             anything else that has a room. */
           onEnter: (node) => {
             if (hasRoom(node)) setSpace(node);
             else setStatus(`“${node.label}” has no room of its own — its panel is what there is.`);
@@ -747,8 +747,20 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
     const worker = async (job: Job) => {
       if (cancelled) return;
       const plate = await loadPlate(job.url);
-      if (!plate || cancelled) return;
-      const canvas = await plateCanvas(plateLayout(plate), plate.image);
+      if (cancelled) return;
+      if (!plate) {
+        /* Unreadable from here (the preview's server cannot reach the site, most
+           often): an image element needs no CORS to *display*, so a render of the page
+           still fills the panel, captioned as what it is. Funnel steps have no
+           fallback — a missing step says less than a wrong picture would. */
+        if (job.step === undefined) {
+          instance.setPanelPlate(job.siteId, screenshotUrl(job.url), `A screenshot render of ${job.url.replace(/^https?:\/\//, "")} — the page itself could not be read from here.`);
+        }
+        return;
+      }
+      /* No drawn chrome here: the panel's own head is the browser bar, and two
+         bars on one window reads as a mistake rather than a window. */
+      const canvas = await plateCanvas(plateLayout(plate, { chrome: false }), plate.image);
       if (!canvas || cancelled) return;
       const picture = canvas.toDataURL("image/png");
       if (job.step === undefined) {
@@ -1418,16 +1430,16 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
                 });
                 engine.current?.setShots(plates);
                 setStatus(
-                  `${plates.length} homepages hung over their own stars — third-party renders, each saying which page it is.`
+                  `${plates.length} browser windows hung over their own stars — each with its address bar showing the page it is.`
                 );
               } else {
                 engine.current?.clearShots();
-                setStatus("Screenshots put away.");
+                setStatus("Browser windows put away.");
               }
             }}
-            title="A picture of every homepage in the space, on plates in front of you"
+            title="Every homepage in the space as a browser window, hanging over its own star"
           >
-            {shotsOn ? "Screenshots on" : "Screenshots"}
+            {shotsOn ? "Browser windows on" : "Browser windows"}
           </button>
           <button
             className="btn ghost"

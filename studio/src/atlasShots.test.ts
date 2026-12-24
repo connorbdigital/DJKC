@@ -72,7 +72,10 @@ describe("an Anything project's parts", () => {
     const atlas = buildAtlas([], [app]);
     const node = atlas.nodes.find((entry) => entry.id === "app-app-1")!;
     expect(node.parts).toHaveLength(4);
-    expect(node.parts!.every((part) => part.group === "Inside it")).toBe(true);
+    /* Grouped by shelf now, not one flat "Inside it": the booking form shelves
+       as a booking, and whatever matched no rule says so in its own group. */
+    expect(node.parts!.every((part) => part.group !== "Inside it")).toBe(true);
+    expect(node.parts!.find((part) => part.label === "Booking form")!.group).toMatch(/book/i);
     expect(node.modules).toEqual(app.modules);
   });
 

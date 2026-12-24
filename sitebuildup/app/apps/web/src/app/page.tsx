@@ -35,6 +35,7 @@ import {
   Rocket,
   LineChart,
   MousePointer2,
+  Package,
 } from "lucide-react";
 
 import {
@@ -59,7 +60,7 @@ const SERVICES = [
   {
     id: "web",
     icon: Globe,
-    gradient: "from-[#4F46E5] to-[#06B6D4]",
+    gradient: "from-[#4F46E5] to-[#7C3AED]",
     title: "Website Design",
     desc: "Fast, beautiful websites that turn visitors into paying customers.",
     from: fromPrice("web-development"),
@@ -77,7 +78,7 @@ const SERVICES = [
   {
     id: "ai",
     icon: Bot,
-    gradient: "from-[#06B6D4] to-[#9333EA]",
+    gradient: "from-[#9333EA] to-[#4F46E5]",
     title: "AI Automation",
     desc: "Save 20+ hours a week with intelligent business automation.",
     from: fromPrice("ai-chatbot-integration"),
@@ -86,7 +87,7 @@ const SERVICES = [
   {
     id: "seo",
     icon: TrendingUp,
-    gradient: "from-[#10B981] to-[#06B6D4]",
+    gradient: "from-[#7C3AED] to-[#9333EA]",
     title: "SEO & Marketing",
     desc: "Rank higher, get more traffic, and generate more qualified leads.",
     from: fromPrice("seo-marketing"),
@@ -96,7 +97,7 @@ const SERVICES = [
   {
     id: "ecom",
     icon: BarChart2,
-    gradient: "from-[#F59E0B] to-[#EF4444]",
+    gradient: "from-[#9333EA] to-[#6366F1]",
     title: "E-Commerce",
     desc: "Online stores engineered to convert browsers into loyal buyers.",
     from: fromPrice("ecommerce-development"),
@@ -105,7 +106,7 @@ const SERVICES = [
   {
     id: "auto",
     icon: Zap,
-    gradient: "from-[#8B5CF6] to-[#EC4899]",
+    gradient: "from-[#A855F7] to-[#9333EA]",
     title: "Business Automation",
     desc: "Eliminate repetitive tasks and scale without extra headcount.",
     from: fromPrice("automation-workflows"),
@@ -242,7 +243,7 @@ function ParticleCanvas() {
     const initTimeout = setTimeout(() => {
       resize();
 
-      const COLORS = ["#9333EA", "#4F46E5", "#06B6D4", "#8B5CF6", "#C084FC"];
+      const COLORS = ["#9333EA", "#4F46E5", "#7C3AED", "#A855F7", "#C084FC"];
       const count = Math.min(
         45,
         Math.floor((canvas.width * canvas.height) / 22000),
@@ -464,7 +465,7 @@ function Hero() {
             left: "15%",
             width: 400,
             height: 400,
-            background: "rgba(6,182,212,0.05)",
+            background: "rgba(79,70,229,0.05)",
             borderRadius: "50%",
             filter: "blur(100px)",
           }}
@@ -473,7 +474,7 @@ function Hero() {
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-20 flex flex-col items-center text-center">
         {/* Live badge */}
-        <div className="inline-flex items-center gap-2.5 bg-white/3 border border-white/8 text-white/50 rounded-full px-5 py-2 text-sm mb-10">
+        <div className="inline-flex items-center gap-2.5 bg-[#9333EA]/10 border border-[#9333EA]/20 text-[#9333EA] rounded-full px-5 py-2 text-sm font-medium mb-10">
           <span
             className="w-2 h-2 rounded-full bg-[#10B981] shrink-0"
             style={{ boxShadow: "0 0 8px #10B981" }}
@@ -482,16 +483,16 @@ function Hero() {
         </div>
 
         {/* Headline */}
-        <h1 className="text-5xl sm:text-7xl lg:text-[88px] font-black text-white leading-[0.88] tracking-[-0.025em] mb-7 max-w-5xl">
+        <h1 className="text-4xl sm:text-7xl lg:text-[88px] font-black text-white leading-[1.02] sm:leading-[0.88] tracking-[-0.025em] mb-7 max-w-5xl">
           Websites, apps &amp;
           <br />
-          <span className="bg-linear-to-br from-[#9333EA] via-[#6366F1] to-[#06B6D4] bg-clip-text text-transparent">
+          <span className="bg-linear-to-br from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
             AI that pays for itself.
           </span>
         </h1>
 
         {/* Subline */}
-        <p className="text-lg sm:text-xl lg:text-2xl text-white/45 max-w-2xl mb-3 leading-relaxed font-light">
+        <p className="text-lg sm:text-xl lg:text-2xl text-white/60 max-w-2xl mb-3 leading-relaxed font-light">
           Fixed prices from <span className="text-white/80">£795</span>.{" "}
           <span className="text-white/80">1-week delivery available</span>. No
           hourly billing, ever — what we quote is what you pay.
@@ -504,28 +505,44 @@ function Hero() {
         </p>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-3 mb-18">
+        <div className="flex flex-col sm:flex-row gap-3 mb-8">
           <a
             href="/book-consultation"
             onClick={() => trackCTAClick("Get Free Strategy Session", "hero")}
-            className="group relative flex items-center justify-center gap-3 text-white px-8 py-4 rounded-2xl font-bold text-lg overflow-hidden shadow-2xl shadow-purple-900/40 hover:shadow-purple-700/50 transition-all"
-            style={{
-              background:
-                "linear-gradient(135deg, #7C3AED 0%, #4F46E5 55%, #06B6D4 100%)",
-              boxShadow: "0 8px 32px rgba(124,58,237,0.35)",
-            }}
+            className="group relative flex items-center justify-center gap-3 bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white px-8 py-4 rounded-2xl font-bold text-lg overflow-hidden shadow-2xl shadow-purple-900/50 hover:opacity-90 transition-all"
+            style={{ boxShadow: "0 8px 32px rgba(147,51,234,0.35)" }}
           >
             <Calendar className="w-5 h-5" />
             Book a Free Strategy Call
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </a>
-          <button
-            onClick={() => go("pricing")}
-            className="flex items-center justify-center gap-3 bg-white/5 border border-white/10 text-white/70 hover:text-white hover:border-white/25 px-8 py-4 rounded-2xl font-semibold text-base transition-all"
+          <a
+            href="/bundle-builder"
+            onClick={() => trackCTAClick("Build Your Bundle", "hero")}
+            className="flex items-center justify-center gap-3 bg-white/5 border border-[#9333EA]/30 text-white hover:border-[#9333EA]/60 px-8 py-4 rounded-2xl font-semibold text-base transition-all"
           >
-            <Play className="w-4 h-4" />
-            See Pricing
-          </button>
+            <Package className="w-5 h-5 text-[#9333EA]" />
+            Build Your Bundle — Save up to 25%
+          </a>
+        </div>
+
+        {/* Quick links — the flagship services, no scrolling to find them */}
+        <div className="flex flex-wrap justify-center gap-2 mb-12">
+          {[
+            ["Websites", "/services/website-design"],
+            ["Apps", "/services/mobile-apps"],
+            ["AI Automation", "/services/ai-automation"],
+            ["E-Commerce", "/services/e-commerce"],
+            ["SEO", "/services/seo-marketing"],
+          ].map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              className="px-4 py-2 rounded-full bg-white/3 border border-white/8 text-white/50 text-sm font-medium hover:border-[#9333EA]/50 hover:text-white transition-all"
+            >
+              {label}
+            </a>
+          ))}
         </div>
 
         {/* Fact strip — METRICS from data/business.ts: only numbers the owner can
@@ -625,7 +642,7 @@ function Services() {
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div>
-            <p className="text-[#6366F1] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+            <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-4">
               Services
             </p>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[0.92]">
@@ -635,8 +652,8 @@ function Services() {
             </h2>
           </div>
           <p className="text-white/35 max-w-sm text-sm leading-relaxed lg:text-right">
-            Six core services. One team. Transparent fixed pricing on every
-            project.
+            15 services and 37 fixed-price tiers. One team. What we quote
+            is what you pay.
           </p>
         </div>
 
@@ -778,7 +795,7 @@ function FeaturedWork() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#9333EA]/10 border border-[#9333EA]/20 mb-4">
           <Rocket className="w-4 h-4 text-[#9333EA]" />
-          <span className="text-[#C084FC] text-sm font-medium">Our work</span>
+          <span className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase">Our work</span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
           Work we can{" "}
@@ -867,7 +884,7 @@ function ROICalc() {
       <div className="absolute inset-0 bg-[linear-gradient(rgba(147,51,234,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(147,51,234,0.025)_1px,transparent_1px)] bg-[size:60px_60px]" />
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
-          <p className="text-[#10B981] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+          <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             ROI Calculator
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
@@ -989,7 +1006,7 @@ function Comparison() {
     <section className="py-24 bg-[#050510]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
-          <p className="text-[#F59E0B] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+          <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             Why Choose Us
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
@@ -1004,6 +1021,8 @@ function Comparison() {
         </div>
 
         <div className="bg-white/2 border border-white/8 rounded-3xl overflow-hidden">
+          <div className="overflow-x-auto">
+            <div className="min-w-[560px]">
           <div className="grid grid-cols-4 border-b border-white/5">
             <div className="p-4 sm:p-5 text-white/25 text-xs font-medium">
               Feature
@@ -1040,9 +1059,14 @@ function Comparison() {
               </div>
             </div>
           ))}
+            </div>
+          </div>
         </div>
 
         <div className="mt-8 text-center">
+          <p className="sm:hidden text-white/35 text-xs mb-4">
+            Swipe sideways to see the full comparison →
+          </p>
           <a
             href="/book-consultation"
             className="inline-flex items-center gap-2 bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white px-8 py-3.5 rounded-2xl font-bold text-sm hover:opacity-90 transition-all"
@@ -1092,7 +1116,7 @@ function Pricing() {
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
             Every service.
             <br />
-            <span className="bg-linear-to-r from-[#9333EA] to-[#06B6D4] bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
               Every budget.
             </span>
           </h2>
@@ -1121,7 +1145,7 @@ function Pricing() {
               onClick={() => setShowBundles(true)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                 showBundles
-                  ? "bg-linear-to-r from-[#F59E0B] to-[#EF4444] text-white shadow-lg"
+                  ? "bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white shadow-lg"
                   : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white border border-white/10"
               }`}
             >
@@ -1142,7 +1166,7 @@ function Pricing() {
                   className="relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#9333EA]/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="absolute -top-3 left-5">
-                    <span className="bg-linear-to-r from-[#F59E0B] to-[#EF4444] text-white text-xs font-bold px-3 py-1 rounded-full">
+                    <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white text-xs font-bold px-3 py-1 rounded-full">
                       {bundle.badge}
                     </span>
                   </div>
@@ -1241,7 +1265,7 @@ function Pricing() {
                         <span
                           className={`text-white text-[10px] font-bold px-3 py-1.5 rounded-full whitespace-nowrap ${
                             isBespoke
-                              ? "bg-linear-to-r from-[#F59E0B] to-[#EF4444]"
+                              ? "bg-linear-to-r from-[#9333EA] to-[#4F46E5]"
                               : "bg-linear-to-r from-[#9333EA] to-[#4F46E5]"
                           }`}
                         >
@@ -1290,7 +1314,7 @@ function Pricing() {
                           isPopular
                             ? "bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white hover:opacity-90"
                             : isBespoke
-                              ? "bg-linear-to-r from-[#F59E0B] to-[#EF4444] text-white hover:opacity-90"
+                              ? "bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white hover:opacity-90"
                               : "bg-white/8 text-white hover:bg-white/15 border border-white/10"
                         }`}
                       >
@@ -1387,7 +1411,7 @@ function Blog() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <p className="text-[#8B5CF6] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+            <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-4">
               Insights
             </p>
             <h2 className="text-3xl sm:text-5xl font-black text-white">
@@ -1538,7 +1562,7 @@ function Contact() {
           <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-[0.88] mb-5">
             Let's build something
             <br />
-            <span className="bg-linear-to-br from-[#9333EA] via-[#6366F1] to-[#06B6D4] bg-clip-text text-transparent">
+            <span className="bg-linear-to-br from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
               extraordinary.
             </span>
           </h2>
@@ -1567,8 +1591,8 @@ function Contact() {
                   {
                     icon: Mail,
                     label: "Email",
-                    val: "hello@sitebuildup.com",
-                    href: "mailto:hello@sitebuildup.com",
+                    val: "hello@sitebuildup.co.uk",
+                    href: "mailto:hello@sitebuildup.co.uk",
                     col: "#9333EA",
                   },
                   {
@@ -1623,7 +1647,7 @@ function Contact() {
               {[
                 ["< 24 hr", "Response time"],
                 ["2019", "Founded"],
-                ["6", "Core services"],
+                ["15", "Fixed-price services"],
                 ["£0", "Consultation"],
               ].map(([v, l]) => (
                 <div

@@ -19,6 +19,7 @@ import { partsOf } from "./studioParts";
 import { SITE_PACKS, SEVERITY_LABEL, STUDIO_ORIGIN } from "./sitePacks";
 import { wallLayout } from "./rooms";
 import type { AnythingApp } from "./anythingClient";
+import { categoryOrder, classifyPart } from "./anythingCategories";
 import { LINKS, LINK_GROUP_LABEL, TODOS, type Effort, type StudioTodo, type TodoState, type TodoWhere } from "./resources";
 
 export type NodeKind =
@@ -455,14 +456,14 @@ export const PROJECTS = [
     label: "SiteBuildup — the agency site",
     line: "The agency site at sitebuildup.co.uk: 15 services, 37 tiers, 31 routes and 32 posts, published from an Anything project called “digital solutions agency”. The export is in this repository now, at sitebuildup/app/.",
     detail:
-      "The property the client work sells from. The Anything export arrived on 22 December and is in this repository: a Next.js app with 13 services and 33 tiers on /services, 31 routes, 32 posts, and a business.ts that already carries one identity and the trading address. What the code does not yet do is agree with itself — the home page quotes £1,595 for a site /services sells from £795, an app from £7,997 against a list that starts at £1,595, and a £1,495 cybersecurity service nobody sells — and its case studies are invented: six made-up clients with five-star quotes, which since 2024 is not just a trust problem but an illegal one. Three of those are now fixed in the export itself: one price list that every card reads, robots/sitemap/llms generated at build time from one route table, and a portfolio that says plainly it has nothing to show rather than inventing it. The live site still runs the old build, which is why llms.txt is a 404 and the home page still quotes the old numbers.",
+      "The property the client work sells from. The Anything export arrived on 22 December and is in this repository at sitebuildup/app/ — a Next.js app with 15 services, 37 fixed-price tiers, 38 routes and 32 posts, published from an Anything project called 'digital solutions agency'. Since the export landed: one canonical price list (priceList.ts) now feeds every card, page and schema, guarded by check-prices.mjs; invented case studies and ratings are gone, and check-proof.mjs fails the build if one returns; robots.txt, sitemap.xml (70 URLs) and llms.txt are generated from one route table; Stripe and PayPal sales record into payment_records; and the database has been restored into Supabase with the Better Auth migration applied, so migrated users keep their logins. The new build is live on Vercel. What remains is the owner's side of the fence: paste DATABASE_URL into Vercel, flip the Cloudflare DNS records to Vercel (the apex still resolves to the old host), then submit the sitemap in Search Console and Bing.",
     bullets: [
-      "Anything project “digital solutions agency”, published to the apex",
-      "The export: sitebuildup/app/ — 15 services, 37 tiers, 31 routes, 32 posts",
-      "Six service pages and both portfolio routes no longer invent case studies",
-      "21 December: robots.txt and sitemap.xml now serve; llms.txt still missing, because the live build predates it",
-      "Audit: docs/sitebuildup-apex-audit-2026-11-20.md",
-      "The kit: sitebuildup/ — 15 services, 37 tiers, 31 routes",
+      "Anything project 'digital solutions agency' — the export is in this repository at sitebuildup/app/",
+      "15 services, 37 tiers, 38 routes, 32 posts; one canonical price list, guarded by check-prices.mjs",
+      "Live on Vercel as sitebuildup.vercel.app; the apex still points at the old host until the DNS flip",
+      "Database restored into Supabase (38 tables) with the Better Auth migration applied",
+      "Invented proof removed site-wide; check-proof.mjs fails the build if it returns",
+      "Audit: docs/sitebuildup-apex-audit-2026-11-20.md · Handover: sitebuildup/APP.md",
     ],
     /* The site itself lives on Anything; what lives here is the handover — the kit
        that produces the files the audit's brief asks for. So the folder is real and
@@ -470,39 +471,88 @@ export const PROJECTS = [
        repository. */
     paths: ["sitebuildup/app/", "sitebuildup/", "studio/src/sitebuildupKit.ts"],
     parts: [
-      { group: "What it sells", label: "/services", note: "The six, and the shop window the whole site is" },
-      { group: "What it sells", label: "/services/seo-marketing", note: "An eight-pillar checklist the site itself fails on every pillar" },
-      { group: "What it sells", label: "/services/website-design", note: "The service page a model is most likely to quote" },
-      { group: "What it sells", label: "/pricing", note: "The number that has to be one number" },
-      { group: "What it sells", label: "/quote-calculator", note: "The price question, answered without a call" },
-      { group: "What it sells", label: "/comparison", note: "Where it sits against the other routes to a site" },
-      { group: "What it sells", label: "/bundle-builder", note: "Picking the parts, which is what an agency sells" },
-      { group: "The front door", label: "/", note: "Client-rendered; the counters show 0+ before the count arrives" },
-      { group: "The front door", label: "/book-consultation", note: "The one ask, and the page that has to earn it" },
-      { group: "The front door", label: "/demo", note: "Showing the thing rather than describing it" },
-      { group: "The writing", label: "/blog", note: "Genuinely good, no authors, nothing new since June" },
-      { group: "The writing", label: "/blog/seo-guide-uk-2026", note: "The pillar post the SEO page should be quoting" },
-      { group: "The record", label: "One identity", note: "One name, one email, one phone, one address — the first of the six fixes" },
-      { group: "The record", label: "/privacy, /terms, /cookies", note: "Unfilled templates with [Your Business Address] in them on 20 November" },
-      { group: "The record", label: "Trust signals", note: "Every invented client, quote and rating is gone, and check-proof.mjs fails the build if one comes back" },
-      { group: "The source", label: "sitebuildup/app/apps/web/src/data/priceList.ts", note: "The one price list: 15 services, 37 tiers, and the script that fails the build when /services disagrees" },
-      { group: "The source", label: "sitebuildup/app/apps/web/src/lib/siteFiles.ts", note: "robots.txt, sitemap.xml and llms.txt as functions of the route table, not three files that drift" },
+      { group: "The front door", label: "Hero", note: "Headline, the strategy-call and bundle CTAs, the guarantee line and the fact strip" },
+      { group: "The front door", label: "Services grid", note: "All 15 services as cards, each linking to its page and its prices" },
+      { group: "The front door", label: "Process", note: "The steps from first call to launch, in the open" },
+      { group: "The front door", label: "Featured work", note: "Says plainly there are no case studies yet — nothing invented" },
+      { group: "The front door", label: "ROI calculator", note: "Sliders that estimate the return on a website investment" },
+      { group: "The front door", label: "Why not a freelancer", note: "The comparison table: SiteBuildUp against a freelancer and a big agency" },
+      { group: "The front door", label: "Pricing on the home page", note: "Five service tabs plus the bundles, all read from the one price list" },
+      { group: "The front door", label: "Blog rail", note: "The newest of the 32 posts, on the home page itself" },
+      { group: "The front door", label: "FAQ", note: "The questions buyers actually ask, answered in the open" },
+      { group: "The front door", label: "Contact", note: "The form, plus phone, email and WhatsApp — hello@sitebuildup.co.uk" },
+      { group: "On every page", label: "Header + mobile menu", note: "Fixed header: full nav on desktop, hamburger menu under lg" },
+      { group: "On every page", label: "Footer", note: "The whole-site footer with every service linked" },
+      { group: "On every page", label: "UnifiedChat", note: "AI answers from the site's own content, human handover in the same window" },
+      { group: "On every page", label: "WhatsApp widget", note: "Attention bubble and chat panel with a name-and-message form" },
+      { group: "On every page", label: "Bundle Builder popout", note: "Slide-in mini builder; hands the selection to booking in the URL" },
+      { group: "On every page", label: "Guarantee badge", note: "Floating late-delivery guarantee card, desktop only" },
+      { group: "On every page", label: "Cookie banner", note: "Consent banner with a preferences modal" },
+      { group: "On every page", label: "Exit-intent newsletter", note: "Newsletter modal on exit intent" },
+      { group: "On every page", label: "Client providers", note: "Query client, locale, header, footer, search and WhatsApp around every page" },
+      { group: "What it sells", label: "/services", note: "All 15 services and their tiers — the shop window" },
+      { group: "What it sells", label: "/services/website-design", note: "Websites from £795: starter, business and custom tiers" },
+      { group: "What it sells", label: "/services/e-commerce", note: "Stores from £1,995, with the shop machinery explained" },
+      { group: "What it sells", label: "/services/mobile-apps", note: "Apps from £1,595, iOS and Android" },
+      { group: "What it sells", label: "/services/ai-automation", note: "AI chatbots and automation from £395" },
+      { group: "What it sells", label: "/services/business-automation", note: "Automations between the tools a business already pays for" },
+      { group: "What it sells", label: "/services/seo-marketing", note: "SEO and marketing, priced in the open" },
+      { group: "What it sells", label: "/services/answer-engine-optimisation", note: "Getting cited by AI answers, from £395" },
+      { group: "What it sells", label: "/services/generative-engine-optimisation", note: "Getting quoted across generative engines" },
+      { group: "What it sells", label: "/services/backend-development", note: "APIs, databases and auth, from £795" },
+      { group: "What it sells", label: "/services/frontend-development", note: "Fast, accessible interfaces from £595" },
+      { group: "What it sells", label: "/services/booking-systems", note: "Calendars, reminders and payments in one flow, from £395" },
+      { group: "What it sells", label: "/services/crm-setup", note: "Pipelines and automations from £555" },
+      { group: "What it sells", label: "/services/membership-portals", note: "Member areas with tiers and billing from £1,195" },
+      { group: "What it sells", label: "/services/design-services", note: "Brand and web design from £315" },
+      { group: "What it sells", label: "/services/hosting-support", note: "Hosting and support from £20, quoted in writing" },
+      { group: "What it sells", label: "/pricing", note: "The whole price list on one page, derived from the catalogue" },
+      { group: "What it sells", label: "/quote-calculator", note: "A quote from a few questions, without a call" },
+      { group: "What it sells", label: "/comparison", note: "How the routes to a website actually compare" },
+      { group: "What it sells", label: "/bundle-builder", note: "Pick the parts, watch the saving land — what an agency sells" },
+      { group: "What it sells", label: "/demo", note: "Sample builds you can click through" },
+      { group: "How it works", label: "Bundle discounts", note: "Premade bundles plus pick-your-own; savings computed from the canonical tiers" },
+      { group: "How it works", label: "Payments recording", note: "Stripe webhooks and PayPal captures write payment_records; guest buyers get an account and a receipt" },
+      { group: "How it works", label: "Multi-currency display", note: "GBP in the data; visitors see an indicative conversion in their own currency" },
+      { group: "How it works", label: "Accounts (Better Auth)", note: "Email and password accounts on Supabase Postgres; migrated users keep their passwords" },
+      { group: "How it works", label: "Consultation booking", note: "The free-call form writes consultation_bookings; bundle selections arrive in the URL" },
+      { group: "How it works", label: "Live chat store", note: "Sessions and messages in the database, polled by the widget" },
+      { group: "How it works", label: "Email (Resend)", note: "Confirmations and receipts; the keys live in Vercel env, never in code" },
+      { group: "How it works", label: "Generated crawler files", note: "robots.txt, sitemap.xml (70 URLs) and llms.txt from the one route table" },
+      { group: "How it works", label: "Service schema", note: "Offer and FAQ JSON-LD generated per service page from the same catalogue" },
+      { group: "How it works", label: "Search verification", note: "Google and Bing tags render only when their env values are set" },
+      { group: "The writing", label: "/blog", note: "32 posts, newest first — the publication the SEO pages quote" },
+      { group: "The record", label: "One identity", note: "One name, one email, one phone, one address everywhere" },
+      { group: "The record", label: "Legal pages", note: "Privacy, terms and cookies written from the one config — no bracketed placeholders" },
+      { group: "The record", label: "Trust signals", note: "No invented clients, quotes or ratings; check-proof.mjs fails the build if one returns" },
+      { group: "The source", label: "priceList.ts — the one price list", note: "15 services, 37 tiers; everything else derives from this file" },
+      { group: "The source", label: "masterServices.ts", note: "Catalogue copy, icons and timelines the adapter merges with the prices" },
+      { group: "The source", label: "allServicesPricing.ts", note: "The derived adapter: a second hand-kept list cannot drift back in" },
+      { group: "The source", label: "business.ts — one identity", note: "Name, email, phone, address and the verifiable facts, typed once" },
+      { group: "The source", label: "siteRoutes.ts + siteFiles.ts", note: "38 routes with priorities; the crawler files are functions of this table" },
+      { group: "The source", label: "check-prices.mjs + check-proof.mjs", note: "The build guards: one price list, no invented proof" },
+      { group: "The source", label: "db/after-restore migrations", note: "001 copies V1 logins into Better Auth tables; 002 gives new sign-ups their rows" },
+      { group: "The source", label: "layout.tsx", note: "The viewport export, theme tokens, fonts and the site-wide widgets" },
+      { group: "The source", label: "APP.md", note: "The handover: go-live links, account steps and the database restore" },
       { group: "The kit", label: "sitebuildup/src/data/business.ts", note: "One identity, one price list: every price on the site renders from it" },
-      { group: "The kit", label: "sitebuildup/src/data/routes.ts", note: "23 routes, each with its own title and description, none repeated" },
+      { group: "The kit", label: "sitebuildup/src/data/routes.ts", note: "The kit's route table, each with its own title and description" },
       { group: "The kit", label: "sitebuildup/src/data/legal.ts", note: "Privacy, terms and cookies written from the config, no brackets" },
-      { group: "The kit", label: "sitebuildup/robots.txt · sitemap.xml · llms.txt", note: "Re-read 21 Dec: robots.txt and sitemap.xml now serve; llms.txt is the one still missing" },
+      { group: "The kit", label: "sitebuildup/robots.txt · sitemap.xml · llms.txt", note: "The crawler files as the kit writes them; the app generates its own" },
     ],
     facts: [
-      { label: "Host", value: "sitebuildup.co.uk" },
-      { label: "Built on", value: "Anything — the “digital solutions agency” project" },
-      { label: "Audit", value: "34/100, read 20 Nov 2026" },
-      { label: "Crawler files", value: "robots.txt and sitemap.xml serve (60 URLs); llms.txt missing" },
-      { label: "Prices", value: "15 services, 37 tiers, from £40 (read 21 Dec 2026)" },
-      { label: "Source", value: "sitebuildup/app/ — the Anything export, in this repository" },
+      { label: "Host", value: "sitebuildup.co.uk (apex; live build currently on sitebuildup.vercel.app until DNS flips)" },
+      { label: "Built on", value: "Anything — the 'digital solutions agency' project, exported into this repository" },
+      { label: "Audit", value: "34/100, read 20 Nov 2026; its findings are fixed in the export — the DNS flip is the remaining step" },
+      { label: "Crawler files", value: "robots.txt, sitemap.xml (70 URLs) and llms.txt serve, generated from the one route table" },
+      { label: "Prices", value: "15 services, 37 tiers, from £20 (the hosting tier); one list: priceList.ts, checked at build" },
+      { label: "Database", value: "Supabase Postgres (eu-west-2): 38 tables restored Dec 2026, Better Auth migration applied; DATABASE_URL sits in Vercel env" },
+      { label: "Source", value: "sitebuildup/app/ — the Anything export, in this repository; handover in sitebuildup/APP.md" },
       { label: "Address", value: "71-75 Shelton Street, Covent Garden, London WC2H 9JQ (from the export)" },
-      { label: "Prices", value: "One list: apps/web/src/data/priceList.ts, checked against /services at build" },
     ],
     href: "https://sitebuildup.co.uk/",
+    /* The plate is shot from the live Vercel build until the apex DNS points at Vercel;
+       after the flip, drop this and the renderer (or our own shot) takes the apex. */
+    shotUrl: "https://sitebuildup.vercel.app/",
     pages: [
       { label: "Home", href: "https://sitebuildup.co.uk/", group: "The front door" },
       { label: "Services", href: "https://sitebuildup.co.uk/services", group: "The front door" },
@@ -510,6 +560,19 @@ export const PROJECTS = [
       { label: "Demo", href: "https://sitebuildup.co.uk/demo", group: "The front door" },
       { label: "SEO and marketing", href: "https://sitebuildup.co.uk/services/seo-marketing", group: "What it sells" },
       { label: "Website design", href: "https://sitebuildup.co.uk/services/website-design", group: "What it sells" },
+      { label: "E-commerce", href: "https://sitebuildup.co.uk/services/e-commerce", group: "What it sells" },
+      { label: "Mobile apps", href: "https://sitebuildup.co.uk/services/mobile-apps", group: "What it sells" },
+      { label: "AI automation", href: "https://sitebuildup.co.uk/services/ai-automation", group: "What it sells" },
+      { label: "Business automation", href: "https://sitebuildup.co.uk/services/business-automation", group: "What it sells" },
+      { label: "Answer engine optimisation", href: "https://sitebuildup.co.uk/services/answer-engine-optimisation", group: "What it sells" },
+      { label: "Generative engine optimisation", href: "https://sitebuildup.co.uk/services/generative-engine-optimisation", group: "What it sells" },
+      { label: "Backend development", href: "https://sitebuildup.co.uk/services/backend-development", group: "What it sells" },
+      { label: "Frontend development", href: "https://sitebuildup.co.uk/services/frontend-development", group: "What it sells" },
+      { label: "Booking systems", href: "https://sitebuildup.co.uk/services/booking-systems", group: "What it sells" },
+      { label: "CRM setup", href: "https://sitebuildup.co.uk/services/crm-setup", group: "What it sells" },
+      { label: "Membership portals", href: "https://sitebuildup.co.uk/services/membership-portals", group: "What it sells" },
+      { label: "Design services", href: "https://sitebuildup.co.uk/services/design-services", group: "What it sells" },
+      { label: "Hosting and support", href: "https://sitebuildup.co.uk/services/hosting-support", group: "What it sells" },
       { label: "Pricing", href: "https://sitebuildup.co.uk/pricing", group: "What it costs" },
       { label: "Quote calculator", href: "https://sitebuildup.co.uk/quote-calculator", group: "What it costs" },
       { label: "Comparison", href: "https://sitebuildup.co.uk/comparison", group: "What it costs" },
@@ -829,7 +892,7 @@ export const SITE_SHOTS: SiteShot[] = [
     id: project.id,
     label: project.label,
     url: project.href,
-    shot: shotFor(project.id, project.href),
+    shot: shotFor(project.id, (project as { shotUrl?: string }).shotUrl ?? project.href),
   })),
   /* The same rule as the projects': ours first, the renderer only when we have
      nothing. This asked thum.io for every site even when `shots.json` already
@@ -1291,7 +1354,11 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
     const ring = Math.floor(index / PER_RING);
     const inRing = Math.min(PER_RING, apps.length - ring * PER_RING);
     const position = ringPoint(index % PER_RING, Math.max(inRing, 3), 17 + ring * 11, 0, Math.PI / 4);
-    const modules = app.modules.length ? `${app.modules.length} module${app.modules.length === 1 ? "" : "s"}` : "no modules read";
+    /* The true size of the app, not the scan's capped list: the scan stores the
+       first 400 names and the full count beside them, and the line quotes the
+       full count so "400 modules" never masquerades as the whole inventory. */
+    const totalModules = app.moduleCount ?? app.modules.length;
+    const modules = totalModules ? `${totalModules} module${totalModules === 1 ? "" : "s"}` : "no modules read";
     const where = app.url ? app.url.replace(/^https:\/\//, "").replace(/\/$/, "") : "not published";
     const updated = app.updatedAt ? new Date(app.updatedAt) : null;
     const stamp = updated && !Number.isNaN(updated.getTime())
@@ -1312,14 +1379,44 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
         `Platform: ${app.platform}`,
         /* The parts have their own list in the panel; the bullet says the size
            of it, not the first twelve names of it. */
-        modules ? `${app.moduleCount ?? app.modules.length} parts, listed below` : "Nothing read from inside it yet",
+        totalModules
+          ? totalModules > app.modules.length
+            ? `${totalModules} parts — the scan lists the first ${app.modules.length}, grouped by shelf below`
+            : `${totalModules} parts, listed below by shelf`
+          : "Nothing read from inside it yet",
         ...(app.url ? [app.url] : []),
         `Last changed ${stamp}`,
       ],
       position: [round(anythingArm.centre[0] + position[0]), round(anythingArm.centre[1] + position[1]), round(anythingArm.centre[2] + position[2])],
       size: SIZE.large,
       ...(app.modules.length
-        ? { modules: app.modules, parts: app.modules.map((module) => ({ group: "Inside it", label: module })) }
+        ? {
+            modules: app.modules,
+            /* Grouped by shelf, like everything else in the space: a flat list of
+               400 file names is an inventory nobody reads, but twelve bookings,
+               forty store parts and a pile of page copy is a shape. What matched
+               no rule keeps the Anything tab's own words for it. */
+            parts: (() => {
+              const seen = new Set<string>();
+              const readings = app.modules
+                .map((name) => classifyPart(name))
+                .filter((reading) => {
+                  const key = reading.name.trim().toLowerCase();
+                  if (!key || seen.has(key)) return false;
+                  seen.add(key);
+                  return true;
+                });
+              const byShelf = categoryOrder.flatMap((category) =>
+                readings
+                  .filter((reading) => reading.weight > 0 && reading.category === category)
+                  .map((reading) => ({ group: categoryInfo(category)?.label ?? category, label: reading.name }))
+              );
+              const unshelved = readings
+                .filter((reading) => reading.weight === 0)
+                .map((reading) => ({ group: "Page copy", label: reading.name }));
+              return [...byShelf, ...unshelved];
+            })(),
+          }
         : {}),
       ...(app.url ? { href: app.url } : {}),
     });

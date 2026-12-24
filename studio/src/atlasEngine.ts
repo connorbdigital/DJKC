@@ -75,12 +75,12 @@ export interface EngineHandlers {
   /** A node's insides opened in the space, or closed again. */
   onInside?: (node: AtlasNode | null) => void;
   /**
-   * A star was double-clicked: open the room, not the card.
+   * A project was clicked: open the room, not the card.
    *
    * Selecting is a single click and it happens constantly — while looking
    * around, while dragging, by accident. Asking the same gesture to also mean
    * "go in" is how a person ends up inside a project they were only pointing at.
-   * A double click is deliberate, so it is the one that opens the door.
+   * One click opens it; a double click still does, for anything else with a room.
    */
   onEnter?: (node: AtlasNode) => void;
 }
@@ -575,6 +575,28 @@ function chalkboardTexture(board: Chalkboard) {
   return texture;
 }
 
+/** The heat a kind keeps in the sky. Projects are stars; everything else is a
+ * marker that happens to glow a little, so the eye lands on the five doors. */
+function kindHeatFor(kind: AtlasNode["kind"]): number {
+  switch (kind) {
+    case "project":
+      return 1;
+    case "site":
+    case "app":
+      return 0.55;
+    case "pack":
+    case "template":
+      return 0.42;
+    case "capability":
+    case "room":
+      return 0.4;
+    case "page":
+      return 0.36;
+    default:
+      return 0.3;
+  }
+}
+
 function labelSprite(text: string, options: { size?: number; colour?: string; weight?: number; max?: number } = {}) {
   const size = options.size ?? 30;
   const colour = options.colour ?? "#f5effa";
@@ -900,8 +922,44 @@ function partThing(shape: PartShape, accent: THREE.Color): THREE.Object3D {
   return group;
 }
 
-/** The plate before the screenshot arrives: the address, a frame, and "waiting". */
-function blankPlate(url: string) {
+const SHOT_CHROME_HEIGHT = 84;
+
+/** The address as an address bar shows it: no scheme, no trailing slash, cut with an ellipsis rather than wrapped. */
+function addressBarText(url: string): string {
+  const stripped = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return stripped.length > 58 ? `${stripped.slice(0, 57)}…` : stripped;
+}
+
+/**
+ * Browser chrome on a canvas: the traffic-light dots and the address bar, in the
+ * Studio's own dark purple so the window belongs to the room it hangs in.
+ */
+function drawShotChrome(context: CanvasRenderingContext2D, url: string) {
+  context.fillStyle = "#17102a";
+  context.fillRect(0, 0, 1200, SHOT_CHROME_HEIGHT);
+  ["#ff5f57", "#febc2e", "#28c840"].forEach((colour, index) => {
+    context.fillStyle = colour;
+    context.beginPath();
+    context.arc(48 + index * 48, SHOT_CHROME_HEIGHT / 2, 16, 0, Math.PI * 2);
+    context.fill();
+  });
+  context.fillStyle = "rgba(255,255,255,0.10)";
+  context.beginPath();
+  context.roundRect(190, 20, 970, 44, 22);
+  context.fill();
+  context.fillStyle = "#e6def7";
+  context.font = "500 28px 'IBM Plex Mono', ui-monospace, monospace";
+  context.textBaseline = "middle";
+  context.fillText(`🔒 ${addressBarText(url)}`, 216, SHOT_CHROME_HEIGHT / 2 + 1);
+  context.textBaseline = "alphabetic";
+}
+
+/**
+ * A homepage as a browser window: the screenshot drawn under drawn chrome, or —
+ * before it arrives, and if it never does — the chrome, the address, and
+ * "loading", so even the waiting state is a window somebody might open.
+ */
+function browserWindowTexture(url: string, image?: HTMLImageElement) {
   const canvas = document.createElement("canvas");
   canvas.width = 1200;
   canvas.height = 800;
@@ -909,22 +967,41 @@ function blankPlate(url: string) {
   if (context) {
     context.fillStyle = "#0d0a14";
     context.fillRect(0, 0, 1200, 800);
+    if (image) {
+      const box = { x: 0, y: SHOT_CHROME_HEIGHT, w: 1200, h: 800 - SHOT_CHROME_HEIGHT };
+      const ratio = Math.max(box.w / image.width, box.h / image.height);
+      const w = image.width * ratio;
+      const h = image.height * ratio;
+      context.save();
+      context.beginPath();
+      context.rect(box.x, box.y, box.w, box.h);
+      context.clip();
+      context.drawImage(image, box.x + (box.w - w) / 2, box.y + (box.h - h) / 2, w, h);
+      context.restore();
+    } else {
+      context.fillStyle = "#7dd3fc";
+      context.font = "600 40px 'IBM Plex Mono', monospace";
+      context.fillText("LOADING THE PAGE…", 60, 360);
+      context.fillStyle = "#cfc2e0";
+      context.font = "500 30px Manrope, system-ui, sans-serif";
+      context.fillText(addressBarText(url), 60, 430);
+      context.fillStyle = "#8d81a4";
+      context.font = "400 24px Manrope, system-ui, sans-serif";
+      context.fillText("a third-party screenshot — it may be a day old, or never arrive", 60, 490);
+    }
+    drawShotChrome(context, url);
     context.strokeStyle = "#ffffff22";
     context.lineWidth = 6;
     context.strokeRect(3, 3, 1194, 794);
-    context.fillStyle = "#7dd3fc";
-    context.font = "600 40px 'IBM Plex Mono', monospace";
-    context.fillText("WAITING FOR A RENDER", 60, 360);
-    context.fillStyle = "#cfc2e0";
-    context.font = "500 30px Manrope, system-ui, sans-serif";
-    context.fillText(url.replace(/^https?:\/\//, "").slice(0, 52), 60, 430);
-    context.fillStyle = "#8d81a4";
-    context.font = "400 24px Manrope, system-ui, sans-serif";
-    context.fillText("a third-party screenshot — it may be a day old, or never arrive", 60, 490);
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
+}
+
+/** The window before the screenshot arrives: chrome, the address, and "loading". */
+function blankPlate(url: string) {
+  return browserWindowTexture(url);
 }
 
 export interface HologramEntry {
@@ -1071,6 +1148,8 @@ export class AtlasEngine {
     base: THREE.Color;
     /** What was last written into the instance, so an unchanged heat is not rewritten. */
     heat: number;
+    /** How star-like this kind is allowed to be: projects burn, the rest smoulder. */
+    kindHeat: number;
   }[] = [];
   /** The whole sky as two instanced batches; null in the city, where it is blocks. */
   private sunField: SunField | null = null;
@@ -1146,6 +1225,32 @@ export class AtlasEngine {
     this.fitCamera();
     if (start) {
       this.rig.position.set(start[0], start[1], start[2]);
+    } else if (!this.city && this.atlas.nodes.some((n) => n.kind === "project")) {
+      /* Arrive at the projects: five stars in a quiet sky, everything else
+         present but dim. The doors first; the map is there when you fly out. */
+      const projects = this.atlas.nodes.filter((n) => n.kind === "project");
+      const centre = [0, 0, 0];
+      for (const p of projects) {
+        centre[0] += p.position[0];
+        centre[1] += p.position[1];
+        centre[2] += p.position[2];
+      }
+      centre[0] /= projects.length;
+      centre[1] /= projects.length;
+      centre[2] /= projects.length;
+      let spread = 0;
+      for (const p of projects) {
+        spread = Math.max(spread, Math.hypot(p.position[0] - centre[0], p.position[2] - centre[2]));
+      }
+      const dist = Math.min(Math.max(spread * 2.1 + 34, 74), 210);
+      this.rig.position.set(centre[0], centre[1] + dist * 0.36, centre[2] + dist);
+      const dir = new THREE.Vector3(
+        centre[0] - this.rig.position.x,
+        centre[1] - this.rig.position.y,
+        centre[2] - this.rig.position.z
+      ).normalize();
+      this.yaw = Math.atan2(-dir.x, -dir.z);
+      this.pitch = Math.asin(Math.min(1, Math.max(-1, dir.y)));
     } else if (this.camera.aspect < 0.85) {
       /* Portrait gets an overview: from down here the space is a horizontal
          band in a tall black screen. */
@@ -1376,6 +1481,9 @@ export class AtlasEngine {
 
   private buildDistrictLabels() {
     for (const district of this.atlas.districts) {
+      /* In the sky only the projects district is signposted; in the city every
+         district keeps its name, being streets rather than weather. */
+      if (!this.city && district.id !== "projects") continue;
       const sprite = labelSprite(district.label, { size: 34, colour: "#c9b8ff", weight: 700, max: 22 });
       /* Signage sits above the arm, not in the middle of it: you look up to read
          where you are, rather than walking into the words. */
@@ -1799,7 +1907,7 @@ export class AtlasEngine {
         group.add(ring);
       }
       if (!isSite) {
-        this.suns.push({ id: node.id, base: colour.clone(), heat: -1 });
+        this.suns.push({ id: node.id, base: colour.clone(), heat: -1, kindHeat: kindHeatFor(node.kind) });
       }
       /* Bloom, tuned rather than cranked, and now part of the sky's light rather
          than two sprites per star: a tight hot corona that belongs to the star,
@@ -1814,6 +1922,12 @@ export class AtlasEngine {
          both is how "the look has not changed" stays true. */
       const coronaColour = colour.clone().lerp(new THREE.Color(0xffffff), 0.5);
       const haloScale = node.kind === "link" ? 2.1 : node.kind === "todo" ? 2.5 : node.kind === "built" ? 2.8 : 3.1;
+      /* Stars are for projects. A site keeps a dimmer blaze (it is a place, not
+         a door); everything else gets a marker's worth of light, so five project
+         stars read instantly instead of hiding in a field of 322 suns. */
+      const bloomScale = node.kind === "project" ? 1 : isSite ? 0.5 : 0.3;
+      const glowScale = node.kind === "project" ? 1 : isSite ? 0.55 : 0.45;
+      const glowOpacityScale = node.kind === "project" ? 1 : isSite ? 0.5 : 0.22;
       this.sunBloom.push({
         id: node.id,
         position: node.position,
@@ -1822,15 +1936,15 @@ export class AtlasEngine {
            forms arrived, because a plinth and a hologram next to an unchanged star
            made the sky look like scenery with lights on it. */
         corona: {
-          size: node.size * (isSite ? 4.8 : haloScale * 1.35),
+          size: node.size * (isSite ? 4.8 : haloScale * 1.35) * bloomScale,
           colour: coronaColour,
-          opacity: 0.78,
+          opacity: node.kind === "project" ? 0.78 : isSite ? 0.5 : 0.3,
           fadeBase: isSite ? 0.2 : 0.46,
         },
         glow: {
-          size: node.size * (isSite ? 7.4 : haloScale * 2.9),
+          size: node.size * (isSite ? 7.4 : haloScale * 2.9) * glowScale,
           colour: colour.clone(),
-          opacity: isSite ? 0.46 : 0.34,
+          opacity: isSite ? 0.46 * bloomScale : 0.34 * glowOpacityScale,
           fadeBase: isSite ? 0.24 : 0.2,
         },
       });
@@ -1843,10 +1957,10 @@ export class AtlasEngine {
          the node's own group, so it moves, hides and is disposed with the node. */
       this.buildForm(node, group, colour);
 
-      /* A room keeps its name: the Studio's rooms are the one layer of the sky a
-         person navigates by, and an unlabelled ring of doors is a maze. Parts stay
-         quiet — they are labels when you get close, not signs from a distance. */
-      const showLabel = node.kind === "project" || node.kind === "capability" || node.kind === "pack" || node.kind === "room";
+      /* Only projects wear their name in the sky. Everything else is findable by
+         search, by its panel, and inside its project — signage for all of it was
+         the noise that made the sky unreadable. Hover still names a thing. */
+      const showLabel = node.kind === "project";
       if (showLabel) {
         const sprite = labelSprite(node.label, { size: 26, max: 40 });
         sprite.position.y = node.size + 2.2;
@@ -2021,11 +2135,12 @@ export class AtlasEngine {
       element.className = "atlas-panel";
       element.style.width = "900px";
       element.style.height = "620px";
+      const address = (node.href ?? "").replace(/^https?:\/\//, "").replace(/\/$/, "");
       element.innerHTML = `
         <div class="atlas-panel-head">
-          <span class="dot"></span>
+          <span class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="bw-address">🔒 ${escapeHtml(address)}</span>
           <strong>${escapeHtml(node.label)}</strong>
-          <span class="atlas-panel-url">${escapeHtml(node.href ?? "")}</span>
         </div>
         <div class="atlas-panel-body">
           <div class="atlas-panel-plate">
@@ -2351,6 +2466,13 @@ export class AtlasEngine {
     const node = this.nodeAt(event.clientX, event.clientY);
     if (!node) {
       this.select(null);
+      return;
+    }
+    /* A project is a door, not a card: one click steps inside its own space,
+       alone. Everything else frames first, then dives on the second click. */
+    if (node.kind === "project") {
+      this.select(node.id);
+      this.handlers.onEnter?.(node);
       return;
     }
     /* First click frames the star; clicking the same star again flies inside
@@ -2795,9 +2917,11 @@ export class AtlasEngine {
   }
 
   /**
-   * Hang a picture of each homepage over the thing it is a picture of.
+   * Hang a browser window for each homepage over the thing it is a picture of.
    *
-   * A screenshot is a *render* from a service that keeps a headless browser, so it
+   * The window's chrome — dots and address bar — is drawn here and the screenshot
+   * is drawn into the window under it, so the render reads as a page in a browser
+   * rather than a floating picture. A screenshot is a *render* from a service that keeps a headless browser, so it
    * arrives late, it may never arrive, and it is a day old at best. Each plate is
    * therefore born with its own address on it: a picture with no address is a
    * picture you cannot check, and a blank plate that says which page it is waiting
@@ -2808,8 +2932,6 @@ export class AtlasEngine {
   setShots(entries: { label: string; shot: string; url: string; position: [number, number, number] }[]) {
     this.clearShots();
     if (!entries.length) return;
-    const loader = new THREE.TextureLoader();
-    loader.setCrossOrigin("anonymous");
     for (const entry of entries) {
       const width = 16;
       const height = width * (800 / 1200);
@@ -2826,23 +2948,20 @@ export class AtlasEngine {
       this.scene.add(sprite);
       this.shots.push(sprite);
 
-      loader.load(
-        entry.shot,
-        (texture) => {
-          texture.colorSpace = THREE.SRGBColorSpace;
-          if (!this.shots.includes(sprite)) {
-            texture.dispose();
-            return;
-          }
-          material.map?.dispose();
-          material.map = texture;
-          material.needsUpdate = true;
-        },
-        undefined,
-        /* A renderer that refuses is not an error the visitor should hear about
-           twice: the plate already says which page it is and that it is waiting. */
-        () => undefined
-      );
+      /* Drawn into the window rather than used raw: the chrome stays on top of
+         the render whatever the render itself looks like. A renderer that refuses
+         leaves the window as it was born — chrome, address, and loading. */
+      const image = new Image();
+      image.crossOrigin = "anonymous";
+      image.onload = () => {
+        if (!this.shots.includes(sprite)) return;
+        const texture = browserWindowTexture(entry.url, image);
+        material.map?.dispose();
+        material.map = texture;
+        material.needsUpdate = true;
+      };
+      image.onerror = () => undefined;
+      image.src = entry.shot;
     }
   }
 
@@ -3126,9 +3245,14 @@ export class AtlasEngine {
     this.inside = { id, group, targets, curves, stream: null, panel: null, links: 0, drawn: new Set(), labels: [] };
     label(landing.label, origin.clone().add(new THREE.Vector3(0, -node.size * 2.8, 0)), true);
 
-    /* The landing page itself, hanging above the middle. */
+    /* The landing page itself, hanging above the middle — in its own browser
+       window, chrome and all, so it reads as a page you could open. */
     const frame = document.createElement("div");
     frame.className = "atlas-inside-page";
+    const chrome = document.createElement("div");
+    chrome.className = "bw-chrome";
+    chrome.innerHTML = `<span class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bw-address">🔒 ${escapeHtml(landing.href.replace(/^https?:\/\//, ""))}</span><span class="bw-live">LIVE</span>`;
+    frame.appendChild(chrome);
     const iframe = document.createElement("iframe");
     iframe.setAttribute("sandbox", "");
     iframe.setAttribute("referrerpolicy", "no-referrer");
@@ -3681,7 +3805,7 @@ export class AtlasEngine {
          keeps a little extra heat so it still reads once the camera is inside its
          corona. Heat is an instance attribute now, so it is written when it
          changes rather than every frame for every star. */
-      const heat = (hot && this.highlight.has(sun.id) ? 1.5 : 1) + (sun.id === this.selected ? 0.25 : 0);
+      const heat = (hot && this.highlight.has(sun.id) ? 1.5 : sun.kindHeat) + (sun.id === this.selected ? 0.25 : 0);
       if (heat !== sun.heat) {
         sun.heat = heat;
         this.sunField?.setHeat(sun.id, heat);

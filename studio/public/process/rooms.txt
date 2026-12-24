@@ -1,4 +1,4 @@
-The library — 16
+The library — 20
   13 processes on 7 shelves. The centre of the space: everything else refers to it.
   · Booking form with Stripe deposits
   · Vercel KV storage layer
@@ -16,6 +16,10 @@ The library — 16
   · Storefront core: prices, catalogue, cart, checkout audit
   · A page checker for SEO, AEO and GEO
   · Product catalogue from a supplier CSV
+  · Bundle Builder, page and popout
+  · Unified chat widget (AI, then human)
+  · One price list, derived everywhere
+  · Stripe + PayPal sales recording
 
 Projects — 22
   The repositories this Studio has read, and what is in them.
@@ -157,7 +161,7 @@ The shelf — 62
   · commerce/SUPPLIERS.md
   · commerce/COMMISSION.md
 
-The pages — 31
+The pages — 35
   Every page the build writes: one per process, and the seven template sites. Click one and it opens at a size you can read — the space is for finding them, not for reading them.
   · Booking form with Stripe deposits
   · Vercel KV storage layer
@@ -175,6 +179,10 @@ The pages — 31
   · Storefront core: prices, catalogue, cart, checkout audit
   · A page checker for SEO, AEO and GEO
   · Product catalogue from a supplier CSV
+  · Bundle Builder, page and popout
+  · Unified chat widget (AI, then human)
+  · One price list, derived everywhere
+  · Stripe + PayPal sales recording
   · The library as a tree
   · Every room, as text
   · The library as plain text
