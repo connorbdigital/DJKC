@@ -1,0 +1,60 @@
+User-agent: *
+Allow: /
+
+# Allow all web crawlers access to all content
+Allow: /services/
+Allow: /portfolio/
+Allow: /blog/
+Allow: /contact
+Allow: /about
+Allow: /demo
+Allow: /book-consultation
+Allow: /competitor-checker
+Allow: /price-comparison
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Disallow: /client-portal/
+Disallow: /teams/
+Disallow: /messages/
+Disallow: /notifications/
+Disallow: /files/
+Disallow: /app/
+Disallow: /mobile
+Disallow: /analytics/
+Disallow: /performance-dashboard/
+Disallow: /pwa-status/
+Disallow: /offline/
+Disallow: /test
+Disallow: /test-stripe
+Disallow: /pathways-check
+Disallow: /mobile-check
+Disallow: /hero-examples
+
+# Disallow payment and sensitive pages
+Disallow: /payment-success/
+Disallow: /subscription/
+
+# AI crawlers — explicitly welcomed for AI search visibility
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemap
+Sitemap: https://sitebuildup.co.uk/sitemap.xml
