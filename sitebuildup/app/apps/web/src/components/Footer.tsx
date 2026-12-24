@@ -47,6 +47,15 @@ export default function Footer() {
         { label: "Business Automation", href: "/services/business-automation" },
         { label: "E-Commerce", href: "/services/e-commerce" },
         { label: "SEO & Marketing", href: "/services/seo-marketing" },
+        { label: "AI Search Visibility (GEO)", href: "/services/generative-engine-optimisation" },
+        { label: "Answer Engine Optimisation", href: "/services/answer-engine-optimisation" },
+        { label: "Backend Development", href: "/services/backend-development" },
+        { label: "Frontend Development", href: "/services/frontend-development" },
+        { label: "Booking Systems", href: "/services/booking-systems" },
+        { label: "CRM Setup", href: "/services/crm-setup" },
+        { label: "Membership Portals", href: "/services/membership-portals" },
+        { label: "Design Services", href: "/services/design-services" },
+        { label: "Hosting & Support", href: "/services/hosting-support" },
         { label: "Bundle Builder", href: "/bundle-builder" },
       ],
     },
@@ -74,7 +83,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#070714] border-t border-white/5 relative overflow-hidden">
+    <footer className="bg-[#050510] border-t border-white/5 relative overflow-hidden">
       {/* Top gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-linear-to-r from-transparent via-[#9333EA]/50 to-transparent" />
 

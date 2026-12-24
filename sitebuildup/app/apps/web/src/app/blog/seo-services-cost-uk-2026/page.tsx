@@ -8,7 +8,7 @@ import { Clock, Calendar, TrendingUp, CheckCircle } from "lucide-react";
 
 export default function SEOCostUKPage() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="seo-services-cost-uk-2026"
         title="SEO Services Cost UK 2026: Monthly Pricing & What's Worth Paying For"

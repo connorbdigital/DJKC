@@ -8,7 +8,7 @@ export default function BenefitsSection() {
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">
             Why Choose
-            <span className="block bg-linear-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+            <span className="block bg-[#050510] bg-clip-text text-transparent">
               Mobile Apps?
             </span>
           </h2>
@@ -26,7 +26,7 @@ export default function BenefitsSection() {
                 key={index}
                 className="group backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 hover:bg-white/20 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/10"
               >
-                <div className="w-16 h-16 bg-linear-to-r from-purple-600 to-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                <div className="w-16 h-16 bg-[#050510] rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
                   <Icon size={32} className="text-white" />
                 </div>
                 
@@ -50,28 +50,28 @@ export default function BenefitsSection() {
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold bg-linear-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
+              <div className="text-3xl sm:text-4xl font-bold bg-[#050510] bg-clip-text text-transparent mb-2">
                 6.8B
               </div>
               <div className="text-white/80">Global smartphone users</div>
             </div>
             
             <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold bg-linear-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
+              <div className="text-3xl sm:text-4xl font-bold bg-[#050510] bg-clip-text text-transparent mb-2">
                 88%
               </div>
               <div className="text-white/80">Mobile time spent in apps</div>
             </div>
             
             <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold bg-linear-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
+              <div className="text-3xl sm:text-4xl font-bold bg-[#050510] bg-clip-text text-transparent mb-2">
                 3x
               </div>
               <div className="text-white/80">Higher conversion rates</div>
             </div>
             
             <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold bg-linear-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
+              <div className="text-3xl sm:text-4xl font-bold bg-[#050510] bg-clip-text text-transparent mb-2">
                 230B
               </div>
               <div className="text-white/80">App downloads annually</div>
@@ -88,7 +88,7 @@ export default function BenefitsSection() {
           <div className="grid lg:grid-cols-2 gap-12">
             <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8">
               <div className="flex items-center space-x-4 mb-6">
-                <div className="w-12 h-12 bg-linear-to-r from-gray-600 to-gray-800 rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-[#050510] rounded-xl flex items-center justify-center">
                   <span className="text-white font-bold text-lg">iOS</span>
                 </div>
                 <h4 className="text-xl font-bold text-white">iOS App Benefits</h4>

@@ -8,7 +8,7 @@ export default function BenefitsSection() {
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">
             Why Choose
-            <span className="block bg-linear-to-r from-indigo-400 to-blue-400 bg-clip-text text-transparent">
+            <span className="block bg-[#050510] bg-clip-text text-transparent">
               Business Automation?
             </span>
           </h2>
@@ -26,7 +26,7 @@ export default function BenefitsSection() {
                 key={index}
                 className="group backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 hover:bg-white/20 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl hover:shadow-indigo-500/10"
               >
-                <div className="w-16 h-16 bg-linear-to-r from-indigo-600 to-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                <div className="w-16 h-16 bg-[#050510] rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
                   <Icon size={32} className="text-white" />
                 </div>
                 
@@ -78,7 +78,7 @@ export default function BenefitsSection() {
                     placeholder="e.g. 25"
                   />
                 </div>
-                <button className="w-full bg-linear-to-r from-indigo-600 to-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all duration-200">
+                <button className="w-full bg-[#050510] text-white py-3 px-6 rounded-lg font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all duration-200">
                   Calculate Savings
                 </button>
               </div>

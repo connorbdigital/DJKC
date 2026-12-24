@@ -89,7 +89,7 @@ export default function TechnicalSeoGuidePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="technical-seo-guide-2026"
         title="Technical SEO Guide 2026: Site Architecture, Internal Links & Crawlability"

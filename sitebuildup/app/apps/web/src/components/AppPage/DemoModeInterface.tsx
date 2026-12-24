@@ -18,7 +18,7 @@ export function DemoModeInterface({
   onExitDemo,
 }) {
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <DemoHeader onExitDemo={onExitDemo} />
 
       <div className="flex">

@@ -63,7 +63,7 @@ export default function ExitIntentPopup() {
       {/* Popup */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <div
-          className="relative bg-linear-to-br from-[#1a1a3e] to-[#262654] border-2 border-[#9333EA] rounded-3xl max-w-2xl w-full shadow-2xl pointer-events-auto animate-slideUp"
+          className="relative bg-[#050510] border-2 border-[#9333EA] rounded-3xl max-w-2xl w-full shadow-2xl pointer-events-auto animate-slideUp"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}

@@ -98,7 +98,7 @@ export default function ContactPage() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] pt-20">
+      <div className="min-h-screen bg-[#050510] pt-20">
         <div className="max-w-2xl mx-auto px-4 py-20">
           <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 text-center">
             <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-6" />
@@ -132,7 +132,7 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#9333EA]/10 rounded-full blur-3xl" />
@@ -257,7 +257,7 @@ export default function ContactPage() {
                     <option
                       key={service}
                       value={service}
-                      className="bg-[#1a1a3e] text-white"
+                      className="bg-white/5 text-white"
                     >
                       {service}
                     </option>
@@ -279,7 +279,7 @@ export default function ContactPage() {
                     <option
                       key={range}
                       value={range}
-                      className="bg-[#1a1a3e] text-white"
+                      className="bg-white/5 text-white"
                     >
                       {range}
                     </option>
@@ -324,7 +324,7 @@ export default function ContactPage() {
                       <option
                         key={time}
                         value={time}
-                        className="bg-[#1a1a3e] text-white"
+                        className="bg-white/5 text-white"
                       >
                         {time}
                       </option>

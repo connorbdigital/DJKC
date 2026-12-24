@@ -9,7 +9,7 @@ export default function PackagesSection() {
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">
             Mobile App Development
-            <span className="block bg-linear-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+            <span className="block bg-[#050510] bg-clip-text text-transparent">
               Packages
             </span>
           </h2>
@@ -25,13 +25,13 @@ export default function PackagesSection() {
               key={index}
               className={`relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 transition-all duration-500 hover:bg-white/20 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/20 ${
                 pkg.popular
-                  ? "ring-2 ring-purple-500/50 bg-linear-to-br from-purple-500/10 to-blue-500/10"
+                  ? "ring-2 ring-purple-500/50 bg-[#050510]"
                   : ""
               }`}
             >
               {pkg.popular && (
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <div className="bg-linear-to-r from-purple-600 to-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center space-x-1 shadow-lg">
+                  <div className="bg-[#050510] text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center space-x-1 shadow-lg">
                     <Star size={14} className="fill-current" />
                     <span>Most Popular</span>
                   </div>
@@ -40,7 +40,7 @@ export default function PackagesSection() {
 
               <div className="text-center mb-8">
                 <h3 className="text-2xl font-bold text-white mb-2">{pkg.name}</h3>
-                <div className="text-3xl font-bold bg-linear-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
+                <div className="text-3xl font-bold bg-[#050510] bg-clip-text text-transparent mb-2">
                   {pkg.price}
                 </div>
                 <div className="text-white/60 text-sm mb-4">{pkg.setup}</div>
@@ -50,7 +50,7 @@ export default function PackagesSection() {
               <div className="space-y-4 mb-8">
                 {pkg.features.map((feature, featureIndex) => (
                   <div key={featureIndex} className="flex items-start space-x-3">
-                    <div className="w-5 h-5 bg-linear-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-5 h-5 bg-[#050510] rounded-full flex items-center justify-center shrink-0 mt-0.5">
                       <Check size={12} className="text-white" />
                     </div>
                     <span className="text-white/80 text-sm">{feature}</span>
@@ -75,7 +75,7 @@ export default function PackagesSection() {
               <button
                 className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center space-x-2 ${
                   pkg.popular
-                    ? "bg-linear-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 shadow-lg"
+                    ? "bg-[#050510] text-white hover:from-purple-700 hover:to-blue-700 shadow-lg"
                     : "bg-white/10 backdrop-blur-xl border border-white/20 text-white hover:bg-white/20"
                 }`}
               >
@@ -138,7 +138,7 @@ export default function PackagesSection() {
               packages tailored to your exact needs and budget.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
-              <button className="bg-linear-to-r from-purple-600 to-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-blue-700 transition-all duration-200">
+              <button className="bg-[#050510] text-white px-8 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-blue-700 transition-all duration-200">
                 Get Custom Quote
               </button>
               <button className="text-white hover:text-purple-300 transition-colors font-medium">

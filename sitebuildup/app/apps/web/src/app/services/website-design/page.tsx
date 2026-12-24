@@ -1,4 +1,5 @@
 // @ts-nocheck
+import ServiceSchema from "@/components/seo/ServiceSchema";
 import PricingCalculator from "@/components/PricingCalculator";
 import { HeroSection } from "@/components/website-design/HeroSection";
 import { PackagesSection } from "@/components/website-design/PackagesSection";
@@ -21,7 +22,7 @@ import { ProofSection } from "@/components/case-studies/ProofSection";
 export { metadata };
 
 export default function WebsiteDesignPage() {
-  const webService = ALL_SERVICES.find((s) => s.id === "web");
+  const webService = ALL_SERVICES.find((s) => s.id === "web-development");
   const wordpressService = ALL_SERVICES.find((s) => s.id === "wordpress");
 
   // Structured Data for SEO
@@ -64,7 +65,8 @@ export default function WebsiteDesignPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
+      <ServiceSchema serviceId="web-development" url="https://sitebuildup.co.uk/services/website-design" faqOnly />
       {/* Structured Data */}
       <script
         type="application/ld+json"

@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 
 export default function TermsOfService() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-black via-[#1a1a2e] to-[#16213e] text-white">
+    <div className="min-h-screen bg-linear-to-br from-black via-[#050510] to-[#050510] text-white">
       <Header />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
         <div className="text-center mb-12">

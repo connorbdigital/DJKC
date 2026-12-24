@@ -170,14 +170,14 @@ export default function InvoicesPage() {
 
   if (userLoading || loading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="text-white">Loading invoices...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="min-h-screen bg-[#050510]">
       {/* Header */}
       <div className="border-b border-white/10 bg-black/20 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -411,7 +411,7 @@ export default function InvoicesPage() {
 function InvoicePreviewModal({ invoice, onClose, onSend, onDownload }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-      <div className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto bg-linear-to-br from-slate-900 to-purple-900 rounded-2xl border border-white/10">
+      <div className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto bg-[#050510] rounded-2xl border border-white/10">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-lg transition-colors"
@@ -606,7 +606,7 @@ function CreateInvoiceModal({ onClose, onSuccess }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs overflow-y-auto">
-      <div className="relative max-w-4xl w-full my-8 bg-linear-to-br from-slate-900 to-purple-900 rounded-2xl border border-white/10 p-8">
+      <div className="relative max-w-4xl w-full my-8 bg-[#050510] rounded-2xl border border-white/10 p-8">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-lg transition-colors"

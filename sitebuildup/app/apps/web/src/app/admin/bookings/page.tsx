@@ -88,7 +88,7 @@ export default function AdminBookingsPage() {
   // Check if user is admin (basic check - in production you'd have proper role management)
   if (userLoading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="text-white">Loading...</div>
       </div>
     );
@@ -96,7 +96,7 @@ export default function AdminBookingsPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="text-white text-center">
           <h1 className="text-2xl font-bold mb-4">Access Denied</h1>
           <p className="mb-4">You need to be signed in to access this page.</p>
@@ -119,7 +119,7 @@ export default function AdminBookingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
@@ -154,7 +154,7 @@ export default function AdminBookingsPage() {
                 className="bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
               >
                 {statusOptions.map(option => (
-                  <option key={option.value} value={option.value} className="bg-[#1a1a3e] text-white">
+                  <option key={option.value} value={option.value} className="bg-[#050510] text-white">
                     {option.label}
                   </option>
                 ))}
@@ -361,7 +361,7 @@ export default function AdminBookingsPage() {
       {selectedBooking && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-xs" onClick={() => setSelectedBooking(null)} />
-          <div className="relative bg-[#0f0f25] border border-white/20 rounded-2xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+          <div className="relative bg-white/5 border border-white/20 rounded-2xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
             <div className="flex justify-between items-start mb-6">
               <h2 className="text-2xl font-bold text-white">Booking Details</h2>
               <button

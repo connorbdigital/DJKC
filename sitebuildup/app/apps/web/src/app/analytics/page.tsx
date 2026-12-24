@@ -318,7 +318,7 @@ export default function AnalyticsPage() {
 
         {/* Quick Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-linear-to-br from-purple-500 to-blue-600 rounded-xl p-6 text-white">
+          <div className="bg-[#050510] rounded-xl p-6 text-white">
             <Activity size={32} className="mb-4" />
             <h3 className="text-lg font-semibold mb-2">Activity This Month</h3>
             <p className="text-3xl font-bold">

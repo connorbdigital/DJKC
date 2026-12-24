@@ -1,6 +1,7 @@
 // @ts-nocheck
 "use client";
 import { ServiceSlideshowModal } from "@/components/Services/ServiceSlideshowModal";
+import { useLocale } from "@/components/LocaleProvider";
 import { BundleBuilder } from "@/components/Services/BundleBuilder";
 import { ServiceCheckout } from "@/components/Services/ServiceCheckout";
 import FloatingAIButton from "@/components/ai/FloatingAIButton";
@@ -14,6 +15,7 @@ import { FloatingActionButtons } from "@/components/ServicesPage/FloatingActionB
 import { useState, useEffect } from "react";
 
 export default function ServicesPage() {
+  const { formatPrice } = useLocale();
   const [showAIChat, setShowAIChat] = useState(false);
 
   const { addToCart } = useCart();
@@ -106,7 +108,7 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       {/* App-like Header */}
       <header className="sticky top-0 z-40 backdrop-blur-xl bg-white/5 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
@@ -236,7 +238,7 @@ export default function ServicesPage() {
               <div className="text-white/70 text-sm">Total Tiers</div>
             </div>
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
-              <div className="text-2xl font-bold text-[#4F46E5] mb-1">£795</div>
+              <div className="text-2xl font-bold text-[#4F46E5] mb-1">{formatPrice(795)}</div>
               <div className="text-white/70 text-sm">Starting From</div>
             </div>
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center">

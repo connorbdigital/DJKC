@@ -21,7 +21,7 @@ export default function MobileOptimizations() {
   return (
     <>
       {/* Mobile Quick Actions Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-linear-to-r from-[#1a1a3e] to-[#262654] border-t-2 border-[#9333EA] shadow-2xl">
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#050510] border-t-2 border-[#9333EA] shadow-2xl">
         <div className="grid grid-cols-3 gap-2 p-3">
           {/* One-tap Calling */}
           <a

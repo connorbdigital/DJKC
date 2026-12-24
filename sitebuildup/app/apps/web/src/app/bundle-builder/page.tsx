@@ -24,6 +24,7 @@ import {
   Clock,
   Award,
 } from "lucide-react";
+import { useLocale } from "@/components/LocaleProvider";
 
 const SERVICES = [
   {
@@ -340,11 +341,14 @@ const PRESET_BUNDLES = [
 ];
 
 export default function BundleBuilderPage() {
+  const { formatPrice, currencyCode } = useLocale();
   const [selected, setSelected] = useState({});
   const [expandedService, setExpandedService] = useState(null);
   const [guestName, setGuestName] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [paypalLoading, setPayPalLoading] = useState(false);
+  const [paypalSuccess, setPayPalSuccess] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
 
   const selectedCount = Object.keys(selected).length;
@@ -395,6 +399,64 @@ export default function BundleBuilderPage() {
     setExpandedService(null);
   };
 
+  const handlePayPalCheckout = async () => {
+    if (!guestEmail) {
+      setCheckoutError("Please enter your email to continue.");
+      return;
+    }
+    if (selectedCount === 0) return;
+    setPayPalLoading(true);
+    setCheckoutError("");
+    setPayPalSuccess(false);
+    try {
+      const res = await fetch("/api/payments/paypal/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount: total,
+          currency: currencyCode,
+          description: "SiteBuildUp service bundle",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.approveUrl)
+        throw new Error(data.error || "PayPal checkout failed to start");
+      if (typeof window !== "undefined") window.location.href = data.approveUrl;
+    } catch (err) {
+      setCheckoutError(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setPayPalLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paypal = params.get("paypal");
+    const orderID = params.get("token");
+    if (paypal === "success" && orderID) {
+      (async () => {
+        try {
+          const res = await fetch("/api/payments/paypal/capture-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ orderID }),
+          });
+          const data = await res.json();
+          if (!res.ok || data.status !== "COMPLETED")
+            throw new Error(data.error || "PayPal capture failed");
+          setPayPalSuccess(true);
+          setCheckoutError("");
+        } catch (err) {
+          setCheckoutError(err.message || "PayPal payment could not be confirmed.");
+        }
+        window.history.replaceState({}, "", window.location.pathname);
+      })();
+    } else if (paypal === "cancelled") {
+      setCheckoutError("PayPal checkout was cancelled.");
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }, []);
+
   const handleCheckout = async () => {
     if (!guestEmail) {
       setCheckoutError("Please enter your email to continue.");
@@ -417,6 +479,7 @@ export default function BundleBuilderPage() {
         body: JSON.stringify({
           serviceName: `Bundle: ${bundleName}`,
           price: total,
+          currency: currencyCode,
           guestEmail,
           guestName,
           description: `${selectedCount} service bundle with ${discount}% bundle discount`,
@@ -573,7 +636,7 @@ export default function BundleBuilderPage() {
                     </div>
                     {isSelected && (
                       <div className="text-white font-bold mr-2">
-                        £{svc.tiers[selectedTierIdx].price.toLocaleString()}
+                        {formatPrice(svc.tiers[selectedTierIdx].price)}
                       </div>
                     )}
                     <button
@@ -630,7 +693,7 @@ export default function BundleBuilderPage() {
                             className="font-black text-lg mb-2"
                             style={{ color: svc.color }}
                           >
-                            £{tier.price.toLocaleString()}
+                            {formatPrice(tier.price)}
                           </div>
                           <ul className="space-y-1">
                             {tier.features.map((f) => (
@@ -708,7 +771,7 @@ export default function BundleBuilderPage() {
                             </span>
                           </div>
                           <span className="text-white font-bold text-sm">
-                            £{svc.tiers[tierIdx].price.toLocaleString()}
+                            {formatPrice(svc.tiers[tierIdx].price)}
                           </span>
                         </div>
                       );
@@ -722,7 +785,7 @@ export default function BundleBuilderPage() {
                       <div className="flex justify-between text-sm">
                         <span className="text-white/50">Subtotal</span>
                         <span className="text-white">
-                          £{subtotal.toLocaleString()}
+                          {formatPrice(subtotal)}
                         </span>
                       </div>
                       {discount > 0 && (
@@ -731,14 +794,14 @@ export default function BundleBuilderPage() {
                             Bundle discount ({discount}%)
                           </span>
                           <span className="text-green-400">
-                            -£{discountAmount.toLocaleString()}
+                            -{formatPrice(discountAmount)}
                           </span>
                         </div>
                       )}
                       <div className="flex justify-between font-black text-lg pt-2 border-t border-white/8">
                         <span className="text-white">Total</span>
                         <span className="text-white">
-                          £{total.toLocaleString()}
+                          {formatPrice(total)}
                         </span>
                       </div>
                     </div>
@@ -780,9 +843,22 @@ export default function BundleBuilderPage() {
                       <Zap className="w-5 h-5" />
                       {checkoutLoading
                         ? "Processing..."
-                        : `Checkout — £${total.toLocaleString()}`}
+                        : `Checkout — ${formatPrice(total)}`}
                       <ArrowRight className="w-5 h-5" />
                     </button>
+
+                    <button
+                      onClick={handlePayPalCheckout}
+                      disabled={paypalLoading || checkoutLoading}
+                      className="w-full py-4 rounded-xl font-bold bg-[#FFC439] text-[#003087] flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50"
+                    >
+                      {paypalLoading ? "Connecting to PayPal..." : "PayPal Checkout"}
+                    </button>
+                    {paypalSuccess && (
+                      <p className="text-green-400 text-sm text-center">
+                        PayPal payment confirmed — thank you. We will email your confirmation shortly.
+                      </p>
+                    )}
                   </>
                 )}
 
@@ -868,7 +944,7 @@ export default function BundleBuilderPage() {
             {[
               {
                 q: "How much can I save by bundling services?",
-                a: "Bundling 2 services saves 10%, 3 services save 15%, 4 services save 20% and 5 services save 25%. For example, a website (£1,595) plus SEO (£1,497) would normally cost £3,092 — bundled it's £2,783, saving £309.",
+                a: `Bundling 2 services saves 10%, 3 services save 15%, 4 services save 20% and 5 services save 25%. For example, a website (${formatPrice(1595)}) plus SEO (${formatPrice(1497)}) would normally cost ${formatPrice(3092)} — bundled it is ${formatPrice(2783)}, saving ${formatPrice(309)}.`,
               },
               {
                 q: "Can I mix monthly and one-off services in a bundle?",

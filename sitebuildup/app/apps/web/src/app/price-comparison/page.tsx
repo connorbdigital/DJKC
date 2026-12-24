@@ -106,7 +106,7 @@ export default function PriceComparisonPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <Header />
 
       <div className="max-w-6xl mx-auto px-4 py-16">

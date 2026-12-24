@@ -12,7 +12,7 @@ export default function MessagesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20 flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] pt-20 flex items-center justify-center">
         <div className="text-center">
           <MessageSquare className="w-8 h-8 text-[#9333EA] animate-pulse mx-auto mb-4" />
           <p className="text-white/80">Loading messages...</p>
@@ -23,7 +23,7 @@ export default function MessagesPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20 flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] pt-20 flex items-center justify-center">
         <div className="text-center max-w-md mx-auto px-4">
           <MessageSquare className="w-16 h-16 text-[#9333EA] mx-auto mb-6" />
           <h1 className="text-2xl font-bold text-white mb-4">Access Required</h1>
@@ -40,7 +40,7 @@ export default function MessagesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#9333EA]/5 rounded-full blur-3xl" />

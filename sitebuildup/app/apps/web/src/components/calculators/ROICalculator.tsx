@@ -55,7 +55,7 @@ export default function ROICalculator() {
   };
 
   return (
-    <div className="bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] rounded-2xl p-8 border border-white/20">
+    <div className="bg-[#050510] rounded-2xl p-8 border border-white/20">
       <h2 className="text-3xl font-bold text-white mb-2">ROI Calculator</h2>
       <p className="text-white/70 mb-8">
         See the potential return on your web development investment

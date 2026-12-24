@@ -170,7 +170,7 @@ export default function FloatingActionButtons({ onOpenAssessment }) {
       <div
         className="sm:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 shadow-2xl"
         style={{
-          background: "linear-gradient(90deg, #0a0a1e, #1a1a3e, #0a0a1e)",
+          background: "linear-gradient(90deg, #050510, #050510, #050510)",
           transform: "translateZ(0)",
           WebkitTransform: "translateZ(0)",
           paddingBottom: "env(safe-area-inset-bottom, 0px)",

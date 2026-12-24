@@ -357,8 +357,8 @@ const BUNDLES = [
    here was invented. Same four numbers as METRICS in data/business.ts. */
 const STATS = [
   { value: "2019", label: "Founded" },
-  { value: "13", label: "Services" },
-  { value: "33", label: "Published prices" },
+  { value: "15", label: "Services" },
+  { value: "37", label: "Published prices" },
   { value: "£795", label: "Websites from" },
 ];
 
@@ -384,7 +384,7 @@ export default function PricingBrochure() {
         className="relative min-h-screen flex flex-col items-center justify-center text-white text-center px-8 py-24 overflow-hidden"
         style={{
           background:
-            "linear-gradient(135deg, #070714 0%, #1a0533 50%, #0c1a3a 100%)",
+            "linear-gradient(135deg, #050510 0%, #1a0533 50%, #0c1a3a 100%)",
         }}
       >
         {/* Background orbs */}
@@ -681,7 +681,7 @@ export default function PricingBrochure() {
         className="px-8 py-20"
         style={{
           background:
-            "linear-gradient(135deg, #070714 0%, #1a0533 60%, #0c1a3a 100%)",
+            "linear-gradient(135deg, #050510 0%, #1a0533 60%, #0c1a3a 100%)",
         }}
       >
         <div className="max-w-5xl mx-auto">
@@ -860,7 +860,7 @@ export default function PricingBrochure() {
       <div
         className="px-8 py-24 text-white text-center relative overflow-hidden"
         style={{
-          background: "linear-gradient(135deg, #070714, #1a0533, #070714)",
+          background: "linear-gradient(135deg, #050510, #1a0533, #050510)",
         }}
       >
         <div

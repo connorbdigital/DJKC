@@ -159,7 +159,7 @@ export default function AdminLeadsPage() {
 
   if (userLoading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-purple-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -167,7 +167,7 @@ export default function AdminLeadsPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl text-white mb-4">Access Denied</h1>
           <a
@@ -182,7 +182,7 @@ export default function AdminLeadsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="min-h-screen bg-[#050510]">
       {/* Header */}
       <div className="border-b border-white/10 bg-black/20 backdrop-blur-xl sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
@@ -476,7 +476,7 @@ export default function AdminLeadsPage() {
                   </button>
                 </div>
 
-                <div className="w-12 h-12 bg-linear-to-r from-purple-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-lg font-bold mb-4">
+                <div className="w-12 h-12 bg-[#050510] rounded-full flex items-center justify-center text-white text-lg font-bold mb-4">
                   {selectedLead.name?.[0]?.toUpperCase() || "?"}
                 </div>
 
@@ -545,7 +545,7 @@ export default function AdminLeadsPage() {
                 {/* Email Button */}
                 <a
                   href={`mailto:${selectedLead.email}?subject=Your enquiry at Pro Web Services&body=Hi ${selectedLead.name},%0A%0AThank you for your interest in our services!%0A%0AKind regards,%0APro Web Services`}
-                  className="flex items-center justify-center gap-2 w-full bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white py-2.5 rounded-xl text-sm font-semibold transition-all"
+                  className="flex items-center justify-center gap-2 w-full bg-[#050510] hover:from-purple-700 hover:to-indigo-700 text-white py-2.5 rounded-xl text-sm font-semibold transition-all"
                 >
                   <Send size={14} /> Send Email
                 </a>

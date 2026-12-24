@@ -251,7 +251,7 @@ export default function EnhancedLiveChat() {
       {/* Chat Window */}
       {isOpen && (
         <div className="fixed bottom-6 right-4 sm:right-6 left-4 sm:left-auto z-50 w-auto sm:w-full sm:max-w-md">
-          <div className="bg-linear-to-br from-[#1a1a3e] to-[#262654] border-2 border-[#9333EA] rounded-2xl shadow-2xl overflow-hidden animate-slideUp">
+          <div className="bg-[#050510] border-2 border-[#9333EA] rounded-2xl shadow-2xl overflow-hidden animate-slideUp">
             {/* Header */}
             <div className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">

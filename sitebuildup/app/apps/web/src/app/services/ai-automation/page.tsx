@@ -1,5 +1,7 @@
 // @ts-nocheck
 "use client";
+import ServiceSchema from "@/components/seo/ServiceSchema";
+
 
 import React, { useState } from "react";
 import {
@@ -38,9 +40,9 @@ import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function AIAutomationPage() {
   const [selectedService, setSelectedService] = useState("chatbot");
-  const aiService = ALL_SERVICES.find((s) => s.id === "ai");
+  const aiService = ALL_SERVICES.find((s) => s.id === "ai-chatbot-integration");
   const bizAutoService = ALL_SERVICES.find(
-    (s) => s.id === "business-automation",
+    (s) => s.id === "automation-workflows",
   );
   const [selectedCalculatorOption, setSelectedCalculatorOption] =
     useState("chatbot");
@@ -174,7 +176,8 @@ export default function AIAutomationPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
+      <ServiceSchema serviceId="ai-chatbot-integration" url="https://sitebuildup.co.uk/services/ai-automation" />
       <HeroSection />
       <ServicesOverview
         aiServices={aiServices}

@@ -1,7 +1,8 @@
 // THE PRICE LIST — the only place a number lives.
 //
 // `masterServices.ts` is what `/services` renders: 13 services, 33 tiers, read off
-// the live page on 21 December 2026. It carries icons, features and long copy, so
+// the live page on 21 December 2026, plus AEO and GEO added 23 December 2026 —
+// 15 services, 37 tiers. It carries icons, features and long copy, so
 // it cannot be imported by a build step that has no React. This file is the same
 // numbers with nothing else attached: a script (`scripts/check-prices.mjs`) fails
 // the build when the two disagree, so the site can quote a price and be wrong, or
@@ -31,15 +32,18 @@ export type PriceService = {
   id: string;
   name: string;
   category: string;
+  /** One honest sentence for llms.txt and structured data. */
+  summary: string;
   tiers: PriceTier[];
 };
 
-/** The 13 services and 33 tiers, in the order `/services` lists them. */
+/** The 15 services and 37 tiers, in the order `/services` lists them. */
 export const PRICE_LIST: PriceService[] = [
   {
     id: "web-development",
     name: "Web Development",
     category: "Development",
+    summary: "Custom websites from a £795 starter site to advanced builds — mobile-responsive, SEO set up, fixed-price.",
     tiers: [
       { name: "Starter Website", price: 795, basis: "one-time", display: "£795" },
       { name: "Business Website", price: 1595, basis: "one-time", display: "£1,595" },
@@ -50,6 +54,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "ecommerce-development",
     name: "E-Commerce Development",
     category: "E-Commerce",
+    summary: "Online stores from £1,995 with checkout, payments and stock management set up for you.",
     tiers: [
       { name: "E-Commerce Website", price: 1995, basis: "one-time", display: "£1,995" },
       { name: "Professional Store", price: 4995, basis: "one-time", display: "£4,995" },
@@ -60,6 +65,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "ai-chatbot-integration",
     name: "AI Chatbot Integration",
     category: "AI & Automation",
+    summary: "Chatbots for your website that answer customer questions and capture leads, from £395.",
     tiers: [
       { name: "Basic Chatbot", price: 395, basis: "starting from", display: "£395" },
       { name: "Advanced Chatbot", price: 995, basis: "starting from", display: "£995" },
@@ -69,6 +75,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "backend-development",
     name: "Backend Development",
     category: "Development",
+    summary: "Server-side systems: databases, APIs, accounts and integrations for your application.",
     tiers: [
       { name: "Basic Backend", price: 795, basis: "starting from", display: "£795" },
       { name: "Advanced Backend", price: 1595, basis: "starting from", display: "£1,595" },
@@ -78,6 +85,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "frontend-development",
     name: "Frontend Development",
     category: "Development",
+    summary: "The user-facing side of your product — fast, accessible interfaces built in modern frameworks.",
     tiers: [
       { name: "Basic Frontend", price: 595, basis: "starting from", display: "£595" },
       { name: "Advanced Frontend", price: 1295, basis: "starting from", display: "£1,295" },
@@ -87,6 +95,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "booking-system",
     name: "Booking System Integration",
     category: "Business Tools",
+    summary: "Online booking and scheduling for appointments, classes and services, integrated with your site.",
     tiers: [
       { name: "Basic Booking", price: 395, basis: "project-based", display: "£395" },
       { name: "Professional Booking", price: 1195, basis: "project-based", display: "£1,195" },
@@ -96,6 +105,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "crm-setup",
     name: "CRM Setup & Configuration",
     category: "Business Tools",
+    summary: "CRM configured around how you sell: pipelines, automation and reporting your team will use.",
     tiers: [
       { name: "CRM Setup", price: 555, basis: "starting from", display: "£555" },
       { name: "Advanced CRM", price: 1295, basis: "starting from", display: "£1,295" },
@@ -105,6 +115,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "automation-workflows",
     name: "Automation Workflows",
     category: "Business Tools",
+    summary: "Repetitive admin automated: workflows that move data between your tools and do the busywork.",
     tiers: [
       { name: "Basic Automation", price: 315, basis: "starting from", display: "£315" },
       { name: "Advanced Automation", price: 795, basis: "starting from", display: "£795" },
@@ -114,6 +125,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "membership-systems",
     name: "Membership/Portal Systems",
     category: "Business Tools",
+    summary: "Members-only areas and portals with accounts, permissions and gated content.",
     tiers: [
       { name: "Basic Membership", price: 1195, basis: "starting from", display: "£1,195" },
       { name: "Advanced Membership", price: 2995, basis: "starting from", display: "£2,995" },
@@ -123,6 +135,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "mobile-app-development",
     name: "Mobile App Development",
     category: "Mobile",
+    summary: "iOS and Android apps, from a £1,595 add-on to a custom build with backend and dashboard.",
     tiers: [
       { name: "Mobile App Add-On", price: 1595, basis: "starting from", display: "£1,595" },
       { name: "Custom Mobile App", price: 6995, basis: "starting from", display: "£6,995" },
@@ -132,6 +145,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "seo-marketing",
     name: "SEO & Digital Marketing",
     category: "Marketing",
+    summary: "SEO retainers, Google Ads and social media management that compound, measured monthly.",
     tiers: [
       { name: "SEO Monthly Retainer", price: 499, basis: "monthly", display: "£499" },
       { name: "Google Ads Management", price: 240, basis: "monthly", display: "£240" },
@@ -139,9 +153,30 @@ export const PRICE_LIST: PriceService[] = [
     ],
   },
   {
+    id: "answer-engine-optimisation",
+    name: "Answer Engine Optimisation (AEO)",
+    category: "Marketing",
+    summary: "Win the answer box: featured snippets, knowledge panels and direct answers in Google and AI Overviews.",
+    tiers: [
+      { name: "AEO Audit & Roadmap", price: 395, basis: "starting from", display: "£395" },
+      { name: "AEO Retainer", price: 795, basis: "monthly", display: "£795" },
+    ],
+  },
+  {
+    id: "generative-engine-optimisation",
+    name: "Generative Engine Optimisation (GEO)",
+    category: "Marketing",
+    summary: "Get cited and recommended inside AI answers — ChatGPT, Gemini, Perplexity and Google AI Overviews.",
+    tiers: [
+      { name: "GEO Audit & Roadmap", price: 395, basis: "starting from", display: "£395" },
+      { name: "GEO Retainer", price: 795, basis: "monthly", display: "£795" },
+    ],
+  },
+  {
     id: "design-services",
     name: "Design & Creative Services",
     category: "Design",
+    summary: "Branding, landing pages, UX/UI and content that make your offer look as good as it is.",
     tiers: [
       { name: "Branding Pack", price: 315, basis: "one-time", display: "£315" },
       { name: "Landing Page Design", price: 395, basis: "per page", display: "£395" },
@@ -154,6 +189,7 @@ export const PRICE_LIST: PriceService[] = [
     id: "hosting-support",
     name: "Hosting & Support Services",
     category: "Support",
+    summary: "Hosting, maintenance and express delivery add-ons that keep your site fast and safe.",
     tiers: [
       { name: "Website Hosting", price: 20, basis: "monthly", display: "£20" },
       { name: "Website Maintenance", price: 60, basis: "monthly", display: "£60" },

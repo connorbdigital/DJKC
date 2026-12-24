@@ -81,7 +81,7 @@ export default function CookieBanner() {
   return (
     <>
       {/* Main Cookie Banner */}
-      <div className="fixed bottom-0 left-0 right-0 z-[10000] bg-linear-to-r from-[#050510] to-[#1a0d30] border-t border-white/20 backdrop-blur-xl shadow-2xl">
+      <div className="fixed bottom-0 left-0 right-0 z-[10000] bg-[#050510] border-t border-white/20 backdrop-blur-xl shadow-2xl">
         <div className="max-w-7xl mx-auto p-6">
           <div className="flex items-start gap-4 flex-col md:flex-row">
             {/* Icon */}
@@ -135,7 +135,7 @@ export default function CookieBanner() {
       {/* Cookie Settings Modal */}
       {showSettings && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[10001] flex items-center justify-center p-4">
-          <div className="bg-linear-to-br from-[#050510] to-[#1a0d30] border border-white/20 rounded-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-[#050510] border border-white/20 rounded-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
             {/* Header */}
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold text-white">

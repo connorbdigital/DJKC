@@ -99,7 +99,7 @@ export function FormSelect({
           <option 
             key={option.value} 
             value={option.value} 
-            className="bg-[#1a0d30] text-white"
+            className="bg-[#9333EA]/10 text-white"
           >
             {option.label}
           </option>

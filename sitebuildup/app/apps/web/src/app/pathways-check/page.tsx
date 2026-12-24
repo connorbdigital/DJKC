@@ -68,7 +68,7 @@ export default function PathwaysCheckPage() {
     results?.filter((r) => r.critical && r.status === "error").length || 0;
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] py-12 px-4">
+    <div className="min-h-screen bg-[#050510] py-12 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8">
           <h1 className="text-3xl font-bold text-white mb-4">

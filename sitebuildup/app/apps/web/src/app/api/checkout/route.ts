@@ -4,6 +4,7 @@ import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import Stripe from "stripe";
 import { auth } from "@/auth";
+import { normalizeCurrencyCode, toMinorUnits } from "@/lib/currency";
 
 // Initialize Stripe with error checking
 let stripe;
@@ -42,6 +43,7 @@ async function POST(req) {
       metadata,
       product,
       tier,
+      currency: requestedCurrency,
     } = body;
 
     console.log("🔍 Extracted data:", {
@@ -93,16 +95,18 @@ async function POST(req) {
       );
     }
 
-    // Validate minimum amount (Stripe requires minimum £0.50 = 50 pence)
-    const priceInPence = Math.round(price * 100);
+    // Price arrives in GBP (canonical). Charge in the visitor's currency
+    // when one is supplied, converted with the shared indicative rates.
+    const chargeCurrency = normalizeCurrencyCode(requestedCurrency) || "GBP";
+    const priceInPence = toMinorUnits(price, chargeCurrency);
     if (priceInPence < 50) {
       console.error("❌ Price too low:", priceInPence, "pence");
       return Response.json(
         {
           success: false,
-          error: "Price must be at least £0.50",
+          error: "Price is below the minimum charge amount",
           code: "PRICE_TOO_LOW",
-          minimumPrice: 0.5,
+          minimumMinorUnits: 50,
           receivedPrice: price,
         },
         { status: 400 },
@@ -113,7 +117,7 @@ async function POST(req) {
     console.log("💰 Price calculation:", {
       originalPrice: price,
       priceInPence: priceInPence,
-      currency: "GBP",
+      currency: chargeCurrency,
     });
 
     // Get app URL
@@ -136,7 +140,7 @@ async function POST(req) {
     const lineItems = [
       {
         price_data: {
-          currency: "gbp",
+          currency: chargeCurrency.toLowerCase(),
           product_data: {
             name: serviceName,
             description: productDescription,

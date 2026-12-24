@@ -92,7 +92,7 @@ export default function HighConvertingLanding() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       {/* Urgency Bar */}
       <div className="bg-linear-to-r from-red-600 to-orange-600 text-white py-2 px-4 text-center text-sm font-medium">
         🔥 Limited Time: Free Strategy Session Worth £497 - Only {visitorCount} people have seen this today
@@ -215,7 +215,7 @@ export default function HighConvertingLanding() {
             <p className="text-xl text-white/80 max-w-2xl mx-auto">
               We publish a review when it links to a live profile, and a case
               study when the client is named and the result was measured. Until
-              then, here is what you can check: 13 services, 33 published
+              then, here is what you can check: 15 services, 37 published
               prices, websites from £795, and a free 30-minute call with the
               person who will actually do the work.
             </p>

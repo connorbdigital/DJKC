@@ -233,7 +233,7 @@ export default function CustomerJourneyPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] py-12 px-4">
+    <div className="min-h-screen bg-[#050510] py-12 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -441,7 +441,7 @@ export default function CustomerJourneyPage() {
           
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="w-16 h-16 bg-linear-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-[#050510] to-cyan-500 rounded-xl flex items-center justify-center mx-auto mb-4">
                 <TrendingUp size={32} className="text-white" />
               </div>
               <h3 className="text-white font-semibold mb-2">Conversion Rate</h3>
@@ -459,7 +459,7 @@ export default function CustomerJourneyPage() {
             </div>
 
             <div className="text-center">
-              <div className="w-16 h-16 bg-linear-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-[#050510] to-pink-500 rounded-xl flex items-center justify-center mx-auto mb-4">
                 <Clock size={32} className="text-white" />
               </div>
               <h3 className="text-white font-semibold mb-2">Customer Lifetime Value</h3>

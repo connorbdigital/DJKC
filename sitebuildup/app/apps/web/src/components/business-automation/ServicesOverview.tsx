@@ -15,7 +15,7 @@ export default function ServicesOverview() {
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">
             Business Automation
-            <span className="block bg-linear-to-r from-indigo-400 to-blue-400 bg-clip-text text-transparent">
+            <span className="block bg-[#050510] bg-clip-text text-transparent">
               Services
             </span>
           </h2>
@@ -35,7 +35,7 @@ export default function ServicesOverview() {
                 onClick={() => setSelectedService(key)}
                 className={`group flex items-center space-x-3 px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
                   selectedService === key
-                    ? "bg-linear-to-r from-indigo-600 to-blue-600 text-white shadow-lg"
+                    ? "bg-[#050510] text-white shadow-lg"
                     : "bg-white/10 backdrop-blur-xl border border-white/20 text-white/80 hover:bg-white/20"
                 }`}
               >
@@ -51,7 +51,7 @@ export default function ServicesOverview() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="flex items-center space-x-4 mb-6">
-                <div className="w-16 h-16 bg-linear-to-r from-indigo-600 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-16 h-16 bg-[#050510] rounded-xl flex items-center justify-center shadow-lg">
                   <ServiceIcon size={32} className="text-white" />
                 </div>
                 <div>
@@ -74,7 +74,7 @@ export default function ServicesOverview() {
                   const BenefitIcon = benefit.icon;
                   return (
                     <div key={index} className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-linear-to-r from-indigo-500 to-blue-500 rounded-lg flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 bg-[#050510] rounded-lg flex items-center justify-center shrink-0">
                         <BenefitIcon size={16} className="text-white" />
                       </div>
                       <span className="text-white/90">{benefit.text}</span>
@@ -83,7 +83,7 @@ export default function ServicesOverview() {
                 })}
               </div>
 
-              <button className="bg-linear-to-r from-indigo-600 to-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all duration-200">
+              <button className="bg-[#050510] text-white px-8 py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all duration-200">
                 Get Started
               </button>
             </div>
@@ -93,7 +93,7 @@ export default function ServicesOverview() {
               <div className="space-y-4">
                 {service.features.map((feature, index) => (
                   <div key={index} className="flex items-start space-x-3">
-                    <div className="w-6 h-6 bg-linear-to-r from-indigo-500 to-blue-500 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-6 h-6 bg-[#050510] rounded-full flex items-center justify-center shrink-0 mt-0.5">
                       <div className="w-2 h-2 bg-white rounded-full" />
                     </div>
                     <span className="text-white/80">{feature}</span>

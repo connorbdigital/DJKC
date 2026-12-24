@@ -156,7 +156,7 @@ export default function IndustriesPage() {
   const active = selected ? INDUSTRIES.find((i) => i.id === selected) : null;
 
   return (
-    <div className="min-h-screen bg-[#070714]">
+    <div className="min-h-screen bg-[#050510]">
       <Header />
       <main className="pt-24">
         {/* Hero */}

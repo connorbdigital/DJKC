@@ -798,6 +798,128 @@ export const masterServices = [
     ],
   },
   {
+    id: "answer-engine-optimisation",
+    title: "Answer Engine Optimisation (AEO)",
+    category: "Marketing",
+    icon: MessageSquare,
+    color: "from-violet-500 to-purple-500",
+    description:
+      "Win the answer box: featured snippets, knowledge panels and direct-answer results.",
+    detailedDescription:
+      "Answer Engine Optimisation makes your business the answer search gives. Short, factual, well-structured answers, backed by the schema and entity signals that help Google and AI assistants understand and quote you accurately. We start by auditing how you appear in answers today, then fix the gaps month by month. No placement can be promised - anyone promising one is inventing it - but every change is measured against the answers your customers actually ask.",
+    tiers: [
+      {
+        name: "AEO Audit & Roadmap",
+        priceDisplay: "£395",
+        price: 395,
+        period: "starting from",
+        popular: false,
+        discount: 0,
+        timeline: "2 weeks",
+        description:
+          "A complete picture of how you show up in answers, and a 90-day plan to fix it.",
+        features: [
+          "Hand-checked answer visibility across Google",
+          "Featured snippet & knowledge panel gaps",
+          "Competitor answer analysis",
+          "Schema & entity fixes, prioritised",
+          "90-day answer roadmap in plain English",
+        ],
+        idealFor: [
+          "Businesses invisible in answers",
+          "Local & service businesses",
+          "Before a website rebuild",
+          "Anyone starting with AEO",
+        ],
+      },
+      {
+        name: "AEO Retainer",
+        priceDisplay: "£795",
+        price: 795,
+        period: "monthly",
+        popular: true,
+        discount: 0,
+        timeline: "Ongoing",
+        description:
+          "Direct-answer content and technical fixes, shipped and measured every month.",
+        features: [
+          "Direct-answer content for snippets & panels",
+          "FAQ & schema implementation",
+          "Entity & knowledge panel upkeep",
+          "AI Overviews & AI Mode tracking",
+          "Monthly answer-visibility report",
+        ],
+        idealFor: [
+          "Ongoing answer visibility",
+          "Content-led businesses",
+          "Competitive local markets",
+          "Alongside an SEO retainer",
+        ],
+      },
+    ],
+  },
+  {
+    id: "generative-engine-optimisation",
+    title: "Generative Engine Optimisation (GEO)",
+    category: "Marketing",
+    icon: Bot,
+    color: "from-fuchsia-500 to-pink-500",
+    description:
+      "Get cited and recommended inside AI answers: ChatGPT, Gemini, Perplexity and AI Overviews.",
+    detailedDescription:
+      "Generative Engine Optimisation - AI visibility - works on the sources AI systems read: your llms.txt and structured data, factual content they can extract, and credible mentions on other sites. We audit what ChatGPT, Gemini, Perplexity and Google AI Overviews currently say about you, fix the machine-readable basics, then build the content and citations that earn a place in answers. No AI placement can be promised, but we remove every reason to be left out and report your citation share month by month.",
+    tiers: [
+      {
+        name: "GEO Audit & Roadmap",
+        priceDisplay: "£395",
+        price: 395,
+        period: "starting from",
+        popular: false,
+        discount: 0,
+        timeline: "2 weeks",
+        description:
+          "What the AI engines say about you today, quoted back to you, with a 90-day fix.",
+        features: [
+          "AI visibility audit: ChatGPT, Gemini, Perplexity, AI Overviews",
+          "Current AI descriptions of your business, checked by hand",
+          "llms.txt, robots & AI-crawler setup review",
+          "Citation gaps vs competitors",
+          "90-day AI visibility roadmap",
+        ],
+        idealFor: [
+          "Businesses AI answers ignore",
+          "Brands checking their AI reputation",
+          "Before a rebrand or launch",
+          "Anyone starting with GEO",
+        ],
+      },
+      {
+        name: "GEO Retainer",
+        priceDisplay: "£795",
+        price: 795,
+        period: "monthly",
+        popular: true,
+        discount: 0,
+        timeline: "Ongoing",
+        description:
+          "Extractable content, machine-readable upkeep and citation building, every month.",
+        features: [
+          "Factual content written to be cited by AI",
+          "llms.txt & structured-data upkeep",
+          "Third-party citation & mention building",
+          "Monthly AI citation-share report",
+          "Competitor AI visibility tracking",
+        ],
+        idealFor: [
+          "Ongoing AI visibility",
+          "E-commerce & product-led brands",
+          "Professional services",
+          "Alongside AEO and SEO retainers",
+        ],
+      },
+    ],
+  },
+  {
     id: "design-services",
     title: "Design & Creative Services",
     category: "Design",

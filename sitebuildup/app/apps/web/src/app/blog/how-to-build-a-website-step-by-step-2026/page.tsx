@@ -100,7 +100,7 @@ export default function HowToBuildAWebsitePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="how-to-build-a-website-step-by-step-2026"
         title="How to Build a Website in 2026: Complete Step-by-Step Guide for UK Businesses"

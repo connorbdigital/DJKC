@@ -99,7 +99,7 @@ export function ServiceSlideshowModal({
       onClick={onClose}
     >
       <div
-        className="bg-linear-to-br from-[#0a0a1e]/95 via-[#1a1a3e]/95 to-[#1a1245]/95 backdrop-blur-xl border border-white/20 rounded-3xl max-w-7xl w-full max-h-[95vh] overflow-y-auto shadow-2xl"
+        className="bg-[#050510]/95 backdrop-blur-xl border border-white/20 rounded-3xl max-w-7xl w-full max-h-[95vh] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Professional Header */}

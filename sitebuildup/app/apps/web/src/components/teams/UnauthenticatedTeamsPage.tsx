@@ -10,7 +10,7 @@ import {
 
 export default function UnauthenticatedTeamsPage() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <div className="text-center mb-16">
           <div className="inline-flex items-center space-x-2 bg-linear-to-r from-[#9333EA]/20 to-[#4F46E5]/20 border border-[#9333EA]/30 rounded-full px-4 py-2 mb-6">
@@ -56,13 +56,13 @@ export default function UnauthenticatedTeamsPage() {
             </div>
             <div className="text-center">
               <div className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                13
+                15
               </div>
               <div className="text-white/60 text-sm">Services</div>
             </div>
             <div className="text-center">
               <div className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                33
+                37
               </div>
               <div className="text-white/60 text-sm">Published prices</div>
             </div>

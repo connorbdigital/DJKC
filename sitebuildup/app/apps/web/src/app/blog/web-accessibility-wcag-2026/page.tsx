@@ -7,7 +7,7 @@ import { Calendar, User, Clock, ArrowLeft, Share2 } from "lucide-react";
 
 export default function WebAccessibilityBlog() {
   return (
-    <div className="min-h-screen bg-[#070714]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="web-accessibility-wcag-2026"
         title="Web Accessibility in 2026: WCAG 2.2 Compliance Made Simple"

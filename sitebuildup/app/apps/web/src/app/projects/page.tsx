@@ -203,7 +203,7 @@ export default function ProjectsPage() {
 
   if (userLoading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="text-white text-xl">Loading...</div>
       </div>
     );
@@ -211,7 +211,7 @@ export default function ProjectsPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] flex items-center justify-center">
+      <div className="min-h-screen bg-[#050510] flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white mb-4">Authentication Required</h1>
           <p className="text-white/60 mb-6">Please sign in to access project management</p>
@@ -227,7 +227,7 @@ export default function ProjectsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
@@ -317,10 +317,10 @@ export default function ProjectsPage() {
                   onChange={(e) => setFilterStatus(e.target.value)}
                   className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
                 >
-                  <option value="all" className="bg-[#1a0d30] text-white">All Projects</option>
-                  <option value="active" className="bg-[#1a0d30] text-white">Active</option>
-                  <option value="completed" className="bg-[#1a0d30] text-white">Completed</option>
-                  <option value="on_hold" className="bg-[#1a0d30] text-white">On Hold</option>
+                  <option value="all" className="bg-[#050510] text-white">All Projects</option>
+                  <option value="active" className="bg-[#050510] text-white">Active</option>
+                  <option value="completed" className="bg-[#050510] text-white">Completed</option>
+                  <option value="on_hold" className="bg-[#050510] text-white">On Hold</option>
                 </select>
               </div>
 
@@ -724,9 +724,9 @@ export default function ProjectsPage() {
                     onChange={(e) => setProjectForm({ ...projectForm, priority: e.target.value })}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
                   >
-                    <option value="low" className="bg-[#1a0d30] text-white">Low</option>
-                    <option value="medium" className="bg-[#1a0d30] text-white">Medium</option>
-                    <option value="high" className="bg-[#1a0d30] text-white">High</option>
+                    <option value="low" className="bg-[#050510] text-white">Low</option>
+                    <option value="medium" className="bg-[#050510] text-white">Medium</option>
+                    <option value="high" className="bg-[#050510] text-white">High</option>
                   </select>
                 </div>
                 <div>
@@ -820,9 +820,9 @@ export default function ProjectsPage() {
                   className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
                   required
                 >
-                  <option value="" className="bg-[#1a0d30] text-white">Select a project</option>
+                  <option value="" className="bg-[#050510] text-white">Select a project</option>
                   {projects.map(project => (
-                    <option key={project.id} value={project.id} className="bg-[#1a0d30] text-white">
+                    <option key={project.id} value={project.id} className="bg-[#050510] text-white">
                       {project.name}
                     </option>
                   ))}
@@ -857,9 +857,9 @@ export default function ProjectsPage() {
                     onChange={(e) => setTaskForm({ ...taskForm, priority: e.target.value })}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
                   >
-                    <option value="low" className="bg-[#1a0d30] text-white">Low</option>
-                    <option value="medium" className="bg-[#1a0d30] text-white">Medium</option>
-                    <option value="high" className="bg-[#1a0d30] text-white">High</option>
+                    <option value="low" className="bg-[#050510] text-white">Low</option>
+                    <option value="medium" className="bg-[#050510] text-white">Medium</option>
+                    <option value="high" className="bg-[#050510] text-white">High</option>
                   </select>
                 </div>
                 <div>
@@ -869,9 +869,9 @@ export default function ProjectsPage() {
                     onChange={(e) => setTaskForm({ ...taskForm, status: e.target.value })}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
                   >
-                    <option value="todo" className="bg-[#1a0d30] text-white">To Do</option>
-                    <option value="in_progress" className="bg-[#1a0d30] text-white">In Progress</option>
-                    <option value="completed" className="bg-[#1a0d30] text-white">Completed</option>
+                    <option value="todo" className="bg-[#050510] text-white">To Do</option>
+                    <option value="in_progress" className="bg-[#050510] text-white">In Progress</option>
+                    <option value="completed" className="bg-[#050510] text-white">Completed</option>
                   </select>
                 </div>
               </div>

@@ -5,8 +5,8 @@ export default function CtaSection() {
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 relative">
       <div className="max-w-7xl mx-auto">
-        <div className="backdrop-blur-xl bg-linear-to-r from-indigo-900/50 to-blue-900/50 border border-white/20 rounded-2xl p-8 lg:p-12 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-linear-to-br from-indigo-600/20 via-transparent to-blue-600/20" />
+        <div className="backdrop-blur-xl bg-[#050510] border border-white/20 rounded-2xl p-8 lg:p-12 text-center relative overflow-hidden">
+          <div className="absolute inset-0 bg-[#050510] via-transparent to-blue-600/20" />
 
           <div className="relative z-10">
             <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">
@@ -23,7 +23,7 @@ export default function CtaSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 mb-12">
-              <button className="group bg-linear-to-r from-indigo-600 to-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all duration-200 flex items-center space-x-2 shadow-lg">
+              <button className="group bg-[#050510] text-white px-8 py-4 rounded-lg font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all duration-200 flex items-center space-x-2 shadow-lg">
                 <span>Start Your Automation</span>
                 <ArrowRight
                   size={20}

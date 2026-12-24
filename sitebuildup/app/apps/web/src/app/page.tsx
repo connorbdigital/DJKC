@@ -550,7 +550,7 @@ function Hero() {
         {/* No client strip: only facts a reader can check. */}
         <div className="w-full">
           <p className="text-white/15 text-xs tracking-[0.18em] uppercase">
-            13 services · 33 published prices · trading since 2019
+            15 services · 37 published prices · trading since 2019
           </p>
         </div>
 
@@ -1057,17 +1057,17 @@ function Comparison() {
 
 // ─── PRICING ─────────────────────────────────────────────────────────────────
 function Pricing() {
-  const [activeTab, setActiveTab] = useState("web");
+  const [activeTab, setActiveTab] = useState("web-development");
   const [showBundles, setShowBundles] = useState(false);
 
   // Compact curated tabs — one service shown at a time instead of 20+
   // stacked sections (audit: homepage pricing required excessive scrolling).
   const tabs = [
-    { id: "web", label: "🌐 Websites" },
-    { id: "mobile", label: "📱 Apps" },
-    { id: "ai", label: "🤖 AI Automation" },
-    { id: "seo", label: "📈 SEO" },
-    { id: "ecommerce", label: "🛒 E-Commerce" },
+    { id: "web-development", label: "🌐 Websites" },
+    { id: "mobile-app-development", label: "📱 Apps" },
+    { id: "ai-chatbot-integration", label: "🤖 AI Automation" },
+    { id: "seo-marketing", label: "📈 SEO" },
+    { id: "ecommerce-development", label: "🛒 E-Commerce" },
   ];
 
   const activeService = ALL_SERVICES.find((s) => s.id === activeTab);
@@ -1731,7 +1731,7 @@ function Contact() {
                       }
                       className="w-full px-4 py-3 bg-white/5 border border-white/8 rounded-xl text-white text-sm focus:outline-hidden focus:border-[#9333EA]/40 transition-all"
                     >
-                      <option value="" className="bg-[#0d0d20]">
+                      <option value="" className="bg-[#050510]">
                         Select a service...
                       </option>
                       {[
@@ -1743,7 +1743,7 @@ function Contact() {
                         "Business Automation",
                         "Not sure yet",
                       ].map((s) => (
-                        <option key={s} value={s} className="bg-[#0d0d20]">
+                        <option key={s} value={s} className="bg-[#050510]">
                           {s}
                         </option>
                       ))}

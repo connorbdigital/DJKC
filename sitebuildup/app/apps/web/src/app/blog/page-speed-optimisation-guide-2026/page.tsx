@@ -84,7 +84,7 @@ export default function PageSpeedGuidePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="page-speed-optimisation-guide-2026"
         title="Page Speed Optimisation Guide 2026: How to Score 90+ on Google PageSpeed"

@@ -1,5 +1,7 @@
 // @ts-nocheck
 "use client";
+import ServiceSchema from "@/components/seo/ServiceSchema";
+
 
 import PricingCalculator from "@/components/PricingCalculator";
 import ServicePricingSection from "@/components/Pricing/ServicePricingSection";
@@ -22,11 +24,12 @@ import CtaSection from "@/components/mobile-apps/CtaSection";
 import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function MobileAppsPage() {
-  const mobileService = ALL_SERVICES.find((s) => s.id === "mobile");
+  const mobileService = ALL_SERVICES.find((s) => s.id === "mobile-app-development");
   const pwaService = ALL_SERVICES.find((s) => s.id === "pwa");
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
+      <ServiceSchema serviceId="mobile-app-development" url="https://sitebuildup.co.uk/services/mobile-apps" />
       <HeroSection />
       <AppDemosSection appDemos={appDemos} />
       <PlatformStrategySection />

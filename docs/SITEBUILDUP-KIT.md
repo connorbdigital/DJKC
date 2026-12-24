@@ -1,12 +1,12 @@
 # The SiteBuildup kit
 
-31 routes with their own head · 13 services and 33 tiers in one price list · robots.txt, sitemap.xml and llms.txt. Address: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom.
+31 routes with their own head · 15 services and 37 tiers in one price list · robots.txt, sitemap.xml and llms.txt. Address: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom.
 
 ## What is in it
 
 | File | What it does | Where it goes |
 | --- | --- | --- |
-| `src/data/business.ts` | One identity, one price list: 13 services, 33 tiers | the Anything project, replacing the scattered prices |
+| `src/data/business.ts` | One identity, one price list: 15 services, 37 tiers | the Anything project, replacing the scattered prices |
 | `src/data/routes.ts` | Every route with its own title and description | the router, so each page serves its own head |
 | `src/data/legal.ts` | Privacy, terms and cookies, written from the config | `/privacy`, `/terms`, `/cookies` |
 | `robots.txt` | Allows the AI crawlers by name, points at the sitemap | the site root — **already served**; keep it |
@@ -21,6 +21,8 @@
 | Mobile App Development | Mobile App Add-On £1,595 per project<br>Custom Mobile App £6,995 per project | £1,595 |
 | AI Chatbot Integration | Basic Chatbot £395 per project<br>Advanced Chatbot £995 per project | £395 |
 | SEO & Digital Marketing | SEO Monthly Retainer £499 per month<br>Google Ads Management £240 per month<br>Social Media Management £280 per month | £240 |
+| Answer Engine Optimisation (AEO) | AEO Audit & Roadmap £395 one-off<br>AEO Retainer £795 per month | £395 |
+| Generative Engine Optimisation (GEO) | GEO Audit & Roadmap £395 one-off<br>GEO Retainer £795 per month | £395 |
 | E-Commerce Development | E-Commerce Website £1,995 one-off<br>Professional Store £4,995 one-off<br>Enterprise Store £9,995 one-off | £1,995 |
 | Automation Workflows | Basic Automation £315 per project<br>Advanced Automation £795 per project | £315 |
 | Backend Development | Basic Backend £795 per project<br>Advanced Backend £1,595 per project | £795 |

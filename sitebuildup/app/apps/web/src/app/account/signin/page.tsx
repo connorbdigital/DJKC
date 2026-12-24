@@ -49,7 +49,7 @@ export default function SignInPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#050510] flex items-center justify-center p-6">
       <div className="w-full max-w-md">
         {/* Glassmorphism container */}
         <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 shadow-2xl">

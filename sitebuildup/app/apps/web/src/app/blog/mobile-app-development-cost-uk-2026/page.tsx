@@ -8,7 +8,7 @@ import { Clock, Calendar, Smartphone, CheckCircle } from "lucide-react";
 
 export default function MobileAppCostUKPage() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="mobile-app-development-cost-uk-2026"
         title="Mobile App Development Cost UK 2026: £4,997 to £50,000+ Explained"

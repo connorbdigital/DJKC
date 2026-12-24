@@ -9,7 +9,7 @@ import { Scale, TrendingUp } from "lucide-react";
 
 export default function ComparisonPage() {
   return (
-    <div className="min-h-screen bg-[#070714]">
+    <div className="min-h-screen bg-[#050510]">
       <Header />
 
       <div className="pt-32 pb-20 px-4 sm:px-6">

@@ -77,7 +77,7 @@ export default function WhatsAppWidget({ phone = "447842630368" }) {
             bottom: "70px",
             right: "0",
             width: "220px",
-            background: "#0f0f20",
+            background: "#050510",
             border: "1px solid rgba(37,211,102,0.3)",
             borderRadius: "16px 16px 4px 16px",
             padding: "12px 14px",
@@ -135,7 +135,7 @@ export default function WhatsAppWidget({ phone = "447842630368" }) {
             bottom: "70px",
             right: "0",
             width: "320px",
-            background: "#0f0f20",
+            background: "#050510",
             border: "1px solid rgba(255,255,255,0.12)",
             borderRadius: "20px",
             overflow: "hidden",
@@ -371,7 +371,7 @@ export default function WhatsAppWidget({ phone = "447842630368" }) {
           height: "56px",
           borderRadius: "50%",
           background: open
-            ? "#0f0f20"
+            ? "#050510"
             : "linear-gradient(135deg, #25D366, #128C7E)",
           border: "none",
           cursor: "pointer",

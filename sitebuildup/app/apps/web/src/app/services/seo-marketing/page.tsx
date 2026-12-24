@@ -1,5 +1,7 @@
 // @ts-nocheck
 "use client";
+import ServiceSchema from "@/components/seo/ServiceSchema";
+
 import { useState } from "react";
 import PricingCalculator from "@/components/PricingCalculator";
 import ServicePricingSection from "@/components/Pricing/ServicePricingSection";
@@ -21,10 +23,11 @@ import { ProofSection } from "@/components/case-studies/ProofSection";
 
 export default function SEOMarketingPage() {
   const [selectedService, setSelectedService] = useState("seo");
-  const seoService = ALL_SERVICES.find((s) => s.id === "seo");
+  const seoService = ALL_SERVICES.find((s) => s.id === "seo-marketing");
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
+      <ServiceSchema serviceId="seo-marketing" url="https://sitebuildup.co.uk/services/seo-marketing" />
       <HeroSection />
       <ServicesOverview
         serviceCategories={serviceCategories}

@@ -127,7 +127,7 @@ export default function AdminLiveChatPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070714] flex flex-col">
+    <div className="min-h-screen bg-[#050510] flex flex-col">
       <div className="border-b border-white/10 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-linear-to-br from-[#9333EA] to-[#4F46E5] flex items-center justify-center">

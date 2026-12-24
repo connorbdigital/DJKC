@@ -8,7 +8,7 @@ import RouteMeta from "@/components/RouteMeta";
 const SITE_TITLE =
   "SiteBuildUp | Website Design, Mobile Apps & AI Automation for UK Businesses — From £795";
 const SITE_DESCRIPTION =
-  "UK digital agency building conversion-focused websites from £795, e-commerce from £1,995, apps from £1,595 and AI automation from £395 — 13 services, 33 fixed-price tiers, all published. Book a free 30-minute call.";
+  "UK digital agency building conversion-focused websites from £795, e-commerce from £1,995, apps from £1,595 and AI automation from £395 — 15 services, 37 fixed-price tiers, all published. Book a free 30-minute call.";
 const SITE_KEYWORDS =
   "website design UK, web design agency UK, custom website development, small business website UK, mobile app development UK, app developers UK, React Native app developers, AI automation for business, AI automation agency UK, business process automation, e-commerce website development, Shopify developer UK, SEO services UK, local SEO UK, digital agency UK, website design cost UK";
 
@@ -17,6 +17,14 @@ export const metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
+  // Search Console / Bing Webmaster verification tags, rendered only when
+  // the env values are set (see "Go-live links" in sitebuildup/APP.md).
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
 };
 
 const LIGHT_THEME_CSS = `
@@ -25,6 +33,13 @@ const LIGHT_THEME_CSS = `
   :root {
     --font-heading: 'Space Grotesk', system-ui, sans-serif;
     --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* Bundle Builder theme tokens: flat #050510 ground, purple -> indigo accents */
+    --sb-bg: #050510;
+    --sb-accent: #9333EA;
+    --sb-accent-2: #4F46E5;
+    --sb-accent-3: #06B6D4;
+    --sb-card: rgba(255,255,255,0.03);
+    --sb-border: rgba(255,255,255,0.10);
   }
   body {
     font-family: var(--font-body);
@@ -38,6 +53,9 @@ const LIGHT_THEME_CSS = `
   ::-webkit-scrollbar-thumb { background: linear-gradient(135deg,#9333EA,#4F46E5); border-radius: 10px; border: 2px solid rgba(7,7,20,0.95); }
   * { scrollbar-width: thin; scrollbar-color: #9333EA rgba(7,7,20,0.95); }
   h1, h2, h3, h4, h5, h6, .font-heading { font-family: var(--font-heading); letter-spacing: -0.01em; }
+  h1, h2 { font-weight: 800; }
+  ::selection { background: #9333EA; color: #ffffff; }
+  :focus-visible { outline: 2px solid rgba(147,51,234,0.75); outline-offset: 2px; }
 
   [data-theme="light"] body { background: #f4f5fb; color: #0a0a1a; }
   [data-theme="light"] .bg-\\[\\#050510\\],

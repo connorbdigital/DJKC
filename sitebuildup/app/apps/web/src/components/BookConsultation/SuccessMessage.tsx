@@ -3,7 +3,7 @@ import { CheckCircle } from "lucide-react";
 
 export function SuccessMessage({ formData, services }) {
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#0f0f25] via-[#1a1a3e] to-[#0f0f25] pt-20">
+    <div className="min-h-screen bg-[#050510] pt-20">
       <div className="max-w-2xl mx-auto px-4 py-20">
         <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 text-center">
           <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-6" />
@@ -39,7 +39,7 @@ export function SuccessMessage({ formData, services }) {
               </p>
             </div>
           </div>
-          <div className="bg-linear-to-r from-blue-500/20 to-purple-500/20 rounded-lg p-4 mb-6">
+          <div className="bg-[#050510] rounded-lg p-4 mb-6">
             <p className="text-white font-semibold">What happens next?</p>
             <ul className="text-white/80 text-left mt-2 space-y-1 text-sm">
               <li>✅ You'll receive a confirmation email within 5 minutes</li>

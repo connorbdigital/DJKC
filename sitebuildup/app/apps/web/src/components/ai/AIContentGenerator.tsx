@@ -300,7 +300,7 @@ Company Context: Pro Web Services - A digital solutions company specializing in 
       </div>
 
       {/* Quick Templates */}
-      <div className="mt-8 p-6 bg-linear-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 rounded-xl">
+      <div className="mt-8 p-6 bg-[#050510] border border-blue-500/20 rounded-xl">
         <h3 className="text-white font-semibold mb-4 flex items-center">
           <Zap size={20} className="mr-2 text-blue-400" />
           Quick Templates

@@ -74,7 +74,7 @@ export default function ExitIntentPopup() {
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-xs z-[10000] flex items-center justify-center p-4 animate-fade-in">
-      <div className="bg-linear-to-br from-[#050510] via-[#1a0d30] to-[#050510] border-2 border-[#9333EA]/50 rounded-2xl max-w-lg w-full p-8 relative overflow-hidden shadow-2xl">
+      <div className="bg-[#050510] border-2 border-[#9333EA]/50 rounded-2xl max-w-lg w-full p-8 relative overflow-hidden shadow-2xl">
         {/* Animated Background Elements */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-[#9333EA]/20 rounded-full blur-3xl -z-10"></div>
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#4F46E5]/20 rounded-full blur-3xl -z-10"></div>

@@ -7,8 +7,8 @@
 const clients = [];
 const stats = [
   { value: "2019", label: "Founded" },
-  { value: "13", label: "Services" },
-  { value: "33", label: "Published prices" },
+  { value: "15", label: "Services" },
+  { value: "37", label: "Published prices" },
   { value: "£795", label: "Websites from" },
 ];
 

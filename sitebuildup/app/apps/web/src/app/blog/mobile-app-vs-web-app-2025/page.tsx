@@ -16,7 +16,7 @@ import {
 
 export default function BlogPost() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="mobile-app-vs-web-app-2025"
         title="Mobile App vs Web App in 2025: Which Should You Build First?"

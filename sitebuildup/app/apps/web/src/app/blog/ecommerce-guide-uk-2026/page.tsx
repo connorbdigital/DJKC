@@ -92,7 +92,7 @@ export default function EcommerceGuidePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#050510] via-[#0f0f25] to-[#1a0d30]">
+    <div className="min-h-screen bg-[#050510]">
       <BlogPostSchema
         slug="ecommerce-guide-uk-2026"
         title="E-commerce Guide 2026: How to Launch an Online Store That Actually Sells"

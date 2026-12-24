@@ -1,7 +1,7 @@
 // @ts-nocheck
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-black via-[#1a1a2e] to-[#16213e] text-white">
+    <div className="min-h-screen bg-linear-to-br from-black via-[#050510] to-[#050510] text-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
         <div className="text-center mb-12">
           <h1 className="text-3xl sm:text-5xl font-bold mb-6 bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
