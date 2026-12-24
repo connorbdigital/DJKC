@@ -1,4 +1,7 @@
-export const metadata = {
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+
+export const metadata: Metadata = {
   title: "Services & Pricing — Web, Apps, AI, SEO, AEO & GEO | SiteBuildUp",
   description:
     "15 services with published fixed prices: websites from £795, e-commerce from £1,995, AI automation from £395, SEO £499/month, AEO & GEO audits £395. Book a free 30-minute call.",
@@ -12,6 +15,6 @@ export const metadata = {
   },
 };
 
-export default function ServicesLayout({ children }) {
+export default function ServicesLayout({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }

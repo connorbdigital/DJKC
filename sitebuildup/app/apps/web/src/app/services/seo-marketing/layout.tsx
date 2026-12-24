@@ -1,4 +1,7 @@
-export const metadata = {
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+
+export const metadata: Metadata = {
   title: "SEO & Digital Marketing from £499/month | SiteBuildUp",
   description:
     "SEO retainer £499/month: keyword research, on-page optimisation, backlinks and monthly reporting. Google Ads management from £240/month and social media management from £280/month.",
@@ -12,6 +15,6 @@ export const metadata = {
   },
 };
 
-export default function SeoMarketingLayout({ children }) {
+export default function SeoMarketingLayout({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }

@@ -1,4 +1,7 @@
-export const metadata = {
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+
+export const metadata: Metadata = {
   title: "Mobile App Development from £1,595 | SiteBuildUp",
   description:
     "iOS and Android apps: mobile app add-on from £1,595, custom mobile apps from £6,995. Fixed-price quotes confirmed before work starts, UK-based developers.",
@@ -12,6 +15,6 @@ export const metadata = {
   },
 };
 
-export default function MobileAppsLayout({ children }) {
+export default function MobileAppsLayout({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }

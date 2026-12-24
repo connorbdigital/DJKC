@@ -1,4 +1,7 @@
-export const metadata = {
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+
+export const metadata: Metadata = {
   title: "E-Commerce Development from £1,995 | SiteBuildUp",
   description:
     "Online stores from £1,995: professional stores £4,995, enterprise stores £9,995. Checkout, payments, stock and SEO set up for you, fixed UK prices.",
@@ -12,6 +15,6 @@ export const metadata = {
   },
 };
 
-export default function EcommerceLayout({ children }) {
+export default function EcommerceLayout({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }

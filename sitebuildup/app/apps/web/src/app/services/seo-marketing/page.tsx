@@ -1,5 +1,5 @@
-"use client";
 // @ts-nocheck
+"use client";
 import ServiceSchema from "@/components/seo/ServiceSchema";
 
 import { useState } from "react";
