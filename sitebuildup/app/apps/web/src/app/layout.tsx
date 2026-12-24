@@ -4,6 +4,7 @@ import UnifiedChat from "@/components/UnifiedChat";
 import ExitIntentNewsletter from "@/components/ExitIntentNewsletter";
 import BundleBuilderPopout from "@/components/BundleBuilderPopout";
 import RouteMeta from "@/components/RouteMeta";
+import type { Viewport } from "next";
 
 const SITE_TITLE =
   "SiteBuildUp | Website Design, Mobile Apps & AI Automation for UK Businesses — From £795";
@@ -25,6 +26,17 @@ export const metadata = {
       ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
       : undefined,
   },
+};
+
+// Proper App Router viewport export. A hand-written <meta name="viewport">
+// inside a manual <head> is ignored by Next.js, which left phones rendering
+// at desktop width ("squashed" layout). This export is what makes the
+// browser use the device width.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#9333EA",
 };
 
 const LIGHT_THEME_CSS = `
@@ -141,15 +153,12 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=5"
-        />
+        {/* viewport + theme-color are emitted by Next from the `viewport`
+            export above — do not hand-write those meta tags here. */}
         <title>{SITE_TITLE}</title>
         <meta name="description" content={SITE_DESCRIPTION} />
         <meta name="keywords" content={SITE_KEYWORDS} />
         <meta name="author" content="SiteBuildUp" />
-        <meta name="theme-color" content="#9333EA" />
         <meta
           name="robots"
           content="index, follow, max-snippet:-1, max-image-preview:large"

@@ -536,7 +536,7 @@ export default function UnifiedChat() {
           setIsOpen(true);
           setShowBadge(false);
         }}
-        className="fixed bottom-6 left-6 z-[140] w-14 h-14 rounded-2xl bg-linear-to-br from-[#9333EA] to-[#4F46E5] flex items-center justify-center shadow-2xl shadow-purple-900/50 hover:scale-105 transition-all group"
+        className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-[140] w-14 h-14 rounded-2xl bg-linear-to-br from-[#9333EA] to-[#4F46E5] flex items-center justify-center shadow-2xl shadow-purple-900/50 hover:scale-105 transition-all group"
         aria-label="Open chat"
       >
         <MessageCircle size={24} className="text-white" />
@@ -558,8 +558,8 @@ export default function UnifiedChat() {
       {/* Chat window */}
       {isOpen && (
         <div
-          className={`fixed left-6 z-[149] w-[360px] flex flex-col rounded-2xl shadow-2xl border border-white/10 transition-all duration-300 ${
-            isMinimized ? "bottom-24 h-14" : "bottom-24 h-[520px]"
+          className={`fixed left-4 right-4 bottom-4 sm:left-6 sm:right-auto sm:bottom-24 sm:w-[360px] z-[149] flex flex-col rounded-2xl shadow-2xl border border-white/10 transition-all duration-300 ${
+            isMinimized ? "h-14" : "h-[72dvh] sm:h-[520px]"
           }`}
           style={{
             background: "rgba(7,7,20,0.97)",
