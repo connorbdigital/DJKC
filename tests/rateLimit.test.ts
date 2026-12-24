@@ -81,7 +81,7 @@ describe("the limiter", () => {
   });
 
   it("survives a nonsense configuration instead of dividing by zero", () => {
-    const limiter = createLimiter({ limit: 0, windowMs: 0 });
+    const limiter = createLimiter({ limit: 0, windowMs: 0 }, () => 0);
     expect(limiter.check("a").allowed).toBe(true);
     expect(limiter.check("a").allowed).toBe(false);
   });
