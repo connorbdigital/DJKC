@@ -5,11 +5,19 @@ import ExitIntentNewsletter from "@/components/ExitIntentNewsletter";
 import BundleBuilderPopout from "@/components/BundleBuilderPopout";
 import RouteMeta from "@/components/RouteMeta";
 import type { Viewport } from "next";
+import { BUSINESS } from "@/data/business";
+import {
+  SERVICE_COUNT,
+  TIER_COUNT,
+  WEBSITE_FROM,
+  fromPrice,
+  gbp,
+} from "@/data/priceList";
 
-const SITE_TITLE =
-  "SiteBuildUp | Website Design, Mobile Apps & AI Automation for UK Businesses — From £795";
-const SITE_DESCRIPTION =
-  "UK digital agency building conversion-focused websites from £795, e-commerce from £1,995, apps from £1,595 and AI automation from £395 — 15 services, 37 fixed-price tiers, all published. Book a free 30-minute call.";
+/* Title and description derive from the canonical price list, so they can
+   never drift from what /pricing shows. */
+const SITE_TITLE = `Website Design, Mobile Apps & AI Automation UK — From ${gbp(WEBSITE_FROM)} | SiteBuildUp`;
+const SITE_DESCRIPTION = `${SERVICE_COUNT} services & ${TIER_COUNT} published prices: websites from ${gbp(WEBSITE_FROM)}, apps from ${gbp(fromPrice("mobile-app-development"))}, AI from ${gbp(fromPrice("ai-chatbot-integration"))}, e-commerce ${gbp(fromPrice("ecommerce-development"))}+. Fixed prices, no hourly billing. Book a free strategy call.`;
 const SITE_KEYWORDS =
   "website design UK, web design agency UK, custom website development, small business website UK, mobile app development UK, app developers UK, React Native app developers, AI automation for business, AI automation agency UK, business process automation, e-commerce website development, Shopify developer UK, SEO services UK, local SEO UK, digital agency UK, website design cost UK";
 
@@ -104,19 +112,34 @@ const LIGHT_THEME_CSS = `
 export default function RootLayout({ children }) {
   // Branded social share image (PNG, 1200x630) — social platforms require
   // raster images; SVG is not supported for og:image.
-  const ogImageUrl =
-    "/anything-uploads/2cd50fb8-9f09-430d-94c4-e08b3968c5c3.jpg";
+  /* A committed, owned asset: the Anything-uploads file this used to name is
+     deliberately not in the repository (client uploads stay in the zip), so on
+     Vercel the share image was a 404. */
+  const ogImageUrl = "/og-sitebuildup.png";
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const fbPixelId = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": "https://sitebuildup.co.uk/#organization",
     name: "SiteBuildUp",
     description:
-      "UK digital agency specialising in custom website design, mobile app development, AI automation, e-commerce and SEO marketing.",
+      "UK-based digital agency offering website design, mobile app development, AI chatbots and automation, SEO, e-commerce and branding at published fixed prices — websites from £795, no hourly billing.",
     url: "https://sitebuildup.co.uk",
-    telephone: "+447842630368",
+    logo: "https://sitebuildup.co.uk/icon.png",
+    sameAs: [BUSINESS.social.linkedin],
+    knowsAbout: [
+      "Website design",
+      "Mobile app development",
+      "AI chatbots and automation",
+      "SEO",
+      "E-commerce development",
+      "Branding and logo design",
+      "Social media marketing",
+      "Business automation",
+    ],
+    telephone: BUSINESS.phone,
     email: "hello@sitebuildup.co.uk",
     address: {
       "@type": "PostalAddress",
@@ -127,11 +150,9 @@ export default function RootLayout({ children }) {
     },
     areaServed: ["GB", "US", "AU", "CA", "IE"],
     priceRange: "££",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "200",
-    },
+    /* No aggregateRating: there is no sourced review score yet, and schema
+       must not claim what the page does not show. Add it when real reviews
+       exist — never before. */
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -147,6 +168,19 @@ export default function RootLayout({ children }) {
     "@type": "WebSite",
     name: "SiteBuildUp",
     url: "https://sitebuildup.co.uk",
+    inLanguage: "en-GB",
+    publisher: { "@id": "https://sitebuildup.co.uk/#organization" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "SiteBuildUp services",
+      itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Design", url: "https://sitebuildup.co.uk/website-design" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development", url: "https://sitebuildup.co.uk/mobile-apps" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Chatbot Integration", url: "https://sitebuildup.co.uk/ai-services" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO Services", url: "https://sitebuildup.co.uk/seo" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "E-commerce Development", url: "https://sitebuildup.co.uk/ecommerce" } },
+      ],
+    },
   };
 
   return (

@@ -50,11 +50,36 @@ import {
 } from "@/data/allServicesPricing";
 
 /* No count-up hook any more: the counters it animated were invented figures.
-   The hero strip below renders METRICS from data/business.ts, statically. */
+   The hero strip below renders counts derived from priceList.ts, statically. */
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
-import { fromPrice } from "@/data/priceList";
-import { METRICS } from "@/data/business";
+import {
+  fromPrice,
+  PRICE_LIST,
+  SERVICE_COUNT,
+  TIER_COUNT,
+  WEBSITE_FROM,
+  gbp,
+} from "@/data/priceList";
+import { BUSINESS } from "@/data/business";
+
+const WEB_TIERS = PRICE_LIST.find((s) => s.id === "web-development")?.tiers ?? [];
+
+/* Hero facts are read off the canonical price list, not typed: the strip used
+   to say "6 core services" long after the list grew to fifteen. */
+const HERO_FACTS = [
+  { value: String(BUSINESS.foundedYear), suffix: "", label: "Founded" },
+  { value: String(SERVICE_COUNT), suffix: "", label: "Fixed-price services" },
+  { value: String(TIER_COUNT), suffix: "", label: "Published price tiers" },
+  { value: "30", suffix: "", label: "Min free strategy call" },
+];
+
+/* The canonical service names as one list, for the direct-answer passage in
+   the services section: what the agency is and what it sells, said first. */
+const SERVICE_LIST_TEXT = (() => {
+  const names = PRICE_LIST.map((service) => service.name);
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+})();
 
 const SERVICES = [
   {
@@ -80,7 +105,7 @@ const SERVICES = [
     icon: Bot,
     gradient: "from-[#9333EA] to-[#4F46E5]",
     title: "AI Automation",
-    desc: "Save 20+ hours a week with intelligent business automation.",
+    desc: "Automate repetitive admin, enquiries and follow-ups — built around your workflows.",
     from: fromPrice("ai-chatbot-integration"),
     href: "/services/ai-automation",
   },
@@ -158,7 +183,7 @@ const PROCESS = [
 const FAQS = [
   {
     q: "How much does a website cost?",
-    a: "Our websites start from £795 for a clean 5-page site and go to £5,995+ for enterprise builds with e-commerce and complex integrations. Every project gets a fixed-price quote — what we quote is what you pay.",
+    a: `Every website tier is published before you enquire: ${WEB_TIERS.map((t) => `${t.name.toLowerCase()} ${gbp(t.price)}`).join(", ")}. Every project gets a fixed-price quote before work starts — what we quote is what you pay.`,
   },
   {
     q: "How long will my project take?",
@@ -177,8 +202,8 @@ const FAQS = [
     a: "Every project includes a post-launch support period (1–12 months depending on tier). We also offer monthly maintenance retainers for ongoing peace of mind.",
   },
   {
-    q: "Do you work with businesses outside Manchester?",
-    a: "Absolutely. We work with clients all across the UK and internationally. Everything runs smoothly via video calls, Slack and our client portal.",
+    q: "Do you work with businesses outside London?",
+    a: "Yes. Our studio is in London, and we work with clients across the UK and internationally. Everything runs smoothly via video calls, Slack and our client portal.",
   },
   {
     q: "How do I know I'll get a real return on my investment?",
@@ -484,18 +509,19 @@ function Hero() {
 
         {/* Headline */}
         <h1 className="text-4xl sm:text-7xl lg:text-[88px] font-black text-white leading-[1.02] sm:leading-[0.88] tracking-[-0.025em] mb-7 max-w-5xl">
-          Websites, apps &amp;
+          Websites, apps &amp; AI
           <br />
           <span className="bg-linear-to-br from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
-            AI that pays for itself.
+            for UK businesses.
           </span>
         </h1>
 
         {/* Subline */}
-        <p className="text-lg sm:text-xl lg:text-2xl text-white/60 max-w-2xl mb-3 leading-relaxed font-light">
-          Fixed prices from <span className="text-white/80">£795</span>.{" "}
-          <span className="text-white/80">1-week delivery available</span>. No
-          hourly billing, ever — what we quote is what you pay.
+        <p className="text-lg sm:text-xl lg:text-2xl text-white/70 max-w-2xl mb-3 leading-relaxed font-light">
+          Fixed prices, published upfront — websites from{" "}
+          <span className="text-white/90">{gbp(WEBSITE_FROM)}</span>, apps, AI
+          automation, SEO and e-commerce across {SERVICE_COUNT} services, with
+          no hourly billing, ever. What we quote is what you pay.
         </p>
 
         {/* Guarantee claim */}
@@ -548,7 +574,7 @@ function Hero() {
         {/* Fact strip — METRICS from data/business.ts: only numbers the owner can
             verify, rendered as final values, not animated from invented ones. */}
         <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 mb-14">
-          {METRICS.map((m) => (
+          {HERO_FACTS.map((m) => (
             <div
               key={m.label}
               className="bg-white/3 border border-white/6 rounded-2xl p-5 sm:p-6 hover:bg-white/5 transition-all"
@@ -557,7 +583,7 @@ function Hero() {
                 {m.value}
                 {m.suffix}
               </div>
-              <div className="text-white/30 text-xs sm:text-sm mt-1">
+              <div className="text-white/60 text-xs sm:text-sm mt-1">
                 {m.label}
               </div>
             </div>
@@ -566,15 +592,16 @@ function Hero() {
 
         {/* No client strip: only facts a reader can check. */}
         <div className="w-full">
-          <p className="text-white/15 text-xs tracking-[0.18em] uppercase">
-            15 services · 37 published prices · trading since 2019
+          <p className="text-white/50 text-xs tracking-[0.18em] uppercase">
+            {SERVICE_COUNT} services · {TIER_COUNT} published prices · trading
+            since {BUSINESS.foundedYear}
           </p>
         </div>
 
         {/* Scroll indicator */}
         <button
           onClick={() => go("services")}
-          className="mt-14 flex flex-col items-center gap-2 text-white/15 hover:text-white/35 transition-colors mx-auto"
+          className="mt-14 flex flex-col items-center gap-2 text-white/15 hover:text-white/65 transition-colors mx-auto"
         >
           <div className="w-px h-10 bg-linear-to-b from-transparent to-white/20" />
           <ChevronDown className="w-4 h-4" />
@@ -616,11 +643,28 @@ function useScrollAnimation() {
 // ─── SERVICES ────────────────────────────────────────────────────────────────
 function Services() {
   const { visibleCards, cardRefs } = useScrollAnimation();
+  /* The six flagship cards above are the way in; the other nine canonical
+     services get a compact row underneath, so "15 services" is true on the
+     surface and not just in the copy beside the heading. */
+  const featuredIds = [
+    "web-development",
+    "mobile-app-development",
+    "ai-chatbot-integration",
+    "seo-marketing",
+    "ecommerce-development",
+    "automation-workflows",
+  ];
+  const alsoAvailable = ALL_SERVICES.filter((s) => !featuredIds.includes(s.id)).map(
+    (s) => ({
+      ...s,
+      cheapest: s.tiers.reduce((lo, t) => (t.price < lo.price ? t : lo), s.tiers[0]),
+    })
+  );
 
   return (
     <section
       id="services"
-      className="py-24 px-4 sm:px-6 bg-[#050510] relative overflow-hidden"
+      className="py-24 sm:py-28 border-t border-white/5 px-4 sm:px-6 bg-[#050510] relative overflow-hidden"
     >
       {/* Background elements */}
       <div className="absolute inset-0 pointer-events-none">
@@ -642,20 +686,28 @@ function Services() {
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div>
-            <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+            <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
               Services
             </p>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[0.92]">
-              Everything you need
+              What services
               <br />
-              <span className="text-white/25">to grow online.</span>
+              <span className="text-white/55">do we offer?</span>
             </h2>
           </div>
-          <p className="text-white/35 max-w-sm text-sm leading-relaxed lg:text-right">
-            15 services and 37 fixed-price tiers. One team. What we quote
-            is what you pay.
+          <p className="text-white/65 max-w-sm text-sm leading-relaxed lg:text-right">
+            {SERVICE_COUNT} services and {TIER_COUNT} fixed-price tiers. One
+            team. What we quote is what you pay.
           </p>
         </div>
+
+        {/* Direct answer first: one self-contained passage saying what
+            SiteBuildUp is and what it sells, before the cards. */}
+        <p className="text-white/70 text-base leading-relaxed max-w-3xl mb-10">
+          SiteBuildUp is a UK-based digital agency offering {SERVICE_LIST_TEXT}.
+          Every service has a published fixed price before you enquire, and the
+          next step is a free 30-minute strategy call — no hourly billing, ever.
+        </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES.map((s, idx) => {
@@ -683,7 +735,7 @@ function Services() {
                   >
                     <Icon className="w-6 h-6 text-white" />
                   </div>
-                  <span className="text-white/20 text-xs font-mono">
+                  <span className="text-white/50 text-xs font-mono">
                     From £{s.from.toLocaleString()}
                     {s.fromSuffix ?? ""}
                   </span>
@@ -692,11 +744,11 @@ function Services() {
                   <h3 className="text-white font-bold text-lg mb-2">
                     {s.title}
                   </h3>
-                  <p className="text-white/35 text-sm leading-relaxed">
+                  <p className="text-white/65 text-sm leading-relaxed">
                     {s.desc}
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 text-white/20 group-hover:text-[#9333EA] transition-colors text-sm font-medium">
+                <div className="flex items-center gap-1.5 text-white/50 group-hover:text-[#9333EA] transition-colors text-sm font-medium">
                   Learn more{" "}
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -704,6 +756,29 @@ function Services() {
             );
           })}
         </div>
+
+        {alsoAvailable.length > 0 && (
+          <div className="mt-10">
+            <p className="text-white/50 text-xs font-bold tracking-[0.2em] uppercase text-center mb-4">
+              Also available — same fixed-price rule
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {alsoAvailable.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/3 border border-white/10 text-sm text-white/70 hover:text-white hover:border-[#9333EA]/50 transition-all"
+                >
+                  {s.name}
+                  <span className="text-white/50 text-xs">
+                    from {gbp(s.cheapest.price)}
+                    {s.cheapest.priceNote === "/month" ? "/mo" : ""}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           <a
@@ -727,19 +802,19 @@ function Services() {
 // ─── PROCESS ─────────────────────────────────────────────────────────────────
 function Process() {
   return (
-    <section className="py-24 bg-[#050510] relative overflow-hidden">
+    <section className="py-24 sm:py-28 border-t border-white/5 bg-[#050510] relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_35%_at_50%_100%,rgba(147,51,234,0.05),transparent)]" />
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-16">
-          <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+          <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             How It Works
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
-            Clear process.
+            What happens
             <br />
-            Delivered on time.
+            after you enquire?
           </h2>
-          <p className="text-white/35 max-w-md mx-auto text-sm">
+          <p className="text-white/65 max-w-md mx-auto text-sm">
             From your first call to launch day — here's exactly what working
             with us looks like.
           </p>
@@ -761,14 +836,14 @@ function Process() {
               </div>
               <div>
                 <h3 className="text-white font-bold text-sm mb-2">{title}</h3>
-                <p className="text-white/35 text-xs leading-relaxed">{desc}</p>
+                <p className="text-white/65 text-xs leading-relaxed">{desc}</p>
               </div>
             </div>
           ))}
         </div>
 
         <div className="mt-10 text-center">
-          <p className="text-white/25 text-sm mb-5">
+          <p className="text-white/55 text-sm mb-5">
             Most projects kick off within 5 business days of signing off.
           </p>
           <a
@@ -790,12 +865,12 @@ function FeaturedWork() {
      12 industries". A portfolio that has to invent its proof is worse than a
      portfolio with nothing in it, so it says what it has. */
   return (
-    <section id="work" className="py-24 bg-[#050510] relative overflow-hidden">
+    <section id="work" className="py-24 sm:py-28 border-t border-white/5 bg-[#050510] relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-[#9333EA]/10 blur-[100px] rounded-full pointer-events-none" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#9333EA]/10 border border-[#9333EA]/20 mb-4">
           <Rocket className="w-4 h-4 text-[#9333EA]" />
-          <span className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase">Our work</span>
+          <span className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase">Our work</span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
           Work we can{" "}
@@ -880,19 +955,20 @@ function ROICalc() {
   ];
 
   return (
-    <section id="roi" className="py-24 bg-[#050510] relative">
+    <section id="roi" className="py-24 sm:py-28 border-t border-white/5 bg-[#050510] relative">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(147,51,234,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(147,51,234,0.025)_1px,transparent_1px)] bg-[size:60px_60px]" />
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
-          <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+          <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             ROI Calculator
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
             See your potential return
           </h2>
-          <p className="text-white/35 text-sm max-w-lg mx-auto">
-            The UK's best digital agencies lead with data. Adjust the sliders to
-            estimate what better digital could do for your revenue.
+          <p className="text-white/65 text-sm max-w-lg mx-auto">
+            Adjust the sliders with your own numbers. This is rough maths, not
+            a promise — it assumes your conversion rate improves by half, and
+            what you actually get depends on your market, offer and traffic.
           </p>
         </div>
 
@@ -930,7 +1006,7 @@ function ROICalc() {
             <div className="bg-linear-to-br from-[#9333EA]/10 to-[#4F46E5]/5 border border-[#9333EA]/20 rounded-3xl p-7 flex-1">
               <div className="space-y-5">
                 <div>
-                  <div className="text-white/35 text-xs mb-1.5">
+                  <div className="text-white/65 text-xs mb-1.5">
                     Current monthly revenue
                   </div>
                   <div className="text-2xl font-black text-white">
@@ -938,20 +1014,20 @@ function ROICalc() {
                   </div>
                 </div>
                 <div>
-                  <div className="text-white/35 text-xs mb-1.5">
+                  <div className="text-white/65 text-xs mb-1.5">
                     Projected monthly revenue
                   </div>
                   <div className="text-4xl font-black text-[#10B981]">
                     £{Math.round(projRev).toLocaleString()}
                   </div>
-                  <div className="text-white/20 text-[10px] mt-1">
+                  <div className="text-white/50 text-[10px] mt-1">
                     Based on our average 50% conversion improvement
                   </div>
                 </div>
                 <div className="h-px bg-white/5" />
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <div className="text-white/35 text-xs mb-1">
+                    <div className="text-white/65 text-xs mb-1">
                       Extra annual revenue
                     </div>
                     <div className="text-xl font-black text-white">
@@ -959,7 +1035,7 @@ function ROICalc() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-white/35 text-xs mb-1">
+                    <div className="text-white/65 text-xs mb-1">
                       Estimated ROI
                     </div>
                     <div className="text-xl font-black text-[#9333EA]">
@@ -975,8 +1051,8 @@ function ROICalc() {
             >
               <Calendar className="w-4 h-4" /> Book a Free Strategy Call
             </a>
-            <p className="text-white/15 text-xs text-center">
-              No obligation. We'll show you exactly how to hit these numbers.
+            <p className="text-white/50 text-xs text-center">
+              Illustrative only — not a projection or a promise of results.
             </p>
           </div>
         </div>
@@ -992,21 +1068,21 @@ function ROICalc() {
 // ─── COMPARISON ──────────────────────────────────────────────────────────────
 function Comparison() {
   const Tick = () => <CheckCircle className="w-4 h-4 text-[#10B981] mx-auto" />;
-  const Cross = () => <X className="w-4 h-4 text-white/15 mx-auto" />;
+  const Cross = () => <X className="w-4 h-4 text-white/45 mx-auto" />;
   const cell = (v) =>
     v === true ? (
       <Tick />
     ) : v === false ? (
       <Cross />
     ) : (
-      <span className="text-white/25 text-xs block text-center">{v}</span>
+      <span className="text-white/55 text-xs block text-center">{v}</span>
     );
 
   return (
-    <section className="py-24 bg-[#050510]">
+    <section className="py-24 sm:py-28 border-t border-white/5 bg-[#050510]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
-          <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+          <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             Why Choose Us
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
@@ -1014,7 +1090,7 @@ function Comparison() {
             <br />
             or a big agency?
           </h2>
-          <p className="text-white/35 text-sm max-w-md mx-auto">
+          <p className="text-white/65 text-sm max-w-md mx-auto">
             Based on research into the UK digital agency market — here's how
             SiteBuildUp compares.
           </p>
@@ -1024,7 +1100,7 @@ function Comparison() {
           <div className="overflow-x-auto">
             <div className="min-w-[560px]">
           <div className="grid grid-cols-4 border-b border-white/5">
-            <div className="p-4 sm:p-5 text-white/25 text-xs font-medium">
+            <div className="p-4 sm:p-5 text-white/55 text-xs font-medium">
               Feature
             </div>
             <div className="p-4 sm:p-5 text-center bg-linear-to-b from-[#9333EA]/10 to-transparent">
@@ -1034,10 +1110,10 @@ function Comparison() {
               </div>
             </div>
             <div className="p-4 sm:p-5 text-center">
-              <div className="text-white/35 text-xs">Freelancer</div>
+              <div className="text-white/65 text-xs">Freelancer</div>
             </div>
             <div className="p-4 sm:p-5 text-center">
-              <div className="text-white/35 text-xs">Big Agency</div>
+              <div className="text-white/65 text-xs">Big Agency</div>
             </div>
           </div>
           {COMPARE_ROWS.map((r, i) => (
@@ -1064,7 +1140,7 @@ function Comparison() {
         </div>
 
         <div className="mt-8 text-center">
-          <p className="sm:hidden text-white/35 text-xs mb-4">
+          <p className="sm:hidden text-white/65 text-xs mb-4">
             Swipe sideways to see the full comparison →
           </p>
           <a
@@ -1087,11 +1163,11 @@ function Pricing() {
   // Compact curated tabs — one service shown at a time instead of 20+
   // stacked sections (audit: homepage pricing required excessive scrolling).
   const tabs = [
-    { id: "web-development", label: "🌐 Websites" },
-    { id: "mobile-app-development", label: "📱 Apps" },
-    { id: "ai-chatbot-integration", label: "🤖 AI Automation" },
-    { id: "seo-marketing", label: "📈 SEO" },
-    { id: "ecommerce-development", label: "🛒 E-Commerce" },
+    { id: "web-development", label: "Websites" },
+    { id: "mobile-app-development", label: "Apps" },
+    { id: "ai-chatbot-integration", label: "AI Automation" },
+    { id: "seo-marketing", label: "SEO" },
+    { id: "ecommerce-development", label: "E-Commerce" },
   ];
 
   const activeService = ALL_SERVICES.find((s) => s.id === activeTab);
@@ -1107,22 +1183,23 @@ function Pricing() {
   };
 
   return (
-    <section id="pricing" className="py-24 bg-[#050510]">
+    <section id="pricing" className="py-24 sm:py-28 border-t border-white/5 bg-[#050510]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
-          <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+          <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             Pricing
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
-            Every service.
+            How much
             <br />
             <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
-              Every budget.
+              does it cost?
             </span>
           </h2>
-          <p className="text-white/40 text-sm max-w-lg mx-auto mb-8">
-            Fixed pricing, no hidden fees. Pick a category — full price list on
-            the pricing page.
+          <p className="text-white/65 text-sm max-w-lg mx-auto mb-8">
+            Websites from {gbp(WEBSITE_FROM)} — starter, business and custom
+            tiers, all published. Every service lists its price the same way:
+            pick a category to compare, or open the full pricing page.
           </p>
           <div className="flex flex-wrap justify-center gap-2 mb-4">
             {tabs.map((tab) => (
@@ -1149,7 +1226,7 @@ function Pricing() {
                   : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white border border-white/10"
               }`}
             >
-              🎁 Bundles
+              Bundles
             </button>
           </div>
         </div>
@@ -1178,7 +1255,7 @@ function Pricing() {
                     <div className="text-4xl font-black text-white">
                       £{bundle.bundlePrice.toLocaleString()}
                     </div>
-                    <div className="text-white/30 text-xs line-through mb-1">
+                    <div className="text-white/60 text-xs line-through mb-1">
                       £{bundle.originalPrice.toLocaleString()}
                     </div>
                   </div>
@@ -1196,7 +1273,7 @@ function Pricing() {
                       </li>
                     ))}
                   </ul>
-                  <p className="text-white/30 text-xs mb-4">
+                  <p className="text-white/60 text-xs mb-4">
                     ⏱ {bundle.deliveryWeeks} weeks delivery
                   </p>
                   <a
@@ -1286,7 +1363,7 @@ function Pricing() {
                         </span>
                       </div>
                       {tier.timeline && (
-                        <p className="text-white/35 text-xs mb-3">
+                        <p className="text-white/65 text-xs mb-3">
                           ⏱ {tier.timeline}
                         </p>
                       )}
@@ -1301,7 +1378,7 @@ function Pricing() {
                           </div>
                         ))}
                         {tier.features.length > 6 && (
-                          <p className="text-white/30 text-xs">
+                          <p className="text-white/60 text-xs">
                             +{tier.features.length - 6} more included
                           </p>
                         )}
@@ -1407,11 +1484,11 @@ function Blog() {
   ];
 
   return (
-    <section id="blog" className="py-24 bg-[#050510]">
+    <section id="blog" className="py-24 sm:py-28 border-t border-white/5 bg-[#050510]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+            <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
               Insights
             </p>
             <h2 className="text-3xl sm:text-5xl font-black text-white">
@@ -1420,7 +1497,7 @@ function Blog() {
           </div>
           <a
             href="/blog"
-            className="flex items-center gap-2 text-white/30 hover:text-white text-sm font-medium transition-colors shrink-0"
+            className="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors shrink-0"
           >
             All articles <ArrowRight className="w-4 h-4" />
           </a>
@@ -1446,7 +1523,7 @@ function Blog() {
                   <span className="text-[10px] font-bold text-[#9333EA] bg-[#9333EA]/10 px-2.5 py-0.5 rounded-full">
                     {p.cat}
                   </span>
-                  <span className="text-white/20 text-[10px]">
+                  <span className="text-white/50 text-[10px]">
                     {p.date} · {p.time} read
                   </span>
                 </div>
@@ -1466,14 +1543,30 @@ function Blog() {
 function FAQ() {
   const [open, setOpen] = useState(null);
 
+  /* FAQPage schema mirrors the visible FAQS exactly — same source array,
+     so the structured data can never claim more than the page shows. */
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
   return (
-    <section className="py-24 bg-[#050510]">
+    <section className="py-24 sm:py-28 border-t border-white/5 bg-[#050510]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
-            Questions & answers
+            Frequently asked questions
           </h2>
-          <p className="text-white/35 text-sm">
+          <p className="text-white/65 text-sm">
             Everything you need to know before working with us.
           </p>
         </div>
@@ -1491,7 +1584,7 @@ function FAQ() {
                   {faq.q}
                 </span>
                 <div
-                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-all ${open === i ? "bg-[#9333EA] text-white" : "bg-white/5 text-white/30"}`}
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-all ${open === i ? "bg-[#9333EA] text-white" : "bg-white/5 text-white/60"}`}
                 >
                   {open === i ? (
                     <Minus className="w-3 h-3" />
@@ -1550,13 +1643,13 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 bg-[#050510] relative overflow-hidden"
+      className="py-24 sm:py-28 border-t border-white/5 bg-[#050510] relative overflow-hidden"
     >
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#9333EA]/4 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-16">
-          <p className="text-[#9333EA] text-xs font-bold tracking-[0.2em] uppercase mb-6">
+          <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-6">
             Free Strategy Call
           </p>
           <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-[0.88] mb-5">
@@ -1566,7 +1659,7 @@ function Contact() {
               extraordinary.
             </span>
           </h2>
-          <p className="text-white/35 text-lg max-w-xl mx-auto">
+          <p className="text-white/65 text-lg max-w-xl mx-auto">
             Tell us about your project. We'll come back within 24 hours with a
             transparent, fixed-price quote.
           </p>
@@ -1620,7 +1713,7 @@ function Contact() {
                       <Icon className="w-4 h-4" style={{ color: col }} />
                     </div>
                     <div>
-                      <div className="text-white/25 text-[10px]">{label}</div>
+                      <div className="text-white/55 text-[10px]">{label}</div>
                       <div className="text-white text-sm font-medium group-hover:text-white/80 transition-colors">
                         {val}
                       </div>
@@ -1636,8 +1729,8 @@ function Contact() {
                 <div className="text-white font-bold text-sm mb-1">
                   Free Strategy Session
                 </div>
-                <div className="text-white/35 text-xs leading-relaxed">
-                  Worth £497 — zero obligation, no hard sell. Just honest advice
+                <div className="text-white/65 text-xs leading-relaxed">
+                  Free — zero obligation, no hard sell. Just honest advice
                   on growing your business online.
                 </div>
               </div>
@@ -1655,7 +1748,7 @@ function Contact() {
                   className="bg-white/3 border border-white/6 rounded-xl p-4"
                 >
                   <div className="text-white font-black text-lg">{v}</div>
-                  <div className="text-white/25 text-[10px]">{l}</div>
+                  <div className="text-white/55 text-[10px]">{l}</div>
                 </div>
               ))}
             </div>
@@ -1671,7 +1764,7 @@ function Contact() {
                 <h3 className="text-white font-black text-2xl mb-2">
                   Message received!
                 </h3>
-                <p className="text-white/35 text-sm max-w-xs">
+                <p className="text-white/65 text-sm max-w-xs">
                   We'll review your project and respond within 24 hours with
                   ideas and a clear quote.
                 </p>
@@ -1688,7 +1781,7 @@ function Contact() {
                   <h3 className="text-white font-black text-xl mb-1">
                     Get your free quote
                   </h3>
-                  <p className="text-white/25 text-xs">
+                  <p className="text-white/55 text-xs">
                     Most projects come in under £5,000. Always transparent.
                   </p>
                 </div>
@@ -1711,7 +1804,7 @@ function Contact() {
                     ],
                   ].map(([label, key, type, ph, req]) => (
                     <div key={key}>
-                      <label className="text-white/35 text-[10px] tracking-wider uppercase mb-1.5 block">
+                      <label className="text-white/65 text-[10px] tracking-wider uppercase mb-1.5 block">
                         {label}
                         {req && " *"}
                       </label>
@@ -1731,7 +1824,7 @@ function Contact() {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-white/35 text-[10px] tracking-wider uppercase mb-1.5 block">
+                    <label className="text-white/65 text-[10px] tracking-wider uppercase mb-1.5 block">
                       Phone Number
                     </label>
                     <input
@@ -1745,7 +1838,7 @@ function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="text-white/35 text-[10px] tracking-wider uppercase mb-1.5 block">
+                    <label className="text-white/65 text-[10px] tracking-wider uppercase mb-1.5 block">
                       Service Needed
                     </label>
                     <select
@@ -1776,7 +1869,7 @@ function Contact() {
                 </div>
 
                 <div>
-                  <label className="text-white/35 text-[10px] tracking-wider uppercase mb-1.5 block">
+                  <label className="text-white/65 text-[10px] tracking-wider uppercase mb-1.5 block">
                     About Your Project *
                   </label>
                   <textarea

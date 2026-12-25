@@ -61,22 +61,24 @@ const SERVICE_HREFS = {
   "hosting-support": "/services/hosting-support",
 };
 
+/* Bundle Builder purple family only — the cyan/pink rotations that lived here
+   escaped the site-wide colour unification because they sat in this adapter. */
 const SERVICE_GRADIENTS = {
-  "web-development": "from-[#4F46E5] to-[#06B6D4]",
-  "ecommerce-development": "from-[#9333EA] to-[#EC4899]",
-  "ai-chatbot-integration": "from-[#9333EA] to-[#4F46E5]",
-  "backend-development": "from-[#4F46E5] to-[#9333EA]",
-  "frontend-development": "from-[#06B6D4] to-[#9333EA]",
-  "booking-system": "from-[#9333EA] to-[#06B6D4]",
-  "crm-setup": "from-[#4F46E5] to-[#EC4899]",
-  "automation-workflows": "from-[#9333EA] to-[#4F46E5]",
-  "membership-systems": "from-[#EC4899] to-[#9333EA]",
-  "mobile-app-development": "from-[#4F46E5] to-[#06B6D4]",
-  "seo-marketing": "from-[#9333EA] to-[#4F46E5]",
-  "answer-engine-optimisation": "from-[#EC4899] to-[#4F46E5]",
-  "generative-engine-optimisation": "from-[#9333EA] to-[#06B6D4]",
-  "design-services": "from-[#EC4899] to-[#9333EA]",
-  "hosting-support": "from-[#4F46E5] to-[#9333EA]",
+  "web-development": "from-[#9333EA] to-[#4F46E5]",
+  "ecommerce-development": "from-[#7C3AED] to-[#9333EA]",
+  "ai-chatbot-integration": "from-[#4F46E5] to-[#9333EA]",
+  "backend-development": "from-[#9333EA] to-[#7C3AED]",
+  "frontend-development": "from-[#A855F7] to-[#9333EA]",
+  "booking-system": "from-[#7C3AED] to-[#4F46E5]",
+  "crm-setup": "from-[#9333EA] to-[#A855F7]",
+  "automation-workflows": "from-[#4F46E5] to-[#7C3AED]",
+  "membership-systems": "from-[#A855F7] to-[#7C3AED]",
+  "mobile-app-development": "from-[#9333EA] to-[#4F46E5]",
+  "seo-marketing": "from-[#7C3AED] to-[#9333EA]",
+  "answer-engine-optimisation": "from-[#4F46E5] to-[#9333EA]",
+  "generative-engine-optimisation": "from-[#9333EA] to-[#7C3AED]",
+  "design-services": "from-[#A855F7] to-[#9333EA]",
+  "hosting-support": "from-[#7C3AED] to-[#9333EA]",
 };
 
 const BASIS_NOTES = {
