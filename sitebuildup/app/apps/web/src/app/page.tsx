@@ -74,6 +74,13 @@ const HERO_FACTS = [
   { value: "30", suffix: "", label: "Min free strategy call" },
 ];
 
+/* The canonical service names as one list, for the direct-answer passage in
+   the services section: what the agency is and what it sells, said first. */
+const SERVICE_LIST_TEXT = (() => {
+  const names = PRICE_LIST.map((service) => service.name);
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+})();
+
 const SERVICES = [
   {
     id: "web",
@@ -98,7 +105,7 @@ const SERVICES = [
     icon: Bot,
     gradient: "from-[#9333EA] to-[#4F46E5]",
     title: "AI Automation",
-    desc: "Save 20+ hours a week with intelligent business automation.",
+    desc: "Automate repetitive admin, enquiries and follow-ups — built around your workflows.",
     from: fromPrice("ai-chatbot-integration"),
     href: "/services/ai-automation",
   },
@@ -195,8 +202,8 @@ const FAQS = [
     a: "Every project includes a post-launch support period (1–12 months depending on tier). We also offer monthly maintenance retainers for ongoing peace of mind.",
   },
   {
-    q: "Do you work with businesses outside Manchester?",
-    a: "Absolutely. We work with clients all across the UK and internationally. Everything runs smoothly via video calls, Slack and our client portal.",
+    q: "Do you work with businesses outside London?",
+    a: "Yes. Our studio is in London, and we work with clients across the UK and internationally. Everything runs smoothly via video calls, Slack and our client portal.",
   },
   {
     q: "How do I know I'll get a real return on my investment?",
@@ -502,18 +509,19 @@ function Hero() {
 
         {/* Headline */}
         <h1 className="text-4xl sm:text-7xl lg:text-[88px] font-black text-white leading-[1.02] sm:leading-[0.88] tracking-[-0.025em] mb-7 max-w-5xl">
-          Websites, apps &amp; AI,
+          Websites, apps &amp; AI
           <br />
           <span className="bg-linear-to-br from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
-            priced upfront, in writing.
+            for UK businesses.
           </span>
         </h1>
 
         {/* Subline */}
         <p className="text-lg sm:text-xl lg:text-2xl text-white/70 max-w-2xl mb-3 leading-relaxed font-light">
-          Every service has a published price before you enquire — websites
-          from <span className="text-white/90">{gbp(WEBSITE_FROM)}</span>, no
-          hourly billing, ever. What we quote is what you pay.
+          Fixed prices, published upfront — websites from{" "}
+          <span className="text-white/90">{gbp(WEBSITE_FROM)}</span>, apps, AI
+          automation, SEO and e-commerce across {SERVICE_COUNT} services, with
+          no hourly billing, ever. What we quote is what you pay.
         </p>
 
         {/* Guarantee claim */}
@@ -682,9 +690,9 @@ function Services() {
               Services
             </p>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[0.92]">
-              Everything you need
+              What services
               <br />
-              <span className="text-white/55">to grow online.</span>
+              <span className="text-white/55">do we offer?</span>
             </h2>
           </div>
           <p className="text-white/65 max-w-sm text-sm leading-relaxed lg:text-right">
@@ -692,6 +700,14 @@ function Services() {
             team. What we quote is what you pay.
           </p>
         </div>
+
+        {/* Direct answer first: one self-contained passage saying what
+            SiteBuildUp is and what it sells, before the cards. */}
+        <p className="text-white/70 text-base leading-relaxed max-w-3xl mb-10">
+          SiteBuildUp is a UK-based digital agency offering {SERVICE_LIST_TEXT}.
+          Every service has a published fixed price before you enquire, and the
+          next step is a free 30-minute strategy call — no hourly billing, ever.
+        </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES.map((s, idx) => {
@@ -794,9 +810,9 @@ function Process() {
             How It Works
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
-            Clear process.
+            What happens
             <br />
-            Delivered on time.
+            after you enquire?
           </h2>
           <p className="text-white/65 max-w-md mx-auto text-sm">
             From your first call to launch day — here's exactly what working
@@ -1174,15 +1190,16 @@ function Pricing() {
             Pricing
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
-            Every service.
+            How much
             <br />
             <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
-              Every budget.
+              does it cost?
             </span>
           </h2>
-          <p className="text-white/40 text-sm max-w-lg mx-auto mb-8">
-            Fixed pricing, no hidden fees. Pick a category — full price list on
-            the pricing page.
+          <p className="text-white/65 text-sm max-w-lg mx-auto mb-8">
+            Websites from {gbp(WEBSITE_FROM)} — starter, business and custom
+            tiers, all published. Every service lists its price the same way:
+            pick a category to compare, or open the full pricing page.
           </p>
           <div className="flex flex-wrap justify-center gap-2 mb-4">
             {tabs.map((tab) => (
@@ -1526,12 +1543,28 @@ function Blog() {
 function FAQ() {
   const [open, setOpen] = useState(null);
 
+  /* FAQPage schema mirrors the visible FAQS exactly — same source array,
+     so the structured data can never claim more than the page shows. */
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
   return (
     <section className="py-24 sm:py-28 border-t border-white/5 bg-[#050510]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
-            Questions & answers
+            Frequently asked questions
           </h2>
           <p className="text-white/65 text-sm">
             Everything you need to know before working with us.

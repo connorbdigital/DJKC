@@ -10,6 +10,10 @@
 - Hours: Monday–Friday, 9:00am–6:00pm (UK time)
 - Response time: Within 1 working day
 
+## What we do
+
+SiteBuildUp is a digital agency offering Web Development, E-Commerce Development, AI Chatbot Integration, Backend Development, Frontend Development, Booking System Integration, CRM Setup & Configuration, Automation Workflows, Membership/Portal Systems, Mobile App Development, SEO & Digital Marketing, Answer Engine Optimisation (AEO), Generative Engine Optimisation (GEO), Design & Creative Services, Hosting & Support Services. Every service has a published fixed price before you enquire; there is no hourly billing.
+
 ## Prices
 
 15 services, 37 tiers, all including VAT. This is the same
