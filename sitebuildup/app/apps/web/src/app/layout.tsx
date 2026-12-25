@@ -104,8 +104,10 @@ const LIGHT_THEME_CSS = `
 export default function RootLayout({ children }) {
   // Branded social share image (PNG, 1200x630) — social platforms require
   // raster images; SVG is not supported for og:image.
-  const ogImageUrl =
-    "/anything-uploads/2cd50fb8-9f09-430d-94c4-e08b3968c5c3.jpg";
+  /* A committed, owned asset: the Anything-uploads file this used to name is
+     deliberately not in the repository (client uploads stay in the zip), so on
+     Vercel the share image was a 404. */
+  const ogImageUrl = "/og-sitebuildup.png";
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const fbPixelId = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
 
