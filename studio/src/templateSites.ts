@@ -75,7 +75,12 @@ export function templateUrl(origin: string, file: string, folder = ""): string {
   return `${base}${prefix}${clean}`;
 }
 
-function head(title: string, description: string, schema: unknown[], canonical: string) {
+function head(title: string, description: string, schema: unknown[], canonical: string, image = "") {
+  /* A share card with no picture is a grey rectangle in every timeline, which is
+     the quietest way to lose a click. The picture is the site's own screenshot,
+     served from the same origin, and it is absolute because a relative og:image
+     is ignored by every crawler. */
+  const shot = image ? new URL(image, canonical).href : "";
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -89,7 +94,8 @@ function head(title: string, description: string, schema: unknown[], canonical: 
 <meta property="og:type" content="website">
 <meta property="og:url" content="${escape(canonical)}">
 <meta property="og:site_name" content="The Studio's templates">
-<meta name="twitter:card" content="summary">
+${shot ? `<meta property="og:image" content="${escape(shot)}">\n<meta name="twitter:image" content="${escape(shot)}">` : ""}
+<meta name="twitter:card" content="${shot ? "summary_large_image" : "summary"}">
 <meta name="theme-color" content="#0b0910">
 <link rel="stylesheet" href="../style.css">
 ${schema.map((entry) => `<script type="application/ld+json">${JSON.stringify(entry)}</script>`).join("\n")}
@@ -149,7 +155,7 @@ export function buildTemplateSite(template: SiteTemplate, origin: string = TEMPL
     return {
       file,
       title: pageTitle(page),
-      html: `${head(`${pageTitle(page)} — ${template.name}`, page.job, schemaFor(template, types, town), templateUrl(origin, file, template.id))}
+      html: `${head(`${pageTitle(page)} — ${template.name}`, page.job, schemaFor(template, types, town), templateUrl(origin, file, template.id), `/shots/template-${template.id}.jpg`)}
 <body>
 <header>${nav(template, file)}</header>
 <main>
@@ -168,7 +174,7 @@ ${foot(template)}
   pages.push({
     file: "privacy.html",
     title: "Privacy",
-    html: `${head(`Privacy — ${template.name}`, "What is collected, why, and for how long.", [], templateUrl(origin, "privacy.html", template.id))}
+    html: `${head(`Privacy — ${template.name}`, "What is collected, why, and for how long.", [], templateUrl(origin, "privacy.html", template.id), `/shots/template-${template.id}.jpg`)}
 <body>
 <header>${nav(template, "privacy.html")}</header>
 <main>
@@ -192,7 +198,7 @@ ${foot(template)}
   pages.push({
     file: "terms.html",
     title: "Terms",
-    html: `${head(`Terms — ${template.name}`, "Cancellation, deposits and what happens when plans change.", [], templateUrl(origin, "terms.html", template.id))}
+    html: `${head(`Terms — ${template.name}`, "Cancellation, deposits and what happens when plans change.", [], templateUrl(origin, "terms.html", template.id), `/shots/template-${template.id}.jpg`)}
 <body>
 <header>${nav(template, "terms.html")}</header>
 <main>

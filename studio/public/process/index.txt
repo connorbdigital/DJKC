@@ -1,0 +1,29 @@
+The library — 20 processes on 7 shelves
+
+├─ Bookings & enquiries — 2
+│  ├─ Booking form with Stripe deposits  /process/booking-form-deposits.html
+│  └─ Booking chat  /process/booking-chat.html
+├─ Running the desk — 5
+│  ├─ The deploy window  /process/deploy-window.html
+│  ├─ Token-gated admin desk  /process/booking-desk.html
+│  ├─ Blocked dates  /process/blocked-dates.html
+│  ├─ Email notifications  /process/notifications.html
+│  └─ Public calendar feed  /process/calendar-feed.html
+├─ Marketing — 3
+│  ├─ Database-backed mailing list  /process/mailing-list.html
+│  ├─ A page checker for SEO, AEO and GEO  /process/page-audit.html
+│  └─ Unified chat widget (AI, then human)  /process/unified-chat.html
+├─ Store & catalogue — 6
+│  ├─ The WordPress bridge  /process/wordpress-bridge.html
+│  ├─ Storefront core: prices, catalogue, cart, checkout audit  /process/store-core.html
+│  ├─ Product catalogue from a supplier CSV  /process/supplier-catalogue.html
+│  ├─ Bundle Builder, page and popout  /process/bundle-builder.html
+│  ├─ One price list, derived everywhere  /process/derived-price-catalogue.html
+│  └─ Stripe + PayPal sales recording  /process/payment-recording.html
+├─ Design & conversion — 2
+│  ├─ Sticky booking bar  /process/sticky-cta-bar.html
+│  └─ Section-following browser colour  /process/theme-colour.html
+├─ Search & AI answers — 1
+│  └─ Crawlable static pages  /process/static-seo-pages.html
+└─ Data & storage — 1
+   └─ Vercel KV storage layer  /process/storage-kv.html

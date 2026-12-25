@@ -1,0 +1,120 @@
+name: Receive a zip
+
+# Get a file into the repository when the machine in front of you cannot upload one.
+#
+# iOS and iPadOS hand a *folder* to a web page as nothing at all, and the GitHub
+# uploader takes files, never folders — so a zip is the only shape that travels, and
+# the browser form caps it at 25 MB. This takes the other end of it: put the file
+# somewhere that gives you a link (iCloud Drive → Share → Copy Link is enough), paste
+# the link, and a runner — which has the whole internet — fetches it, says what it is,
+# and commits it to the branch so the Studio can work on it.
+#
+# It is dispatch-only and it takes https only. Nothing runs on a push, nothing runs on
+# a schedule, and it cannot be tricked into reading a local file: the runner is a fresh
+# machine in a datacentre that only listens to what the URL says.
+
+on:
+  # GitHub only hands a workflow to `workflow_dispatch` once it has seen it run, so a
+  # commit to this file registers it. The job itself does nothing on that push: the
+  # guard below is what keeps a push from being mistaken for an upload.
+  push:
+    paths: [".github/workflows/receive.yml"]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Public https link to the file (iCloud, Dropbox, WeTransfer, a raw GitHub URL…)"
+        type: string
+        required: true
+      name:
+        description: "What to call it in incoming/ (letters, digits, dash, underscore)"
+        type: string
+        default: "upload"
+      branch:
+        description: "Branch to commit to (blank for the branch this was dispatched on)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  receive:
+    name: Fetch it, say what it is, commit it
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch || github.ref_name }}
+          fetch-depth: 1
+
+      - name: Fetch
+        env:
+          URL: ${{ inputs.url }}
+          NAME: ${{ inputs.name }}
+        run: |
+          set -euo pipefail
+          case "$URL" in
+            https://*) ;;
+            *) echo "::error::Only https links are accepted."; exit 1;;
+          esac
+          safe=$(printf '%s' "$NAME" | tr -cd 'A-Za-z0-9._-' | cut -c1-40)
+          [ -n "$safe" ] || safe=upload
+          echo "safe=$safe" >> "$GITHUB_ENV"
+
+          mkdir -p incoming
+          target="incoming/$safe"
+          # -f fails on 4xx/5xx instead of saving an error page as the file; -L follows
+          # the redirect an iCloud or Dropbox share link always starts with.
+          if ! curl -fsSL --retry 3 --retry-delay 5 --max-time 900 -o "$target" "$URL"; then
+            echo "::error::Could not download that link. If it is a share link, make sure it opens without a login."
+            exit 1
+          fi
+          size=$(wc -c < "$target")
+          echo "bytes=$size" >> "$GITHUB_ENV"
+          {
+            echo "### Received"
+            echo
+            echo "- **$target** — $(numfmt --to=iec "$size")"
+            echo "- \`$(file -b "$target")\`"
+            echo "- sha256 \`$(sha256sum "$target" | cut -d' ' -f1)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Say what is inside
+        run: |
+          set -euo pipefail
+          target="incoming/$safe"
+          if file -b "$target" | grep -qi 'zip\|gzip\|tar'; then
+            {
+              echo "### Contents"
+              echo '```'
+              if file -b "$target" | grep -qi zip; then
+                unzip -l "$target" | head -60
+              else
+                tar -tf "$target" | head -60
+              fi
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$(wc -c < "$target")" -gt 90000000 ]; then
+            echo "::warning::Over 90 MB — GitHub refuses a file that big, so this may not commit."
+          fi
+
+      - name: Commit it to the branch
+        run: |
+          set -euo pipefail
+          branch="${GITHUB_REF_NAME}"
+          git config user.name "receiver"
+          git config user.email "receiver@users.noreply.github.com"
+          git add "incoming/$safe"
+          if git diff --cached --quiet; then
+            echo "Nothing new: that file is already on $branch." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "incoming: $safe ($(numfmt --to=iec "$bytes")) via ${{ inputs.name }} [skip ci]"
+          git push origin "HEAD:$branch"
+
+      - name: Say where it landed
+        run: |
+          echo "It is on the branch, at \`incoming/$safe\`. Ask the agent to unpack it — and delete it again if it was only passing through." >> "$GITHUB_STEP_SUMMARY"

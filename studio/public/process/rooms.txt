@@ -1,0 +1,358 @@
+The library — 20
+  13 processes on 7 shelves. The centre of the space: everything else refers to it.
+  · Booking form with Stripe deposits
+  · Vercel KV storage layer
+  · The WordPress bridge
+  · The deploy window
+  · Token-gated admin desk
+  · Database-backed mailing list
+  · Booking chat
+  · Blocked dates
+  · Email notifications
+  · Public calendar feed
+  · Crawlable static pages
+  · Sticky booking bar
+  · Section-following browser colour
+  · Storefront core: prices, catalogue, cart, checkout audit
+  · A page checker for SEO, AEO and GEO
+  · Product catalogue from a supplier CSV
+  · Bundle Builder, page and popout
+  · Unified chat widget (AI, then human)
+  · One price list, derived everywhere
+  · Stripe + PayPal sales recording
+
+Projects — 22
+  The repositories this Studio has read, and what is in them.
+  · Emergency-Locksmiths
+  · wigan-grab-hire
+  · NW-Security
+  · A2
+  · Mintrs
+  · Emergency plumber
+  · Neighbourhood café
+  · Hair and beauty salon
+  · Wedding venue
+  · Personal trainer
+  · Small maker
+  · Accountant or bookkeeper
+  · DJKC — the site
+  · Studio — the builder
+  · Commerce — the shop
+  · The CRM — Wigan Leads
+  · SiteBuildup — the agency site
+  · The space inside DJKC — the site
+  · The space inside Studio — the builder
+  · The space inside Commerce — the shop
+  · The space inside The CRM — Wigan Leads
+  · The space inside SiteBuildup — the agency site
+
+How the builder works — 8
+  The eight steps between a brief and a pull request.
+  · 1. Take inventory
+  · 2. Preflight against the target
+  · 3. Draft the files
+  · 4. Open a pull request
+  · 5. Watch the checks
+  · 6. The gate
+  · 7. Site check
+  · 8. Cross-project code search
+
+Pathways — 8
+  Four packs: a set of processes that install together, with the routes between them.
+  · sitebuildup.co.uk
+  · kaysie.sitebuildup.co.uk
+  · Hearth & Grain
+  · The Studio
+  · Start a new site
+  · Take bookings and run them
+  · Open a product store
+  · Mailing list and a desk
+
+The blog plan — 14
+  Every post for sitebuildup.co.uk, with the number it argues from.
+  · Your checkout is losing 7 in 10
+  · Show the delivery price before the pay
+  · 100 milliseconds of load time is worth
+  · Your search box is a revenue surface,
+  · Getting quoted by ChatGPT and Perplexity
+  · The product schema that earns the click
+  · £3.99 or £3.71
+  · Twelve departments, not a 'shop' page
+  · Returns are a marketing channel, and most
+  · Why every change we make opens a
+  · Buy the boring parts
+  · What a fixed-price website should include (and
+  · llms.txt in practice
+  · What 287 tests look like to a
+
+The gallery — 8
+  Live sites you can fly up to. Some refuse to be framed; the card tells you so.
+  · kaysie.sitebuildup.co.uk
+  · ecommerce-two-psi-13.vercel.app
+  · studio-connorbdigital.vercel.app
+  · amazon.co.uk
+  · argos.co.uk
+  · wayfair.co.uk
+  · ikea.com/gb
+  · therange.co.uk
+
+The shelf — 62
+  What to do next, where everything lives, and what has already shipped.
+  · The Studio
+  · The storefront framework
+  · Priced enquiries and deposits
+  · The Shelf
+  · GitHub, read through the deployment
+  · Anything, read-only
+  · The Atlas as a compass
+  · Put the Stripe key on the shop
+  · Give the Studio's Agent a key on preview too
+  · Open AliExpress and price the first ten candidates
+  · Provision KV, ADMIN_TOKEN, Resend, Stripe, SITE_URL
+  · sitebuildup.co.uk: real case studies, an /llms.txt, and one price ladder
+  · A merged commit now waits for the Hobby build quota
+  · Claim the Google Business Profile
+  · Fill in who the customer is buying from
+  · Order one at retail and time it
+  · Search Console on both sitebuildup addresses
+  · Reconcile £795 and £995
+  · Replace the demo name with the real one
+  · The AEO and GEO sweep in the Sandbox workflow
+  · Walk the Atlas on a real phone
+  · Open one real supplier account
+  · Three case studies for SiteBuildup
+  · Settle one price ladder on sitebuildup.co.uk, and stop the counters reading zero
+  · Write the copy and shoot the photos for the first lines
+  · Write the copy the template pages ask for
+  · A share picture for each of the seven templates
+  · The builder can hand its page to Anything, but not publish it
+  · Test the Atlas in a headset
+  · Replace the placeholder photography
+  · Sending a brief is the last thing this side can watch
+  · The city is still one box per node
+  · Move the first proven line to an agent or a 3PL
+  · Aosom B2B
+  · Dropship For You
+  · BigBuy
+  · Avasam
+  · Something Different
+  · AW Dropship
+  · Costway UK
+  · The Range Marketplace
+  · OnBuy
+  · eBay UK
+  · Amazon UK
+  · Wayfair Partners
+  · Baymard Institute
+  · Nielsen Norman Group
+  · Shopify product data docs
+  · Stripe Checkout docs
+  · GitHub fine-grained tokens
+  · Anthropic console
+  · Resend
+  · Stripe dashboard
+  · Vercel KV
+  · OpenAI platform
+  · The site
+  · The Studio
+  · The CRM
+  · The repository
+  · commerce/GAPS.md
+  · commerce/SUPPLIERS.md
+  · commerce/COMMISSION.md
+
+The pages — 35
+  Every page the build writes: one per process, and the seven template sites. Click one and it opens at a size you can read — the space is for finding them, not for reading them.
+  · Booking form with Stripe deposits
+  · Vercel KV storage layer
+  · The WordPress bridge
+  · The deploy window
+  · Token-gated admin desk
+  · Database-backed mailing list
+  · Booking chat
+  · Blocked dates
+  · Email notifications
+  · Public calendar feed
+  · Crawlable static pages
+  · Sticky booking bar
+  · Section-following browser colour
+  · Storefront core: prices, catalogue, cart, checkout audit
+  · A page checker for SEO, AEO and GEO
+  · Product catalogue from a supplier CSV
+  · Bundle Builder, page and popout
+  · Unified chat widget (AI, then human)
+  · One price list, derived everywhere
+  · Stripe + PayPal sales recording
+  · The library as a tree
+  · Every room, as text
+  · The library as plain text
+  · If it were started again
+  · The seven templates
+  · Emergency plumber — the demo
+  · Neighbourhood café — the demo
+  · Hair and beauty salon — the demo
+  · Wedding venue — the demo
+  · Personal trainer — the demo
+  · Small maker — the demo
+  · Accountant or bookkeeper — the demo
+  · The space as data
+  · llms.txt
+  · llms-full.txt
+
+The Studio itself — 155
+  Every component of this interface — the header, the tabs, the gate, the cards — each one a star you can open.
+  · The header
+  · The tab row
+  · The gate
+  · The palette
+  · ✷ Stars
+  · The detail card
+  · A project's own space
+  · The Builder
+  · SEO and AEO
+  · The pane beside the tab
+  · The City's bar
+  · The notepad
+  · Full screen
+  · The pitch sheet
+  · The Standards board
+  · The Anything tab
+  · The feel row
+  · The site panels
+  · Search
+  · Page audit
+  · Universal
+  · Pitch sheet
+  · Agent
+  · Repository search
+  · The registry
+  · Every repository on the account
+  · Its history, newest first
+  · What is actually in the tree
+  · The map table
+  · Every tab as a place
+  · Every district, rooms around them
+  · What is inside each room
+  · The plan
+  · The map room
+  · Six stages per property
+  · What proves each one
+  · The queue of next actions
+  · The setup bench
+  · Whole setups, one pull request each
+  · Dependencies included
+  · What a pack installs
+  · The parts drawers
+  · What already ships
+  · What each saves you
+  · Copy it into another project
+  · The assembly floor
+  · A page from blocks
+  · The whole page, live
+  · HTML or a brief to take away
+  · The cutting room
+  · A page as its parts
+  · Header, sidebar, hero, content
+  · Read from the HTML, not a photo
+  · The workbench
+  · One project at a time
+  · What is failing, worst first
+  · The file that writes each page
+  · The queue
+  · The hand-off to the Agent
+  · The index desk
+  · Every project, searchable
+  · One public page, read live
+  · Where a word is used
+  · The standards wall
+  · Everything a site should have
+  · Scored against shop and band
+  · The gaps, named
+  · The three readers
+  · Published projects ranked
+  · SEO, AEO, GEO side by side
+  · What a page cannot tell you
+  · The inspection bench
+  · One address in
+  · Three readers' verdicts
+  · The evidence and the fix
+  · The common form
+  · What every site has, learned from sites read
+  · An audit against it
+  · The page that proves each line
+  · The answering room
+  · The AEO and GEO bench
+  · The ranking of every built page
+  · The SEO lane beside it, same run
+  · The shell reading
+  · The prospect desk
+  · A URL in, a one-page audit out
+  · Five faults and what they cost
+  · The email to send
+  · The counting room
+  · Eight ways to be paid
+  · What each one needs
+  · What is already in the code
+  · The trade desk
+  · A distributor's three questions
+  · Four commitments, in plain words
+  · The checklist the shop must pass
+  · The writing desk
+  · Describe a change
+  · The agent drafts files
+  · You review and open the pull request
+  · The review
+  · The borrowed workshop
+  · Apps built on anything.com
+  · The modules inside them
+  · Read only, never changed
+  · The post room
+  · The records mail needs
+  · The order to add them
+  · What the domain actually publishes
+  · The shelf
+  · The todo lane
+  · Sourcing links
+  · Every key the deployments read
+  · The signal tower
+  · What is serving, and from which commit
+  · A build in flight
+  · A failed build, said separately
+  · The corridor of dates
+  · Every commit in the window
+  · The incidents, pinned
+  · Which folder changed when
+  · The strong room
+  · What is public and what is not
+  · The four guards, by file
+  · The incidents behind them
+  · The catalogue
+  · Every tab as a link
+  · Every document
+  · What the Atlas and the Studio are
+  · The categories
+  · The corridor
+  · A room per district
+  · A project's own room behind it
+  · Everything at the scale of a person
+  · A project's own room
+  · The chalkboard room
+  · Now, Next and Later
+  · Notes you can drag
+  · The registry untouched
+  · The notes
+  · The sky
+  · Every project, process and page at once
+  · Districts on measured arms
+  · Fly it with the keyboard
+  · A project's space
+  · The aim pad
+  · The tour
+  · The pattern room
+  · Seven business templates
+  · The pages, schema and integrations of each
+  · The demo the build writes
+  · The wall of work
+  · Every property, with our picture
+  · What each one is for
+  · The sites we learn from, kept apart

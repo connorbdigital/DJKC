@@ -5,9 +5,10 @@ import type { AtlasNode } from "../atlas";
 import { buildSpace, mergeLive, type Space } from "../atlasSpace";
 import { knownPlate, loadPlate } from "../plateClient";
 import { plateLayout } from "../plate";
-import { plateTexture } from "../plateDraw";
+import { plateTexture, screenshotWindowTexture } from "../plateDraw";
 import { arcPoints, framingFor, PLATE_HEIGHT, PLATE_WIDTH, ringLayout, ringRadius, toneFor, type Vec3 } from "../space3d";
 import { anatomyStack, disposeStack } from "../anatomyScene";
+import { holoFor, noteFor, type Holo } from "../projectHologram";
 import ProjectSpace from "./ProjectSpace";
 
 /**
@@ -83,7 +84,7 @@ function labelSprite(text: string, colour = "#f6f1ff", size = 0.34): THREE.Sprit
  * room's furniture: you can see at a glance what the app is made of, and the
  * sheets are the one thing in the room that always faces you.
  */
-function holoCard(text: string, accent: string, index: number): THREE.Sprite {
+function holoCard(text: string, accent: string, index: number, note?: string): THREE.Sprite {
   const width = 512;
   const height = 288;
   const canvas = document.createElement("canvas");
@@ -163,12 +164,150 @@ function holoCard(text: string, accent: string, index: number): THREE.Sprite {
     ctx.fillText(entry, 30, 118 + index_ * (size + 8));
   });
 
+  /* What the part is for. A name alone is a label; the note is the difference
+     between "deposit.ts" and knowing it is the thing that takes the money. */
+  if (note) {
+    const below = 118 + Math.min(lines.length, 3) * (size + 8) + 12;
+    ctx.font = `400 22px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`;
+    ctx.fillStyle = "rgba(214, 206, 240, 0.78)";
+    const words = note.split(/\s+/);
+    let line = "";
+    let drawn = 0;
+    for (const word of words) {
+      const attempt = line ? `${line} ${word}` : word;
+      if (ctx.measureText(attempt).width > width - 60 && line) {
+        ctx.fillText(line, 30, below + drawn * 28);
+        drawn += 1;
+        line = word;
+        if (drawn >= 3) break;
+      } else {
+        line = attempt;
+      }
+    }
+    if (line && drawn < 3) ctx.fillText(line, 30, below + drawn * 28);
+  }
+
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
   const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
   const sprite = new THREE.Sprite(material);
   sprite.scale.set(4.0, 2.25, 1);
+  return sprite;
+}
+
+/**
+ * The project itself, as one sheet of glass: what is actually in it.
+ *
+ * The room had a hologram per part and nothing that said what the project *is*,
+ * so a project with forty parts read as forty glowing rectangles. This hangs one
+ * sheet beside the hub, built from the project's own pages and parts — the same
+ * `holoFor` the Where tab draws in HTML — so the room and the list show the same
+ * contents. It is deliberately off to one side: the page you are standing next to
+ * keeps its poster, and this is the index beside it.
+ */
+function projectSheet(holo: Holo): THREE.Sprite {
+  const width = 640;
+  const height = 860;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d")!;
+
+  const wash = ctx.createLinearGradient(0, 0, width, height);
+  wash.addColorStop(0, "rgba(30, 46, 82, 0.72)");
+  wash.addColorStop(0.6, "rgba(16, 22, 44, 0.52)");
+  wash.addColorStop(1, "rgba(9, 13, 26, 0.34)");
+  ctx.fillStyle = wash;
+  ctx.beginPath();
+  ctx.roundRect(6, 6, width - 12, height - 12, 26);
+  ctx.fill();
+
+  ctx.shadowColor = holo.tint;
+  ctx.shadowBlur = 30;
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = holo.tint;
+  ctx.beginPath();
+  ctx.roundRect(6, 6, width - 12, height - 12, 26);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(255,255,255,0.32)";
+  ctx.beginPath();
+  ctx.roundRect(9, 9, width - 18, height - 18, 24);
+  ctx.stroke();
+
+  /* The kicker: what kind of thing this is, and how much of it there is. */
+  ctx.fillStyle = holo.tint;
+  ctx.fillRect(34, 34, 74, 4);
+  ctx.font = "600 20px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.fillStyle = "rgba(220, 214, 242, 0.72)";
+  const kicker = [holo.kicker, holo.counts.pages ? `${holo.counts.pages} pages` : null, holo.counts.parts ? `${holo.counts.parts} parts` : null]
+    .filter(Boolean)
+    .join(" · ")
+    .toUpperCase();
+  ctx.fillText(kicker, 34, 66);
+
+  /* The title, wrapped to two lines at most. */
+  ctx.font = "700 38px ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif";
+  ctx.fillStyle = "#f8f5ff";
+  const titleWords = holo.title.split(/\s+/);
+  const titleLines: string[] = [];
+  let titleLine = "";
+  for (const word of titleWords) {
+    const attempt = titleLine ? `${titleLine} ${word}` : word;
+    if (ctx.measureText(attempt).width > width - 76 && titleLine) {
+      titleLines.push(titleLine);
+      titleLine = word;
+    } else titleLine = attempt;
+  }
+  if (titleLine) titleLines.push(titleLine);
+  titleLines.slice(0, 2).forEach((entry, index_) => ctx.fillText(entry, 34, 112 + index_ * 44));
+
+  /* A hairline, then the contents: number, name, and what it is for. */
+  let y = 112 + Math.min(titleLines.length, 2) * 44 + 18;
+  ctx.strokeStyle = "rgba(255,255,255,0.16)";
+  ctx.beginPath();
+  ctx.moveTo(34, y);
+  ctx.lineTo(width - 34, y);
+  ctx.stroke();
+  y += 26;
+
+  for (const [index_, line] of holo.lines.entries()) {
+    ctx.font = "600 15px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillStyle = holo.tint;
+    ctx.fillText(String(index_ + 1).padStart(2, "0"), 34, y);
+
+    ctx.font = "600 23px ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif";
+    ctx.fillStyle = "#f3eeff";
+    ctx.fillText(line.label.length > 34 ? `${line.label.slice(0, 33)}…` : line.label, 78, y);
+
+    if (line.note) {
+      ctx.font = "400 18px ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif";
+      ctx.fillStyle = "rgba(207, 199, 230, 0.72)";
+      const note = line.note.length > 62 ? `${line.note.slice(0, 61)}…` : line.note;
+      ctx.fillText(note, 78, y + 22);
+      y += 50;
+    } else {
+      y += 30;
+    }
+  }
+
+  /* The footer: how much is not shown, and the address. Honest about both. */
+  ctx.font = "400 16px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.fillStyle = "rgba(207, 199, 230, 0.6)";
+  const foot = [holo.counts.shown < holo.counts.pages + holo.counts.parts ? `showing ${holo.counts.shown}` : null, holo.url?.replace(/^https?:\/\//, "") ?? "no address yet"]
+    .filter(Boolean)
+    .join(" · ");
+  ctx.fillText(foot, 34, height - 30);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
+  const sprite = new THREE.Sprite(material);
+  const scale = 1.55 + holo.height * 1.15;
+  sprite.scale.set(scale, scale * (height / width), 1);
   return sprite;
 }
 
@@ -192,11 +331,32 @@ function starfield(count = 900, spread = 260): THREE.Points {
 
 export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps) {
   const isApp = Boolean(project.modules?.length) && !project.pages?.length;
-  const parts = useMemo(
-    () => project.pages ?? (project.modules ?? []).map((label) => ({ label, href: "" })),
-    [project.pages, project.modules]
+  /* A project with parts rings its parts — in the record's own group order —
+     and a part that is also a page (its label is a path) keeps its live poster.
+     Without parts, the ring is the pages, or an app's modules, as before. */
+  const partsMode = Boolean(project.parts?.length);
+  const ringItems = useMemo<{ label: string; href: string; group?: string }[]>(() => {
+    if (!partsMode) return project.pages ?? (project.modules ?? []).map((label) => ({ label, href: "" }));
+    let origin = "";
+    try {
+      origin = project.href ? new URL(project.href).origin : "";
+    } catch {
+      origin = "";
+    }
+    return (project.parts ?? []).map((part) => ({
+      label: part.label,
+      href: part.label.startsWith("/") && origin ? origin + part.label : "",
+      group: part.group,
+    }));
+  }, [partsMode, project.pages, project.modules, project.parts, project.href]);
+  const seed = useMemo(
+    () =>
+      buildSpace(project.label, project.href ?? "", ringItems, {
+        keepOrder: partsMode,
+        groups: ringItems.map((item) => item.group ?? ""),
+      }),
+    [project.label, project.href, ringItems, partsMode]
   );
-  const seed = useMemo(() => buildSpace(project.label, project.href ?? "", parts), [project.label, project.href, parts]);
 
   const [space, setSpace] = useState<Space>(seed);
   const [readings, setReadings] = useState<Record<string, Reading>>({});
@@ -315,7 +475,18 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       await Promise.all(
         withHref.map(async (node) => {
           const plate = knownPlate(node.href) || (await loadPlate(node.href));
-          if (!live || !plate) return;
+          if (!live) return;
+          if (!plate) {
+            /* The page could not be read from here — a sandbox server that cannot
+               reach it, a slow answer, a refusal. The visitor's own browser can
+               still fetch a render of the page, so the window shows the actual
+               page as a picture rather than staying bare glass. */
+            const fallback = await screenshotWindowTexture(node.href);
+            if (!live || !fallback) return;
+            paintPlate(node.id, fallback);
+            setPlated((count) => count + 1);
+            return;
+          }
           /* The parts first: they are read from the page itself and arrive with
              the plate, so the room shows a shape before it shows a picture. */
           if (plate.anatomy) buildStack(node.id, plate);
@@ -343,7 +514,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
     const moduleNames = !project.pages?.length && project.modules?.length ? project.modules : null;
     /* An app's parts are sheets to read, so its ring closes in: the same radius
        that keeps nine posters apart puts twelve names too far away to read. */
-    const ring = moduleNames ? Math.min(ringRadius(seed.nodes.length), 11) : ringRadius(seed.nodes.length);
+    const ring = partsMode ? Math.min(ringRadius(seed.nodes.length) * 1.7, 42) : moduleNames ? Math.min(ringRadius(seed.nodes.length), 11) : ringRadius(seed.nodes.length);
     const framing = framingFor(ring);
     const camera = new THREE.PerspectiveCamera(framing.fov, 1, 0.1, 600);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
@@ -395,10 +566,39 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
        hangs itself — a hologram with its name on it, above its own star. */
     const cards: THREE.Sprite[] = [];
 
+    /* The project itself, as one sheet of glass above the front page: its real
+       contents, with what each part is for. A room of stars says how many things
+       there are; this says what they are, which is the thing you cannot get from
+       a ring of dots no matter how many of them there are. */
+    const holo = holoFor(project);
+    if (holo.lines.length > 0) {
+      const sheet = projectSheet(holo);
+      const at: Vec3 = [0, 5.5 + sheet.scale.y / 2, -2.4];
+      sheet.position.set(...at);
+      scene.add(sheet);
+      cards.push(sheet);
+      const thread = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 1.1, 0),
+        new THREE.Vector3(at[0], at[1] - sheet.scale.y / 2, at[2]),
+      ]);
+      scene.add(new THREE.Line(thread, new THREE.LineBasicMaterial({ color: holo.tint, transparent: true, opacity: 0.4 })));
+    }
+
     /* The ring: one star, one poster, one label each. */
     const layout = ringLayout(seed.nodes.map((node) => node.id), { radius: ring });
+    let lastGroup = "";
     layout.forEach((item, index) => {
       const node = seed.nodes[index]!;
+      /* A sign at the head of each group, on the ring's outer edge: the parts
+         are ordered by their group, so the room reads as shelves, not a crowd. */
+      if (partsMode && node.group && node.group !== lastGroup) {
+        lastGroup = node.group;
+        const step = (Math.PI * 2) / layout.length;
+        const mid = item.angle - step / 2;
+        const header = labelSprite(node.group.toUpperCase(), "#c4b5fd", 0.52);
+        header.position.set(Math.cos(mid) * ring * 1.18, 2.6, Math.sin(mid) * ring * 1.18);
+        scene.add(header);
+      }
       const tone = toneFor(index, seed.nodes.length);
       const star = new THREE.Mesh(
         new THREE.SphereGeometry(item.radius, 24, 18),
@@ -415,16 +615,18 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       stars.set(node.id, star);
       positions.set(node.id, item.position);
 
-      const label = moduleNames ? null : labelSprite(node.label, "#dcd6f2", 0.34);
+      const label = moduleNames || partsMode ? null : labelSprite(node.label, "#dcd6f2", 0.34);
       if (label) {
         label.position.set(item.position[0] * 1.06, item.position[1] - item.radius - 0.55, item.position[2] * 1.06);
         scene.add(label);
       }
 
-      if (moduleNames) {
+      if (moduleNames || partsMode) {
         /* A hologram above the star, and a hairline down to it, so the sheet
-           belongs to the star it is hanging over. */
-        const sprite = holoCard(moduleNames[index] ?? node.label, tone, index);
+           belongs to the star it is hanging over. Parts ring their name the
+           same way; a part that is also a page keeps its poster below. */
+        const partName = partsMode ? node.label : moduleNames?.[index] ?? node.label;
+        const sprite = holoCard(partName, tone, index, noteFor(project, partName));
         /* Two heights, alternating: on one ring the sheets read as a fence. */
         const lift = item.radius + (index % 2 === 0 ? 1.15 : 1.95);
         sprite.position.set(item.position[0], item.position[1] + lift, item.position[2]);
@@ -435,7 +637,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
           new THREE.Vector3(item.position[0], item.position[1] + lift - 1.12, item.position[2]),
         ]);
         scene.add(new THREE.Line(thread, new THREE.LineBasicMaterial({ color: tone, transparent: true, opacity: 0.45 })));
-        return;
+        if (!partsMode || !node.href) return;
       }
 
       /* The poster: dark glass until a picture arrives, so a page with no
@@ -524,6 +726,23 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       frame.className = "space3d-live";
       frame.style.width = `${LIVE_W}px`;
       frame.style.height = `${LIVE_H}px`;
+      /* The browser window around the page: dots, the address it is showing, and
+         a LIVE tag — the CSS lays the frame out as chrome over body, so the page
+         itself takes whatever height is left. */
+      const chrome = document.createElement("div");
+      chrome.className = "bw-chrome";
+      const dots = document.createElement("span");
+      dots.className = "bw-dots";
+      dots.setAttribute("aria-hidden", "true");
+      dots.innerHTML = "<i></i><i></i><i></i>";
+      const address = document.createElement("span");
+      address.className = "bw-address";
+      address.textContent = `🔒 ${node.href.replace(/^https?:\/\//, "")}`;
+      const liveTag = document.createElement("span");
+      liveTag.className = "bw-live";
+      liveTag.textContent = "LIVE";
+      chrome.append(dots, address, liveTag);
+      frame.appendChild(chrome);
       const iframe = document.createElement("iframe");
       /* The page's own markup, fetched and made safe by /api/site?page=, so it can
          be shown even where the site refuses to be framed. Sandboxed with no
@@ -537,7 +756,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       iframe.setAttribute("referrerpolicy", "no-referrer");
       iframe.setAttribute("title", `${node.label}, the page itself`);
       iframe.style.width = "100%";
-      iframe.style.height = "100%";
+      /* No height of its own: the flex column gives it the space under the chrome. */
       iframe.style.border = "0";
       iframe.style.background = "#0b0714";
       iframe.addEventListener("load", () => {
@@ -927,7 +1146,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       <p className="space3d-legend">
         {isApp
           ? "Drag to turn, wheel to fly in · every star is a part of the app · every sheet is that part's own name, lit"
-          : "Drag to turn, wheel to fly in · a star is a page · a panel is that page itself, fetched and made safe, not a drawing of it · a stream is a link read off the page"}
+          : "Drag to turn, wheel to fly in · a star is a page · a browser window is that page itself, fetched and made safe, not a drawing of it · a stream is a link read off the page"}
       </p>
     </div>
   );

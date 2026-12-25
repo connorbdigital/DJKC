@@ -1,7 +1,7 @@
 /**
  * Writes what the space knows into files a machine can read.
  *
- *   npm run estate   (part of `npm run build`, after `vite build`)
+ *   npm run estate   (part of `npm run build`, before `vite build`)
  *
  * Three outputs, all from the same registry the Atlas draws: `atlas.json`,
  * `llms.txt` and `llms-full.txt`, plus a measured `facts.json` so the numbers in
@@ -13,7 +13,11 @@ import { buildAtlas } from "../src/atlas";
 import { STUDIO_ORIGIN, atlasJson, factsOf, llmsFullText, llmsText } from "../src/estate";
 import { STUDIO_PAGES } from "../src/studioPages";
 
-const OUT = path.resolve("dist");
+/* `public/`, not `dist/`. Vite copies `public/` into the build, so the deployed
+   site gets these either way — and the dev server serves them too. Writing straight
+   into `dist/` after the build made `atlas.json`, `llms.txt`, the sitemap and the
+   robots file exist on the deployment and 404 on a laptop. */
+const OUT = path.resolve("public");
 mkdirSync(OUT, { recursive: true });
 mkdirSync(path.resolve("src", "generated"), { recursive: true });
 

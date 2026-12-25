@@ -12,6 +12,20 @@
  * layers instead — panels keep their own clicks, everything else flies.
  */
 import * as THREE from "three";
+import type { Chalkboard } from "./atlasBoard";
+import { CAR, CAR_PLACEMENT } from "./car";
+import {
+  FLIGHT_KEYS,
+  aimDirection,
+  flightLine,
+  flightVector,
+  pitchAfterHold,
+  pitchAfterStep,
+  pitchLabel,
+  type Vector3Like,
+} from "./flight";
+import { DISTRICT_INK, type BlueprintSheet } from "./blueprint";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
   buildSunField,
   sunBodyMaterial,
@@ -34,6 +48,7 @@ import {
 import { CSS3DObject, CSS3DRenderer } from "three/examples/jsm/renderers/CSS3DRenderer.js";
 import type { Atlas, AtlasNode, District, NodeKind } from "./atlas";
 import { compass, kindColour, nearestDistrict, nearestNode, partShape, responsiveFov } from "./atlas";
+import { formFor } from "./atlasStructure";
 import type { PartShape } from "./atlas";
 
 export interface EngineHandlers {
@@ -44,17 +59,28 @@ export interface EngineHandlers {
   onInteract?: () => void;
   /** Turbo went on or off, however it was asked for. */
   onBoost?: (on: boolean) => void;
-  onTick: (info: { position: [number, number, number]; district: District; heading: string; near: string | null }) => void;
+  onTick: (info: {
+    position: [number, number, number];
+    district: District;
+    heading: string;
+    /** Radians, positive up. */
+    pitch?: number;
+    /** Whether forward follows the aim. */
+    followAim?: boolean;
+    near: string | null;
+  }) => void;
   onStatus: (message: string) => void;
+  /** The aim moved: pitch in radians, and whether forward follows it. */
+  onAim?: (pitch: number, followAim: boolean) => void;
   /** A node's insides opened in the space, or closed again. */
   onInside?: (node: AtlasNode | null) => void;
   /**
-   * A star was double-clicked: open the room, not the card.
+   * A project was clicked: open the room, not the card.
    *
    * Selecting is a single click and it happens constantly — while looking
    * around, while dragging, by accident. Asking the same gesture to also mean
    * "go in" is how a person ends up inside a project they were only pointing at.
-   * A double click is deliberate, so it is the one that opens the door.
+   * One click opens it; a double click still does, for anything else with a room.
    */
   onEnter?: (node: AtlasNode) => void;
 }
@@ -294,6 +320,282 @@ function cityTexture(colour: THREE.Color) {
 const SPEED = 26;
 const BOOST = 3.2;
 const EYE_HEIGHT = 1.7;
+
+/**
+ * The chalkboard's face: a slate, three lanes, and the notes chalked on it.
+ *
+ * Drawn at 2048x1152 because the board is thirty metres across and the point of it
+ * is being readable from where you are standing. Everything on it comes from
+ * `atlasBoard.ts`, including the count of notes that did not fit — a board that
+ * hides the size of the pile is a board that lies politely.
+ */
+
+/**
+ * The blueprint sheet, drawn.
+ *
+ * A canvas is the right medium for this because a drawing is 2D: the paper, the
+ * frames, the dimension lines, the schedule and the title block are all strokes and
+ * type, and the thing that makes it a blueprint rather than a picture is that every
+ * number on it is a number the sheet was built from.
+ */
+function blueprintTexture(sheet: BlueprintSheet) {
+  const size = { width: 2048, height: 2896 };
+  const canvas = document.createElement("canvas");
+  canvas.width = size.width;
+  canvas.height = size.height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return new THREE.CanvasTexture(canvas);
+  const px = (unit: number) => unit * size.width;
+
+  /* Paper: the deep cyan of a real print, with a faint grid under it. */
+  const paper = ctx.createLinearGradient(0, 0, size.width, size.height);
+  paper.addColorStop(0, "#062038");
+  paper.addColorStop(0.55, "#082a48");
+  paper.addColorStop(1, "#051a2e");
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, size.width, size.height);
+
+  ctx.strokeStyle = "rgba(127, 212, 255, 0.07)";
+  ctx.lineWidth = 1;
+  const cell = px(0.02);
+  for (let x = 0; x < size.width; x += cell) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, size.height);
+    ctx.stroke();
+  }
+  for (let y = 0; y < size.height; y += cell) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(size.width, y);
+    ctx.stroke();
+  }
+
+  /* The border, and the paper's own registration marks. */
+  ctx.strokeStyle = "rgba(150, 226, 255, 0.55)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(px(0.022), px(0.022), px(0.956), px(sheet.height / sheet.width) - px(0.044));
+
+  const font = (weight: number, size2: number) =>
+    `${weight} ${Math.round(size2)}px "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace`;
+  const text = (
+    value: string,
+    x: number,
+    y: number,
+    { size: fontSize = 26, ink = "rgba(198, 236, 255, 0.92)", weight = 500, align = "left" as CanvasTextAlign } = {},
+  ) => {
+    ctx.font = font(weight, fontSize);
+    ctx.fillStyle = ink;
+    ctx.textAlign = align;
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(value, x, y);
+  };
+
+  /* Frames, with a corner tick on each so they read as drawings rather than cards. */
+  for (const frame of sheet.frames) {
+    const x = px(frame.x);
+    const y = px(frame.y);
+    const w = px(frame.width);
+    const h = px(frame.height);
+    const ink = DISTRICT_INK[frame.district] ?? "#7fd4ff";
+    ctx.strokeStyle = "rgba(150, 226, 255, 0.7)";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x, y, w, h);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 6;
+    const tick = Math.min(w, h) * 0.09;
+    for (const [cx, cy, dx, dy] of [
+      [x, y, 1, 1],
+      [x + w, y, -1, 1],
+      [x, y + h, 1, -1],
+      [x + w, y + h, -1, -1],
+    ] as [number, number, number, number][]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + dx * tick, cy);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx, cy + dy * tick);
+      ctx.stroke();
+    }
+
+    text(frame.label.toUpperCase(), x + 22, y + 52, { size: 34, weight: 700, ink: "#eaf7ff" });
+    text(frame.district.toUpperCase(), x + 22, y + 92, { size: 22, ink });
+    frame.dimensions.forEach((dimension, index) => {
+      text(`${dimension.label.toUpperCase()} ${dimension.value}`, x + 22 + index * (w / 3), y + h - 26, {
+        size: 24,
+        ink: "rgba(198, 236, 255, 0.78)",
+      });
+    });
+
+    /* A dimension line along the bottom edge: the drawing's own grammar. */
+    ctx.strokeStyle = "rgba(150, 226, 255, 0.5)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, y + h + 12);
+    ctx.lineTo(x + w, y + h + 12);
+    ctx.moveTo(x, y + h + 4);
+    ctx.lineTo(x, y + h + 20);
+    ctx.moveTo(x + w, y + h + 4);
+    ctx.lineTo(x + w, y + h + 20);
+    ctx.stroke();
+  }
+
+  /* The title block: what the sheet is, at what scale, drawn when. */
+  const title = sheet.title;
+  const tx = px(title.x);
+  const ty = px(title.y);
+  const tw = px(title.width);
+  const th = px(title.height);
+  ctx.strokeStyle = "rgba(150, 226, 255, 0.8)";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(tx, ty, tw, th);
+  ctx.beginPath();
+  ctx.moveTo(tx + tw * 0.58, ty);
+  ctx.lineTo(tx + tw * 0.58, ty + th);
+  ctx.moveTo(tx, ty + th * 0.42);
+  ctx.lineTo(tx + tw * 0.58, ty + th * 0.42);
+  ctx.stroke();
+
+  text(title.sheet, tx + tw * 0.62, ty + th * 0.3, { size: 44, weight: 700, ink: "#eaf7ff" });
+  text(title.title.toUpperCase(), tx + tx * 0 + 22, ty + th * 0.74, { size: 34, weight: 700 });
+  text(title.subtitle, tx + 22, ty + th * 0.74 + 38, { size: 22, ink: "rgba(198, 236, 255, 0.72)" });
+  title.rows.forEach((row, index) => {
+    text(`${row.label.toUpperCase()}  ${row.value}`, tx + tw * 0.62, ty + th * 0.55 + index * 40, { size: 22 });
+  });
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
+}
+
+function chalkboardTexture(board: Chalkboard) {
+  const width = 2048;
+  const height = 1152;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d")!;
+
+  /* Slate, not black: a board reflects the room a little. */
+  const slate = ctx.createLinearGradient(0, 0, width, height);
+  slate.addColorStop(0, "#1b2a26");
+  slate.addColorStop(0.5, "#152320");
+  slate.addColorStop(1, "#101b19");
+  ctx.fillStyle = slate;
+  ctx.fillRect(0, 0, width, height);
+
+  /* Chalk dust: faint speckle, so a huge flat plane does not band. */
+  for (let index = 0; index < 2600; index += 1) {
+    const x = Math.random() * width;
+    const y = Math.random() * height;
+    ctx.fillStyle = `rgba(226,240,232,${0.02 + Math.random() * 0.05})`;
+    ctx.beginPath();
+    ctx.arc(x, y, Math.random() * 1.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  /* The frame: two bands of wood, which is what makes it read as a board rather
+     than a hole in space. */
+  ctx.strokeStyle = "#6b4a2f";
+  ctx.lineWidth = 28;
+  ctx.strokeRect(14, 14, width - 28, height - 28);
+  ctx.strokeStyle = "#8a5f3b";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(38, 38, width - 76, height - 76);
+
+  ctx.fillStyle = "#f2f8f4";
+  ctx.font = "700 62px Manrope, system-ui, sans-serif";
+  ctx.fillText(board.title, 90, 128);
+  ctx.fillStyle = "rgba(226,240,232,0.62)";
+  ctx.font = "400 28px 'IBM Plex Mono', monospace";
+  ctx.fillText(board.subtitle.slice(0, 96), 90, 176);
+
+  ctx.strokeStyle = "rgba(226,240,232,0.5)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(90, 198);
+  ctx.bezierCurveTo(width * 0.3, 192, width * 0.7, 206, width - 90, 196);
+  ctx.stroke();
+
+  const px = (unit: number) => unit * width;
+  const py = (unit: number) => unit * height;
+
+  for (const column of board.columns) {
+    const left = px(column.x);
+    const top = py(0.12);
+    ctx.fillStyle = "#ffe9a8";
+    ctx.font = "700 38px Manrope, system-ui, sans-serif";
+    ctx.fillText(column.label.toUpperCase(), left, top);
+    ctx.fillStyle = "rgba(226,240,232,0.55)";
+    ctx.font = "400 24px 'IBM Plex Mono', monospace";
+    ctx.fillText(`${column.count} ${column.count === 1 ? "note" : "notes"}`, left + 210, top);
+    if (column.hidden) ctx.fillText(`(${column.hidden} held back)`, left + 400, top);
+    ctx.fillText(column.note.slice(0, 52), left, top + 34);
+  }
+
+  for (const slip of board.slips) {
+    const x = px(slip.x);
+    const y = py(slip.y);
+    const w = px(slip.w);
+    const h = py(slip.h);
+
+    ctx.fillStyle = "rgba(255,255,255,0.055)";
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 10);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(226,240,232,0.28)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 10);
+    ctx.stroke();
+
+    ctx.fillStyle = "#f6fbf7";
+    ctx.font = "600 30px Manrope, system-ui, sans-serif";
+    ctx.fillText(slip.title, x + 18, y + 36);
+
+    ctx.fillStyle = "rgba(226,240,232,0.62)";
+    ctx.font = "400 22px 'IBM Plex Mono', monospace";
+    ctx.fillText(`${slip.effort} · ${slip.where}`.toUpperCase(), x + 18, y + 64);
+
+    ctx.fillStyle = "rgba(232,244,236,0.78)";
+    ctx.font = "400 24px Manrope, system-ui, sans-serif";
+    ctx.fillText(slip.body, x + 18, y + 94);
+  }
+
+  if (board.hidden > 0) {
+    ctx.fillStyle = "rgba(255,233,168,0.8)";
+    ctx.font = "400 26px 'IBM Plex Mono', monospace";
+    const note = `+${board.hidden} more — open the Chalkboard tab to see them all`;
+    ctx.fillText(note, width - ctx.measureText(note).width - 90, height - 66);
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+/** The heat a kind keeps in the sky. Projects are stars; everything else is a
+ * marker that happens to glow a little, so the eye lands on the five doors. */
+function kindHeatFor(kind: AtlasNode["kind"]): number {
+  switch (kind) {
+    case "project":
+      return 1;
+    case "site":
+    case "app":
+      return 0.55;
+    case "pack":
+    case "template":
+      return 0.42;
+    case "capability":
+    case "room":
+      return 0.4;
+    case "page":
+      return 0.36;
+    default:
+      return 0.3;
+  }
+}
 
 function labelSprite(text: string, options: { size?: number; colour?: string; weight?: number; max?: number } = {}) {
   const size = options.size ?? 30;
@@ -620,8 +922,44 @@ function partThing(shape: PartShape, accent: THREE.Color): THREE.Object3D {
   return group;
 }
 
-/** The plate before the screenshot arrives: the address, a frame, and "waiting". */
-function blankPlate(url: string) {
+const SHOT_CHROME_HEIGHT = 84;
+
+/** The address as an address bar shows it: no scheme, no trailing slash, cut with an ellipsis rather than wrapped. */
+function addressBarText(url: string): string {
+  const stripped = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return stripped.length > 58 ? `${stripped.slice(0, 57)}…` : stripped;
+}
+
+/**
+ * Browser chrome on a canvas: the traffic-light dots and the address bar, in the
+ * Studio's own dark purple so the window belongs to the room it hangs in.
+ */
+function drawShotChrome(context: CanvasRenderingContext2D, url: string) {
+  context.fillStyle = "#17102a";
+  context.fillRect(0, 0, 1200, SHOT_CHROME_HEIGHT);
+  ["#ff5f57", "#febc2e", "#28c840"].forEach((colour, index) => {
+    context.fillStyle = colour;
+    context.beginPath();
+    context.arc(48 + index * 48, SHOT_CHROME_HEIGHT / 2, 16, 0, Math.PI * 2);
+    context.fill();
+  });
+  context.fillStyle = "rgba(255,255,255,0.10)";
+  context.beginPath();
+  context.roundRect(190, 20, 970, 44, 22);
+  context.fill();
+  context.fillStyle = "#e6def7";
+  context.font = "500 28px 'IBM Plex Mono', ui-monospace, monospace";
+  context.textBaseline = "middle";
+  context.fillText(`🔒 ${addressBarText(url)}`, 216, SHOT_CHROME_HEIGHT / 2 + 1);
+  context.textBaseline = "alphabetic";
+}
+
+/**
+ * A homepage as a browser window: the screenshot drawn under drawn chrome, or —
+ * before it arrives, and if it never does — the chrome, the address, and
+ * "loading", so even the waiting state is a window somebody might open.
+ */
+function browserWindowTexture(url: string, image?: HTMLImageElement) {
   const canvas = document.createElement("canvas");
   canvas.width = 1200;
   canvas.height = 800;
@@ -629,22 +967,41 @@ function blankPlate(url: string) {
   if (context) {
     context.fillStyle = "#0d0a14";
     context.fillRect(0, 0, 1200, 800);
+    if (image) {
+      const box = { x: 0, y: SHOT_CHROME_HEIGHT, w: 1200, h: 800 - SHOT_CHROME_HEIGHT };
+      const ratio = Math.max(box.w / image.width, box.h / image.height);
+      const w = image.width * ratio;
+      const h = image.height * ratio;
+      context.save();
+      context.beginPath();
+      context.rect(box.x, box.y, box.w, box.h);
+      context.clip();
+      context.drawImage(image, box.x + (box.w - w) / 2, box.y + (box.h - h) / 2, w, h);
+      context.restore();
+    } else {
+      context.fillStyle = "#7dd3fc";
+      context.font = "600 40px 'IBM Plex Mono', monospace";
+      context.fillText("LOADING THE PAGE…", 60, 360);
+      context.fillStyle = "#cfc2e0";
+      context.font = "500 30px Manrope, system-ui, sans-serif";
+      context.fillText(addressBarText(url), 60, 430);
+      context.fillStyle = "#8d81a4";
+      context.font = "400 24px Manrope, system-ui, sans-serif";
+      context.fillText("a third-party screenshot — it may be a day old, or never arrive", 60, 490);
+    }
+    drawShotChrome(context, url);
     context.strokeStyle = "#ffffff22";
     context.lineWidth = 6;
     context.strokeRect(3, 3, 1194, 794);
-    context.fillStyle = "#7dd3fc";
-    context.font = "600 40px 'IBM Plex Mono', monospace";
-    context.fillText("WAITING FOR A RENDER", 60, 360);
-    context.fillStyle = "#cfc2e0";
-    context.font = "500 30px Manrope, system-ui, sans-serif";
-    context.fillText(url.replace(/^https?:\/\//, "").slice(0, 52), 60, 430);
-    context.fillStyle = "#8d81a4";
-    context.font = "400 24px Manrope, system-ui, sans-serif";
-    context.fillText("a third-party screenshot — it may be a day old, or never arrive", 60, 490);
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
+}
+
+/** The window before the screenshot arrives: chrome, the address, and "loading". */
+function blankPlate(url: string) {
+  return browserWindowTexture(url);
 }
 
 export interface HologramEntry {
@@ -661,7 +1018,7 @@ export class AtlasEngine {
   private readonly camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 1600);
   private readonly rig = new THREE.Object3D();
   private readonly pickables: Pickable[] = [];
-  private readonly labels: { sprite: THREE.Sprite; kind: NodeKind; base: THREE.Vector3 }[] = [];
+  private readonly labels: { sprite: THREE.Sprite; kind: NodeKind; base: THREE.Vector3; id: string }[] = [];
   /** The district signs. They fade as you walk under them, or they fill the sky. */
   private readonly districtLabels: { sprite: THREE.Sprite; centre: THREE.Vector3 }[] = [];
   private readonly cards: { sprite: THREE.Sprite; base: THREE.Vector3 }[] = [];
@@ -676,14 +1033,30 @@ export class AtlasEngine {
   private readonly pointers = new Map<number, { x: number; y: number }>();
   private pinchDistance = 0;
   private holograms: { sprite: THREE.Sprite; base: THREE.Vector3; phase: number }[] = [];
+  /** Which names are allowed in the room. Null means every name, as it was. */
+  private calm: Set<string> | null = null;
+  /** Sheets of what a node holds, hung over the node itself. */
+  private nodeSheets: { sprite: THREE.Sprite; base: THREE.Vector3; phase: number }[] = [];
+  /** The board in the sky: one plane, stood where the visitor was standing. */
+  private chalkboard: THREE.Mesh | null = null;
+  private carModel: THREE.Object3D | null = null;
+  private blueprint: THREE.Mesh | null = null;
   private shots: THREE.Sprite[] = [];
   private partObjects: { object: THREE.Object3D; base: THREE.Vector3; phase: number }[] = [];
   private highlight = new Set<string>();
   private highlightUntil = 0;
   private readonly panels = new Map<string, HTMLElement>();
   private readonly velocity = new THREE.Vector3();
+  /** Reused for the per-structure distance test: no allocation in the frame loop. */
+  private readonly scratch = new THREE.Vector3();
   /** Look speed: 1 is the house rate, and the house rate is slow on purpose. */
   private lookSpeed = 1;
+  /**
+   * Fly where you look. On by default: this is a space you fly through, and the
+   * complaint that produced it was that looking up and pressing forward still
+   * walked along the floor.
+   */
+  private followAim = true;
   private latchedBoost = false;
   private wasBoosting = false;
   private theme: AtlasTheme = "nebula";
@@ -708,6 +1081,26 @@ export class AtlasEngine {
     line: THREE.LineSegments;
     midpoint: THREE.Vector3;
     curve: THREE.QuadraticBezierCurve3;
+    /** The bead that says which way the path runs. */
+    arrow: THREE.Mesh;
+  }[] = [];
+  /**
+   * The parts of the space that are not suns: plinths, columns, cages and the
+   * holograms standing over the things that are made of parts. They carry the small
+   * motion each form needs — a cage turning, a hologram breathing — because a
+   * structure that is nailed down reads as scenery.
+   */
+  /** Whether the forms are drawn. Off leaves the sky as stars and their glows. */
+  private formsOn = true;
+  private readonly structures: {
+    object: THREE.Object3D;
+    spin: number;
+    bob: number;
+    baseY: number;
+    phase: number;
+    /** How far away it is still worth drawing. A part on the far side of the space
+        is a few pixels; drawing 129 holograms for it is how a space stops moving. */
+    within: number;
   }[] = [];
   /* What the selected node is wired to: page cards in the space, and particles
      running along the wires. Both are rebuilt whenever the selection changes. */
@@ -755,6 +1148,8 @@ export class AtlasEngine {
     base: THREE.Color;
     /** What was last written into the instance, so an unchanged heat is not rewritten. */
     heat: number;
+    /** How star-like this kind is allowed to be: projects burn, the rest smoulder. */
+    kindHeat: number;
   }[] = [];
   /** The whole sky as two instanced batches; null in the city, where it is blocks. */
   private sunField: SunField | null = null;
@@ -830,6 +1225,32 @@ export class AtlasEngine {
     this.fitCamera();
     if (start) {
       this.rig.position.set(start[0], start[1], start[2]);
+    } else if (!this.city && this.atlas.nodes.some((n) => n.kind === "project")) {
+      /* Arrive at the projects: five stars in a quiet sky, everything else
+         present but dim. The doors first; the map is there when you fly out. */
+      const projects = this.atlas.nodes.filter((n) => n.kind === "project");
+      const centre = [0, 0, 0];
+      for (const p of projects) {
+        centre[0] += p.position[0];
+        centre[1] += p.position[1];
+        centre[2] += p.position[2];
+      }
+      centre[0] /= projects.length;
+      centre[1] /= projects.length;
+      centre[2] /= projects.length;
+      let spread = 0;
+      for (const p of projects) {
+        spread = Math.max(spread, Math.hypot(p.position[0] - centre[0], p.position[2] - centre[2]));
+      }
+      const dist = Math.min(Math.max(spread * 2.1 + 34, 74), 210);
+      this.rig.position.set(centre[0], centre[1] + dist * 0.36, centre[2] + dist);
+      const dir = new THREE.Vector3(
+        centre[0] - this.rig.position.x,
+        centre[1] - this.rig.position.y,
+        centre[2] - this.rig.position.z
+      ).normalize();
+      this.yaw = Math.atan2(-dir.x, -dir.z);
+      this.pitch = Math.asin(Math.min(1, Math.max(-1, dir.y)));
     } else if (this.camera.aspect < 0.85) {
       /* Portrait gets an overview: from down here the space is a horizontal
          band in a tall black screen. */
@@ -1060,6 +1481,9 @@ export class AtlasEngine {
 
   private buildDistrictLabels() {
     for (const district of this.atlas.districts) {
+      /* In the sky only the projects district is signposted; in the city every
+         district keeps its name, being streets rather than weather. */
+      if (!this.city && district.id !== "projects") continue;
       const sprite = labelSprite(district.label, { size: 34, colour: "#c9b8ff", weight: 700, max: 22 });
       /* Signage sits above the arm, not in the middle of it: you look up to read
          where you are, rather than walking into the words. */
@@ -1072,7 +1496,12 @@ export class AtlasEngine {
   private buildEdges() {
     const byId = new Map(this.atlas.nodes.map((node) => [node.id, node]));
     const colours: Record<string, number> = { installs: 0xffd166, proves: 0x7dd3fc, contains: 0x6ee7b7 };
-    const opacity: Record<string, number> = { installs: 0.42, proves: 0.2, contains: 0.3 };
+    /* A path is the shape of the space, not a decoration on a selection: it is drawn
+       at every distance, and the three families are told apart by weight as well as
+       colour. `installs` is what a pack does, `proves` is what holds a claim up, and
+       `contains` is what is inside a thing — so `proves`, the busiest and least
+       spatial of the three, is the faintest rather than invisible. */
+    const opacity: Record<string, number> = { installs: 0.6, proves: 0.34, contains: 0.46 };
     for (const edge of this.atlas.edges) {
       const from = byId.get(edge.from);
       const to = byId.get(edge.to);
@@ -1092,13 +1521,37 @@ export class AtlasEngine {
       geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
       const line = new THREE.LineSegments(
         geometry,
-        new THREE.LineBasicMaterial({ color: colours[edge.kind] ?? 0xffffff, transparent: true, opacity: opacity[edge.kind] ?? 0.2 })
+        new THREE.LineBasicMaterial({ color: colours[edge.kind] ?? 0xffffff, transparent: true, opacity: opacity[edge.kind] ?? 0.3 })
       );
+      /* The bead: a cone on the wire, pointing the way the path runs, a little past
+         the middle so it is not hidden by either end. Without it a curve between two
+         stars says "these two are related" and not "this one leads to that one". */
+      const arrow = new THREE.Mesh(
+        new THREE.ConeGeometry(0.85, 2.6, 7),
+        new THREE.MeshBasicMaterial({
+          color: colours[edge.kind] ?? 0xffffff,
+          transparent: true,
+          opacity: 0.5,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      arrow.position.copy(curve.getPoint(0.68));
+      arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), curve.getTangent(0.68).normalize());
+      this.scene.add(arrow);
       /* Every wire is drawn, always: a space whose shape only appears when you
          press something is a space with no shape. The brief → process links are
          the busiest family, so they are drawn faintest rather than not at all. */
       line.visible = true;
-      this.edgeLines.push({ from: edge.from, to: edge.to, kind: edge.kind, line, midpoint: curve.getPoint(0.5), curve });
+      this.edgeLines.push({
+        from: edge.from,
+        to: edge.to,
+        kind: edge.kind,
+        line,
+        midpoint: curve.getPoint(0.5),
+        curve,
+        arrow,
+      });
       this.scene.add(line);
     }
   }
@@ -1284,7 +1737,36 @@ export class AtlasEngine {
   private updateEdges() {
     const shown = new Set(this.pickables.filter((entry) => entry.mesh.visible).map((entry) => entry.node.id));
     for (const edge of this.edgeLines) {
-      edge.line.visible = shown.has(edge.from) && shown.has(edge.to);
+      const on = shown.has(edge.from) && shown.has(edge.to);
+      edge.line.visible = on;
+      edge.arrow.visible = on;
+    }
+  }
+
+  /**
+   * Let go of the forms and the beads.
+   *
+   * Both are one geometry and one material each, built per node and per path rather
+   * than shared, so disposing them is a real thing and not a formality: a look that
+   * changes or a district that is rebuilt would otherwise leak a few hundred buffers
+   * a time.
+   */
+  private disposeForms() {
+    for (const structure of this.structures) {
+      structure.object.traverse((child) => {
+        const mesh = child as THREE.Mesh;
+        if (mesh.geometry) mesh.geometry.dispose();
+        const material = mesh.material as THREE.Material | THREE.Material[] | undefined;
+        if (Array.isArray(material)) material.forEach((entry) => entry.dispose());
+        else material?.dispose();
+      });
+      structure.object.removeFromParent();
+    }
+    this.structures.length = 0;
+    for (const edge of this.edgeLines) {
+      edge.arrow.geometry.dispose();
+      (edge.arrow.material as THREE.Material).dispose();
+      edge.arrow.removeFromParent();
     }
   }
 
@@ -1375,7 +1857,7 @@ export class AtlasEngine {
           const sprite = labelSprite(node.label, { size: 26, max: 40 });
           sprite.position.y = height + 4.4;
           group.add(sprite);
-          this.labels.push({ sprite, kind: node.kind, base: sprite.scale.clone() });
+          this.labels.push({ sprite, kind: node.kind, base: sprite.scale.clone(), id: node.id });
         }
 
         const halo = new THREE.Mesh(
@@ -1425,7 +1907,7 @@ export class AtlasEngine {
         group.add(ring);
       }
       if (!isSite) {
-        this.suns.push({ id: node.id, base: colour.clone(), heat: -1 });
+        this.suns.push({ id: node.id, base: colour.clone(), heat: -1, kindHeat: kindHeatFor(node.kind) });
       }
       /* Bloom, tuned rather than cranked, and now part of the sky's light rather
          than two sprites per star: a tight hot corona that belongs to the star,
@@ -1440,29 +1922,50 @@ export class AtlasEngine {
          both is how "the look has not changed" stays true. */
       const coronaColour = colour.clone().lerp(new THREE.Color(0xffffff), 0.5);
       const haloScale = node.kind === "link" ? 2.1 : node.kind === "todo" ? 2.5 : node.kind === "built" ? 2.8 : 3.1;
+      /* Stars are for projects. A site keeps a dimmer blaze (it is a place, not
+         a door); everything else gets a marker's worth of light, so five project
+         stars read instantly instead of hiding in a field of 322 suns. */
+      const bloomScale = node.kind === "project" ? 1 : isSite ? 0.5 : 0.3;
+      const glowScale = node.kind === "project" ? 1 : isSite ? 0.55 : 0.45;
+      const glowOpacityScale = node.kind === "project" ? 1 : isSite ? 0.5 : 0.22;
       this.sunBloom.push({
         id: node.id,
         position: node.position,
+        /* The glow is what makes a star read as a star rather than a dot: the hot
+           corona close in, and the wide faint halo around it. Both went up when the
+           forms arrived, because a plinth and a hologram next to an unchanged star
+           made the sky look like scenery with lights on it. */
         corona: {
-          size: node.size * (isSite ? 4.8 : haloScale * 1.2),
+          size: node.size * (isSite ? 4.8 : haloScale * 1.35) * bloomScale,
           colour: coronaColour,
-          opacity: 0.6,
-          fadeBase: isSite ? 0.16 : 0.34,
+          opacity: node.kind === "project" ? 0.78 : isSite ? 0.5 : 0.3,
+          fadeBase: isSite ? 0.2 : 0.46,
         },
         glow: {
-          size: node.size * (isSite ? 7.4 : haloScale * 2.4),
+          size: node.size * (isSite ? 7.4 : haloScale * 2.9) * glowScale,
           colour: colour.clone(),
-          opacity: isSite ? 0.42 : 0.24,
-          fadeBase: isSite ? 0.2 : 0.14,
+          opacity: isSite ? 0.46 * bloomScale : 0.34 * glowOpacityScale,
+          fadeBase: isSite ? 0.24 : 0.2,
         },
       });
 
-      const showLabel = node.kind === "project" || node.kind === "capability" || node.kind === "pack";
+      /* The form: not everything is a ball. A project stands on a plinth you could
+         walk onto, a process is a column because it is read bottom to top, a room or
+         a page is a cage because it is a space with parts in it, and a part is drawn
+         as the thing it is — a coin, a diary, a blade, a crate — hanging over its own
+         star like a hologram of it. Everything here is a handful of triangles inside
+         the node's own group, so it moves, hides and is disposed with the node. */
+      this.buildForm(node, group, colour);
+
+      /* Only projects wear their name in the sky. Everything else is findable by
+         search, by its panel, and inside its project — signage for all of it was
+         the noise that made the sky unreadable. Hover still names a thing. */
+      const showLabel = node.kind === "project";
       if (showLabel) {
         const sprite = labelSprite(node.label, { size: 26, max: 40 });
         sprite.position.y = node.size + 2.2;
         group.add(sprite);
-        this.labels.push({ sprite, kind: node.kind, base: sprite.scale.clone() });
+        this.labels.push({ sprite, kind: node.kind, base: sprite.scale.clone(), id: node.id });
       } else {
         /* The group has nothing left to draw: the body is in its batch and the
            light in its own. It stays because it is the pickable's place in the
@@ -1511,6 +2014,120 @@ export class AtlasEngine {
     }
   }
 
+  /**
+   * The shape a node takes beyond its star.
+   *
+   * The grammar is in `atlasStructure.ts` and the testable half is there; this is
+   * only the drawing of it. Each form is deliberately cheap: one disc and a rim, one
+   * open cylinder, one wireframe, or one part. The space has 322 things in it and a
+   * form that costs a draw call per thing would be a form nobody could fly through.
+   */
+  private buildForm(node: AtlasNode, group: THREE.Group, colour: THREE.Color) {
+    const form = formFor(node.kind);
+    if (form.plinth) {
+      const radius = node.size * form.plinth * 0.85;
+      const base = -node.size * 1.4;
+      const disc = new THREE.Mesh(
+        new THREE.CircleGeometry(radius, 38),
+        new THREE.MeshBasicMaterial({
+          color: colour,
+          transparent: true,
+          opacity: 0.07,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      disc.rotation.x = -Math.PI / 2;
+      disc.position.y = base;
+      group.add(disc);
+      this.structures.push({ object: disc, spin: 0, bob: 0, baseY: base, phase: 0, within: 3000 });
+      const rim = new THREE.Mesh(
+        new THREE.TorusGeometry(radius, Math.max(0.05, radius * 0.02), 6, 44),
+        new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.5, depthWrite: false })
+      );
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = base;
+      group.add(rim);
+      this.structures.push({ object: rim, spin: 0, bob: 0, baseY: base, phase: 0, within: 3000 });
+      /* Three spokes, so a plinth reads as somewhere you could land rather than a
+         plate the star happens to sit on. */
+      for (let index = 0; index < 3; index += 1) {
+        const spoke = new THREE.Mesh(
+          new THREE.BoxGeometry(radius * 0.92, Math.max(0.05, radius * 0.014), 0.18),
+          new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.26, depthWrite: false })
+        );
+        spoke.position.set(0, base, 0);
+        spoke.rotation.y = (index * Math.PI) / 3;
+        spoke.translateX(radius * 0.5);
+        group.add(spoke);
+        this.structures.push({ object: spoke, spin: 0, bob: 0, baseY: base, phase: 0, within: 3000 });
+      }
+    }
+    if (form.pillar) {
+      const height = node.size * form.pillar;
+      const pillar = new THREE.Mesh(
+        new THREE.CylinderGeometry(node.size * 0.1, node.size * 0.34, height, 12, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: colour,
+          transparent: true,
+          opacity: 0.1,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      pillar.position.y = -(node.size * 1.05 + height / 2);
+      group.add(pillar);
+      this.structures.push({ object: pillar, spin: 0, bob: 0, baseY: pillar.position.y, phase: 0, within: 3000 });
+    }
+    if (form.cage) {
+      const cage = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(node.size * form.cage, 0)),
+        new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.13 })
+      );
+      group.add(cage);
+      this.structures.push({
+        object: cage,
+        spin: 0.05 + (node.id.length % 4) * 0.02,
+        bob: 0,
+        baseY: 0,
+        phase: node.position[0],
+        within: 520,
+      });
+    }
+    if (form.family === "hologram") {
+      /* The part, as the thing it is. `partShape` reads the name, so a deposit is a
+         coin and a diary is a board wherever either of them lives. */
+      const hologram = partThing(partShape({ group: node.district, label: node.label, note: node.line }), colour);
+      hologram.scale.setScalar(node.size * 0.95);
+      hologram.position.y = node.size * 2.1;
+      group.add(hologram);
+      this.structures.push({
+        object: hologram,
+        spin: 0.2,
+        bob: node.size * 0.22,
+        baseY: hologram.position.y,
+        phase: node.position[2],
+        within: 300,
+      });
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(node.size * 0.18, node.size * 0.55, node.size * 2.4, 8, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: colour,
+          transparent: true,
+          opacity: 0.05,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      beam.position.y = node.size * 1.15;
+      group.add(beam);
+      this.structures.push({ object: beam, spin: 0, bob: 0, baseY: beam.position.y, phase: 0, within: 300 });
+    }
+  }
+
   private buildGalleryPanels() {
     const sites = this.atlas.nodes.filter((node) => node.kind === "site");
     for (const node of sites) {
@@ -1518,11 +2135,12 @@ export class AtlasEngine {
       element.className = "atlas-panel";
       element.style.width = "900px";
       element.style.height = "620px";
+      const address = (node.href ?? "").replace(/^https?:\/\//, "").replace(/\/$/, "");
       element.innerHTML = `
         <div class="atlas-panel-head">
-          <span class="dot"></span>
+          <span class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="bw-address">🔒 ${escapeHtml(address)}</span>
           <strong>${escapeHtml(node.label)}</strong>
-          <span class="atlas-panel-url">${escapeHtml(node.href ?? "")}</span>
         </div>
         <div class="atlas-panel-body">
           <div class="atlas-panel-plate">
@@ -1850,6 +2468,13 @@ export class AtlasEngine {
       this.select(null);
       return;
     }
+    /* A project is a door, not a card: one click steps inside its own space,
+       alone. Everything else frames first, then dives on the second click. */
+    if (node.kind === "project") {
+      this.select(node.id);
+      this.handlers.onEnter?.(node);
+      return;
+    }
     /* First click frames the star; clicking the same star again flies inside
        its corona, which is where the surface detail lives. */
     if (node.id === this.selected) this.diveTo(node.id);
@@ -1862,6 +2487,9 @@ export class AtlasEngine {
     this.keys.add(event.key.toLowerCase());
     if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(event.key.toLowerCase())) event.preventDefault();
     if (event.key === "f" && this.selected) this.flyToId(this.selected);
+    /* X switches between flying where you look and flying level. It is a mode, not
+       a modifier, because a modifier you have to hold is a modifier you forget. */
+    if (event.key.toLowerCase() === FLIGHT_KEYS.toggleAim) this.setFollowAim(!this.followAim);
     if (event.key === "Escape") {
       if (this.driving) this.drive(false);
       else if (this.inside) this.closeInside();
@@ -2086,6 +2714,199 @@ export class AtlasEngine {
     });
   }
 
+  /**
+   * Stand the chalkboard in the room, in front of wherever the visitor is.
+   *
+   * Placed once, where you are looking, and then part of the world: turn around
+   * and it is behind you, fly away and it is smaller. That is what makes it a
+   * thing in the space rather than a HUD — and it is why it is only placed when
+   * asked for, since a board you did not ask for is furniture in your way.
+   */
+  setChalkboard(board: Chalkboard, size = { width: 34, height: 19 }) {
+    this.clearChalkboard();
+    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
+    forward.y = 0;
+    if (forward.lengthSq() < 0.0001) forward.set(0, 0, -1);
+    forward.normalize();
+    const at = this.rig.position.clone().addScaledVector(forward, 30);
+    at.y = Math.max(6, this.rig.position.y + 2.5);
+
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(size.width, size.height),
+      new THREE.MeshBasicMaterial({ map: chalkboardTexture(board), side: THREE.DoubleSide, transparent: true })
+    );
+    mesh.position.copy(at);
+    /* Facing back at the visitor, which is the only way a board is readable. */
+    mesh.lookAt(this.rig.position.x, at.y, this.rig.position.z);
+    this.scene.add(mesh);
+    this.chalkboard = mesh;
+  }
+
+  clearChalkboard() {
+    if (!this.chalkboard) return;
+    this.scene.remove(this.chalkboard);
+    const material = this.chalkboard.material as THREE.MeshBasicMaterial;
+    material.map?.dispose();
+    material.dispose();
+    this.chalkboard.geometry.dispose();
+    this.chalkboard = null;
+  }
+
+  /** Where the board stands, so a control can fly to it. */
+  chalkboardAt(): THREE.Vector3 | null {
+    return this.chalkboard ? this.chalkboard.position.clone() : null;
+  }
+
+  /**
+   * Hang the blueprint.
+   *
+   * The Blueprint chip used to be a light: cyan grid, same stars. This is the other
+   * thing — the sheet from `blueprint.ts`, printed at 2048×2896 and hung 26 m ahead
+   * of you at the A-series proportion, with the sky's own labels switched off so the
+   * drawing is what there is to read. Coming out of Blueprint takes the sheet down
+   * and puts the labels back, so the two looks are two rooms rather than a filter.
+   */
+  setBlueprint(sheet: BlueprintSheet) {
+    this.clearBlueprint();
+    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
+    forward.y = 0;
+    if (forward.lengthSq() < 0.0001) forward.set(0, 0, -1);
+    forward.normalize();
+    const height = 30;
+    const width = height * (sheet.width / sheet.height);
+    const at = this.rig.position.clone().addScaledVector(forward, 26);
+    at.y = Math.max(height / 2 + 4, this.rig.position.y + 1);
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(width, height),
+      new THREE.MeshBasicMaterial({ map: blueprintTexture(sheet), side: THREE.DoubleSide }),
+    );
+    mesh.position.copy(at);
+    mesh.lookAt(this.rig.position.x, at.y, this.rig.position.z);
+    this.scene.add(mesh);
+    this.blueprint = mesh;
+  }
+
+  clearBlueprint() {
+    if (!this.blueprint) return;
+    this.scene.remove(this.blueprint);
+    const material = this.blueprint.material as THREE.MeshBasicMaterial;
+    material.map?.dispose();
+    material.dispose();
+    this.blueprint.geometry.dispose();
+    this.blueprint = null;
+  }
+
+  blueprintAt(): THREE.Vector3 | null {
+    return this.blueprint ? this.blueprint.position.clone() : null;
+  }
+
+  /**
+   * The car, parked.
+   *
+   * A real `.gltf` — the Kenney Car Kit's saloon, CC0, 143 KB, no textures — put on
+   * the ground a few metres to the right of where you are standing, nose turned
+   * three quarters towards you. It is a file loaded by three's own loader, so what
+   * you walk round is the model: no shape is invented here, and if the file cannot
+   * be read the space says so instead of putting a box on the tarmac.
+   */
+  async setCar(): Promise<{ ok: boolean; because?: string }> {
+    this.clearCar();
+    try {
+      const gltf = await new GLTFLoader().loadAsync(CAR.gltf);
+      const model = gltf.scene;
+      model.scale.setScalar(CAR_PLACEMENT.atlas.scale);
+      const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
+      forward.y = 0;
+      if (forward.lengthSq() < 0.0001) forward.set(0, 0, -1);
+      forward.normalize();
+      const right = new THREE.Vector3(forward.z, 0, -forward.x);
+      const at = this.rig.position
+        .clone()
+        .addScaledVector(forward, CAR_PLACEMENT.atlas.z)
+        .addScaledVector(right, CAR_PLACEMENT.atlas.x);
+      at.y = 0;
+      model.position.copy(at);
+      model.rotation.y = CAR_PLACEMENT.atlas.turn;
+      this.scene.add(model);
+      this.carModel = model;
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, because: (error as Error).message };
+    }
+  }
+
+  clearCar() {
+    if (!this.carModel) return;
+    this.scene.remove(this.carModel);
+    this.carModel.traverse((child) => {
+      const mesh = child as THREE.Mesh;
+      if (mesh.isMesh) {
+        mesh.geometry.dispose();
+        const material = mesh.material as THREE.Material | THREE.Material[];
+        if (Array.isArray(material)) material.forEach((entry) => entry.dispose());
+        else material.dispose();
+      }
+    });
+    this.carModel = null;
+  }
+
+  /** Where the car is parked, so a control can go and look at it. */
+  carAt(): THREE.Vector3 | null {
+    return this.carModel ? this.carModel.position.clone() : null;
+  }
+
+  /**
+   * Set the name budget from `atlasLegibility.ts`.
+   *
+   * An empty list means "no names at all"; `null` restores the room as it was.
+   * The stars are untouched — a star without a name is still a star you can fly
+   * at and click, which is the whole point of calming the sky rather than
+   * emptying it.
+   */
+  setNamed(ids: string[] | null) {
+    this.calm = ids ? new Set(ids) : null;
+  }
+
+  /**
+   * Hang a sheet of what a node holds over the node itself.
+   *
+   * Used for the few things big enough to be worth glass — a project with its
+   * pages, a pack with its parts — so the room says *what* a thing is, not only
+   * that it is there. Position is the node's own, so the sheet moves with the
+   * ring rather than with your head, unlike the reading holograms in front of you.
+   */
+  setNodeSheets(entries: { id: string; title: string; sub?: string; tag?: string; accent?: string }[]) {
+    this.clearNodeSheets();
+    entries.forEach((entry, index) => {
+      const node = this.atlas.nodes.find((candidate) => candidate.id === entry.id);
+      if (!node) return;
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: hologramTexture(entry, entry.accent ?? "#7dd3fc"),
+          transparent: true,
+          opacity: 0.82,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          depthTest: true,
+        })
+      );
+      const base = new THREE.Vector3(node.position[0], node.position[1] + node.size * 2 + 2.6, node.position[2]);
+      sprite.position.copy(base);
+      sprite.scale.set(6, 3.2, 1);
+      this.scene.add(sprite);
+      this.nodeSheets.push({ sprite, base, phase: index * 0.9 });
+    });
+  }
+
+  clearNodeSheets() {
+    for (const entry of this.nodeSheets) {
+      this.scene.remove(entry.sprite);
+      (entry.sprite.material as THREE.SpriteMaterial).map?.dispose();
+      (entry.sprite.material as THREE.SpriteMaterial).dispose();
+    }
+    this.nodeSheets = [];
+  }
+
   clearHolograms() {
     for (const entry of this.holograms) {
       this.scene.remove(entry.sprite);
@@ -2096,9 +2917,11 @@ export class AtlasEngine {
   }
 
   /**
-   * Hang a picture of each homepage over the thing it is a picture of.
+   * Hang a browser window for each homepage over the thing it is a picture of.
    *
-   * A screenshot is a *render* from a service that keeps a headless browser, so it
+   * The window's chrome — dots and address bar — is drawn here and the screenshot
+   * is drawn into the window under it, so the render reads as a page in a browser
+   * rather than a floating picture. A screenshot is a *render* from a service that keeps a headless browser, so it
    * arrives late, it may never arrive, and it is a day old at best. Each plate is
    * therefore born with its own address on it: a picture with no address is a
    * picture you cannot check, and a blank plate that says which page it is waiting
@@ -2109,8 +2932,6 @@ export class AtlasEngine {
   setShots(entries: { label: string; shot: string; url: string; position: [number, number, number] }[]) {
     this.clearShots();
     if (!entries.length) return;
-    const loader = new THREE.TextureLoader();
-    loader.setCrossOrigin("anonymous");
     for (const entry of entries) {
       const width = 16;
       const height = width * (800 / 1200);
@@ -2127,23 +2948,20 @@ export class AtlasEngine {
       this.scene.add(sprite);
       this.shots.push(sprite);
 
-      loader.load(
-        entry.shot,
-        (texture) => {
-          texture.colorSpace = THREE.SRGBColorSpace;
-          if (!this.shots.includes(sprite)) {
-            texture.dispose();
-            return;
-          }
-          material.map?.dispose();
-          material.map = texture;
-          material.needsUpdate = true;
-        },
-        undefined,
-        /* A renderer that refuses is not an error the visitor should hear about
-           twice: the plate already says which page it is and that it is waiting. */
-        () => undefined
-      );
+      /* Drawn into the window rather than used raw: the chrome stays on top of
+         the render whatever the render itself looks like. A renderer that refuses
+         leaves the window as it was born — chrome, address, and loading. */
+      const image = new Image();
+      image.crossOrigin = "anonymous";
+      image.onload = () => {
+        if (!this.shots.includes(sprite)) return;
+        const texture = browserWindowTexture(entry.url, image);
+        material.map?.dispose();
+        material.map = texture;
+        material.needsUpdate = true;
+      };
+      image.onerror = () => undefined;
+      image.src = entry.shot;
     }
   }
 
@@ -2427,9 +3245,14 @@ export class AtlasEngine {
     this.inside = { id, group, targets, curves, stream: null, panel: null, links: 0, drawn: new Set(), labels: [] };
     label(landing.label, origin.clone().add(new THREE.Vector3(0, -node.size * 2.8, 0)), true);
 
-    /* The landing page itself, hanging above the middle. */
+    /* The landing page itself, hanging above the middle — in its own browser
+       window, chrome and all, so it reads as a page you could open. */
     const frame = document.createElement("div");
     frame.className = "atlas-inside-page";
+    const chrome = document.createElement("div");
+    chrome.className = "bw-chrome";
+    chrome.innerHTML = `<span class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bw-address">🔒 ${escapeHtml(landing.href.replace(/^https?:\/\//, ""))}</span><span class="bw-live">LIVE</span>`;
+    frame.appendChild(chrome);
     const iframe = document.createElement("iframe");
     iframe.setAttribute("sandbox", "");
     iframe.setAttribute("referrerpolicy", "no-referrer");
@@ -2870,6 +3693,16 @@ export class AtlasEngine {
       }
     }
 
+    /* A sheet over a star breathes, slowly, so it reads as a projection and not
+       as a sign bolted to the sky. */
+    if (this.nodeSheets.length) {
+      const seconds = this.clock.elapsedTime;
+      for (const entry of this.nodeSheets) {
+        entry.sprite.position.y = entry.base.y + Math.sin(seconds * 0.6 + entry.phase) * 0.22;
+        (entry.sprite.material as THREE.SpriteMaterial).opacity = 0.72 + Math.sin(seconds * 1.1 + entry.phase) * 0.14;
+      }
+    }
+
     /* The parts turn slowly on their own axis. A coin seen edge-on is a line, so
        a still one would be a shape you only recognise from one seat. */
     if (this.partObjects.length) {
@@ -2929,19 +3762,25 @@ export class AtlasEngine {
       }
     }
 
-    /* Labels keep a readable size on screen instead of shrinking into pixels. */
+    /* Labels keep a readable size on screen instead of shrinking into pixels.
+       A budgeted sky is enforced here, in the same pass that already decides
+       which names are close enough to read: a name outside the plan is not
+       drawn at all, and the star under it stays exactly where it was. */
     for (const label of this.labels) {
+      const allowed = this.calm ? this.calm.has(label.id) : true;
       const world = label.sprite.getWorldPosition(new THREE.Vector3());
       const away = world.distanceTo(this.rig.position);
       const factor = clamp(away / 34, 0.55, 2.4);
       label.sprite.scale.set(label.base.x * factor, label.base.y * factor, 1);
       /* Thirteen process names inside one sphere become a wall of text from
          across the room; they appear when you are close enough to read them. */
-      if (label.kind === "capability" || label.kind === "step") label.sprite.visible = away < 62;
+      if (!allowed) label.sprite.visible = false;
+      else if (label.kind === "capability" || label.kind === "step") label.sprite.visible = away < 62;
       /* Far names fade instead of shrinking into a dark smear: past the point
          where a name could be read it is texture, and texture is not a label. */
       (label.sprite.material as THREE.SpriteMaterial).opacity = clamp(1 - (away - 70) / 110, 0, 1);
       if (away > 180) label.sprite.visible = false;
+      if (!allowed) label.sprite.visible = false;
     }
     for (const card of this.cards) {
       const world = card.sprite.getWorldPosition(new THREE.Vector3());
@@ -2966,7 +3805,7 @@ export class AtlasEngine {
          keeps a little extra heat so it still reads once the camera is inside its
          corona. Heat is an instance attribute now, so it is written when it
          changes rather than every frame for every star. */
-      const heat = (hot && this.highlight.has(sun.id) ? 1.5 : 1) + (sun.id === this.selected ? 0.25 : 0);
+      const heat = (hot && this.highlight.has(sun.id) ? 1.5 : sun.kindHeat) + (sun.id === this.selected ? 0.25 : 0);
       if (heat !== sun.heat) {
         sun.heat = heat;
         this.sunField?.setHeat(sun.id, heat);
@@ -2985,10 +3824,27 @@ export class AtlasEngine {
       const material = edge.line.material as THREE.LineBasicMaterial;
       const away = edge.midpoint.distanceTo(this.rig.position);
       const focused = this.focusId !== null && (edge.from === this.focusId || edge.to === this.focusId);
+      /* Always visible, at any distance: the floor is what changed. A path used to
+         fade to a fifth of itself at the far side of the space, which made the sky
+         look like loose stars. Now the far field still shows the wiring, faintly, and
+         the near field shows the weight of it. */
       material.opacity =
         (focused
-          ? clamp(1 - away / 700, 0.45, 1)
-          : clamp(0.72 - away / 700, 0.2, 0.72) * (edge.kind === "proves" ? 0.55 : 1)) * this.edgeScale;
+          ? clamp(1 - away / 700, 0.55, 1)
+          : clamp(0.9 - away / 900, 0.34, 0.9) * (edge.kind === "proves" ? 0.7 : 1)) * this.edgeScale;
+      const arrowMaterial = edge.arrow.material as THREE.MeshBasicMaterial;
+      arrowMaterial.opacity = material.opacity * 0.85;
+      edge.arrow.scale.setScalar(clamp(1.4 - away / 420, 0.6, 1.4));
+    }
+    /* The structures keep their small motion: a cage turns, a hologram breathes on
+       its beam. Nothing here is load-bearing — it is the difference between a model
+       of the space and the space. */
+    for (const structure of this.structures) {
+      const away = structure.object.getWorldPosition(this.scratch).distanceTo(this.rig.position);
+      structure.object.visible = this.formsOn && away < structure.within;
+      if (!structure.object.visible) continue;
+      if (structure.spin) structure.object.rotation.y = seconds * structure.spin + structure.phase;
+      if (structure.bob) structure.object.position.y = structure.baseY + Math.sin(seconds * 0.9 + structure.phase) * structure.bob;
     }
 
     /* The insides of an open node: its landing page turns to face you and its
@@ -3039,29 +3895,41 @@ export class AtlasEngine {
         position: [Math.round(position.x), Math.round(position.y), Math.round(position.z)],
         district,
         heading: compass(this.yaw),
+        pitch: this.pitch,
+        followAim: this.followAim,
         near: near && near.distance < 14 ? near.node.label : null,
       });
     }
   }
 
   private applyKeys(delta: number) {
-    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
-    forward.y = 0;
-    forward.normalize();
-    const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
-    const direction = new THREE.Vector3();
-    if (this.keys.has("w") || this.keys.has("arrowup")) direction.add(forward);
-    if (this.keys.has("s") || this.keys.has("arrowdown")) direction.sub(forward);
-    if (this.keys.has("d") || this.keys.has("arrowright")) direction.add(right);
-    if (this.keys.has("a") || this.keys.has("arrowleft")) direction.sub(right);
-    /* The thumbstick is an input like any other, not a second code path. */
-    if (this.touch.forward) direction.addScaledVector(forward, this.touch.forward);
-    if (this.touch.strafe) direction.addScaledVector(right, this.touch.strafe);
-    if (this.keys.has("e") || this.keys.has(" ")) direction.y += 1;
-    if (this.keys.has("q")) direction.y -= 1;
-    if (this.touch.lift) direction.y += this.touch.lift;
+    /* Every axis in one place, and the arithmetic in `flight.ts` where a test can
+       hold it: forward, strafe, lift, and a pitch-following forward that makes a
+       diagonal out of "aim up and go". */
+    const held = (...codes: readonly string[]) => codes.some((code) => this.keys.has(code));
+    const forwardAxis =
+      (held("w", "arrowup") ? 1 : 0) - (held("s", "arrowdown") ? 1 : 0) + this.touch.forward;
+    const strafeAxis =
+      (held("d", "arrowright") ? 1 : 0) - (held("a", "arrowleft") ? 1 : 0) + this.touch.strafe;
+    const liftAxis =
+      (held("e", " ") ? 1 : 0) - (held("q") ? 1 : 0) + this.touch.lift;
 
-    if (direction.lengthSq() > 0) direction.normalize();
+    const aimAxis = (held(...FLIGHT_KEYS.aimUp) ? 1 : 0) - (held(...FLIGHT_KEYS.aimDown) ? 1 : 0);
+    if (aimAxis) {
+      this.pitch = pitchAfterHold(this.pitch, aimAxis as -1 | 0 | 1, delta);
+      cameraLook(this.rig, this.camera, this.yaw, this.pitch);
+      this.handlers.onAim?.(this.pitch, this.followAim);
+    }
+
+    const move = flightVector({
+      yaw: this.yaw,
+      pitch: this.pitch,
+      forward: forwardAxis,
+      strafe: strafeAxis,
+      lift: liftAxis,
+      followAim: this.followAim,
+    });
+    const direction = new THREE.Vector3(move.x, move.y, move.z);
     const boosting = this.keys.has("shift") || this.touch.boost || this.latchedBoost;
     const boost = boosting ? BOOST : 1;
     if (boosting !== this.wasBoosting) {
@@ -3090,6 +3958,52 @@ export class AtlasEngine {
     this.clampRig();
   }
 
+  /**
+   * Aim, from a button or a shortcut rather than a drag.
+   *
+   * A phone has no mouse and a keyboard user should not have to learn a gesture to
+   * look up, so the same change is available three ways: drag, the aim keys, and
+   * these two clicks. One step is about 6°, which is small enough to compose with
+   * forward into a diagonal and large enough to feel like something happened.
+   */
+  aim(direction: -1 | 1) {
+    this.pitch = pitchAfterStep(this.pitch, direction);
+    cameraLook(this.rig, this.camera, this.yaw, this.pitch);
+    this.handlers.onAim?.(this.pitch, this.followAim);
+    this.handlers.onStatus(`${flightLine(this.pitch, this.followAim)}`);
+    return this.pitch;
+  }
+
+  /** Aim straight at a point: what a "look at that star" control does. */
+  aimAt(target: Vector3Like) {
+    const dx = target.x - this.rig.position.x;
+    const dy = target.y - this.rig.position.y;
+    const dz = target.z - this.rig.position.z;
+    const flat = Math.hypot(dx, dz);
+    this.yaw = Math.atan2(-dx, -dz);
+    this.pitch = clamp(Math.atan2(dy, flat), -1.32, 1.32);
+    cameraLook(this.rig, this.camera, this.yaw, this.pitch);
+    this.handlers.onAim?.(this.pitch, this.followAim);
+    return { yaw: this.yaw, pitch: this.pitch };
+  }
+
+  /** Level flight or aim flight. Returns the mode now in force. */
+  setFollowAim(on: boolean) {
+    this.followAim = on;
+    this.handlers.onAim?.(this.pitch, this.followAim);
+    this.handlers.onStatus(flightLine(this.pitch, this.followAim));
+    return this.followAim;
+  }
+
+  get aimState(): { pitch: number; followAim: boolean; label: string; direction: Vector3Like } {
+    return {
+      pitch: this.pitch,
+      followAim: this.followAim,
+      label: pitchLabel(this.pitch),
+      direction: aimDirection(this.yaw, this.pitch),
+    };
+  }
+
   /** Keep the visitor inside the space, in every input path. */
   private clampRig() {
     if (this.rig.position.y < EYE_HEIGHT) this.rig.position.y = EYE_HEIGHT;
@@ -3116,6 +4030,23 @@ export class AtlasEngine {
     this.scene.add(this.torusField.object);
     this.torusField.setVisible(this.torusOn);
     this.torusField.update(this.clock.elapsedTime);
+  }
+
+  /**
+   * Stars only, or stars with their forms.
+   *
+   * The forms are the grammar — what a thing *is*, drawn — and they are also the
+   * thing that can make a sky of 324 lights look like a diagram. This is the switch
+   * between the two readings, and it is instant: no rebuild, no reload, just the
+   * visibility flag the frame loop already writes.
+   */
+  setForms(on: boolean) {
+    this.formsOn = on;
+    if (!on) for (const structure of this.structures) structure.object.visible = false;
+  }
+
+  formsVisible(): boolean {
+    return this.formsOn;
   }
 
   setTorusField(on: boolean) {
@@ -3258,6 +4189,7 @@ export class AtlasEngine {
       this.torusField = null;
     }
     this.closeInside(false);
+    this.disposeForms();
     this.disposed = true;
     this.renderer.setAnimationLoop(null);
     this.clearHolograms();

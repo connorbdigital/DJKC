@@ -20,6 +20,7 @@
  * wider is a token that can move the domain if it leaks.
  */
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { actionAuthorized } from "./actionAuth.js";
 import { clientKey, createLimiter, retryAfterSeconds } from "../src/rateLimit.js";
 import {
   checkRecord,
@@ -242,6 +243,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
   const confirm = payload.confirm === true;
+  if (confirm && !actionAuthorized(req)) {
+    json(res, 401, { ok: false, error: "A valid Studio action token is required to write DNS records." });
+    return;
+  }
 
   const verified = await verifyToken();
   if (!verified.ok) {

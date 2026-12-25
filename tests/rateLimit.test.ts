@@ -81,7 +81,11 @@ describe("the limiter", () => {
   });
 
   it("survives a nonsense configuration instead of dividing by zero", () => {
-    const limiter = createLimiter({ limit: 0, windowMs: 0 });
+    /* Both values clamp up to 1, so the second check is refused only while the
+       first stamp is inside that one millisecond. Against the real clock the two
+       calls race a tick — deterministic here, flaky in CI. Held still, the test
+       asserts the clamping itself. */
+    const limiter = createLimiter({ limit: 0, windowMs: 0 }, () => 0);
     expect(limiter.check("a").allowed).toBe(true);
     expect(limiter.check("a").allowed).toBe(false);
   });

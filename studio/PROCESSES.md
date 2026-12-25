@@ -1,6 +1,6 @@
 # The process catalogue
 
-16 processes on 7 shelves, and 8 steps the builder itself runs. Each entry says what it does, why the site needs it, and what specifically breaks without it.
+20 processes on 7 shelves, and 8 steps the builder itself runs. Each entry says what it does, why the site needs it, and what specifically breaks without it.
 
 Generated from `studio/src/features.ts` — run `npm run processes` after changing the library.
 
@@ -8,8 +8,8 @@ Generated from `studio/src/features.ts` — run `npm run processes` after changi
 
 - [Bookings & enquiries](#bookings-enquiries) — 2 processes
 - [Running the desk](#running-the-desk) — 5 processes
-- [Marketing](#marketing) — 2 processes
-- [Store & catalogue](#store-catalogue) — 3 processes
+- [Marketing](#marketing) — 3 processes
+- [Store & catalogue](#store-catalogue) — 6 processes
 - [Design & conversion](#design-conversion) — 2 processes
 - [Search & AI answers](#search-ai-answers) — 1 process
 - [Data & storage](#data-storage) — 1 process
@@ -28,8 +28,8 @@ _This is the shelf that makes money: the form, the deposit, the answers that sto
 
 **What breaks without it.** Enquiries arrive as unstructured texts and DMs, two people can hold the same Saturday, and the price gets negotiated twice. Nothing records what was quoted.
 
-- Version: 1.0.1 · source: `connorbdigital/DJKC`
-- Files: `api/bookings.ts` (needs editing), `src/envKeys.ts`, `api/deposit.ts`, `src/components/Booking.tsx` (needs editing), `src/components/Reveal.tsx`, `src/components/Icons.tsx`, `src/utils/dates.ts`, `src/data.ts` (needs editing)
+- Version: 1.0.2 · source: `connorbdigital/DJKC`
+- Files: `api/bookings.ts` (needs editing), `src/envKeys.ts`, `api/deposit.ts`, `src/rateLimit.ts`, `src/components/Booking.tsx` (needs editing), `src/components/Reveal.tsx`, `src/components/Icons.tsx`, `src/utils/dates.ts`, `src/data.ts` (needs editing)
 - Environment: `STRIPE_SECRET_KEY`, `STRIPE_DEPOSIT_PERCENT`, `SITE_URL`
 - Install after: storage-kv
 - By hand: Replace the tiers and prices in the copied data file with this project's own; Point the copy at your booking address and social links; Decide the deposit percentage, or leave it at 50
@@ -147,6 +147,19 @@ _Getting one booking is expensive; getting the second from the same person is ne
 - Files: `commerce/src/siteAudit.ts` (needs editing), `commerce/api/audit.ts`, `commerce/catalogue/audit-client.ts`, `commerce/src/siteAudit.test.ts`, `commerce/src/auditEndpoint.test.ts`, `commerce/src/liveCheck.ts`
 - By hand: Point it at your own pages first — /audit.html?url= — and fix what it says before showing it to a customer; Decide whether the endpoint is public or behind a rate limit; it fetches arbitrary URLs by design; Replace the User-Agent in api/audit.ts with a URL that names you, so a site owner can find out who called; Add the four checks you care about most as tests against a page you know is good, or a rule will drift
 
+### Unified chat widget (AI, then human)
+
+**What it does.** One chat button for the whole site: AI answers from the site's own content first, then a human takes over in the same window, with every conversation stored in the database.
+
+**Why the site needs it.** Most visitors will not fill a form at 11pm. A chat that answers immediately and persists the thread means the question is captured — and answerable in the morning — instead of lost to a competitor who replied first.
+
+**What breaks without it.** Questions arrive by email hours later or never, and nobody can see what the site was asked, so the answers on the pages never improve.
+
+- Version: 1.0.0 · source: `connorbdigital/DJKC`
+- Files: `sitebuildup/app/apps/web/src/components/UnifiedChat.tsx`, `sitebuildup/app/apps/web/src/app/api/live-chat/session/route.ts`, `sitebuildup/app/apps/web/src/app/api/live-chat/messages/route.ts`
+- Environment: `DATABASE_URL`
+- By hand: Store sessions somewhere durable; this one uses Postgres (live_chat_sessions, live_chat_messages); Connect your own AI provider endpoint and decide what it may answer from; Staff the human side: unanswered chats need an inbox or a notification, or the button is a promise nobody keeps
+
 ## Store & catalogue
 
 _A shop is a catalogue plus arithmetic plus a payment. This shelf is the first two: pricing that is exact, products a search engine and an AI agent can read, and a supplier spreadsheet that becomes a store instead of a spreadsheet._
@@ -184,9 +197,47 @@ _A shop is a catalogue plus arithmetic plus a payment. This shelf is the first t
 **What breaks without it.** Someone retypes fifty products into a CMS, the descriptions stay supplier boilerplate, the Merchant feed gets rejected for missing images, and the pages do not exist until a front end is built.
 
 - Version: 1.0.0 · source: `connorbdigital/DJKC`
-- Files: `commerce/src/csv.ts`, `commerce/src/importProducts.ts` (needs editing), `commerce/src/exportFeed.ts`, `commerce/catalogue/site.ts` (needs editing), `commerce/catalogue/render.ts`, `commerce/src/visits.ts`, `commerce/src/referrer.ts`, `commerce/catalogue/scripts/build-site.mts` (needs editing), `commerce/src/seller.ts`, `commerce/src/lanes.ts`, `commerce/src/margin.ts`, `commerce/src/aliExpressImport.ts`, `commerce/scripts/import-aliexpress.mts`, `commerce/examples/aliexpress-export-sample.csv`, `commerce/catalogue/audit-client.ts`, `commerce/catalogue/products.csv` (needs editing), `commerce/catalogue/scripts/serve.mjs`, `commerce/catalogue/editorial.ts` (needs editing), `commerce/catalogue/artwork.ts`, `commerce/scripts/make-art.mts`, `commerce/src/feedSource.ts`, `commerce/scripts/fetch-feed.mts`, `commerce/feeds/README.md`, `commerce/SUPPLIERS.md`, `commerce/COMMISSION.md`
+- Files: `commerce/src/csv.ts`, `commerce/src/importProducts.ts` (needs editing), `commerce/src/exportFeed.ts`, `commerce/catalogue/site.ts` (needs editing), `commerce/catalogue/render.ts`, `commerce/src/visits.ts`, `commerce/src/referrer.ts`, `commerce/catalogue/scripts/build-site.mts` (needs editing), `commerce/src/seller.ts`, `commerce/src/sellerFile.ts`, `commerce/scripts/set-seller.mts`, `commerce/src/lanes.ts`, `commerce/src/margin.ts`, `commerce/src/aliExpressImport.ts`, `commerce/scripts/import-aliexpress.mts`, `commerce/examples/aliexpress-export-sample.csv`, `commerce/catalogue/audit-client.ts`, `commerce/catalogue/products.csv` (needs editing), `commerce/catalogue/scripts/serve.mjs`, `commerce/catalogue/editorial.ts` (needs editing), `commerce/catalogue/artwork.ts`, `commerce/scripts/make-art.mts`, `commerce/src/feedSource.ts`, `commerce/scripts/fetch-feed.mts`, `commerce/feeds/README.md`, `commerce/SUPPLIERS.md`, `commerce/COMMISSION.md`
 - Install after: store-core
 - By hand: Run npm run feed against the URL your supplier gives you, then npm run site on the file it saved; npm run serve:catalogue and read the home page on a phone before publishing anything; Read the issues list before publishing — every 'no GTIN' or 'repaired' line is a product that would fail later; Rewrite every supplier description — duplicate copy is the fastest way to be invisible; Write a paragraph per product in catalogue/editorial.ts — the build names any product without one, and a test fails until it is written; Replace the placeholder images with photography you have the rights to use, and run npm run art if you keep the generated ones; Add the build to CI so the catalogue cannot drift from the feed; Confirm VAT treatment and stock freshness for the supplier you chose
+
+### Bundle Builder, page and popout
+
+**What it does.** Pick services and tiers, watch the bundle discount land live, and send the selection to booking — as a full page and a slide-in popout that follows the visitor around the site.
+
+**Why the site needs it.** A price list is a menu; a bundle is a basket. The discount is visible before anyone has to ask, and the selection arrives at the booking form already priced, so the conversation starts at the total instead of the components.
+
+**What breaks without it.** Every quote starts from a blank form. Multi-service buyers get sold twice, once per service, and the saving that would have closed the deal is never shown.
+
+- Version: 1.0.0 · source: `connorbdigital/DJKC`
+- Files: `sitebuildup/app/apps/web/src/app/bundle-builder/page.tsx`, `sitebuildup/app/apps/web/src/components/BundleBuilderPopout.tsx`, `sitebuildup/app/apps/web/src/data/allServicesPricing.ts` (needs editing)
+- Install after: derived-price-catalogue
+- By hand: Point the data imports at your own catalogue (the derived-price-catalogue feature carries it); Set your bundle discount rules and the saving lines the page quotes; Decide where the selection hands off: booking form fields are the usual landing place
+
+### One price list, derived everywhere
+
+**What it does.** priceList.ts is the only hand-kept catalogue. The home page, pricing page, service pages, JSON-LD schema and llms.txt all derive from it, and a script fails the build if a second list disagrees.
+
+**Why the site needs it.** Prices drift the moment a second copy exists: the homepage says one number, /pricing another, and the schema a third. Deriving everything from one list makes drift impossible rather than embarrassing, and repricing becomes a one-line change.
+
+**What breaks without it.** Every price appears in four places kept by hand. One of them is always stale, and it is always the one a search engine quotes.
+
+- Version: 1.0.0 · source: `connorbdigital/DJKC`
+- Files: `sitebuildup/app/apps/web/src/data/priceList.ts` (needs editing), `sitebuildup/app/apps/web/src/data/masterServices.ts` (needs editing), `sitebuildup/app/apps/web/src/data/allServicesPricing.ts`, `sitebuildup/app/apps/web/scripts/check-prices.mjs`, `sitebuildup/app/apps/web/scripts/generate-site-files.mts`
+- By hand: Replace the catalogue with your own services and tiers; keep the shape, swap the contents; Keep check-prices in CI so a second hand-kept list cannot drift back in
+
+### Stripe + PayPal sales recording
+
+**What it does.** Completed Stripe sessions (by webhook) and PayPal captures each write one payment_records row, with a guest account and an email receipt — no sale exists only inside a provider dashboard.
+
+**Why the site needs it.** Dashboards disagree and redirects lose context: the browser that paid is a fresh page by the time PayPal returns. Recording from the provider's own payload, keyed by the provider id, makes the database the ledger and the dashboards a view of it.
+
+**What breaks without it.** A paid order lives in Stripe's UI and nowhere else. Reconciliation is archaeology, failed webhooks are silent, and the customer has no account to come back to.
+
+- Version: 1.0.0 · source: `connorbdigital/DJKC`
+- Files: `sitebuildup/app/apps/web/src/app/api/webhooks/stripe/route.tsx`, `sitebuildup/app/apps/web/src/app/api/payments/paypal/capture-order/route.ts`, `sitebuildup/app/apps/web/src/lib/paypal.ts` (needs editing)
+- Environment: `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_ID`, `PAYPAL_SECRET`
+- By hand: Create the payment_records table (the after-restore migrations in db/ show the shape this one uses); Register the webhook URL in Stripe and store its signing secret as STRIPE_WEBHOOK_SECRET; Create the PayPal app, start in sandbox, and only set live mode once test captures reconcile
 
 ## Design & conversion
 
@@ -304,7 +355,7 @@ The steps above install a process. These are the steps the builder runs on itsel
 
 ## Dependencies
 
-Nothing has to be installed before: `storage-kv`, `wordpress-bridge`, `deploy-window`, `booking-chat`, `calendar-feed`, `static-seo-pages`, `sticky-cta-bar`, `theme-colour`, `store-core`, `page-audit`.
+Nothing has to be installed before: `storage-kv`, `wordpress-bridge`, `deploy-window`, `booking-chat`, `calendar-feed`, `static-seo-pages`, `sticky-cta-bar`, `theme-colour`, `store-core`, `page-audit`, `unified-chat`, `derived-price-catalogue`, `payment-recording`.
 
 - `booking-form-deposits` needs `storage-kv` first
 - `booking-desk` needs `storage-kv` first
@@ -312,5 +363,6 @@ Nothing has to be installed before: `storage-kv`, `wordpress-bridge`, `deploy-wi
 - `blocked-dates` needs `storage-kv`, `booking-form-deposits` first
 - `notifications` needs `booking-form-deposits` first
 - `supplier-catalogue` needs `store-core` first
+- `bundle-builder` needs `derived-price-catalogue` first
 
 Every dependency is checked in preflight, so a missing one stops the install instead of producing a half-working copy.

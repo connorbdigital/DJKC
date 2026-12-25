@@ -29,6 +29,7 @@ export const ENV_NEEDS: EnvNeed[] = [
   { key: 'ADMIN_TOKEN', endpoint: 'api/bookings.ts', what: 'The booking desk can be read and worked', without: 'the desk refuses to open, which is the safe direction' },
   { key: 'BOOKINGS_TOKEN', endpoint: 'api/bookings.ts', what: 'The legacy desk token still works', without: 'only ADMIN_TOKEN is accepted' },
   { key: 'SUBSCRIBERS_TOKEN', endpoint: 'api/subscribers.ts', what: 'The mailing list can be exported', without: 'the export refuses' },
+  { key: 'STRIPE_WEBHOOK_SECRET', endpoint: 'api/stripe-webhook.ts', what: 'Stripe payment events are verified', without: 'webhook events are refused' },
   { key: 'STRIPE_SECRET_KEY', endpoint: 'api/deposit.ts', what: 'A holding deposit can be taken', without: 'the enquiry is still sent, with no deposit asked for' },
   { key: 'STRIPE_DEPOSIT_PERCENT', endpoint: 'api/deposit.ts', what: 'The deposit is a share of the quote', without: 'the deposit falls back to the flat rate in the code' },
   { key: 'RESEND_API_KEY', endpoint: 'api/notify.ts', what: 'A booking is emailed to KC', without: 'the booking is stored and nobody is told' },

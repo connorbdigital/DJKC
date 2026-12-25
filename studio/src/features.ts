@@ -9,7 +9,7 @@ export const CAPABILITIES: Capability[] = [
   {
     id: "booking-form-deposits",
     category: "bookings",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Booking form with Stripe deposits",
     summary:
       "A priced enquiry form: package selection, suggested budget, deposit or pay-in-full choice, Stripe Checkout, and a verified confirmation on return.",
@@ -22,6 +22,7 @@ export const CAPABILITIES: Capability[] = [
       { path: "api/bookings.ts", role: "Stores the request, validates fields, mints the payment link", adapt: true },
       { path: "src/envKeys.ts", role: "Names the key a refusal is missing instead of saying \"unavailable\"" },
       { path: "api/deposit.ts", role: "Creates and verifies Stripe Checkout sessions" },
+      { path: "src/rateLimit.ts", role: "Shared Redis-backed limit for public booking submissions" },
       { path: "src/components/Booking.tsx", role: "The form, pricing panel and confirmation cards", adapt: true },
       { path: "src/components/Reveal.tsx", role: "The scroll-in wrapper the form's sections use" },
       { path: "src/components/Icons.tsx", role: "The icon set those sections use" },
@@ -403,6 +404,8 @@ export const CAPABILITIES: Capability[] = [
       { path: "commerce/src/referrer.ts", role: "Which assistant a referrer came from, and the cookie-less counter that records it" },
       { path: "commerce/catalogue/scripts/build-site.mts", role: "CSV → the whole shop: home, departments, product pages, schema, feed, llms.txt, sitemap, robots", adapt: true },
       { path: "commerce/src/seller.ts", role: "Who the customer is buying from, and the refusal to sell while a detail is missing" },
+      { path: "commerce/src/sellerFile.ts", role: "The seller's facts read from a file the owner fills in — and never invented to fill a gap" },
+      { path: "commerce/scripts/set-seller.mts", role: "npm run seller — writes seller.json from a row of flags, and says what is still missing" },
       { path: "commerce/src/lanes.ts", role: "The four shipping lanes — UK, EU, US, China — with their windows, customs, returns addresses and the warehouses behind each one" },
       { path: "commerce/src/margin.ts", role: "The cost model the pricer trusts: VAT, Stripe fee, fulfilment, returns provision, and the net margin at a given retail" },
       { path: "commerce/src/aliExpressImport.ts", role: "Prices an AliExpress export against the UK market, proves the margin, and refuses the lines that only work at a loss" },
@@ -432,6 +435,120 @@ export const CAPABILITIES: Capability[] = [
       "Replace the placeholder images with photography you have the rights to use, and run npm run art if you keep the generated ones",
       "Add the build to CI so the catalogue cannot drift from the feed",
       "Confirm VAT treatment and stock freshness for the supplier you chose",
+    ],
+  },
+  {
+    id: "bundle-builder",
+    category: "store",
+    version: "1.0.0",
+    name: "Bundle Builder, page and popout",
+    summary:
+      "Pick services and tiers, watch the bundle discount land live, and send the selection to booking — as a full page and a slide-in popout that follows the visitor around the site.",
+    why:
+      "A price list is a menu; a bundle is a basket. The discount is visible before anyone has to ask, and the selection arrives at the booking form already priced, so the conversation starts at the total instead of the components.",
+    without:
+      "Every quote starts from a blank form. Multi-service buyers get sold twice, once per service, and the saving that would have closed the deal is never shown.",
+    source: "connorbdigital/DJKC",
+    files: [
+      { path: "sitebuildup/app/apps/web/src/app/bundle-builder/page.tsx", role: "The full builder page: services, tiers, live totals, handoff to booking" },
+      { path: "sitebuildup/app/apps/web/src/components/BundleBuilderPopout.tsx", role: "The slide-in version rendered on every page except the builder itself" },
+      { path: "sitebuildup/app/apps/web/src/data/allServicesPricing.ts", role: "Bundle prices and savings, derived from the canonical tiers", adapt: true },
+    ],
+    expects: [
+      { path: "sitebuildup/app/apps/web/src/data/priceList.ts", role: "The tier prices every bundle sum is checked against" },
+    ],
+    env: [],
+    requires: ["derived-price-catalogue"],
+    manual: [
+      "Point the data imports at your own catalogue (the derived-price-catalogue feature carries it)",
+      "Set your bundle discount rules and the saving lines the page quotes",
+      "Decide where the selection hands off: booking form fields are the usual landing place",
+    ],
+  },
+  {
+    id: "unified-chat",
+    category: "marketing",
+    version: "1.0.0",
+    name: "Unified chat widget (AI, then human)",
+    summary:
+      "One chat button for the whole site: AI answers from the site's own content first, then a human takes over in the same window, with every conversation stored in the database.",
+    why:
+      "Most visitors will not fill a form at 11pm. A chat that answers immediately and persists the thread means the question is captured — and answerable in the morning — instead of lost to a competitor who replied first.",
+    without:
+      "Questions arrive by email hours later or never, and nobody can see what the site was asked, so the answers on the pages never improve.",
+    source: "connorbdigital/DJKC",
+    files: [
+      { path: "sitebuildup/app/apps/web/src/components/UnifiedChat.tsx", role: "The widget: tabs, session handling, polling and the human handover" },
+      { path: "sitebuildup/app/apps/web/src/app/api/live-chat/session/route.ts", role: "Creates and resumes chat sessions in the database" },
+      { path: "sitebuildup/app/apps/web/src/app/api/live-chat/messages/route.ts", role: "Stores messages and serves the poll since the last one seen" },
+    ],
+    expects: [
+      { path: "sitebuildup/app/apps/web/src/app/api/utils/sql.ts", role: "The tagged-sql database access the sessions and messages are stored through" },
+    ],
+    env: ["DATABASE_URL"],
+    requires: [],
+    manual: [
+      "Store sessions somewhere durable; this one uses Postgres (live_chat_sessions, live_chat_messages)",
+      "Connect your own AI provider endpoint and decide what it may answer from",
+      "Staff the human side: unanswered chats need an inbox or a notification, or the button is a promise nobody keeps",
+    ],
+  },
+  {
+    id: "derived-price-catalogue",
+    category: "store",
+    version: "1.0.0",
+    name: "One price list, derived everywhere",
+    summary:
+      "priceList.ts is the only hand-kept catalogue. The home page, pricing page, service pages, JSON-LD schema and llms.txt all derive from it, and a script fails the build if a second list disagrees.",
+    why:
+      "Prices drift the moment a second copy exists: the homepage says one number, /pricing another, and the schema a third. Deriving everything from one list makes drift impossible rather than embarrassing, and repricing becomes a one-line change.",
+    without:
+      "Every price appears in four places kept by hand. One of them is always stale, and it is always the one a search engine quotes.",
+    source: "connorbdigital/DJKC",
+    files: [
+      { path: "sitebuildup/app/apps/web/src/data/priceList.ts", role: "The canonical catalogue: services, tiers, prices and basis — the only hand-kept list", adapt: true },
+      { path: "sitebuildup/app/apps/web/src/data/masterServices.ts", role: "The presentation half: copy, features, timelines and icons per service", adapt: true },
+      { path: "sitebuildup/app/apps/web/src/data/allServicesPricing.ts", role: "The derived adapter every page actually imports" },
+      { path: "sitebuildup/app/apps/web/scripts/check-prices.mjs", role: "Fails the build when any surface disagrees with the one list" },
+      { path: "sitebuildup/app/apps/web/scripts/generate-site-files.mts", role: "Regenerates robots.txt, sitemap.xml and llms.txt from the route table and catalogue" },
+    ],
+    expects: [
+      { path: "sitebuildup/app/apps/web/src/data/business.ts", role: "The one identity the generated llms.txt speaks in — read by the generator, owned by the site" },
+      { path: "sitebuildup/app/apps/web/src/lib/siteFiles.ts", role: "The robots/sitemap/llms builders the generator calls; the route table itself lives in data/siteRoutes.ts" },
+    ],
+    env: [],
+    requires: [],
+    manual: [
+      "Replace the catalogue with your own services and tiers; keep the shape, swap the contents",
+      "Keep check-prices in CI so a second hand-kept list cannot drift back in",
+    ],
+  },
+  {
+    id: "payment-recording",
+    category: "store",
+    version: "1.0.0",
+    name: "Stripe + PayPal sales recording",
+    summary:
+      "Completed Stripe sessions (by webhook) and PayPal captures each write one payment_records row, with a guest account and an email receipt — no sale exists only inside a provider dashboard.",
+    why:
+      "Dashboards disagree and redirects lose context: the browser that paid is a fresh page by the time PayPal returns. Recording from the provider's own payload, keyed by the provider id, makes the database the ledger and the dashboards a view of it.",
+    without:
+      "A paid order lives in Stripe's UI and nowhere else. Reconciliation is archaeology, failed webhooks are silent, and the customer has no account to come back to.",
+    source: "connorbdigital/DJKC",
+    files: [
+      { path: "sitebuildup/app/apps/web/src/app/api/webhooks/stripe/route.tsx", role: "Six Stripe events into payment_records, guest users and Resend receipts" },
+      { path: "sitebuildup/app/apps/web/src/app/api/payments/paypal/capture-order/route.ts", role: "Derives the sale from the PayPal capture payload and records it best-effort" },
+      { path: "sitebuildup/app/apps/web/src/lib/paypal.ts", role: "Orders v2 client; sandbox unless PAYPAL_MODE=live", adapt: true },
+    ],
+    expects: [
+      { path: "sitebuildup/app/apps/web/src/app/api/utils/sql.ts", role: "The database access payment_records is written through" },
+    ],
+    env: ["DATABASE_URL", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "PAYPAL_CLIENT_ID", "PAYPAL_SECRET"],
+    requires: [],
+    manual: [
+      "Create the payment_records table (the after-restore migrations in db/ show the shape this one uses)",
+      "Register the webhook URL in Stripe and store its signing secret as STRIPE_WEBHOOK_SECRET",
+      "Create the PayPal app, start in sandbox, and only set live mode once test captures reconcile",
     ],
   },
 ];

@@ -5,6 +5,7 @@ import {
   ENV_KEYS,
   LINKS,
   LANDED,
+  KNOWN_DOWN,
   LINK_GROUP_LABEL,
   TODOS,
   linksByGroup,
@@ -19,6 +20,18 @@ const GROUP_KEYS = Object.keys(LINK_GROUP_LABEL) as LinkGroup[];
 const STATE_KEYS: TodoState[] = ["now", "next", "later"];
 
 describe("the shelf", () => {
+  it("keeps the down list honest: every entry is a real link that says why", () => {
+    for (const entry of KNOWN_DOWN) {
+      const link = LINKS.find((candidate) => candidate.href === entry.href);
+      expect(link, entry.href).toBeTruthy();
+      expect(link?.down).toBe(entry.why);
+      expect(entry.why).toMatch(/checked \d{1,2} \w+ \d{4}/);
+    }
+    /* And the other way: a link marked down is in the list, so nothing can be quietly
+       declared down and then forgotten about. */
+    expect(KNOWN_DOWN.length).toBe(LINKS.filter((link) => link.down).length);
+  });
+
   it("every link is https, labelled, and says why you would open it", () => {
     for (const link of LINKS) {
       expect(link.href.startsWith("https://"), `${link.label} must be https`).toBe(true);

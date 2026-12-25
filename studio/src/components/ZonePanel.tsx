@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { actionToken } from "../actionToken";
 import { CONFLICT_NOTE, checkRecord, planZone, summarisePlan, type PlanEntry, type ZoneRecord } from "../zone";
 import { ZOHO_RECORDS } from "../mail";
 
@@ -86,7 +87,11 @@ export function ZonePanel({ zoneName, onApplied }: { zoneName: string; onApplied
       try {
         const response = await fetch("/api/zone", {
           method: "POST",
-          headers: { "content-type": "application/json", accept: "application/json" },
+          headers: {
+            "content-type": "application/json",
+            accept: "application/json",
+            ...(confirm ? { "x-studio-action-token": actionToken() } : {}),
+          },
           body: JSON.stringify({
             records: [{ host: entry.record.host, type: entry.record.type, value: entry.record.content, priority: entry.record.priority ?? undefined }],
             confirm,
@@ -128,8 +133,7 @@ export function ZonePanel({ zoneName, onApplied }: { zoneName: string; onApplied
         those are how a domain gets moved, and they stay a deliberate act in the dashboard.
       </p>
       <p className="muted" style={{ fontSize: ".85rem" }}>
-        It needs one thing in Vercel: <code>CLOUDFLARE_API_TOKEN</code> on the studio project, Sensitive, Production,
-        with the token scoped to Zone → DNS → Edit on <code>{zoneName}</code> and nothing else. Optionally{" "}
+        It needs two secrets in Vercel: <code>CLOUDFLARE_API_TOKEN</code> scoped to Zone → DNS → Edit on <code>{zoneName}</code>, and <code>STUDIO_ACTION_TOKEN</code> (a long random value) that the operator enters when confirming a write. The action token is also required for paid drafting and Anything builds; keep it private and never put it in a URL. Mark both variables Sensitive and redeploy after setting them. Optionally{" "}
         <code>CLOUDFLARE_ZONE_ID</code> saves a lookup. Redeploy after adding it.
       </p>
 
