@@ -1,8 +1,8 @@
 # Every outside link, checked against the live internet
 
-Taken 2026-12-23 21:08:54 UTC by `.github/workflows/links.yml`.
+Taken 2026-12-25 13:27:39 UTC by `.github/workflows/links.yml`.
 
-89 links outside the repository · 30 answered · 34 redirect · 23 refuse programs · 0 not reached · 1 declared down · **1 broken**.
+102 links outside the repository · 30 answered · 39 redirect · 23 refuse programs · 0 not reached · 1 declared down · **9 broken**.
 
 The offline audit (`npm run links`, `docs/LINKS.md`) checks every link against this repository and refuses to guess about other people's servers. This is that guess made properly: each address fetched once, with a polite user agent, ten seconds of patience and no retries.
 
@@ -11,6 +11,14 @@ A **403** here is not a broken link — it is a server telling a program to go a
 ## Broken
 
 - `https://sitebuildup.co.uk/llms.txt` — Gone: 404. — from atlas.ts · SiteBuildup — the agency site → llms.txt
+- `https://sitebuildup.co.uk/services/answer-engine-optimisation` — Gone: 404. — from atlas.ts · SiteBuildup — the agency site → Answer engine optimisation
+- `https://sitebuildup.co.uk/services/backend-development` — Gone: 404. — from atlas.ts · SiteBuildup — the agency site → Backend development
+- `https://sitebuildup.co.uk/services/booking-systems` — Gone: 404. — from atlas.ts · SiteBuildup — the agency site → Booking systems
+- `https://sitebuildup.co.uk/services/crm-setup` — Gone: 404. — from atlas.ts · SiteBuildup — the agency site → CRM setup
+- `https://sitebuildup.co.uk/services/design-services` — Gone: 404. — from atlas.ts · SiteBuildup — the agency site → Design services
+- `https://sitebuildup.co.uk/services/frontend-development` — Gone: 404. — from atlas.ts · SiteBuildup — the agency site → Frontend development
+- `https://sitebuildup.co.uk/services/hosting-support` — Gone: 404. — from atlas.ts · SiteBuildup — the agency site → Hosting and support
+- `https://sitebuildup.co.uk/services/membership-portals` — Gone: 404. — from atlas.ts · SiteBuildup — the agency site → Membership portals
 
 ## Declared down, not counted against the run
 
@@ -19,6 +27,14 @@ A **403** here is not a broken link — it is a server telling a program to go a
 | link | verdict | status | where it goes |
 | --- | --- | --- | --- |
 | sitebuildup.co.uk/llms.txt | gone | 404 | Gone: 404. |
+| sitebuildup.co.uk/services/answer-engine-optimisation | gone | 404 | Gone: 404. |
+| sitebuildup.co.uk/services/backend-development | gone | 404 | Gone: 404. |
+| sitebuildup.co.uk/services/booking-systems | gone | 404 | Gone: 404. |
+| sitebuildup.co.uk/services/crm-setup | gone | 404 | Gone: 404. |
+| sitebuildup.co.uk/services/design-services | gone | 404 | Gone: 404. |
+| sitebuildup.co.uk/services/frontend-development | gone | 404 | Gone: 404. |
+| sitebuildup.co.uk/services/hosting-support | gone | 404 | Gone: 404. |
+| sitebuildup.co.uk/services/membership-portals | gone | 404 | Gone: 404. |
 | baymard.com/research/checkout-usability | ok | 200 | 2xx. |
 | console.anthropic.com/settings/keys | redirected | 200 | platform.claude.com/keys/api-keys |
 | crm-connorbdigital.vercel.app | blocked | 401 | The server refused a program (401), which is not the same as refusing a person. |
@@ -50,7 +66,7 @@ A **403** here is not a broken link — it is a server telling a program to go a
 | kaysie.sitebuildup.co.uk/shows.html | ok | 200 | 2xx. |
 | kaysie.sitebuildup.co.uk/wedding-dj.html | ok | 200 | 2xx. |
 | marketplace.therange.co.uk/ | blocked | 403 | The server refused a program (403), which is not the same as refusing a person. |
-| partners.wayfair.com | redirected | 200 | partners.wayfair.com/auth/realms/Partner_Home/protocol/openid-connect/auth?client_id=partner-home-monolith&response_type=code&scope=openid&redirect_uri=https%3A%2F%2Fpartners.wayfair.com%2Fv%2Flogin%2Flogin&state=44d08d74446f1c7c375786e263682037 |
+| partners.wayfair.com | redirected | 200 | partners.wayfair.com/auth/realms/Partner_Home/protocol/openid-connect/auth?client_id=partner-home-monolith&response_type=code&scope=openid&redirect_uri=https%3A%2F%2Fpartners.wayfair.com%2Fv%2Flogin%2Flogin&state=228b2f42ae4c519ca3d21e78f40224ff |
 | platform.openai.com/api-keys | ok | 200 | 2xx. |
 | resend.com/api-keys | redirected | 200 | resend.com/login |
 | sell.amazon.co.uk | redirected | 200 | sell.amazon.co.uk/ |
@@ -70,6 +86,11 @@ A **403** here is not a broken link — it is a server telling a program to go a
 | sitebuildup.co.uk/quote-calculator | redirected | 200 | www.sitebuildup.co.uk/quote-calculator |
 | sitebuildup.co.uk/robots.txt | redirected | 200 | www.sitebuildup.co.uk/robots.txt |
 | sitebuildup.co.uk/services | redirected | 200 | www.sitebuildup.co.uk/services |
+| sitebuildup.co.uk/services/ai-automation | redirected | 200 | www.sitebuildup.co.uk/services/ai-automation |
+| sitebuildup.co.uk/services/business-automation | redirected | 200 | www.sitebuildup.co.uk/services/business-automation |
+| sitebuildup.co.uk/services/e-commerce | redirected | 200 | www.sitebuildup.co.uk/services/e-commerce |
+| sitebuildup.co.uk/services/generative-engine-optimisation | redirected | 200 | www.sitebuildup.co.uk/services/generative-engine-optimisation |
+| sitebuildup.co.uk/services/mobile-apps | redirected | 200 | www.sitebuildup.co.uk/services/mobile-apps |
 | sitebuildup.co.uk/services/seo-marketing | redirected | 200 | www.sitebuildup.co.uk/services/seo-marketing |
 | sitebuildup.co.uk/services/website-design | redirected | 200 | www.sitebuildup.co.uk/services/website-design |
 | sitebuildup.co.uk/sitemap.xml | redirected | 200 | www.sitebuildup.co.uk/sitemap.xml |
