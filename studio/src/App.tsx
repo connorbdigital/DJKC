@@ -25,7 +25,9 @@ import { Gate } from "./components/Gate";
 
 
 import type { Command } from "./palette";
-import { PROJECTS } from "./atlas";
+import { PROJECTS, buildAtlas } from "./atlas";
+import { Everything } from "./components/Everything";
+import { menuLine, studioEverything } from "./everything";
 import { describeSplit, readSplit, splitLabel, splitLayout, splitTitle, writeSplit } from "./splitView";
 /* three.js is ~700kB; nobody pays for it until they ask for the space. */
 const Atlas = lazy(() => import("./components/Atlas").then((module) => ({ default: module.Atlas })));
@@ -290,6 +292,12 @@ export function App() {
     typeof window === "undefined" ? "projects" : tabFromHash(window.location.hash)
   );
   const [preview, setPreview] = useState(false);
+  /* Everything in the Studio: the full index overlay (tabs, rooms, projects,
+     parts, documents) — the counterpart to the Atlas's own Everything list.
+     The atlas data is built on first open, so a closed menu costs nothing. */
+  const [everythingOpen, setEverythingOpen] = useState(false);
+  const [everythingAtlas, setEverythingAtlas] = useState<ReturnType<typeof buildAtlas> | null>(null);
+  const everythingEntries = everythingAtlas ? studioEverything(everythingAtlas) : [];
   /* The Studio is not the gate. The Atlas, the shelf and the notes need no key,
      so a visit without one lands in the Studio on a tab that works, and the
      repository tabs ask for the key when — and only when — you reach them. */
@@ -581,6 +589,18 @@ export function App() {
           >
             <span aria-hidden="true">☰</span> Menu
           </button>
+          <button
+            className="btn ghost everything-open"
+            type="button"
+            aria-expanded={everythingOpen}
+            onClick={() => {
+              setEverythingAtlas((atlas) => atlas ?? buildAtlas());
+              setEverythingOpen(true);
+            }}
+            title="Everything in the Studio: every tab, room, project, part and document"
+          >
+            ☰ Everything
+          </button>
           <button className="btn ghost palette-open" onClick={() => setPalette(true)} aria-label="Open the command palette">
             ⌘K
           </button>
@@ -629,6 +649,24 @@ export function App() {
           <button className="btn ghost" onClick={lock}>{token === PROXY_TOKEN ? "Use my token" : "Lock"}</button>
         </div>
       </header>
+
+      {everythingOpen && (
+        <Everything
+          title="Everything in the Studio"
+          note={menuLine(everythingEntries)}
+          entries={everythingEntries}
+          onClose={() => setEverythingOpen(false)}
+          onChoose={(entry) => {
+            setEverythingOpen(false);
+            if (!entry.href) return;
+            if (entry.href.startsWith("#")) {
+              window.location.hash = entry.href.slice(1);
+              return;
+            }
+            window.open(entry.href, "_blank", "noopener");
+          }}
+        />
+      )}
 
       <nav className="tabs" aria-label="Studio sections">
         {TABS.map((entry) => (
