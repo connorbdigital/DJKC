@@ -198,13 +198,13 @@ export default function ChatDashboard() {
                 <h3 className="text-lg font-semibold text-white">Conversations</h3>
                 <div className="flex items-center space-x-3">
                   <div className="relative">
-                    <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40" />
+                    <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60" />
                     <input
                       type="text"
                       placeholder="Search conversations..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/40 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
+                      className="pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                     />
                   </div>
                   <select
@@ -248,7 +248,7 @@ export default function ChatDashboard() {
                         )}
                       </div>
                       <div className="text-right">
-                        <p className="text-white/40 text-xs">
+                        <p className="text-white/60 text-xs">
                           {new Date(conversation.updatedAt).toLocaleDateString()}
                         </p>
                         <p className="text-white/60 text-xs mt-1">
@@ -260,8 +260,8 @@ export default function ChatDashboard() {
                 ))}
                 {filteredConversations.length === 0 && (
                   <div className="text-center py-8">
-                    <MessageSquare className="w-12 h-12 text-white/20 mx-auto mb-4" />
-                    <p className="text-white/40">No conversations found</p>
+                    <MessageSquare className="w-12 h-12 text-white/60 mx-auto mb-4" />
+                    <p className="text-white/60">No conversations found</p>
                   </div>
                 )}
               </div>
@@ -290,7 +290,7 @@ export default function ChatDashboard() {
                         }`}>
                           {message.isBot ? '🤖 AI Assistant' : '👤 User'}
                         </span>
-                        <span className="text-white/40 text-xs">
+                        <span className="text-white/60 text-xs">
                           {new Date(message.timestamp).toLocaleTimeString()}
                         </span>
                       </div>
@@ -301,15 +301,15 @@ export default function ChatDashboard() {
                   ))}
                   {messages.length === 0 && (
                     <div className="text-center py-8">
-                      <MessageSquare className="w-8 h-8 text-white/20 mx-auto mb-2" />
-                      <p className="text-white/40 text-sm">No messages</p>
+                      <MessageSquare className="w-8 h-8 text-white/60 mx-auto mb-2" />
+                      <p className="text-white/60 text-sm">No messages</p>
                     </div>
                   )}
                 </div>
               ) : (
                 <div className="text-center py-8">
-                  <Eye className="w-12 h-12 text-white/20 mx-auto mb-4" />
-                  <p className="text-white/40">Select a conversation to view messages</p>
+                  <Eye className="w-12 h-12 text-white/60 mx-auto mb-4" />
+                  <p className="text-white/60">Select a conversation to view messages</p>
                 </div>
               )}
             </div>

@@ -490,7 +490,7 @@ export default function StripeTestPage() {
 
               <div className="space-y-2 max-h-96 overflow-y-auto font-mono text-sm">
                 {logs.length === 0 ? (
-                  <p className="text-white/40">
+                  <p className="text-white/60">
                     No logs yet. Click a test button above to start.
                   </p>
                 ) : (
@@ -573,14 +573,14 @@ export default function StripeTestPage() {
             >
               ← Home
             </a>
-            <span className="text-white/30">|</span>
+            <span className="text-white/60">|</span>
             <a
               href="/services"
               className="text-white/70 hover:text-white transition-colors"
             >
               Services
             </a>
-            <span className="text-white/30">|</span>
+            <span className="text-white/60">|</span>
             <a
               href="/book-consultation"
               className="text-white/70 hover:text-white transition-colors"

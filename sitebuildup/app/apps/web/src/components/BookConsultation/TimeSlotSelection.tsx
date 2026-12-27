@@ -51,7 +51,7 @@ export function TimeSlotSelection({
         </div>
       ) : (
         <div className="bg-white/5 rounded-lg p-8 text-center">
-          <Clock className="w-12 h-12 text-white/40 mx-auto mb-4" />
+          <Clock className="w-12 h-12 text-white/60 mx-auto mb-4" />
           <p className="text-white/60">Select a date to see available times</p>
         </div>
       )}

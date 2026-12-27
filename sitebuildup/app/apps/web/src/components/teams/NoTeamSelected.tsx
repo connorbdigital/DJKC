@@ -5,7 +5,7 @@ import { Users } from "lucide-react";
 export default function NoTeamSelected({ setShowCreateTeam }) {
   return (
     <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-12 text-center">
-      <Users size={64} className="mx-auto text-white/20 mb-6" />
+      <Users size={64} className="mx-auto text-white/60 mb-6" />
       <h2 className="text-xl font-semibold text-white mb-2">
         No Team Selected
       </h2>

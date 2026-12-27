@@ -43,7 +43,7 @@ export default function SecureWebAuthPage() {
             74% of UK data breaches involve weak credentials. Here's how to
             secure your website before it becomes a target.
           </p>
-          <div className="flex flex-wrap gap-6 text-sm text-white/40">
+          <div className="flex flex-wrap gap-6 text-sm text-white/60">
             <span className="flex items-center gap-2">
               <User className="w-4 h-4" /> SiteBuildUp Security Team
             </span>
@@ -62,7 +62,7 @@ export default function SecureWebAuthPage() {
         >
           <div className="text-center">
             <Shield className="w-16 h-16 text-green-400 mx-auto mb-4" />
-            <p className="text-white/40 text-sm">
+            <p className="text-white/60 text-sm">
               Securing Your Web Applications
             </p>
           </div>

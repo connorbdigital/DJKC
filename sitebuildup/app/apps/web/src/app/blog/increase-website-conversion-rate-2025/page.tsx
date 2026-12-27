@@ -45,7 +45,7 @@ export default function ConversionRatePage() {
             these evidence-based tactics and watch your leads and sales multiply
             — without spending more on ads.
           </p>
-          <div className="flex flex-wrap gap-6 text-sm text-white/40">
+          <div className="flex flex-wrap gap-6 text-sm text-white/60">
             <span className="flex items-center gap-2">
               <User className="w-4 h-4" /> SiteBuildUp Growth Team
             </span>
@@ -64,7 +64,7 @@ export default function ConversionRatePage() {
         >
           <div className="text-center">
             <TrendingUp className="w-16 h-16 text-[#F59E0B] mx-auto mb-4" />
-            <p className="text-white/40 text-sm">
+            <p className="text-white/60 text-sm">
               Turn More Visitors into Customers
             </p>
           </div>
@@ -263,7 +263,7 @@ export default function ConversionRatePage() {
                       </h4>
                       <p className="text-white/50 text-xs mb-3">{desc}</p>
                       <div className="flex gap-3 text-xs">
-                        <span className="text-white/30">⏱ {effort}</span>
+                        <span className="text-white/60">⏱ {effort}</span>
                         <span className="text-green-400 font-bold">
                           {impact}
                         </span>

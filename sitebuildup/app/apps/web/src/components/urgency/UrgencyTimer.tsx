@@ -52,14 +52,14 @@ export default function UrgencyTimer({
           </div>
           <div className="text-white/60 text-[10px] font-medium">HOURS</div>
         </div>
-        <div className="text-white/40 text-xl">:</div>
+        <div className="text-white/60 text-xl">:</div>
         <div className="bg-white/10 backdrop-blur-xs rounded-lg px-3 py-2 text-center min-w-[60px]">
           <div className="text-2xl font-black text-white">
             {String(timeLeft.minutes).padStart(2, "0")}
           </div>
           <div className="text-white/60 text-[10px] font-medium">MINS</div>
         </div>
-        <div className="text-white/40 text-xl">:</div>
+        <div className="text-white/60 text-xl">:</div>
         <div className="bg-white/10 backdrop-blur-xs rounded-lg px-3 py-2 text-center min-w-[60px]">
           <div className="text-2xl font-black text-white">
             {String(timeLeft.seconds).padStart(2, "0")}

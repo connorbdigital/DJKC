@@ -977,7 +977,7 @@ function ROICalc() {
             {sliders.map(({ label, val, set, min, max, step, fmt }) => (
               <div key={label}>
                 <div className="flex justify-between items-center mb-3">
-                  <span className="text-white/45 text-xs leading-tight max-w-[60%]">
+                  <span className="text-white/60 text-xs leading-tight max-w-[60%]">
                     {label}
                   </span>
                   <span className="text-white font-bold text-sm bg-white/5 border border-white/8 px-3 py-1 rounded-lg">
@@ -1068,7 +1068,7 @@ function ROICalc() {
 // ─── COMPARISON ──────────────────────────────────────────────────────────────
 function Comparison() {
   const Tick = () => <CheckCircle className="w-4 h-4 text-[#10B981] mx-auto" />;
-  const Cross = () => <X className="w-4 h-4 text-white/45 mx-auto" />;
+  const Cross = () => <X className="w-4 h-4 text-white/60 mx-auto" />;
   const cell = (v) =>
     v === true ? (
       <Tick />
@@ -1515,8 +1515,7 @@ function Blog() {
                   src={p.img}
                   alt={p.title}
                   className="w-full h-full object-cover opacity-55 group-hover:opacity-75 group-hover:scale-105 transition-all duration-500"
-                  loading="lazy"
-                />
+                  loading="lazy" decoding="async" />
               </div>
               <div className="p-5">
                 <div className="flex items-center gap-2 mb-3">

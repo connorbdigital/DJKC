@@ -22,7 +22,7 @@ export function DemoQuickActions({ quickActions }) {
             <p className="text-white/70 text-sm">{action.description}</p>
             <ChevronRight
               size={16}
-              className="text-white/40 mt-2 group-hover:translate-x-1 transition-transform duration-300"
+              className="text-white/60 mt-2 group-hover:translate-x-1 transition-transform duration-300"
             />
 
             {/* Demo overlay on hover */}

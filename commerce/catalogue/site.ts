@@ -19,7 +19,7 @@ export interface Department {
 
 export const BRAND = {
   name: "Hearth & Grain",
-  legalName: "Hearth & Grain Ltd",
+  legalName: "Hearth & Grain",
   tagline: "Home, garden and the useful things in between",
   description:
     "Considered homeware, garden and kitchen things at honest prices — free delivery over £40, 30 days to change your mind, and product pages that answer the question before you ask it.",

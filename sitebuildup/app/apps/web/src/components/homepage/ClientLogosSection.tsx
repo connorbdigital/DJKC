@@ -31,7 +31,7 @@ export default function ClientLogosSection() {
     <section className="py-16 px-4 border-y border-white/5">
       <div className="max-w-6xl mx-auto">
         {/* Label */}
-        <p className="text-center text-white/40 text-xs font-semibold tracking-widest uppercase mb-8">
+        <p className="text-center text-white/60 text-xs font-semibold tracking-widest uppercase mb-8">
           Technology we use to build fast, reliable products
         </p>
 

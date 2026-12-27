@@ -157,13 +157,13 @@ export default function PriceComparisonPage() {
                 <div className="lg:w-80 shrink-0">
                   <div className="grid grid-cols-2 gap-3 mb-3">
                     <div className="bg-white/3 border border-white/8 rounded-xl p-3 text-center">
-                      <div className="text-white/40 text-xs mb-1">
+                      <div className="text-white/60 text-xs mb-1">
                         UK Market Average
                       </div>
                       <div className="text-white/70 font-bold line-through text-sm">
                         {c.marketAvg}
                       </div>
-                      <div className="text-white/30 text-[10px] mt-1">
+                      <div className="text-white/60 text-[10px] mt-1">
                         {c.marketRange}
                       </div>
                     </div>
@@ -180,7 +180,7 @@ export default function PriceComparisonPage() {
                       <div className="text-white font-bold text-sm">
                         {c.ourAvg}
                       </div>
-                      <div className="text-white/40 text-[10px] mt-1">
+                      <div className="text-white/60 text-[10px] mt-1">
                         {c.ourPrice}
                       </div>
                     </div>
@@ -189,7 +189,7 @@ export default function PriceComparisonPage() {
                     <span className="text-green-400 font-black text-lg">
                       Save {c.savings}
                     </span>
-                    <span className="text-white/40 text-xs ml-2">
+                    <span className="text-white/60 text-xs ml-2">
                       vs market average
                     </span>
                   </div>

@@ -557,7 +557,7 @@ export default function BundleBuilderPage() {
           <div className="lg:col-span-2 space-y-4">
             {/* Preset bundles */}
             <div className="mb-6">
-              <p className="text-white/40 text-xs uppercase tracking-widest font-bold mb-3">
+              <p className="text-white/60 text-xs uppercase tracking-widest font-bold mb-3">
                 Quick Start Bundles
               </p>
               <div className="grid sm:grid-cols-3 gap-3">
@@ -587,7 +587,7 @@ export default function BundleBuilderPage() {
             </div>
 
             {/* Services */}
-            <p className="text-white/40 text-xs uppercase tracking-widest font-bold mb-3">
+            <p className="text-white/60 text-xs uppercase tracking-widest font-bold mb-3">
               Choose Your Services
             </p>
             {SERVICES.map((svc) => {
@@ -632,7 +632,7 @@ export default function BundleBuilderPage() {
                     </div>
                     <div className="flex-1">
                       <div className="text-white font-bold">{svc.label}</div>
-                      <div className="text-white/40 text-sm">{svc.desc}</div>
+                      <div className="text-white/60 text-sm">{svc.desc}</div>
                     </div>
                     {isSelected && (
                       <div className="text-white font-bold mr-2">
@@ -643,7 +643,7 @@ export default function BundleBuilderPage() {
                       onClick={() =>
                         setExpandedService(isExpanded ? null : svc.id)
                       }
-                      className="text-white/30 hover:text-white transition-colors"
+                      className="text-white/60 hover:text-white transition-colors"
                     >
                       {isExpanded ? (
                         <ChevronUp className="w-5 h-5" />
@@ -739,11 +739,11 @@ export default function BundleBuilderPage() {
               <div className="p-6">
                 {selectedCount === 0 ? (
                   <div className="text-center py-8">
-                    <Package className="w-10 h-10 text-white/20 mx-auto mb-3" />
-                    <p className="text-white/30 text-sm">
+                    <Package className="w-10 h-10 text-white/60 mx-auto mb-3" />
+                    <p className="text-white/60 text-sm">
                       Select services to build your bundle
                     </p>
-                    <p className="text-white/20 text-xs mt-1">
+                    <p className="text-white/60 text-xs mt-1">
                       Add 2+ services to unlock discounts
                     </p>
                   </div>
@@ -759,14 +759,14 @@ export default function BundleBuilderPage() {
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => toggleService(serviceId)}
-                              className="text-white/20 hover:text-red-400 transition-colors"
+                              className="text-white/60 hover:text-red-400 transition-colors"
                             >
                               <X className="w-4 h-4" />
                             </button>
                             <span className="text-white/70 text-sm">
                               {svc.label}
                             </span>
-                            <span className="text-white/30 text-xs">
+                            <span className="text-white/60 text-xs">
                               ({svc.tiers[tierIdx].name})
                             </span>
                           </div>
@@ -812,7 +812,7 @@ export default function BundleBuilderPage() {
                         placeholder="Your name"
                         value={guestName}
                         onChange={(e) => setGuestName(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 text-sm focus:outline-hidden focus:border-[#9333EA]/50"
+                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/60 text-sm focus:outline-hidden focus:border-[#9333EA]/50"
                       />
                       <input
                         type="email"
@@ -822,7 +822,7 @@ export default function BundleBuilderPage() {
                           setGuestEmail(e.target.value);
                           setCheckoutError("");
                         }}
-                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 text-sm focus:outline-hidden focus:border-[#9333EA]/50"
+                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/60 text-sm focus:outline-hidden focus:border-[#9333EA]/50"
                       />
                     </div>
 
@@ -871,7 +871,7 @@ export default function BundleBuilderPage() {
                   ].map(({ icon: Icon, text }) => (
                     <div
                       key={text}
-                      className="flex items-center gap-2 text-white/30 text-xs"
+                      className="flex items-center gap-2 text-white/60 text-xs"
                     >
                       <Icon className="w-3.5 h-3.5 text-[#9333EA]" />
                       {text}
@@ -883,7 +883,7 @@ export default function BundleBuilderPage() {
 
             {/* Alternative CTA */}
             <div className="mt-4 text-center">
-              <p className="text-white/30 text-sm mb-2">
+              <p className="text-white/60 text-sm mb-2">
                 Not sure what you need?
               </p>
               <a
@@ -969,7 +969,7 @@ export default function BundleBuilderPage() {
 
         {/* Internal links to related pages */}
         <div className="mt-8 text-center">
-          <p className="text-white/40 text-sm mb-3">Prefer to browse first?</p>
+          <p className="text-white/60 text-sm mb-3">Prefer to browse first?</p>
           <div className="flex flex-wrap justify-center gap-2">
             {[
               { label: "All services", href: "/services" },

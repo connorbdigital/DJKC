@@ -3,6 +3,7 @@ import { SELLER, sellerGaps, sellingGuard } from "./seller";
 import { flagsToSellerFile, mergeSeller, parseSellerFile } from "./sellerFile";
 
 const filled = {
+  legalForm: "limited",
   legalName: "Hearth & Grain Ltd",
   companyNumber: "12345678",
   registeredAddress: "1 Mill Lane, Leeds LS1 1AA",
@@ -20,6 +21,7 @@ describe("the seller file", () => {
   it("fills the gaps and says what changed", () => {
     const merged = mergeSeller(SELLER, filled);
     expect(merged.seller.legalName).toBe("Hearth & Grain Ltd");
+    expect(merged.seller.legalForm).toBe("limited");
     expect(merged.changed.map((entry) => entry.field)).toContain("companyNumber");
     expect(sellerGaps(merged.seller)).toEqual([]);
   });
@@ -54,9 +56,10 @@ describe("the seller file", () => {
   });
 
   it("reads the flags the command takes", () => {
-    const { file, unknown } = flagsToSellerFile(["--legal", "Hearth & Grain Ltd", "--number=12345678", "stray"]);
+    const { file, unknown } = flagsToSellerFile(["--legal", "Hearth & Grain Ltd", "--number=12345678", "--form", "limited", "stray"]);
     expect(file.legalName).toBe("Hearth & Grain Ltd");
     expect(file.companyNumber).toBe("12345678");
+    expect(file.legalForm).toBe("limited");
     expect(unknown).toEqual(["stray"]);
   });
 

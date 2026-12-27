@@ -30,8 +30,12 @@ describe("the board of what a website should have", () => {
       expect(score.yes + score.partial + score.no).toBe(score.total);
       expect(score.score).toBeGreaterThan(0);
       expect(score.score).toBeLessThan(100);
-      expect(score.no).toBeGreaterThan(0);
     }
+    /* The shop still has a genuinely missing line (vitals are not recorded
+       there); the band's remaining gaps are partials — code written, owner
+       keys unset — so unfinished for the band means partial > 0, not no > 0. */
+    expect(tally("shop").no).toBeGreaterThan(0);
+    expect(tally("band").partial).toBeGreaterThan(0);
   });
 
   it("puts the worst gaps first, and names only real gaps", () => {
@@ -54,12 +58,17 @@ describe("the board of what a website should have", () => {
     }
   });
 
-  it("does not claim a checkout the repository does not have, and claims the pages it does", () => {
+  it("claims no more checkout than the keys allow, and claims the pages it does", () => {
     const byId = (id: string) => STANDARDS.find((entry) => entry.id === id)!;
-    /* No Stripe (or any) payment integration exists in commerce/ — still "no".
-       The privacy page the generator writes (pages/privacy.html, and the
-       band's /privacy) makes "yes" the honest claim now. */
-    expect(byId("checkout").shop).toBe("no");
+    /* Checkout code exists on both sides (commerce/api/checkout.js with its
+       handler tests; the band's Stripe route and PayPal capture route) but
+       no STRIPE_SECRET_KEY is set in Vercel, so neither can take money:
+       partial is the honest claim and yes would not be. The privacy pages
+       both sites publish make privacy "yes". Shop vitals genuinely are not
+       recorded yet — that line stays "no" until they are. */
+    expect(byId("checkout").shop).toBe("partial");
+    expect(byId("checkout").band).toBe("partial");
+    expect(byId("core-web-vitals").shop).toBe("no");
     expect(byId("privacy").shop).toBe("yes");
     expect(byId("privacy").band).toBe("yes");
     expect(byId("shipping-rules").band).toBe("na");

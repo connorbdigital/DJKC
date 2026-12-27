@@ -4,6 +4,8 @@ import UnifiedChat from "@/components/UnifiedChat";
 import ExitIntentNewsletter from "@/components/ExitIntentNewsletter";
 import BundleBuilderPopout from "@/components/BundleBuilderPopout";
 import RouteMeta from "@/components/RouteMeta";
+import CookieBanner from "@/components/CookieBanner";
+import FirstPartyAnalytics from "@/components/FirstPartyAnalytics";
 import type { Viewport } from "next";
 import { BUSINESS } from "@/data/business";
 import {
@@ -268,6 +270,8 @@ export default function RootLayout({ children }) {
           <UnifiedChat />
           <BundleBuilderPopout />
           <ExitIntentNewsletter />
+          <CookieBanner />
+          <FirstPartyAnalytics />
         </ClientProviders>
       </body>
     </html>

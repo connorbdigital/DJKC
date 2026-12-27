@@ -156,7 +156,7 @@ const ProjectsTab = ({ teamProjects, setShowCreateProject }) => (
       </div>
       {teamProjects.length === 0 ? (
         <div className="text-center py-12">
-          <FolderOpen size={48} className="mx-auto text-white/20 mb-4" />
+          <FolderOpen size={48} className="mx-auto text-white/60 mb-4" />
           <p className="text-white/60 mb-4">No projects in this team yet</p>
           <button
             onClick={() => setShowCreateProject(true)}
@@ -207,7 +207,7 @@ const MembersTab = () => (
         </button>
         </div>
         <div className="text-center py-12">
-        <Users size={48} className="mx-auto text-white/20 mb-4" />
+        <Users size={48} className="mx-auto text-white/60 mb-4" />
         <p className="text-white/60">Member management coming soon</p>
         </div>
     </div>
@@ -217,7 +217,7 @@ const ActivityTab = () => (
     <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6">
         <h3 className="text-lg font-semibold text-white mb-6">Recent Activity</h3>
         <div className="text-center py-12">
-        <Activity size={48} className="mx-auto text-white/20 mb-4" />
+        <Activity size={48} className="mx-auto text-white/60 mb-4" />
         <p className="text-white/60">Activity feed coming soon</p>
         </div>
     </div>

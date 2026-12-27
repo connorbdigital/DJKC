@@ -302,7 +302,7 @@ export default function ProjectsPage() {
               {/* Search and Filter */}
               <div className="mb-4">
                 <div className="relative mb-3">
-                  <Search size={16} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40" />
+                  <Search size={16} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60" />
                   <input
                     type="text"
                     value={searchTerm}
@@ -337,7 +337,7 @@ export default function ProjectsPage() {
                 </div>
               ) : filteredProjects.length === 0 ? (
                 <div className="text-center py-8">
-                  <FolderOpen size={48} className="mx-auto text-white/20 mb-4" />
+                  <FolderOpen size={48} className="mx-auto text-white/60 mb-4" />
                   <p className="text-white/60 text-sm">No projects found</p>
                   <button
                     onClick={() => setShowCreateProject(true)}
@@ -578,7 +578,7 @@ export default function ProjectsPage() {
                     
                     {projectTasks.length === 0 ? (
                       <div className="text-center py-12">
-                        <Target size={48} className="mx-auto text-white/20 mb-4" />
+                        <Target size={48} className="mx-auto text-white/60 mb-4" />
                         <p className="text-white/60 mb-4">No tasks in this project yet</p>
                         <button
                           onClick={() => {
@@ -639,7 +639,7 @@ export default function ProjectsPage() {
                       </button>
                     </div>
                     <div className="text-center py-12">
-                      <Paperclip size={48} className="mx-auto text-white/20 mb-4" />
+                      <Paperclip size={48} className="mx-auto text-white/60 mb-4" />
                       <p className="text-white/60">File management coming soon</p>
                     </div>
                   </div>
@@ -655,7 +655,7 @@ export default function ProjectsPage() {
                       </button>
                     </div>
                     <div className="text-center py-12">
-                      <Users size={48} className="mx-auto text-white/20 mb-4" />
+                      <Users size={48} className="mx-auto text-white/60 mb-4" />
                       <p className="text-white/60">Team management coming soon</p>
                     </div>
                   </div>
@@ -665,7 +665,7 @@ export default function ProjectsPage() {
                   <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6">
                     <h3 className="text-lg font-semibold text-white mb-6">Project Timeline</h3>
                     <div className="text-center py-12">
-                      <Clock size={48} className="mx-auto text-white/20 mb-4" />
+                      <Clock size={48} className="mx-auto text-white/60 mb-4" />
                       <p className="text-white/60">Timeline view coming soon</p>
                     </div>
                   </div>
@@ -673,7 +673,7 @@ export default function ProjectsPage() {
               </>
             ) : (
               <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-12 text-center">
-                <FolderOpen size={64} className="mx-auto text-white/20 mb-6" />
+                <FolderOpen size={64} className="mx-auto text-white/60 mb-6" />
                 <h2 className="text-xl font-semibold text-white mb-2">No Project Selected</h2>
                 <p className="text-white/60 mb-6">Select a project from the sidebar or create a new one to get started</p>
                 <button

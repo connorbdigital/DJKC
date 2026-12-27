@@ -28,12 +28,12 @@ export function DemoHeader({ onExitDemo }) {
             <div className="relative">
               <Search
                 size={20}
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40"
+                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60"
               />
               <input
                 type="text"
                 placeholder="Search demo features..."
-                className="pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
+                className="pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
                 readOnly
               />
             </div>

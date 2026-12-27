@@ -31,7 +31,7 @@ export default function ComparisonTables() {
                       <Star className="w-6 h-6 text-white" />
                     </div>
                     <span className="text-white font-bold">SiteBuildUp</span>
-                    <span className="text-white/40 text-xs">
+                    <span className="text-white/60 text-xs">
                       Professional Agency
                     </span>
                   </div>
@@ -44,7 +44,7 @@ export default function ComparisonTables() {
                     <span className="text-white/70 font-medium">
                       DIY Builders
                     </span>
-                    <span className="text-white/40 text-xs">
+                    <span className="text-white/60 text-xs">
                       Wix, Squarespace, etc.
                     </span>
                   </div>
@@ -123,7 +123,7 @@ export default function ComparisonTables() {
                     {row.agency === true ? (
                       <Check className="w-6 h-6 text-green-500 mx-auto" />
                     ) : row.agency === false ? (
-                      <X className="w-6 h-6 text-white/20 mx-auto" />
+                      <X className="w-6 h-6 text-white/60 mx-auto" />
                     ) : (
                       <span className="text-[#9333EA] font-semibold">
                         {row.agency}
@@ -136,7 +136,7 @@ export default function ComparisonTables() {
                     ) : row.diy === false ? (
                       <X className="w-6 h-6 text-red-500/50 mx-auto" />
                     ) : (
-                      <span className="text-white/40 text-sm">{row.diy}</span>
+                      <span className="text-white/60 text-sm">{row.diy}</span>
                     )}
                   </td>
                 </tr>

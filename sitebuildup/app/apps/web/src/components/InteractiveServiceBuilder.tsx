@@ -190,7 +190,7 @@ export default function InteractiveServiceBuilder() {
               {selectedServices.length === 0 ? (
                 <div className="text-center py-8">
                   <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <ShoppingCart className="w-8 h-8 text-white/30" />
+                    <ShoppingCart className="w-8 h-8 text-white/60" />
                   </div>
                   <p className="text-white/60 text-sm">
                     Select services to build your custom quote

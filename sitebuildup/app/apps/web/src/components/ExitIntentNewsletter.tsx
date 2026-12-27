@@ -135,14 +135,14 @@ export default function ExitIntentNewsletter() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-1">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60" />
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
                       required
-                      className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-4 text-white placeholder-white/40 focus:outline-hidden focus:border-[#9333EA] transition-colors"
+                      className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-4 text-white placeholder-white/60 focus:outline-hidden focus:border-[#9333EA] transition-colors"
                     />
                   </div>
                   <button
@@ -160,7 +160,7 @@ export default function ExitIntentNewsletter() {
                     )}
                   </button>
                 </div>
-                <p className="text-white/40 text-xs text-center">
+                <p className="text-white/60 text-xs text-center">
                   Free guide: "10 Ways to 10X Your Website Conversions" + weekly
                   tips. Unsubscribe anytime.
                 </p>

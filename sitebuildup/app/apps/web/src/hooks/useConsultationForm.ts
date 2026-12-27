@@ -1,10 +1,12 @@
 // @ts-nocheck
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { services as consultationServices } from "@/data/consultationServices";
 import {
   trackFormSubmission,
   trackConsultationBooking,
   trackEvent,
+  trackFirstParty,
 } from "@/utils/analytics";
 
 export function useConsultationForm() {
@@ -23,6 +25,63 @@ export function useConsultationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState("");
+
+  /* A bundle built in the popout arrives in the URL (?service=Name:Tier&total=…).
+     Read it once on mount so the quote survives a refresh and a shared link:
+     services are matched to this form's list where they can be, carried as
+     named choices where they cannot, and the total lands in the message. */
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const picked = params.getAll("service");
+      const total = params.get("total");
+      if (!picked.length && !total) return;
+      const norm = (v) =>
+        String(v || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+      const preselected = picked
+        .map((raw) => {
+          const [namePart, tierPart] = String(raw).split(":");
+          const name = (namePart || "").trim();
+          const tier = (tierPart || "").trim();
+          if (!name) return null;
+          const wanted = norm(name);
+          const match = consultationServices.find(
+            (s) =>
+              norm(s.name) &&
+              (norm(s.name).includes(wanted) ||
+                wanted.includes(norm(s.name)) ||
+                norm(s.id).replace(/ /g, "-") === wanted.replace(/ /g, "-")),
+          );
+          if (match) {
+            return { id: match.id, name: tier ? `${match.name} (${tier})` : match.name };
+          }
+          return {
+            id: `bundle-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+            name: tier ? `${name} (${tier})` : name,
+          };
+        })
+        .filter(Boolean)
+        .filter((s, i, all) => all.findIndex((x) => x.id === s.id) === i);
+      if (!preselected.length && !total) return;
+      setFormData((prev) => {
+        if (prev.services.length > 0) return prev;
+        const parsed = Number(total);
+        const quote = total
+          ? `Bundle quote from the builder: £${Number.isFinite(parsed) && parsed > 0 ? parsed.toLocaleString("en-GB") : total}.`
+          : "";
+        return {
+          ...prev,
+          services: preselected,
+          message: prev.message || quote,
+        };
+      });
+    } catch {
+      /* No bundle in the URL: the form starts blank, as it always has. */
+    }
+  }, []);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -118,6 +177,7 @@ export function useConsultationForm() {
     e.preventDefault();
     setIsSubmitting(true);
     setError("");
+    trackFirstParty("booking_started", {});
 
     try {
       // Convert services array to a service string for the API
@@ -146,6 +206,7 @@ export function useConsultationForm() {
       }
 
       trackConsultationBooking(serviceString, formData.budget);
+      trackFirstParty("booking_completed", {});
       trackFormSubmission("consultation_booking", {
         service: serviceString,
         budget: formData.budget,

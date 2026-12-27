@@ -211,7 +211,7 @@ export default function ImprovedBundleBuilder() {
 
                 {selectedServices.length === 0 ? (
                   <div className="text-center py-8">
-                    <Package size={48} className="text-white/20 mx-auto mb-3" />
+                    <Package size={48} className="text-white/60 mx-auto mb-3" />
                     <p className="text-white/50 text-sm">
                       Select services to build your bundle
                     </p>
@@ -233,7 +233,7 @@ export default function ImprovedBundleBuilder() {
                         >
                           <GripVertical
                             size={16}
-                            className="text-white/40 shrink-0"
+                            className="text-white/60 shrink-0"
                           />
                           <div className="flex-1 min-w-0">
                             <div className="text-white text-sm font-semibold truncate">
@@ -245,7 +245,7 @@ export default function ImprovedBundleBuilder() {
                           </div>
                           <button
                             onClick={() => removeService(service.id)}
-                            className="text-white/40 hover:text-red-400 transition-colors shrink-0"
+                            className="text-white/60 hover:text-red-400 transition-colors shrink-0"
                           >
                             <X size={16} />
                           </button>

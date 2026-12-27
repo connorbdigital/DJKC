@@ -257,13 +257,13 @@ export default function InvoicesPage() {
         {/* Search & Filters */}
         <div className="flex flex-col sm:flex-row gap-4 mb-6">
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search invoices..."
-              className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-white placeholder-white/40 focus:outline-hidden focus:border-purple-500"
+              className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-white placeholder-white/60 focus:outline-hidden focus:border-purple-500"
             />
           </div>
           <div className="flex gap-2">
@@ -377,7 +377,7 @@ export default function InvoicesPage() {
 
           {filteredInvoices.length === 0 && (
             <div className="text-center py-12">
-              <FileText className="w-16 h-16 text-white/20 mx-auto mb-4" />
+              <FileText className="w-16 h-16 text-white/60 mx-auto mb-4" />
               <p className="text-white/60">No invoices found</p>
             </div>
           )}
@@ -632,7 +632,7 @@ function CreateInvoiceModal({ onClose, onSuccess }) {
                 onChange={(e) =>
                   setFormData({ ...formData, client_name: e.target.value })
                 }
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-hidden focus:border-purple-500"
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/60 focus:outline-hidden focus:border-purple-500"
               />
             </div>
             <div>
@@ -646,7 +646,7 @@ function CreateInvoiceModal({ onClose, onSuccess }) {
                 onChange={(e) =>
                   setFormData({ ...formData, client_email: e.target.value })
                 }
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-hidden focus:border-purple-500"
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/60 focus:outline-hidden focus:border-purple-500"
               />
             </div>
           </div>
@@ -776,7 +776,7 @@ function CreateInvoiceModal({ onClose, onSuccess }) {
               onChange={(e) =>
                 setFormData({ ...formData, notes: e.target.value })
               }
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-hidden focus:border-purple-500"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/60 focus:outline-hidden focus:border-purple-500"
               placeholder="Payment terms, additional information..."
             />
           </div>

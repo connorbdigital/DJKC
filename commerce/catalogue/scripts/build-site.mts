@@ -697,7 +697,7 @@ const run = async () => {
       ...lines,
       `This build is a demonstration and cannot take an order. ${gaps.length} of the facts above are deliberately not set — ${gaps
         .map((gap) => gap.label.toLowerCase())
-        .join(", ")} — because the brand is invented. The build refuses to switch selling on until every one of them is filled in, which is why no card can be charged here.`,
+        .join(", ")} — because this build uses the demonstration seller. The build refuses to switch selling on until every one of them is filled in, which is why no card can be charged here.`,
     ];
   };
 
@@ -712,7 +712,7 @@ const run = async () => {
   /* ---------------------------------------------------------------- home */
   const heroArt = [products[0], deals[0] ?? products[1], products[2]]
     .filter((product): product is Product => Boolean(product))
-    .map((product) => `<img src="${product.images[0]!.url}" alt="${escapeHtml(product.images[0]!.alt)}" width="600" height="600">`)
+    .map((product) => `<img src="${product.images[0]!.url}" alt="${escapeHtml(product.images[0]!.alt)}" width="600" height="600" decoding="async">`)
     .join("");
 
   const homeBody = `
@@ -954,7 +954,7 @@ ${breadcrumbs([
 <div class="wrap">
   <div class="product-page">
     <div class="gallery">
-      <img src="../${product.images[0]!.url}" alt="${escapeHtml(product.images[0]!.alt)}" width="600" height="600" fetchpriority="high">
+      <img src="../${product.images[0]!.url}" alt="${escapeHtml(product.images[0]!.alt)}" width="600" height="600" fetchpriority="high" decoding="async">
     </div>
     <div>
       <p style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:.3rem">${escapeHtml(
@@ -2089,7 +2089,82 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
           heading: "Press and trade",
           body: [`Trade and wholesale enquiries go to the same address with "trade" in the subject line — they are answered by a person who can quote prices.`],
         },
-      ]),
+      ]) + `
+<h2>Write to us</h2>
+<p>Prefer to write it here? The form opens your email app with your message already written out. Nothing is stored by this page, and nothing is sent until you press send in your own email app.</p>
+<form data-contact-form method="get" action="contact.html" novalidate>
+  <div class="notice" data-contact-errors role="alert" tabindex="-1" hidden></div>
+  <p>
+    <label for="cf-name">Your name <span aria-hidden="true">(optional)</span></label>
+    <input id="cf-name" name="name" type="text" autocomplete="name">
+  </p>
+  <p>
+    <label for="cf-email">Your email</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error">
+    <span class="field-error" id="cf-email-error" hidden></span>
+  </p>
+  <p>
+    <label for="cf-message">What do you need?</label>
+    <textarea id="cf-message" name="message" rows="6" required aria-describedby="cf-message-error"></textarea>
+    <span class="field-error" id="cf-message-error" hidden></span>
+  </p>
+  <p><button class="btn" type="submit">Write the email</button></p>
+  <p data-contact-status role="status"></p>
+</form>
+<script>
+(function () {
+  var form = document.querySelector("[data-contact-form]");
+  if (!form) return;
+  var name = document.getElementById("cf-name");
+  var email = document.getElementById("cf-email");
+  var message = document.getElementById("cf-message");
+  var box = form.querySelector("[data-contact-errors]");
+  var status = form.querySelector("[data-contact-status]");
+  function setError(input, errorId, text) {
+    var span = document.getElementById(errorId);
+    if (text) {
+      input.setAttribute("aria-invalid", "true");
+      span.textContent = text;
+      span.hidden = false;
+      return true;
+    }
+    input.removeAttribute("aria-invalid");
+    span.textContent = "";
+    span.hidden = true;
+    return false;
+  }
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var problems = [];
+    var emailBad = setError(email, "cf-email-error", /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim()) ? "" : "Enter your email address, in the form name@example.co.uk");
+    if (emailBad) problems.push({ id: "cf-email", text: "Enter your email address" });
+    var messageBad = setError(message, "cf-message-error", message.value.trim().length >= 10 ? "" : "Tell us a little more — at least a sentence about what you need");
+    if (messageBad) problems.push({ id: "cf-message", text: "Tell us what you need" });
+    if (problems.length) {
+      box.hidden = false;
+      box.innerHTML = "<strong>There is a problem</strong><ul>" + problems.map(function (problem) {
+        return '<li><a href="#' + problem.id + '">' + problem.text + "</a></li>";
+      }).join("") + "</ul>";
+      box.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function (click) {
+          click.preventDefault();
+          document.getElementById(link.getAttribute("href").slice(1)).focus();
+        });
+      });
+      box.focus();
+      return;
+    }
+    box.hidden = true;
+    var who = name.value.trim();
+    var subject = "Enquiry from the website" + (who ? " - " + who : "");
+    var body = message.value.trim() + "\\n" + "\\n" + "Reply to: " + email.value.trim() + (who ? "\\n" + "Name: " + who : "");
+    status.textContent = "Opening your email app with the message written out. Press send there — nothing was stored on this page.";
+    window.location.href = "mailto:${BRAND.email}?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+})();
+</script>
+`,
+
       nav: navFor(groups),
       jsonLd: [organisation()],
       updated: UPDATED,

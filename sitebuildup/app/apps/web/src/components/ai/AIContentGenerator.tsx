@@ -288,7 +288,7 @@ Company Context: Pro Web Services - A digital solutions company specializing in 
                 )}
               </div>
             ) : (
-              <div className="h-full flex items-center justify-center text-white/40">
+              <div className="h-full flex items-center justify-center text-white/60">
                 <div className="text-center">
                   <FileText size={48} className="mx-auto mb-4 opacity-50" />
                   <p>Generated content will appear here</p>

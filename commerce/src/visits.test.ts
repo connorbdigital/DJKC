@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COUNT_JS, countablePath, dayOf, kvVisits, looksAutomated, memoryVisits, pageKey, totalKey } from "./visits";
+import { COUNT_JS, NAMED_EVENTS, countableEvent, countablePath, dayOf, eventKey, kvVisits, looksAutomated, memoryVisits, pageKey, totalKey } from "./visits";
 
 const NOW = Date.UTC(2026, 11, 2, 9, 30);
 
@@ -81,5 +81,49 @@ describe("a count with no identifier", () => {
     /* No query, no referrer, no screen size: nothing but the path. */
     expect(COUNT_JS).not.toContain("referrer");
     expect(COUNT_JS).not.toContain("search");
+  });
+
+  it("names the funnel events worth counting, and only those", () => {
+    expect(countableEvent("add_to_basket")).toBe("add_to_basket");
+    expect(countableEvent("begin_checkout")).toBe("begin_checkout");
+    expect(countableEvent("search_no_results")).toBe("search_no_results");
+    expect(countableEvent("page_scroll")).toBeNull();
+    expect(countableEvent("")).toBeNull();
+    expect(countableEvent(42)).toBeNull();
+    expect(countableEvent(undefined)).toBeNull();
+    expect(eventKey("add_to_basket", NOW)).toBe("shop:events:2026-12-02:add_to_basket");
+  });
+
+  it("counts named events beside page views, without mixing the two", async () => {
+    const counter = memoryVisits();
+    await counter.record("/shop.html", NOW);
+    await counter.recordEvent("add_to_basket", NOW);
+    await counter.recordEvent("add_to_basket", NOW);
+    await counter.recordEvent("begin_checkout", NOW);
+    const events = await counter.eventTotals(NOW, 7);
+    expect(events).toHaveLength(NAMED_EVENTS.length);
+    expect(events.find((entry) => entry.event === "add_to_basket")!.total).toBe(2);
+    expect(events.find((entry) => entry.event === "begin_checkout")!.total).toBe(1);
+    expect(events.find((entry) => entry.event === "view_basket")!.total).toBe(0);
+    /* The day's page-view total is the view only: an event beacon is not a view. */
+    expect((await counter.totals(NOW, 1)).at(-1)!.total).toBe(1);
+  });
+
+  it("writes an event as one integer and an expiry, and reads zeros when the store is down", async () => {
+    const pressed: (string | number)[][] = [];
+    const counter = kvVisits(async (args) => {
+      pressed.push(args);
+      return 1;
+    });
+    await counter.recordEvent("search_no_results", NOW);
+    expect(pressed.map((args) => args[0])).toEqual(["INCR", "EXPIRE"]);
+    expect(pressed[0]).toEqual(["INCR", "shop:events:2026-12-02:search_no_results"]);
+    const broken = kvVisits(async () => {
+      throw new Error("down");
+    });
+    await expect(broken.recordEvent("add_to_basket", NOW)).resolves.toBeUndefined();
+    const zeros = await broken.eventTotals(NOW, 2);
+    expect(zeros).toHaveLength(NAMED_EVENTS.length);
+    expect(zeros.every((entry) => entry.total === 0)).toBe(true);
   });
 });

@@ -233,7 +233,7 @@ export default function SEOStrategyPage() {
                 <div className="text-[#9333EA] font-semibold text-sm">
                   {r.label}
                 </div>
-                <div className="text-white/40 text-xs">{r.timeframe}</div>
+                <div className="text-white/60 text-xs">{r.timeframe}</div>
               </div>
             ))}
           </div>
@@ -362,7 +362,7 @@ export default function SEOStrategyPage() {
                         <div className="text-white font-medium text-sm">
                           {m.market}
                         </div>
-                        <div className="text-white/40 text-xs">{m.term}</div>
+                        <div className="text-white/60 text-xs">{m.term}</div>
                       </div>
                       <div className="text-[#9333EA] text-xs font-medium">
                         {m.note}
@@ -383,7 +383,7 @@ export default function SEOStrategyPage() {
 <link rel="alternate" hreflang="en-ca" href="https://sitebuildup.co.uk/ca/" />
 <link rel="alternate" hreflang="x-default" href="https://sitebuildup.co.uk/" />`}
                   </div>
-                  <p className="text-white/40 text-xs mt-3">
+                  <p className="text-white/60 text-xs mt-3">
                     Tells Google which version to show each country. Missing
                     this = losing 40%+ of international traffic.
                   </p>

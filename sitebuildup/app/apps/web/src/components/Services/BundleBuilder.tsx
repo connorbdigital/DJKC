@@ -234,7 +234,7 @@ export function BundleBuilder({ services, isOpen, onClose, onPurchase }) {
                 </label>
                 <div className="relative">
                   <User
-                    className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40"
+                    className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60"
                     size={18}
                   />
                   <input
@@ -242,7 +242,7 @@ export function BundleBuilder({ services, isOpen, onClose, onPurchase }) {
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
                     placeholder="John Smith"
-                    className="w-full bg-white/10 text-white placeholder-white/40 px-10 py-3 rounded-xl border border-white/20 focus:border-[#9333EA] focus:outline-hidden"
+                    className="w-full bg-white/10 text-white placeholder-white/60 px-10 py-3 rounded-xl border border-white/20 focus:border-[#9333EA] focus:outline-hidden"
                     required
                   />
                 </div>
@@ -254,7 +254,7 @@ export function BundleBuilder({ services, isOpen, onClose, onPurchase }) {
                 </label>
                 <div className="relative">
                   <Mail
-                    className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40"
+                    className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60"
                     size={18}
                   />
                   <input
@@ -262,7 +262,7 @@ export function BundleBuilder({ services, isOpen, onClose, onPurchase }) {
                     value={guestEmail}
                     onChange={(e) => setGuestEmail(e.target.value)}
                     placeholder="john@example.com"
-                    className="w-full bg-white/10 text-white placeholder-white/40 px-10 py-3 rounded-xl border border-white/20 focus:border-[#9333EA] focus:outline-hidden"
+                    className="w-full bg-white/10 text-white placeholder-white/60 px-10 py-3 rounded-xl border border-white/20 focus:border-[#9333EA] focus:outline-hidden"
                     required
                   />
                 </div>

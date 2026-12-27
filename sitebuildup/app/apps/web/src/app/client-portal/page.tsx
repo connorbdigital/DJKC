@@ -327,7 +327,7 @@ function ProjectsTab({ projects, loading, error }) {
 
       {projects.length === 0 ? (
         <div className="text-center py-12">
-          <FileText className="w-12 h-12 text-white/30 mx-auto mb-4" />
+          <FileText className="w-12 h-12 text-white/60 mx-auto mb-4" />
           <p className="text-white/70">No projects found</p>
         </div>
       ) : (
@@ -501,7 +501,7 @@ function FilesTab({ projects, loading }) {
                 {file.name}
               </h3>
               <p className="text-white/60 text-sm">{file.size}</p>
-              <p className="text-white/40 text-xs mt-2">
+              <p className="text-white/60 text-xs mt-2">
                 {new Date(file.uploadedAt).toLocaleDateString()}
               </p>
             </div>
@@ -510,7 +510,7 @@ function FilesTab({ projects, loading }) {
       ) : (
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-lg p-6">
           <div className="text-center py-12">
-            <FileText className="w-12 h-12 text-white/30 mx-auto mb-4" />
+            <FileText className="w-12 h-12 text-white/60 mx-auto mb-4" />
             <p className="text-white/70">No files uploaded yet</p>
             <p className="text-white/50 text-sm mt-2">
               Upload project files, mockups, or assets here
@@ -541,7 +541,7 @@ function MessagesTab({ projects, loading }) {
 
       <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-lg p-6">
         <div className="text-center py-12">
-          <MessageSquare className="w-12 h-12 text-white/30 mx-auto mb-4" />
+          <MessageSquare className="w-12 h-12 text-white/60 mx-auto mb-4" />
           <p className="text-white/70">Communication center coming soon</p>
           <p className="text-white/50 text-sm mt-2">
             Chat with your project team and receive updates here
@@ -571,7 +571,7 @@ function InvoicesTab({ projects, loading }) {
 
       <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-lg p-6">
         <div className="text-center py-12">
-          <TrendingUp className="w-12 h-12 text-white/30 mx-auto mb-4" />
+          <TrendingUp className="w-12 h-12 text-white/60 mx-auto mb-4" />
           <p className="text-white/70">Billing dashboard coming soon</p>
           <p className="text-white/50 text-sm mt-2">
             View invoices, payment status, and billing history here

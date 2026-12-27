@@ -106,7 +106,7 @@ export default function VisitorToCustomerFlow({ compact = false }) {
                   <IconComponent size={20} className="text-white" />
                 </div>
                 {index < steps.length - 1 && (
-                  <ArrowRight size={16} className="text-white/40 mx-2" />
+                  <ArrowRight size={16} className="text-white/60 mx-2" />
                 )}
               </div>
             );
@@ -192,7 +192,7 @@ export default function VisitorToCustomerFlow({ compact = false }) {
 
               {index < steps.length - 1 && (
                 <div className="hidden lg:block absolute top-1/2 -right-3 transform -translate-y-1/2 z-10">
-                  <ArrowRight size={20} className="text-white/40" />
+                  <ArrowRight size={20} className="text-white/60" />
                 </div>
               )}
             </div>

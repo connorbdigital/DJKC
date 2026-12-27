@@ -55,8 +55,8 @@ export function CalendarView({
               disabled={!day.isAvailable}
               className={`
                 aspect-square p-2 text-sm rounded-lg transition-all duration-200
-                ${!day.isCurrentMonth ? "text-white/20" : ""}
-                ${day.isPast || day.isWeekend ? "text-white/30 cursor-not-allowed" : ""}
+                ${!day.isCurrentMonth ? "text-white/60" : ""}
+                ${day.isPast || day.isWeekend ? "text-white/60 cursor-not-allowed" : ""}
                 ${day.isToday ? "ring-2 ring-[#9333EA]" : ""}
                 ${day.isAvailable ? "text-white hover:bg-white/10 cursor-pointer" : ""}
                 ${

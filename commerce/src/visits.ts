@@ -50,6 +50,35 @@ export function looksAutomated(userAgent: string | undefined | null): boolean {
 export const pageKey = (path: string, at: number): string => `${VISITS}:${dayOf(at)}:${path}`;
 export const totalKey = (at: number): string => `${VISITS}:${dayOf(at)}`;
 
+/**
+ * The funnel events worth naming, and the whole list there is. A beacon may
+ * carry one of these names instead of a page view; the server counts the name
+ * and nothing else — no query, no basket contents, no reader. An event that is
+ * not on this list is not counted, so the list cannot quietly become a log.
+ */
+export const NAMED_EVENTS = [
+  "add_to_basket",
+  "remove_from_basket",
+  "view_basket",
+  "begin_checkout",
+  "search_no_results",
+] as const;
+export type NamedEvent = (typeof NAMED_EVENTS)[number];
+
+export function countableEvent(raw: unknown): NamedEvent | null {
+  return typeof raw === "string" && (NAMED_EVENTS as readonly string[]).includes(raw)
+    ? (raw as NamedEvent)
+    : null;
+}
+
+export const EVENTS = "shop:events";
+export const eventKey = (name: NamedEvent, at: number): string => `${EVENTS}:${dayOf(at)}:${name}`;
+
+export interface EventTotals {
+  event: NamedEvent;
+  total: number;
+}
+
 export interface DayVisits {
   date: string;
   total: number;
@@ -60,6 +89,10 @@ export interface VisitCounter {
   record(path: string, at: number): Promise<void>;
   /** Totals for the last `days` days, oldest first. Missing days read 0. */
   totals(at: number, days?: number): Promise<DayVisits[]>;
+  /** Records one named funnel event. Same rule as a page view: never throws. */
+  recordEvent(name: NamedEvent, at: number): Promise<void>;
+  /** Named-event totals over the last `days` days, every event named, zeros included. */
+  eventTotals(at: number, days?: number): Promise<EventTotals[]>;
 }
 
 const DAY_MS = 86_400_000;
@@ -76,6 +109,10 @@ export function memoryVisits(seed: { path: string; at: number; n?: number }[] = 
       const key = pageKey(path, at);
       counts.set(key, (counts.get(key) ?? 0) + 1);
     },
+    async recordEvent(name, at) {
+      const key = eventKey(name, at);
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    },
     async totals(at, days = 7) {
       const out: DayVisits[] = [];
       for (let back = days - 1; back >= 0; back -= 1) {
@@ -86,6 +123,16 @@ export function memoryVisits(seed: { path: string; at: number; n?: number }[] = 
         out.push({ date, total });
       }
       return out;
+    },
+    async eventTotals(at, days = 7) {
+      const totals = new Map<NamedEvent, number>(NAMED_EVENTS.map((name) => [name, 0]));
+      for (let back = days - 1; back >= 0; back -= 1) {
+        const when = at - back * DAY_MS;
+        for (const name of NAMED_EVENTS) {
+          totals.set(name, (totals.get(name) ?? 0) + (counts.get(eventKey(name, when)) ?? 0));
+        }
+      }
+      return NAMED_EVENTS.map((event) => ({ event, total: totals.get(event) ?? 0 }));
     },
   };
 }
@@ -121,6 +168,29 @@ export function kvVisits(call: (args: (string | number)[]) => Promise<unknown>):
         return dates.map((date, index) => ({ date, total: Number(values[index]) || 0 }));
       } catch {
         return dates.map((date) => ({ date, total: 0 }));
+      }
+    },
+    async recordEvent(name, at) {
+      try {
+        await call(["INCR", eventKey(name, at)]);
+        await call(["EXPIRE", eventKey(name, at), KEEP_SECONDS]);
+      } catch {
+        /* An event that cannot be counted is not an error the reader caused. */
+      }
+    },
+    async eventTotals(at, days = 7) {
+      const dates: string[] = [];
+      for (let back = days - 1; back >= 0; back -= 1) dates.push(dayOf(at - back * DAY_MS));
+      const keys = NAMED_EVENTS.flatMap((name) => dates.map((date) => `${EVENTS}:${date}:${name}`));
+      try {
+        const raw = await call(["MGET", ...keys]);
+        const values = Array.isArray(raw) ? raw : [];
+        return NAMED_EVENTS.map((event, i) => ({
+          event,
+          total: dates.reduce((sum, _date, j) => sum + (Number(values[i * dates.length + j]) || 0), 0),
+        }));
+      } catch {
+        return NAMED_EVENTS.map((event) => ({ event, total: 0 }));
       }
     },
   };

@@ -292,3 +292,42 @@ export const trackConsultationBooked = (service = "general") => {
 
 // Alias for easy scroll tracking init (wraps existing setupScrollTracking)
 export const initScrollDepthTracking = setupScrollTracking;
+
+/* First-party events: our own endpoint, our own table, no identifier.
+   Sent only when the visitor's cookie choice allows analytics (the choice
+   is stored under "cookie-consent"), so measurement starts where consent
+   starts. A beacon that fails is invisible: counting must never interrupt
+   the page being counted. */
+export const hasFirstPartyConsent = () => {
+  if (typeof window === "undefined") return false;
+  try {
+    const raw = window.localStorage.getItem("cookie-consent");
+    if (!raw) return false;
+    return JSON.parse(raw)?.analytics === true;
+  } catch {
+    return false;
+  }
+};
+
+export const trackFirstParty = (eventType, metadata = {}) => {
+  if (typeof window === "undefined" || !hasFirstPartyConsent()) return;
+  try {
+    const body = JSON.stringify({
+      eventType,
+      page: window.location.pathname,
+      metadata,
+    });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon("/api/analytics/web", body);
+      return;
+    }
+    fetch("/api/analytics/web", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body,
+      keepalive: true,
+    }).catch(() => undefined);
+  } catch {
+    /* Counting is a courtesy, never a condition of the page working. */
+  }
+};

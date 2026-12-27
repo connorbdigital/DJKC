@@ -586,8 +586,7 @@ export default function BlogPage() {
                   <img
                     src={featuredPost.image}
                     alt={featuredPost.title}
-                    className="w-full h-full object-cover"
-                  />
+                    className="w-full h-full object-cover" fetchPriority="high" decoding="async" />
                   <div className="absolute top-4 left-4">
                     <span
                       className={`bg-linear-to-r ${getCategoryColor(featuredPost.category)} px-3 py-1 rounded-full text-white text-sm font-medium`}
@@ -680,8 +679,7 @@ export default function BlogPage() {
                           <img
                             src={post.image}
                             alt={post.title}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          />
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" decoding="async" />
                           <div className="absolute top-4 left-4">
                             <span
                               className={`bg-linear-to-r ${categoryColor} px-2 py-1 rounded-lg text-white text-xs font-medium flex items-center space-x-1`}

@@ -83,7 +83,7 @@ export default function ProjectProgressTracker({ project }) {
       case "in_progress":
         return <Clock className="text-blue-400 animate-pulse" size={24} />;
       case "pending":
-        return <Circle className="text-white/30" size={24} />;
+        return <Circle className="text-white/60" size={24} />;
       default:
         return <AlertCircle className="text-yellow-400" size={24} />;
     }
@@ -221,7 +221,7 @@ export default function ProjectProgressTracker({ project }) {
                                 className="text-blue-400 animate-pulse"
                               />
                             ) : (
-                              <Circle size={14} className="text-white/30" />
+                              <Circle size={14} className="text-white/60" />
                             )}
                           </div>
                           <span

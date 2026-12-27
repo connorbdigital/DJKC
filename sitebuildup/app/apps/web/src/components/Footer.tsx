@@ -234,7 +234,7 @@ export default function Footer() {
                     placeholder="your@email.com"
                     required
                     disabled={loading}
-                    className="flex-1 md:w-60 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 text-sm focus:outline-hidden focus:border-[#9333EA]/50 focus:ring-1 focus:ring-[#9333EA]/30 disabled:opacity-50"
+                    className="flex-1 md:w-60 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/60 text-sm focus:outline-hidden focus:border-[#9333EA]/50 focus:ring-1 focus:ring-[#9333EA]/30 disabled:opacity-50"
                   />
                   <button
                     type="submit"
@@ -252,11 +252,11 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-white/30 text-xs">
-            © {year} {BUSINESS.legalName}. All rights reserved. Registered in
-            England & Wales.
+          <p className="text-white/60 text-xs">
+            © {year} {BUSINESS.legalName}. All rights reserved. An
+            unincorporated sole-trader business.
           </p>
-          <p className="text-white/20 text-xs">
+          <p className="text-white/60 text-xs">
             {BUSINESS.address.full} · {BUSINESS.hoursShort} · All prices include
             VAT
           </p>
