@@ -13,11 +13,23 @@ export default function TermsOfService() {
             Terms of Service
           </h1>
           <p className="text-white/70 text-lg">
-            Last updated: January 15, 2026
+            Last updated: December 2026
           </p>
         </div>
 
         <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 space-y-8">
+          <section>
+            <h2 className="text-2xl font-bold mb-4 text-[#9333EA]">
+              Who we are
+            </h2>
+            <p className="text-white/80 leading-relaxed">
+              SiteBuildUp is an unincorporated sole-trader business operated
+              by {BUSINESS.proprietor}, trading as SiteBuildUp from{" "}
+              {BUSINESS.address.full}. There is no company number, because
+              SiteBuildUp is not a limited company.
+            </p>
+          </section>
+
           <section>
             <h2 className="text-2xl font-bold mb-4 text-[#9333EA]">
               Acceptance of Terms

@@ -9,14 +9,21 @@
  * to fill the gap. The point of the gap is that it stops the shop selling.
  */
 
-import { LABELS, type Seller } from "./seller";
+import type { Seller } from "./seller";
 
 /** What a seller file may contain: every field, all optional. */
 export type SellerFile = Partial<Record<keyof Seller, unknown>>;
 
 const FIELDS: (keyof Seller)[] = [
   "tradingName",
-  ...LABELS.map((entry) => entry.field),
+  "legalForm",
+  "legalName",
+  "companyNumber",
+  "vatNumber",
+  "registeredAddress",
+  "returnsAddress",
+  "email",
+  "phone",
 ];
 
 export interface SellerMerge {
@@ -51,7 +58,15 @@ export function mergeSeller(base: Seller, file: SellerFile | null | undefined): 
       if (after === before) continue;
       /* `tradingName` is never null: there is always a name over the door. */
       if (field === "tradingName") seller.tradingName = after || base.tradingName;
-      else seller[field] = after === "" ? null : after;
+      else if (field === "legalForm") {
+        /* Only the two real forms: anything else is reported, not applied,
+           because a typo here would publish the wrong legal status. */
+        if (after === "sole-trader" || after === "limited") seller.legalForm = after;
+        else {
+          unknown.push(field);
+          continue;
+        }
+      } else seller[field] = after === "" ? null : after;
       changed.push({ field, from: before, to: after });
     }
   }
@@ -76,10 +91,11 @@ export function parseSellerFile(source: string): { file: SellerFile | null; erro
 /** The flags `npm run seller` accepts, mapped to fields. */
 export const SELLER_FLAGS: { flag: string; field: keyof Seller; hint: string }[] = [
   { flag: "name", field: "tradingName", hint: 'the name over the door, e.g. "Hearth & Grain"' },
-  { flag: "legal", field: "legalName", hint: 'the name on the invoice, e.g. "Hearth & Grain Ltd"' },
-  { flag: "number", field: "companyNumber", hint: 'the Companies House number, e.g. "12345678"' },
+  { flag: "form", field: "legalForm", hint: '"sole-trader" or "limited"' },
+  { flag: "legal", field: "legalName", hint: 'the name on the invoice: proprietor name (sole trader) or registered company name (limited)' },
+  { flag: "number", field: "companyNumber", hint: 'the Companies House number (limited companies only), e.g. "12345678"' },
   { flag: "vat", field: "vatNumber", hint: 'the VAT number, or "none" if not registered' },
-  { flag: "address", field: "registeredAddress", hint: 'the registered office, one line, e.g. "1 Mill Lane, Leeds LS1 1AA"' },
+  { flag: "address", field: "registeredAddress", hint: 'the business address (sole trader) or registered office, one line, e.g. "1 Mill Lane, Leeds LS1 1AA"' },
   { flag: "returns", field: "returnsAddress", hint: "where a return actually goes, one line" },
   { flag: "email", field: "email", hint: "an address a person answers" },
   { flag: "phone", field: "phone", hint: "a number a person answers" },

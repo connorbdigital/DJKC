@@ -138,7 +138,7 @@ async function GET(request) {
             <div style="font-weight: bold; margin-bottom: 10px;">Payment Information</div>
             <div style="font-size: 14px; color: #666;">
               <strong>Bank:</strong> Metro Bank<br>
-              <strong>Account Name:</strong> SiteBuildUp Ltd<br>
+              <strong>Account Name:</strong> SiteBuildUp<br>
               <strong>Sort Code:</strong> 23-05-80<br>
               <strong>Account Number:</strong> 12345678<br>
               <strong>Reference:</strong> ${invoice.invoice_number}

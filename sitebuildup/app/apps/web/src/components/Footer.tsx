@@ -253,8 +253,8 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-white/60 text-xs">
-            © {year} {BUSINESS.legalName}. All rights reserved. Registered in
-            England & Wales.
+            © {year} {BUSINESS.legalName}. All rights reserved. An
+            unincorporated sole-trader business.
           </p>
           <p className="text-white/60 text-xs">
             {BUSINESS.address.full} · {BUSINESS.hoursShort} · All prices include

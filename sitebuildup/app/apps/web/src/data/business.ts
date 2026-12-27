@@ -20,7 +20,13 @@ export { PRICE_LIST, gbp, priceText, fromPrice } from "./priceList";
 
 export const BUSINESS = {
   name: "SiteBuildUp",
-  legalName: "SiteBuildUp Ltd",
+  legalName: "SiteBuildUp",
+  /* Sole trader: the proprietor trading as SiteBuildUp. Published on /terms
+     because the trading name differs from the owner's own name, which trading-
+     name disclosure rules require. THE OWNER REPLACES THIS PLACEHOLDER with
+     their full name before launch — it is the one fact only they can supply,
+     and the same name goes in the shop's seller.json. */
+  proprietor: "YOUR FULL NAME",
   tagline: "Websites, apps and AI for UK businesses",
   foundedYear: 2019,
   /* ONE canonical host. Everything that prints a URL — canonical tags, Open Graph,

@@ -208,6 +208,36 @@ Set in Vercel (production; the values never go in this repo):
 The marketing pages need none of these; they build and serve without any env at all,
 which the preview deployment demonstrates.
 
+## Legal status: sole trader, for now
+
+Neither business is a limited company. SiteBuildUp and Hearth & Grain are
+both sole-trader businesses (one proprietor, two trading names): there is no
+company number to publish, and "Ltd" must not appear in either name anywhere.
+The sites say so plainly — the footer's status line, the Who we are section
+of /terms, and the shop's seller block (Legal form: Sole trader).
+
+Still the owner's to do:
+
+- Replace `proprietor: "YOUR FULL NAME"` in `app/apps/web/src/data/business.ts`
+  with your full legal name — it prints on /terms, because a sole trader
+  trading under a business name must publish the proprietor's own name.
+- The same name, plus the business address and returns address, in the shop's
+  `seller.json` (`npm run seller -- --form sole-trader --legal "…" --address "…"`
+  writes it). The shop build refuses to switch selling on while they are blank.
+- Register as self-employed with HMRC and file Self Assessment; keep records
+  at least five years; run a separate business bank account in the trading
+  name; check whether the ICO data-protection fee applies to you.
+- The admin invoice templates name the bank account "SiteBuildUp" — make sure
+  that matches the real account before invoices go out.
+
+Later, one limited company can own both brands: incorporate once (check the
+name against the register first — SITE BUILD LIMITED already exists), transfer
+the domains, contracts and shop to it, and both names become trading names of
+that one company, disclosed as such. Then set `legalForm: "limited"` in the
+shop seller facts with the company number and registered office, and put the
+registered name/number/office on both sites. Directors must verify their
+identity with Companies House (compulsory for new directors since Nov 2025).
+
 ## Go-live links and account steps
 
 Everything that needs the owner's own accounts (clicks and secret values

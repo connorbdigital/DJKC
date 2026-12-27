@@ -140,7 +140,7 @@ async function POST(request) {
               <p><strong>Payment Details:</strong></p>
               <p>
                 Bank: Metro Bank<br>
-                Account Name: SiteBuildUp Ltd<br>
+                Account Name: SiteBuildUp<br>
                 Sort Code: 23-05-80<br>
                 Account Number: 12345678<br>
                 Reference: ${invoice.invoice_number}

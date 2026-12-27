@@ -697,7 +697,7 @@ const run = async () => {
       ...lines,
       `This build is a demonstration and cannot take an order. ${gaps.length} of the facts above are deliberately not set — ${gaps
         .map((gap) => gap.label.toLowerCase())
-        .join(", ")} — because the brand is invented. The build refuses to switch selling on until every one of them is filled in, which is why no card can be charged here.`,
+        .join(", ")} — because this build uses the demonstration seller. The build refuses to switch selling on until every one of them is filled in, which is why no card can be charged here.`,
     ];
   };
 

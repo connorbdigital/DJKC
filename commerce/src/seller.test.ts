@@ -3,6 +3,7 @@ import { SELLER, sellerGaps, sellerLines, sellingGuard, type Seller } from "./se
 
 const complete: Seller = {
   tradingName: "Hearth & Grain",
+  legalForm: "limited",
   legalName: "Hearth & Grain Ltd",
   companyNumber: "12345678",
   vatNumber: "GB123456789",
@@ -15,7 +16,7 @@ const complete: Seller = {
 describe("who the customer is buying from", () => {
   it("names every gap, and says what the customer is owed", () => {
     const gaps = sellerGaps(SELLER);
-    expect(gaps.map((gap) => gap.field)).toEqual(["legalName", "companyNumber", "registeredAddress", "vatNumber", "returnsAddress"]);
+    expect(gaps.map((gap) => gap.field)).toEqual(["legalName", "vatNumber", "registeredAddress", "returnsAddress"]);
     for (const gap of gaps) expect(gap.why.length).toBeGreaterThan(20);
   });
 
@@ -30,7 +31,7 @@ describe("who the customer is buying from", () => {
     const guard = sellingGuard(SELLER, false);
     expect(guard.ok).toBe(true);
     expect(guard.headline).toContain("cannot sell");
-    expect(guard.detail).toContain("Company number");
+    expect(guard.detail).toContain("Proprietor name");
   });
 
   it("refuses to switch selling on while a detail is missing", () => {
@@ -38,6 +39,21 @@ describe("who the customer is buying from", () => {
     expect(guard.ok).toBe(false);
     expect(guard.headline).toContain("refused");
     expect(guard.detail).toContain("Returns address");
+  });
+
+  it("lets a sole trader pass without a company number, because there is none", () => {
+    const soleTrader: Seller = {
+      ...complete,
+      legalForm: "sole-trader",
+      legalName: "Jane Smith",
+      companyNumber: null,
+    };
+    expect(sellerGaps(soleTrader)).toEqual([]);
+    expect(sellingGuard(soleTrader, true)).toMatchObject({ ok: true });
+    const labels = sellerLines(soleTrader).map((line) => line.label);
+    expect(labels).toContain("Legal form");
+    expect(labels).toContain("Business address");
+    expect(labels).not.toContain("Company number");
   });
 
   it("passes a complete seller, and treats whitespace as missing", () => {
