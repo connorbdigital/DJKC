@@ -7,13 +7,16 @@
  * than no counter. A GET answers about the counter itself: whether anything is
  * being recorded, and the last week's totals.
  *
- * Nothing is stored but two integers per day: the page and the day. No cookie is
+ * Nothing is stored but integers per day: the page and the day, and — when a
+ * beacon names one instead — a funnel event from the allowlist in
+ * `src/visits.ts` (add_to_basket, begin_checkout, search_no_results…), counted
+ * instead of a view. No cookie is
  * set, no address is kept, and the user agent is read once to drop the obvious
  * crawlers and then thrown away.
  */
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { kvConfig, kvCommand } from "../src/orderStore.js";
-import { countablePath, kvVisits, looksAutomated, memoryVisits, type VisitCounter } from "../src/visits.js";
+import { countableEvent, countablePath, kvVisits, looksAutomated, memoryVisits, type VisitCounter } from "../src/visits.js";
 
 const json = (res: ServerResponse, status: number, body: unknown) => {
   res.statusCode = status;
@@ -53,12 +56,23 @@ const pathFrom = (raw: string): unknown => {
   return text;
 };
 
+const eventFrom = (raw: string): unknown => {
+  const text = raw.trim();
+  if (!text.startsWith("{")) return null;
+  try {
+    return (JSON.parse(text) as { event?: unknown }).event;
+  } catch {
+    return null;
+  }
+};
+
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   res.setHeader("X-Counted-As", "page-view, no identifier");
 
   if (req.method === "GET") {
     const { counter, store } = counterFor(process.env);
     const totals = await counter.totals(Date.now(), 7);
+    const events = await counter.eventTotals(Date.now(), 7);
     json(res, 200, {
       ok: true,
       recording: store === "kv",
@@ -70,6 +84,9 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
           ? "Page views are counted in KV: two integers a day, no identifier."
           : "No store is configured on this deployment, so nothing survives this instance. Set KV_REST_API_URL and KV_REST_API_TOKEN to keep the count.",
       totals,
+      /* The named funnel events, summed over the same week: how often baskets
+         were started, emptied, taken to checkout, and searches found nothing. */
+      events,
     });
     return;
   }
@@ -82,12 +99,17 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   const raw = await readBody(req);
   const path = countablePath(pathFrom(raw));
+  const event = countableEvent(eventFrom(raw));
   const agent = req.headers["user-agent"];
-  const skipped = !path ? "not a page" : looksAutomated(Array.isArray(agent) ? agent[0] : agent) ? "automated" : null;
+  const automated = looksAutomated(Array.isArray(agent) ? agent[0] : agent);
+  const skipped = !path && !event ? "not a page" : automated ? "automated" : null;
 
-  if (!skipped && path) {
+  if (!skipped && (path || event)) {
     const { counter } = counterFor(process.env);
-    await counter.record(path, Date.now());
+    /* A named event is counted instead of a page view: the beacon carrying it
+       is not a view, and counting both would flatter the traffic. */
+    if (event) await counter.recordEvent(event, Date.now());
+    else if (path) await counter.record(path, Date.now());
   }
 
   res.statusCode = 204;

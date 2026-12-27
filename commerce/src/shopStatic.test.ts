@@ -122,6 +122,15 @@ describe("the built shop", () => {
     }
   });
 
+  it("ships client JavaScript whose escapes survived the template literal", () => {
+    const html = read("index.html");
+    /* In a template literal, a single-backslash escape cooks away: the scheme
+       strip must arrive in the page as an escaped slash and the port strip
+       as a digit class, or the whole basket script is a syntax error. */
+    expect(html).toContain("replace(/^[a-z0-9+.-]+:\\/\\/");
+    expect(html).toContain("replace(/:\\d+$/");
+  });
+
   it("has a 404 that is a page, is not indexed, and searches the shop", () => {
     const html = read("404.html");
     expect(html).toContain("<title>Page not found");

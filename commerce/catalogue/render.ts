@@ -186,6 +186,11 @@ footer.site ul a{display:inline-flex;align-items:center;min-height:28px;padding:
 .ship-bar{height:6px;border-radius:999px;background:#efe4d8;overflow:hidden;margin:.4rem 0 .2rem}
 .ship-bar span{display:block;height:100%;background:#2c6350;border-radius:999px;transition:width .25s ease}
 .notice{background:#fff5e5;border:1px solid #f0d9a8;border-radius:10px;padding:.7rem .8rem;font-size:.8rem;color:#6b4a12;margin-top:.7rem}
+.field-error{color:#8c2f2f;font-size:.85rem;display:block;margin-top:.3rem}
+[data-contact-form] label{display:block;font-weight:700;margin-bottom:.3rem}
+[data-contact-form] input,[data-contact-form] textarea{width:100%;max-width:32rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+[data-contact-form] [aria-invalid="true"]{border-color:#8c2f2f;outline:1px solid #8c2f2f}
+[data-contact-errors] ul{margin:.4rem 0 0;padding-left:1.1rem}
 .empty{color:var(--muted);font-size:.9rem}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .audit-form{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0 .4rem}
@@ -264,8 +269,8 @@ export const CLIENT_JS = `
      so a normal visit sends nothing at all; no cookie, no id, no path stored. */
   var AI_HOSTS=${JSON.stringify(AI_REFERRER_HOSTS)};
   var aiSource=function(referrer){
-    var value=String(referrer||"").toLowerCase().replace(/^[a-z0-9+.-]+:\/\//,"");
-    var host=value.split(/[/?#]/)[0].replace(/^[^@]*@/,"").replace(/:\d+$/,"");
+    var value=String(referrer||"").toLowerCase().replace(/^[a-z0-9+.-]+:\\/\\//,"");
+    var host=value.split(/[/?#]/)[0].replace(/^[^@]*@/,"").replace(/:\\d+$/,"");
     if(!host)return "";
     for(var i=0;i<AI_HOSTS.length;i++){
       var suffix=AI_HOSTS[i].suffix;
@@ -277,6 +282,18 @@ export const CLIENT_JS = `
   if(AI_SRC&&navigator.sendBeacon){
     try{navigator.sendBeacon("/api/referrer",JSON.stringify({referrer:document.referrer,page:location.pathname,src:AI_SRC}))}catch(e){}
   }
+  /* The four funnel moments worth naming, counted the same cookieless way as a
+     page view: a name and a day, nothing about the reader, and nothing at all
+     from a reader who asked not to be counted. The server allowlists the
+     names (src/visits.ts); an unknown name is simply not counted. */
+  var beaconEvent=function(name){
+    if(navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true)return;
+    try{
+      var body=JSON.stringify({path:location.pathname,event:name});
+      if(navigator.sendBeacon){navigator.sendBeacon("/api/hit",body);return}
+      if(window.fetch){fetch("/api/hit",{method:"POST",body:body,keepalive:true,headers:{"content-type":"text/plain"}}).catch(function(){})}
+    }catch(e){}
+  };
   var KEY="hearth-grain-basket";
   var FREE_OVER=${BRAND.delivery.freeOver};
   var SHIP=${BRAND.delivery.standard};
@@ -307,7 +324,7 @@ export const CLIENT_JS = `
       var qty=clamp(qtyBox?parseInt(qtyBox.value,10):1);
       var found=lines.filter(function(l){return l.id===id})[0];
       if(found){found.qty=clamp(found.qty+qty)}else{lines.push({id:id,title:add.getAttribute("data-title"),price:add.getAttribute("data-price"),image:add.getAttribute("data-image"),qty:qty})}
-      write(lines);paint();open();
+      write(lines);paint();beaconEvent("add_to_basket");open();
       return;
     }
     var step=event.target.closest("[data-line-up],[data-line-down]");
@@ -323,7 +340,7 @@ export const CLIENT_JS = `
     if(drop){
       event.preventDefault();
       write(read().filter(function(l){return l.id!==drop.getAttribute("data-line-remove")}));
-      paint();render();
+      beaconEvent("remove_from_basket");paint();render();
       return;
     }
     if(event.target.closest("[data-checkout]")){event.preventDefault();checkout(event.target);return}
@@ -337,6 +354,7 @@ export const CLIENT_JS = `
     var note=dialog&&dialog.querySelector("[data-checkout-note]");
     var lines=read();
     if(!lines.length){if(note){note.textContent="The basket is empty.";note.className="notice is-bad"}return}
+    beaconEvent("begin_checkout");
     if(button){button.disabled=true;button.textContent="Taking you to payment…"}
     var done=function(message){
       if(button){button.disabled=false;button.textContent="Checkout"}
@@ -360,7 +378,7 @@ export const CLIENT_JS = `
     });
   }
 
-  function open(){if(!dialog)return;render();if(dialog.showModal)dialog.showModal()}
+  function open(){if(!dialog)return;beaconEvent("view_basket");render();if(dialog.showModal)dialog.showModal()}
   function render(){
     var body=dialog&&dialog.querySelector("[data-basket-body]");
     var total=dialog&&dialog.querySelector("[data-basket-total]");
@@ -369,7 +387,7 @@ export const CLIENT_JS = `
     var lines=read();
     if(!lines.length){body.innerHTML='<p class="empty" style="padding:1rem 1.1rem">Nothing in the basket yet.</p>'}
     else{body.innerHTML=lines.map(function(l){
-      return '<div class="basket-line"><img src="'+l.image+'" alt="" width="56" height="56">'
+      return '<div class="basket-line"><img src="'+l.image+'" alt="" width="56" height="56" decoding="async">'
         +'<span class="t">'+l.title+'<small>'+l.price+' each</small>'
         +'<span class="line-qty"><button type="button" aria-label="One fewer '+l.title.replace(/"/g,"")+'" data-line-down="'+l.id+'">−</button><span>'+l.qty+'</span><button type="button" aria-label="One more '+l.title.replace(/"/g,"")+'" data-line-up="'+l.id+'">+</button></span>'
         +'<button type="button" class="line-remove" data-line-remove="'+l.id+'">Remove</button></span>'
@@ -437,11 +455,12 @@ export const CLIENT_JS = `
       keep.sort(function(a,b){return b.score-a.score});
       var hits=keep.slice(0,48).map(function(entry){return entry.product});
       if(!hits.length){
+        beaconEvent("search_no_results");
         results.innerHTML='<p class="empty">Nothing matched “'+q+'”. The catalogue is small on purpose — try a department: <a href="department/garden.html">Garden</a>, <a href="department/kitchen.html">Kitchen</a> or <a href="department/storage.html">Storage</a>.</p>';
         return;
       }
       results.innerHTML=hits.map(function(p){
-        return '<article class="card"><a class="shot" href="product/'+p.slug+'.html"><img src="'+p.images[0].url+'" alt="'+p.images[0].alt.replace(/"/g,"&quot;")+'" width="600" height="600" loading="lazy"></a><div class="body"><span class="brand">'+p.brand+'</span><a class="name" href="product/'+p.slug+'.html">'+p.title+'</a><div class="price-row"><span class="price">£'+p.price+'</span></div><span class="delivery">'+p.category+'</span></div></article>'
+        return '<article class="card"><a class="shot" href="product/'+p.slug+'.html"><img src="'+p.images[0].url+'" alt="'+p.images[0].alt.replace(/"/g,"&quot;")+'" width="600" height="600" loading="lazy" decoding="async"></a><div class="body"><span class="brand">'+p.brand+'</span><a class="name" href="product/'+p.slug+'.html">'+p.title+'</a><div class="price-row"><span class="price">£'+p.price+'</span></div><span class="delivery">'+p.category+'</span></div></article>'
       }).join("")
       if(heading){heading.textContent=q?'Results for “'+q+'” ('+hits.length+')':'Search the shop'}
     }).catch(function(){results.innerHTML='<p class="empty">The search index did not load.</p>'})

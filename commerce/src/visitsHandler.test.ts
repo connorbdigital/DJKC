@@ -106,4 +106,46 @@ describe("the page counter", () => {
     await handler(request("", "DELETE"), res);
     expect(out.status).toBe(405);
   });
+
+  it("counts a named event instead of a page view, and nothing personal with it", async () => {
+    process.env.KV_REST_API_URL = "https://kv.example";
+    process.env.KV_REST_API_TOKEN = "token";
+    pressed.length = 0;
+    const { out, res } = response();
+    await handler(request(JSON.stringify({ path: "/product/oak-shelf.html", event: "add_to_basket" })), res);
+    expect(out.status).toBe(204);
+    expect(pressed.map((args) => args[0])).toEqual(["INCR", "EXPIRE"]);
+    expect(pressed[0]![1]).toMatch(/^shop:events:\d{4}-\d{2}-\d{2}:add_to_basket$/);
+    /* The page rides along for debugging only: it is not written, and neither is the reader. */
+    expect(JSON.stringify(pressed)).not.toMatch(/oak-shelf|Mozilla|token/);
+    delete process.env.KV_REST_API_URL;
+    delete process.env.KV_REST_API_TOKEN;
+  });
+
+  it("ignores a crawler's event, and an unknown event name counts nothing but the view", async () => {
+    process.env.KV_REST_API_URL = "https://kv.example";
+    process.env.KV_REST_API_TOKEN = "token";
+    pressed.length = 0;
+    const bot = response();
+    await handler(request(JSON.stringify({ path: "/shop.html", event: "add_to_basket" }), "POST", "GPTBot/1.0 (+https://openai.com)"), bot.res);
+    expect(pressed).toHaveLength(0);
+    const human = response();
+    await handler(request(JSON.stringify({ path: "/shop.html", event: "page_scroll" })), human.res);
+    const increments = pressed.filter((args) => args[0] === "INCR");
+    /* A page view is two integers (page, day); the unknown event added none. */
+    expect(increments).toHaveLength(2);
+    expect(increments[0]![1]).toMatch(/^shop:visits:\d{4}-\d{2}-\d{2}:\/shop\.html$/);
+    delete process.env.KV_REST_API_URL;
+    delete process.env.KV_REST_API_TOKEN;
+  });
+
+  it("reports the named events beside the totals", async () => {
+    const { out, res } = response();
+    await handler(request("", "GET"), res);
+    const body = JSON.parse(out.body) as { events: { event: string; total: number }[] };
+    expect(body.events.map((entry) => entry.event)).toContain("add_to_basket");
+    expect(body.events.map((entry) => entry.event)).toContain("search_no_results");
+    /* The in-memory store starts empty, so every named event reads zero. */
+    expect(body.events.every((entry) => entry.total === 0)).toBe(true);
+  });
 });
