@@ -601,7 +601,7 @@ function Hero() {
         {/* Scroll indicator */}
         <button
           onClick={() => go("services")}
-          className="mt-14 flex flex-col items-center gap-2 text-white/15 hover:text-white/65 transition-colors mx-auto"
+          className="mt-14 flex flex-col items-center gap-2 text-white/50 hover:text-white/65 transition-colors mx-auto"
         >
           <div className="w-px h-10 bg-linear-to-b from-transparent to-white/20" />
           <ChevronDown className="w-4 h-4" />
@@ -995,8 +995,8 @@ function ROICalc() {
                   style={{ accentColor: "#9333EA" }}
                 />
                 <div className="flex justify-between mt-1.5">
-                  <span className="text-white/15 text-[10px]">{fmt(min)}</span>
-                  <span className="text-white/15 text-[10px]">{fmt(max)}</span>
+                  <span className="text-white/60 text-[10px]">{fmt(min)}</span>
+                  <span className="text-white/60 text-[10px]">{fmt(max)}</span>
                 </div>
               </div>
             ))}
@@ -1121,7 +1121,7 @@ function Comparison() {
               key={r.f}
               className={`grid grid-cols-4 border-b border-white/5 last:border-0 ${i % 2 ? "bg-white/[0.01]" : ""}`}
             >
-              <div className="p-3 sm:p-4 text-white/40 text-xs leading-snug flex items-center">
+              <div className="p-3 sm:p-4 text-white/65 text-xs leading-snug flex items-center">
                 {r.f}
               </div>
               <div className="p-3 flex items-center justify-center bg-[#9333EA]/3">
@@ -1358,7 +1358,7 @@ function Pricing() {
                         <span className="text-3xl font-black text-white">
                           {fmt(tier.price)}
                         </span>
-                        <span className="text-white/40 text-xs">
+                        <span className="text-white/65 text-xs">
                           {tier.priceNote}
                         </span>
                       </div>
@@ -1405,7 +1405,7 @@ function Pricing() {
             </div>
             {/* Compact index of the other 15+ services — no scrolling wall */}
             <div className="mt-10 pt-8 border-t border-white/5">
-              <p className="text-white/40 text-xs font-semibold uppercase tracking-wider mb-4">
+              <p className="text-white/65 text-xs font-semibold uppercase tracking-wider mb-4">
                 Also available
               </p>
               <div className="flex flex-wrap gap-2">
@@ -1594,7 +1594,7 @@ function FAQ() {
                 </div>
               </button>
               {open === i && (
-                <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-white/40 text-sm leading-relaxed">
+                <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-white/65 text-sm leading-relaxed">
                   {faq.a}
                 </div>
               )}
@@ -1901,7 +1901,7 @@ function Contact() {
                     </>
                   )}
                 </button>
-                <p className="text-white/15 text-xs text-center">
+                <p className="text-white/55 text-xs text-center">
                   Response within 24 hours. No spam, ever.
                 </p>
               </form>

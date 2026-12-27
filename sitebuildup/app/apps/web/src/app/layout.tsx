@@ -76,6 +76,8 @@ const LIGHT_THEME_CSS = `
   h1, h2 { font-weight: 800; }
   ::selection { background: #9333EA; color: #ffffff; }
   :focus-visible { outline: 2px solid rgba(147,51,234,0.75); outline-offset: 2px; }
+  .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .skip-link:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; z-index: 9999; background: #9333EA; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; }
 
   [data-theme="light"] body { background: #f4f5fb; color: #0a0a1a; }
   [data-theme="light"] .bg-\\[\\#050510\\],
@@ -209,6 +211,8 @@ export default function RootLayout({ children }) {
         <meta property="og:description" content={SITE_DESCRIPTION} />
         <meta property="og:url" content="https://sitebuildup.co.uk" />
         <meta property="og:image" content={ogImageUrl} />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta property="og:locale" content="en_GB" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={SITE_TITLE} />
@@ -258,8 +262,9 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <ClientProviders>
+          <a className="skip-link" href="#content">Skip to main content</a>
           <RouteMeta />
-          {children}
+          <div id="content" tabIndex={-1}>{children}</div>
           <UnifiedChat />
           <BundleBuilderPopout />
           <ExitIntentNewsletter />
