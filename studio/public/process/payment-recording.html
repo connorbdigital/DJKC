@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://studio-connorbdigital.vercel.app/process/payment-recording.html" />
 <meta property="og:image" content="https://studio-connorbdigital.vercel.app/shots/project-commerce.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Stripe + PayPal sales recording","headline":"Stripe + PayPal sales recording","description":"Completed Stripe sessions (by webhook) and PayPal captures each write one payment_records row, with a guest account and an email receipt — no sale exists only inside a provider dashboard.","url":"https://studio-connorbdigital.vercel.app/process/payment-recording.html","inLanguage":"en-GB","version":"1.0.0","dateModified":"2026-12-24","author":{"@type":"Organization","name":"The Studio"},"about":{"@type":"SoftwareApplication","name":"KC Studio","applicationCategory":"BusinessApplication","url":"https://studio-connorbdigital.vercel.app"},"isPartOf":{"@type":"WebSite","name":"KC Studio","url":"https://studio-connorbdigital.vercel.app"},"keywords":"store, DATABASE_URL, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PAYPAL_CLIENT_ID, PAYPAL_SECRET"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Stripe + PayPal sales recording","headline":"Stripe + PayPal sales recording","description":"Completed Stripe sessions (by webhook) and PayPal captures each write one payment_records row, with a guest account and an email receipt — no sale exists only inside a provider dashboard.","url":"https://studio-connorbdigital.vercel.app/process/payment-recording.html","inLanguage":"en-GB","version":"1.0.0","dateModified":"2026-12-27","author":{"@type":"Organization","name":"The Studio"},"about":{"@type":"SoftwareApplication","name":"KC Studio","applicationCategory":"BusinessApplication","url":"https://studio-connorbdigital.vercel.app"},"isPartOf":{"@type":"WebSite","name":"KC Studio","url":"https://studio-connorbdigital.vercel.app"},"keywords":"store, DATABASE_URL, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PAYPAL_CLIENT_ID, PAYPAL_SECRET"}</script>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -90,7 +90,7 @@ code{font:13px/1.5 ui-monospace,monospace;color:#8ef0d0;background:#ffffff0d;pad
     <h2>What a human still has to do</h2>
     <ol><li>Create the payment_records table (the after-restore migrations in db/ show the shape this one uses)</li><li>Register the webhook URL in Stripe and store its signing secret as STRIPE_WEBHOOK_SECRET</li><li>Create the PayPal app, start in sandbox, and only set live mode once test captures reconcile</li></ol>
 
-    <p class="muted">Copied from <code>connorbdigital/DJKC</code> · updated 2026-12-24 · <a href="https://github.com/connorbdigital/DJKC/blob/main/studio" rel="noreferrer">the source in the repository</a> · <a href="https://studio-connorbdigital.vercel.app/#atlas/cap-payment-recording">see it in the Atlas</a></p>
+    <p class="muted">Copied from <code>connorbdigital/DJKC</code> · updated 2026-12-27 · <a href="https://github.com/connorbdigital/DJKC/blob/main/studio" rel="noreferrer">the source in the repository</a> · <a href="https://studio-connorbdigital.vercel.app/#atlas/cap-payment-recording">see it in the Atlas</a></p>
 
     <nav aria-label="Other processes" class="muted">
       <p>Previous: <a href="derived-price-catalogue.html">One price list, derived everywhere</a> · Next: <a href="booking-form-deposits.html">Booking form with Stripe deposits</a></p>

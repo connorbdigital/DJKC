@@ -26,7 +26,7 @@ describe("the board of what a website should have", () => {
   it("scores both sites honestly, and neither is finished", () => {
     for (const which of ["shop", "band"] as const) {
       const score = tally(which);
-      expect(score.total).toBe(STANDARDS.length);
+      expect(score.total + score.na).toBe(STANDARDS.length);
       expect(score.yes + score.partial + score.no).toBe(score.total);
       expect(score.score).toBeGreaterThan(0);
       expect(score.score).toBeLessThan(100);
@@ -54,12 +54,18 @@ describe("the board of what a website should have", () => {
     }
   });
 
-  it("does not claim a checkout or a privacy page the repository does not have", () => {
+  it("does not claim a checkout the repository does not have, and claims the pages it does", () => {
     const byId = (id: string) => STANDARDS.find((entry) => entry.id === id)!;
+    /* No Stripe (or any) payment integration exists in commerce/ — still "no".
+       The privacy page the generator writes (pages/privacy.html, and the
+       band's /privacy) makes "yes" the honest claim now. */
     expect(byId("checkout").shop).toBe("no");
-    expect(byId("privacy").shop).toBe("no");
+    expect(byId("privacy").shop).toBe("yes");
+    expect(byId("privacy").band).toBe("yes");
+    expect(byId("shipping-rules").band).toBe("na");
     expect(byId("returns").shop).toBe("yes");
     expect(byId("sitemap").shop).toBe("yes");
     expect(STATE_LABEL.no).toBe("missing");
+    expect(STATE_LABEL.na).toBe("not applicable");
   });
 });

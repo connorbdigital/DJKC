@@ -454,16 +454,17 @@ export const PROJECTS = [
        its space is built from its live pages and from what the audit read there. */
     id: "project-sitebuildup",
     label: "SiteBuildup — the agency site",
-    line: "The agency site at sitebuildup.co.uk: 15 services, 37 tiers, 31 routes and 32 posts, published from an Anything project called “digital solutions agency”. The export is in this repository now, at sitebuildup/app/.",
+    line: "The agency site at sitebuildup.co.uk: 15 services, 37 tiers, every page in the export listed (public routes, the posts, and the areas behind sign-in), published from an Anything project called “digital solutions agency”. The export is in this repository now, at sitebuildup/app/.",
     detail:
-      "The property the client work sells from. The Anything export arrived on 22 December and is in this repository at sitebuildup/app/ — a Next.js app with 15 services, 37 fixed-price tiers, 38 routes and 32 posts, published from an Anything project called 'digital solutions agency'. Since the export landed: one canonical price list (priceList.ts) now feeds every card, page and schema, guarded by check-prices.mjs; invented case studies and ratings are gone, and check-proof.mjs fails the build if one returns; robots.txt, sitemap.xml (70 URLs) and llms.txt are generated from one route table; Stripe and PayPal sales record into payment_records; and the database has been restored into Supabase with the Better Auth migration applied, so migrated users keep their logins. The new build is live on Vercel. What remains is the owner's side of the fence: paste DATABASE_URL into Vercel, flip the Cloudflare DNS records to Vercel (the apex still resolves to the old host), then submit the sitemap in Search Console and Bing.",
+      "The property the client work sells from. The Anything export arrived on 22 December and is in this repository at sitebuildup/app/ — a Next.js app with 15 services, 37 fixed-price tiers, every page in the export listed (public routes, the posts, and the areas behind sign-in), published from an Anything project called 'digital solutions agency'. Since the export landed: one canonical price list (priceList.ts) now feeds every card, page and schema, guarded by check-prices.mjs; invented case studies and ratings are gone, and check-proof.mjs fails the build if one returns; robots.txt, sitemap.xml (71 URLs) and llms.txt are generated from one route table; Stripe and PayPal sales record into payment_records; and the database has been restored into Supabase with the Better Auth migration applied, so migrated users keep their logins. The new build is live on Vercel. What remains is the owner's side of the fence: paste DATABASE_URL into Vercel, flip the Cloudflare DNS records to Vercel (the apex still resolves to the old host), then submit the sitemap in Search Console and Bing.",
     bullets: [
       "Anything project 'digital solutions agency' — the export is in this repository at sitebuildup/app/",
-      "15 services, 37 tiers, 38 routes, 32 posts; one canonical price list, guarded by check-prices.mjs",
+      "15 services, 37 tiers, every export page listed; one canonical price list, guarded by check-prices.mjs",
       "Live on Vercel as sitebuildup.vercel.app; the apex still points at the old host until the DNS flip",
       "Database restored into Supabase (38 tables) with the Better Auth migration applied",
       "Invented proof removed site-wide; check-proof.mjs fails the build if it returns",
       "Audit: docs/sitebuildup-apex-audit-2026-11-20.md · Handover: sitebuildup/APP.md",
+      "Off-site profiles drafted — Google, Clutch, Trustpilot, LinkedIn and the directories; copy in APP.md, profiles to claim",
     ],
     /* The site itself lives on Anything; what lives here is the handover — the kit
        that produces the files the audit's brief asks for. So the folder is real and
@@ -518,7 +519,7 @@ export const PROJECTS = [
       { group: "How it works", label: "Consultation booking", note: "The free-call form writes consultation_bookings; bundle selections arrive in the URL" },
       { group: "How it works", label: "Live chat store", note: "Sessions and messages in the database, polled by the widget" },
       { group: "How it works", label: "Email (Resend)", note: "Confirmations and receipts; the keys live in Vercel env, never in code" },
-      { group: "How it works", label: "Generated crawler files", note: "robots.txt, sitemap.xml (70 URLs) and llms.txt from the one route table" },
+      { group: "How it works", label: "Generated crawler files", note: "robots.txt, sitemap.xml (71 URLs) and llms.txt from the one route table" },
       { group: "How it works", label: "Service schema", note: "Offer and FAQ JSON-LD generated per service page from the same catalogue" },
       { group: "How it works", label: "Search verification", note: "Google and Bing tags render only when their env values are set" },
       { group: "The writing", label: "/blog", note: "32 posts, newest first — the publication the SEO pages quote" },
@@ -529,21 +530,31 @@ export const PROJECTS = [
       { group: "The source", label: "masterServices.ts", note: "Catalogue copy, icons and timelines the adapter merges with the prices" },
       { group: "The source", label: "allServicesPricing.ts", note: "The derived adapter: a second hand-kept list cannot drift back in" },
       { group: "The source", label: "business.ts — one identity", note: "Name, email, phone, address and the verifiable facts, typed once" },
-      { group: "The source", label: "siteRoutes.ts + siteFiles.ts", note: "38 routes with priorities; the crawler files are functions of this table" },
+      { group: "The source", label: "siteRoutes.ts + siteFiles.ts", note: "the public routes with priorities; the crawler files are functions of this table" },
       { group: "The source", label: "check-prices.mjs + check-proof.mjs", note: "The build guards: one price list, no invented proof" },
       { group: "The source", label: "db/after-restore migrations", note: "001 copies V1 logins into Better Auth tables; 002 gives new sign-ups their rows" },
       { group: "The source", label: "layout.tsx", note: "The viewport export, theme tokens, fonts and the site-wide widgets" },
-      { group: "The source", label: "APP.md", note: "The handover: go-live links, account steps and the database restore" },
+      { group: "The source", label: "APP.md", note: "The handover: go-live links, account steps, the database restore and the off-site profile pack" },
       { group: "The kit", label: "sitebuildup/src/data/business.ts", note: "One identity, one price list: every price on the site renders from it" },
       { group: "The kit", label: "sitebuildup/src/data/routes.ts", note: "The kit's route table, each with its own title and description" },
       { group: "The kit", label: "sitebuildup/src/data/legal.ts", note: "Privacy, terms and cookies written from the config, no brackets" },
       { group: "The kit", label: "sitebuildup/robots.txt · sitemap.xml · llms.txt", note: "The crawler files as the kit writes them; the app generates its own" },
+      { group: "Reviews & directories", label: "Google Business Profile", note: "Where local search and Google reviews happen; copy ready in APP.md, profile to claim" },
+      { group: "Reviews & directories", label: "Clutch", note: "The agency directory buyers trust; reviews verified by client interview. Free Basic listing" },
+      { group: "Reviews & directories", label: "Trustpilot", note: "UK star ratings in search results; claim the domain, then invite reviews" },
+      { group: "Reviews & directories", label: "LinkedIn", note: "Company page completed from the same facts; already linked in the site schema" },
+      { group: "Reviews & directories", label: "GoodFirms", note: "Vetted agency directory; free listing, roughly a quarter of applicants accepted" },
+      { group: "Reviews & directories", label: "DesignRush", note: "Vetted directory with ranked lists; free listing, paid visibility optional" },
+      { group: "Reviews & directories", label: "Sortlist", note: "European agency marketplace — where agencies went after UpCity shut down in 2025" },
+      { group: "Reviews & directories", label: "The Manifest", note: "Clutch's sister directory; usually follows the Clutch profile" },
+      { group: "Reviews & directories", label: "Yell", note: "UK local directory; keeps name, address and phone consistent for local search" },
+      { group: "Reviews & directories", label: "Review-request email", note: "The ask template in APP.md: honest words, no incentives, one ask per finished project" },
     ],
     facts: [
       { label: "Host", value: "sitebuildup.co.uk (apex; live build currently on sitebuildup.vercel.app until DNS flips)" },
       { label: "Built on", value: "Anything — the 'digital solutions agency' project, exported into this repository" },
       { label: "Audit", value: "34/100, read 20 Nov 2026; its findings are fixed in the export — the DNS flip is the remaining step" },
-      { label: "Crawler files", value: "robots.txt, sitemap.xml (70 URLs) and llms.txt serve, generated from the one route table" },
+      { label: "Crawler files", value: "robots.txt, sitemap.xml (71 URLs) and llms.txt serve, generated from the one route table" },
       { label: "Prices", value: "15 services, 37 tiers, from £20 (the hosting tier); one list: priceList.ts, checked at build" },
       { label: "Database", value: "Supabase Postgres (eu-west-2): 38 tables restored Dec 2026, Better Auth migration applied; DATABASE_URL sits in Vercel env" },
       { label: "Source", value: "sitebuildup/app/ — the Anything export, in this repository; handover in sitebuildup/APP.md" },
@@ -593,6 +604,105 @@ export const PROJECTS = [
       { label: "robots.txt", href: "https://sitebuildup.co.uk/robots.txt", group: "The kit" },
       { label: "sitemap.xml", href: "https://sitebuildup.co.uk/sitemap.xml", group: "The kit" },
       { label: "llms.txt", href: "https://sitebuildup.co.uk/llms.txt", group: "The kit" },
+      { label: "Accessibility", href: "https://sitebuildup.co.uk/accessibility", group: "The small print" },
+      { label: "Account logout", href: "https://sitebuildup.co.uk/account/logout", group: "Behind sign-in" },
+      { label: "Account signin", href: "https://sitebuildup.co.uk/account/signin", group: "Behind sign-in" },
+      { label: "Account signup", href: "https://sitebuildup.co.uk/account/signup", group: "Behind sign-in" },
+      { label: "Admin blog", href: "https://sitebuildup.co.uk/admin/blog", group: "Behind sign-in" },
+      { label: "Admin bookings", href: "https://sitebuildup.co.uk/admin/bookings", group: "Behind sign-in" },
+      { label: "Admin chat dashboard", href: "https://sitebuildup.co.uk/admin/chat-dashboard", group: "Behind sign-in" },
+      { label: "Admin invoices", href: "https://sitebuildup.co.uk/admin/invoices", group: "Behind sign-in" },
+      { label: "Admin leads", href: "https://sitebuildup.co.uk/admin/leads", group: "Behind sign-in" },
+      { label: "Admin live chat", href: "https://sitebuildup.co.uk/admin/live-chat", group: "Behind sign-in" },
+      { label: "Admin", href: "https://sitebuildup.co.uk/admin", group: "Behind sign-in" },
+      { label: "Admin projects", href: "https://sitebuildup.co.uk/admin/projects", group: "Behind sign-in" },
+      { label: "Admin reviews", href: "https://sitebuildup.co.uk/admin/reviews", group: "Behind sign-in" },
+      { label: "AI tools", href: "https://sitebuildup.co.uk/ai-tools", group: "More pages" },
+      { label: "Analytics enhanced", href: "https://sitebuildup.co.uk/analytics/enhanced", group: "More pages" },
+      { label: "Analytics", href: "https://sitebuildup.co.uk/analytics", group: "More pages" },
+      { label: "App", href: "https://sitebuildup.co.uk/app", group: "More pages" },
+      { label: "Blog AI automation cost uk 2026", href: "https://sitebuildup.co.uk/blog/ai-automation-cost-uk-2026", group: "The writing" },
+      { label: "Blog AI automation guide uk 2026", href: "https://sitebuildup.co.uk/blog/ai-automation-guide-uk-2026", group: "The writing" },
+      { label: "Blog AI automation tools 2025", href: "https://sitebuildup.co.uk/blog/ai-automation-tools-2025", group: "The writing" },
+      { label: "Blog AI search visibility guide 2026", href: "https://sitebuildup.co.uk/blog/ai-search-visibility-guide-2026", group: "The writing" },
+      { label: "Blog business automation cost uk 2026", href: "https://sitebuildup.co.uk/blog/business-automation-cost-uk-2026", group: "The writing" },
+      { label: "Blog content strategy guide 2026", href: "https://sitebuildup.co.uk/blog/content-strategy-guide-2026", group: "The writing" },
+      { label: "Blog conversion rate optimisation guide 2026", href: "https://sitebuildup.co.uk/blog/conversion-rate-optimisation-guide-2026", group: "The writing" },
+      { label: "Blog ecommerce guide uk 2026", href: "https://sitebuildup.co.uk/blog/ecommerce-guide-uk-2026", group: "The writing" },
+      { label: "Blog ecommerce website cost uk 2026", href: "https://sitebuildup.co.uk/blog/ecommerce-website-cost-uk-2026", group: "The writing" },
+      { label: "Blog future of web development 2025 beyond", href: "https://sitebuildup.co.uk/blog/future-of-web-development-2025-beyond", group: "The writing" },
+      { label: "Blog how much does custom website cost uk 2025", href: "https://sitebuildup.co.uk/blog/how-much-does-custom-website-cost-uk-2025", group: "The writing" },
+      { label: "Blog how to build a website step by step 2026", href: "https://sitebuildup.co.uk/blog/how-to-build-a-website-step-by-step-2026", group: "The writing" },
+      { label: "Blog increase website conversion rate 2025", href: "https://sitebuildup.co.uk/blog/increase-website-conversion-rate-2025", group: "The writing" },
+      { label: "Blog local SEO guide uk 2026", href: "https://sitebuildup.co.uk/blog/local-seo-guide-uk-2026", group: "The writing" },
+      { label: "Blog mobile app development cost uk 2026", href: "https://sitebuildup.co.uk/blog/mobile-app-development-cost-uk-2026", group: "The writing" },
+      { label: "Blog mobile app guide uk 2026", href: "https://sitebuildup.co.uk/blog/mobile-app-guide-uk-2026", group: "The writing" },
+      { label: "Blog mobile app vs web app 2025", href: "https://sitebuildup.co.uk/blog/mobile-app-vs-web-app-2025", group: "The writing" },
+      { label: "Blog page speed optimisation guide 2026", href: "https://sitebuildup.co.uk/blog/page-speed-optimisation-guide-2026", group: "The writing" },
+      { label: "Blog react native vs flutter 2026", href: "https://sitebuildup.co.uk/blog/react-native-vs-flutter-2026", group: "The writing" },
+      { label: "Blog react vs nextjs guide", href: "https://sitebuildup.co.uk/blog/react-vs-nextjs-guide", group: "The writing" },
+      { label: "Blog schema markup guide 2026", href: "https://sitebuildup.co.uk/blog/schema-markup-guide-2026", group: "The writing" },
+      { label: "Blog secure web authentication", href: "https://sitebuildup.co.uk/blog/secure-web-authentication", group: "The writing" },
+      { label: "Blog SEO mistakes killing your rankings 2025", href: "https://sitebuildup.co.uk/blog/seo-mistakes-killing-your-rankings-2025", group: "The writing" },
+      { label: "Blog SEO services cost uk 2026", href: "https://sitebuildup.co.uk/blog/seo-services-cost-uk-2026", group: "The writing" },
+      { label: "Blog stripe vs paypal 2026", href: "https://sitebuildup.co.uk/blog/stripe-vs-paypal-2026", group: "The writing" },
+      { label: "Blog technical SEO guide 2026", href: "https://sitebuildup.co.uk/blog/technical-seo-guide-2026", group: "The writing" },
+      { label: "Blog techstart AI case study", href: "https://sitebuildup.co.uk/blog/techstart-ai-case-study", group: "The writing" },
+      { label: "Blog web accessibility wcag 2026", href: "https://sitebuildup.co.uk/blog/web-accessibility-wcag-2026", group: "The writing" },
+      { label: "Blog website analytics guide 2026", href: "https://sitebuildup.co.uk/blog/website-analytics-guide-2026", group: "The writing" },
+      { label: "Blog website design cost uk 2026", href: "https://sitebuildup.co.uk/blog/website-design-cost-uk-2026", group: "The writing" },
+      { label: "Blog why your business needs AI automation 2025", href: "https://sitebuildup.co.uk/blog/why-your-business-needs-ai-automation-2025", group: "The writing" },
+      { label: "Careers", href: "https://sitebuildup.co.uk/careers", group: "More pages" },
+      { label: "Client portal", href: "https://sitebuildup.co.uk/client-portal", group: "More pages" },
+      { label: "Client portal projects id", href: "https://sitebuildup.co.uk/client-portal/projects/[id]", group: "More pages" },
+      { label: "Competitor checker", href: "https://sitebuildup.co.uk/competitor-checker", group: "More pages" },
+      { label: "Contracts sign", href: "https://sitebuildup.co.uk/contracts/sign", group: "More pages" },
+      { label: "Customer journey", href: "https://sitebuildup.co.uk/customer-journey", group: "More pages" },
+      { label: "Files", href: "https://sitebuildup.co.uk/files", group: "More pages" },
+      { label: "Hero examples agency proof", href: "https://sitebuildup.co.uk/hero-examples/agency-proof", group: "More pages" },
+      { label: "Hero examples demo", href: "https://sitebuildup.co.uk/hero-examples/demo", group: "More pages" },
+      { label: "Hero examples", href: "https://sitebuildup.co.uk/hero-examples", group: "More pages" },
+      { label: "Hero examples personalisation", href: "https://sitebuildup.co.uk/hero-examples/personalisation", group: "More pages" },
+      { label: "Hero examples results", href: "https://sitebuildup.co.uk/hero-examples/results", group: "More pages" },
+      { label: "Hero examples scroll story", href: "https://sitebuildup.co.uk/hero-examples/scroll-story", group: "More pages" },
+      { label: "Hero examples social proof wall", href: "https://sitebuildup.co.uk/hero-examples/social-proof-wall", group: "More pages" },
+      { label: "Hero examples video bg", href: "https://sitebuildup.co.uk/hero-examples/video-bg", group: "More pages" },
+      { label: "Industries", href: "https://sitebuildup.co.uk/industries", group: "More pages" },
+      { label: "Landing", href: "https://sitebuildup.co.uk/landing", group: "More pages" },
+      { label: "Messages", href: "https://sitebuildup.co.uk/messages", group: "More pages" },
+      { label: "Mobile", href: "https://sitebuildup.co.uk/mobile", group: "More pages" },
+      { label: "Mobile check", href: "https://sitebuildup.co.uk/mobile-check", group: "More pages" },
+      { label: "Notifications", href: "https://sitebuildup.co.uk/notifications", group: "More pages" },
+      { label: "Offline", href: "https://sitebuildup.co.uk/offline", group: "More pages" },
+      { label: "Pathways check", href: "https://sitebuildup.co.uk/pathways-check", group: "More pages" },
+      { label: "Payment success", href: "https://sitebuildup.co.uk/payment-success", group: "More pages" },
+      { label: "Performance dashboard", href: "https://sitebuildup.co.uk/performance-dashboard", group: "More pages" },
+      { label: "Portfolio slug", href: "https://sitebuildup.co.uk/portfolio/[slug]", group: "More pages" },
+      { label: "Portfolio", href: "https://sitebuildup.co.uk/portfolio", group: "More pages" },
+      { label: "Price comparison", href: "https://sitebuildup.co.uk/price-comparison", group: "More pages" },
+      { label: "Pricing pdf", href: "https://sitebuildup.co.uk/pricing-pdf", group: "More pages" },
+      { label: "Projects", href: "https://sitebuildup.co.uk/projects", group: "More pages" },
+      { label: "Proposals token", href: "https://sitebuildup.co.uk/proposals/[token]", group: "More pages" },
+      { label: "Pwa status", href: "https://sitebuildup.co.uk/pwa-status", group: "More pages" },
+      { label: "Referrals", href: "https://sitebuildup.co.uk/referrals", group: "More pages" },
+      { label: "Resources", href: "https://sitebuildup.co.uk/resources", group: "More pages" },
+      { label: "Reviews submit", href: "https://sitebuildup.co.uk/reviews/submit", group: "More pages" },
+      { label: "SEO strategy", href: "https://sitebuildup.co.uk/seo-strategy", group: "More pages" },
+      { label: "Subscription", href: "https://sitebuildup.co.uk/subscription", group: "More pages" },
+      { label: "Teams", href: "https://sitebuildup.co.uk/teams", group: "More pages" },
+      { label: "Technology", href: "https://sitebuildup.co.uk/technology", group: "More pages" },
+      { label: "Test", href: "https://sitebuildup.co.uk/test", group: "More pages" },
+      { label: "Test stripe", href: "https://sitebuildup.co.uk/test-stripe", group: "More pages" },
+      { label: "Google Business Profile", href: "https://business.google.com/create", group: "Reviews & directories" },
+      { label: "Clutch — get listed", href: "https://clutch.co/get-listed", group: "Reviews & directories" },
+      { label: "Trustpilot for business", href: "https://business.trustpilot.com", group: "Reviews & directories" },
+      { label: "LinkedIn — SiteBuildUp page", href: "https://www.linkedin.com/company/sitebuildup", group: "Reviews & directories" },
+      { label: "GoodFirms", href: "https://www.goodfirms.co", group: "Reviews & directories" },
+      { label: "DesignRush", href: "https://www.designrush.com", group: "Reviews & directories" },
+      { label: "Sortlist", href: "https://www.sortlist.com", group: "Reviews & directories" },
+      { label: "The Manifest", href: "https://themanifest.com", group: "Reviews & directories" },
+      { label: "Yell", href: "https://www.yell.com", group: "Reviews & directories" },
+      { label: "The profile pack in APP.md", href: `${REPO_DOCS}/sitebuildup/APP.md`, group: "Reviews & directories" },
     ],
   },
 ] as const;
@@ -1269,8 +1379,13 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
      The wall is flat and low, because this is a library wall rather than an arm. */
   const pagesArm = DISTRICTS.find((district) => district.id === "pages")!;
   /* A wall, computed rather than measured: `wallLayout` centres every row on the
-     room and steps each one back, so adding a page cannot land on top of one. */
-  const pageWall = wallLayout(STUDIO_PAGES.length, { origin: pagesArm.centre, columns: 6, spacing: 13 });
+     room and steps each one back, so adding a page cannot land on top of one.
+     The wall now holds the Studio's own pages first, then every project's
+     pages as stars in the same district and colour (eight tighter columns keep a
+     two-hundred-star wall inside the space), so a project's pages can be
+     flown to from the sky and not only found inside its room. */
+  const projectPageCount = PROJECTS.reduce((sum, project) => sum + (project.pages?.length ?? 0), 0);
+  const pageWall = wallLayout(STUDIO_PAGES.length + projectPageCount, { origin: pagesArm.centre, columns: 8, spacing: 10, rowDepth: 0.8 });
   STUDIO_PAGES.forEach((page, index) => {
     const { position } = pageWall[index]!;
     nodes.push({
@@ -1295,6 +1410,31 @@ export function buildAtlas(custom: CustomProject[] = [], apps: AnythingApp[] = [
       ),
       position,
       size: SIZE.small,
+    });
+  });
+
+  /* Every project's pages, as stars in the same wall: same district, same
+     colour, prefixed so two projects' "Privacy" never share a name. */
+  let pageIndex = STUDIO_PAGES.length;
+  PROJECTS.forEach((project) => {
+    const short = project.label.split("—")[0]!.trim();
+    (project.pages ?? []).forEach((page) => {
+      const { position } = pageWall[pageIndex]!;
+      pageIndex += 1;
+      nodes.push({
+        id: `pg-${project.id.replace(/^project-/, "")}-${pageIndex}`,
+        kind: "page",
+        district: "pages",
+        label: `${short} — ${page.label}`,
+        line: `${page.group ?? "Pages"} · ${page.href}`,
+        detail: `${page.group ??  "Pages"}\n\n${page.href} — a page of ${short}. Click it and it opens over the space at a size you can read.`,
+        bullets: [page.href, page.group ?? "Pages"],
+        sections: [{ title: page.group ?? "Pages", lines: [page.href] }],
+        href: page.href,
+        date: latestDate([...project.paths]),
+        position,
+        size: SIZE.small,
+      });
     });
   });
 
@@ -1779,9 +1919,14 @@ export function searchAtlas(atlas: Atlas, query: string, limit = 12): AtlasNode[
     }
     return { node, score: matched ? score + matched : 0 };
   });
+  /* Ties go to the doors: a project, site or app before a page that merely
+     shares its name, so a wall of page-stars cannot crowd the thing itself
+     out of the first screenful. */
+  const rank = (kind: AtlasNode["kind"]): number =>
+    kind === "project" ? 0 : kind === "site" || kind === "app" ? 1 : kind === "room" || kind === "part" ? 2 : kind === "page" ? 7 : 4;
   return scored
     .filter((entry) => entry.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || rank(a.node.kind) - rank(b.node.kind))
     .slice(0, limit)
     .map((entry) => entry.node);
 }

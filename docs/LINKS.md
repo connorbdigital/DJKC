@@ -1,6 +1,6 @@
 # Every link, checked
 
-1450 links · 1245 resolve · 187 outside the repository · 18 inside pages the Studio writes · 0 broken.
+1922 links · 1449 resolve · 455 outside the repository · 18 inside pages the Studio writes · 0 broken.
 
 The links that leave this repository cannot be resolved from here — no network, and no business guessing about somebody else's server. `docs/LINKS-LIVE.md` is that half: `.github/workflows/links.yml` fetches each one every Monday and fails the run when one is gone.
 
@@ -12,12 +12,12 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 | kind | links | resolves | outside | broken |
 | --- | --- | --- | --- | --- |
-| atlas | 344 | 344 | 0 | 0 |
+| atlas | 522 | 522 | 0 | 0 |
 | city | 3 | 3 | 0 | 0 |
 | content | 18 | 0 | 0 | 0 |
-| external | 186 | 0 | 186 | 0 |
-| public-file | 58 | 57 | 1 | 0 |
-| repo-file | 120 | 120 | 0 | 0 |
+| external | 454 | 0 | 454 | 0 |
+| public-file | 66 | 65 | 1 | 0 |
+| repo-file | 138 | 138 | 0 | 0 |
 | tab | 721 | 721 | 0 | 0 |
 
 ## Every link, by source
@@ -858,6 +858,54 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `https://github.com/connorbdigital/DJKC` — external: On somebody else's server: not checked without a network.
 
+### atlas.ts · Bundle Builder, page and popout
+
+- `/process/bundle-builder.html` — ok
+
+### atlas.ts · Bundle Builder, page and popout → Read the process
+
+- `/process/bundle-builder.html` — ok
+
+### atlas.ts · Bundle Builder, page and popout → Source: connorbdigital/DJKC
+
+- `https://github.com/connorbdigital/DJKC` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Unified chat widget (AI, then human)
+
+- `/process/unified-chat.html` — ok
+
+### atlas.ts · Unified chat widget (AI, then human) → Read the process
+
+- `/process/unified-chat.html` — ok
+
+### atlas.ts · Unified chat widget (AI, then human) → Source: connorbdigital/DJKC
+
+- `https://github.com/connorbdigital/DJKC` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · One price list, derived everywhere
+
+- `/process/derived-price-catalogue.html` — ok
+
+### atlas.ts · One price list, derived everywhere → Read the process
+
+- `/process/derived-price-catalogue.html` — ok
+
+### atlas.ts · One price list, derived everywhere → Source: connorbdigital/DJKC
+
+- `https://github.com/connorbdigital/DJKC` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Stripe + PayPal sales recording
+
+- `/process/payment-recording.html` — ok
+
+### atlas.ts · Stripe + PayPal sales recording → Read the process
+
+- `/process/payment-recording.html` — ok
+
+### atlas.ts · Stripe + PayPal sales recording → Source: connorbdigital/DJKC
+
+- `https://github.com/connorbdigital/DJKC` — external: On somebody else's server: not checked without a network.
+
 ### atlas.ts · Emergency-Locksmiths
 
 - `https://github.com/connorbdigital/Emergency-Locksmiths` — external: On somebody else's server: not checked without a network.
@@ -982,6 +1030,686 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### atlas.ts · llms-full.txt
 
 - `/llms-full.txt` — ok
+
+### atlas.ts · DJKC — Home
+
+- `https://kaysie.sitebuildup.co.uk/` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · DJKC — Prices
+
+- `https://kaysie.sitebuildup.co.uk/prices.html` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · DJKC — What a DJ costs
+
+- `https://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · DJKC — Weddings
+
+- `https://kaysie.sitebuildup.co.uk/wedding-dj.html` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · DJKC — DJ hire Manchester
+
+- `https://kaysie.sitebuildup.co.uk/dj-hire-manchester.html` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · DJKC — Live dates
+
+- `https://kaysie.sitebuildup.co.uk/shows.html` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · DJKC — Questions
+
+- `https://kaysie.sitebuildup.co.uk/faq.html` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · DJKC — Where KC plays
+
+- `https://kaysie.sitebuildup.co.uk/coverage.html` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · DJKC — About KC
+
+- `https://kaysie.sitebuildup.co.uk/about.html` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Studio — Projects
+
+- `https://studio-connorbdigital.vercel.app/#tab=projects` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Studio — Packs
+
+- `https://studio-connorbdigital.vercel.app/#tab=packs` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Studio — Feature library
+
+- `https://studio-connorbdigital.vercel.app/#tab=features` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Studio — Search
+
+- `https://studio-connorbdigital.vercel.app/#tab=search` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Studio — Agent
+
+- `https://studio-connorbdigital.vercel.app/#tab=draft` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Studio — Anything
+
+- `https://studio-connorbdigital.vercel.app/#tab=anything` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Studio — Shelf
+
+- `https://studio-connorbdigital.vercel.app/#tab=resources` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Studio — Atlas (3D)
+
+- `https://studio-connorbdigital.vercel.app/#tab=atlas` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Commerce — The shop
+
+- `https://ecommerce-two-psi-13.vercel.app/` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Commerce — Where it ships from
+
+- `https://ecommerce-two-psi-13.vercel.app/pages/where-it-ships-from.html` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · Commerce — The framework (README)
+
+- `https://github.com/connorbdigital/DJKC/blob/main/commerce/README.md` — ok
+
+### atlas.ts · Commerce — What's missing (GAPS.md)
+
+- `https://github.com/connorbdigital/DJKC/blob/main/commerce/GAPS.md` — ok
+
+### atlas.ts · Commerce — Commission maths
+
+- `https://github.com/connorbdigital/DJKC/blob/main/commerce/COMMISSION.md` — ok
+
+### atlas.ts · Commerce — Where stock comes from
+
+- `https://github.com/connorbdigital/DJKC/blob/main/commerce/SUPPLIERS.md` — ok
+
+### atlas.ts · Commerce — Importing from AliExpress
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/aliexpress-import-runbook.md` — ok
+
+### atlas.ts · Commerce — The long-run plan
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/aliexpress-to-stock-plan.md` — ok
+
+### atlas.ts · Commerce — Supplier research
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/supplier-sourcing-2026-11-20.md` — ok
+
+### atlas.ts · Commerce — The todo
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/TODO.md` — ok
+
+### atlas.ts · The CRM — The app
+
+- `https://crm-connorbdigital.vercel.app` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · The CRM — The folder
+
+- `https://github.com/connorbdigital/DJKC/tree/main/crm` — ok
+
+### atlas.ts · The CRM — Why the data is not here
+
+- `https://github.com/connorbdigital/DJKC/blob/main/crm/README.md` — ok
+
+### atlas.ts · The CRM — The guard
+
+- `https://github.com/connorbdigital/DJKC/blob/main/.github/workflows/guard.yml` — ok
+
+### atlas.ts · The CRM — The guard's runs
+
+- `https://github.com/connorbdigital/DJKC/actions/workflows/guard.yml` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Home
+
+- `https://sitebuildup.co.uk/` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Services
+
+- `https://sitebuildup.co.uk/services` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Book a consultation
+
+- `https://sitebuildup.co.uk/book-consultation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Demo
+
+- `https://sitebuildup.co.uk/demo` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — SEO and marketing
+
+- `https://sitebuildup.co.uk/services/seo-marketing` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Website design
+
+- `https://sitebuildup.co.uk/services/website-design` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — E-commerce
+
+- `https://sitebuildup.co.uk/services/e-commerce` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Mobile apps
+
+- `https://sitebuildup.co.uk/services/mobile-apps` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — AI automation
+
+- `https://sitebuildup.co.uk/services/ai-automation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Business automation
+
+- `https://sitebuildup.co.uk/services/business-automation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Answer engine optimisation
+
+- `https://sitebuildup.co.uk/services/answer-engine-optimisation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Generative engine optimisation
+
+- `https://sitebuildup.co.uk/services/generative-engine-optimisation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Backend development
+
+- `https://sitebuildup.co.uk/services/backend-development` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Frontend development
+
+- `https://sitebuildup.co.uk/services/frontend-development` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Booking systems
+
+- `https://sitebuildup.co.uk/services/booking-systems` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — CRM setup
+
+- `https://sitebuildup.co.uk/services/crm-setup` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Membership portals
+
+- `https://sitebuildup.co.uk/services/membership-portals` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Design services
+
+- `https://sitebuildup.co.uk/services/design-services` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Hosting and support
+
+- `https://sitebuildup.co.uk/services/hosting-support` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Pricing
+
+- `https://sitebuildup.co.uk/pricing` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Quote calculator
+
+- `https://sitebuildup.co.uk/quote-calculator` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Comparison
+
+- `https://sitebuildup.co.uk/comparison` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Bundle builder
+
+- `https://sitebuildup.co.uk/bundle-builder` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — About
+
+- `https://sitebuildup.co.uk/about` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Team
+
+- `https://sitebuildup.co.uk/team` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Contact
+
+- `https://sitebuildup.co.uk/contact` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog
+
+- `https://sitebuildup.co.uk/blog` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — The SEO guide
+
+- `https://sitebuildup.co.uk/blog/seo-guide-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Privacy
+
+- `https://sitebuildup.co.uk/privacy` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Terms
+
+- `https://sitebuildup.co.uk/terms` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Cookies
+
+- `https://sitebuildup.co.uk/cookies` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — The audit (apex)
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/sitebuildup-apex-audit-2026-11-20.md` — ok
+
+### atlas.ts · SiteBuildup — SEO, AEO and GEO
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/sitebuildup-seo-aeo-geo-2026-11-20.md` — ok
+
+### atlas.ts · SiteBuildup — What it needs to get clients
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/sitebuildup-clients-2026-11-20.md` — ok
+
+### atlas.ts · SiteBuildup — The prompt to Anything
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/anything-prompt-digital-solutions-agency.md` — ok
+
+### atlas.ts · SiteBuildup — The kit, written down
+
+- `https://github.com/connorbdigital/DJKC/blob/main/docs/SITEBUILDUP-KIT.md` — ok
+
+### atlas.ts · SiteBuildup — robots.txt
+
+- `https://sitebuildup.co.uk/robots.txt` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — sitemap.xml
+
+- `https://sitebuildup.co.uk/sitemap.xml` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — llms.txt
+
+- `https://sitebuildup.co.uk/llms.txt` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Accessibility
+
+- `https://sitebuildup.co.uk/accessibility` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Account logout
+
+- `https://sitebuildup.co.uk/account/logout` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Account signin
+
+- `https://sitebuildup.co.uk/account/signin` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Account signup
+
+- `https://sitebuildup.co.uk/account/signup` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Admin blog
+
+- `https://sitebuildup.co.uk/admin/blog` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Admin bookings
+
+- `https://sitebuildup.co.uk/admin/bookings` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Admin chat dashboard
+
+- `https://sitebuildup.co.uk/admin/chat-dashboard` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Admin invoices
+
+- `https://sitebuildup.co.uk/admin/invoices` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Admin leads
+
+- `https://sitebuildup.co.uk/admin/leads` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Admin live chat
+
+- `https://sitebuildup.co.uk/admin/live-chat` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Admin
+
+- `https://sitebuildup.co.uk/admin` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Admin projects
+
+- `https://sitebuildup.co.uk/admin/projects` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Admin reviews
+
+- `https://sitebuildup.co.uk/admin/reviews` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — AI tools
+
+- `https://sitebuildup.co.uk/ai-tools` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Analytics enhanced
+
+- `https://sitebuildup.co.uk/analytics/enhanced` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Analytics
+
+- `https://sitebuildup.co.uk/analytics` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — App
+
+- `https://sitebuildup.co.uk/app` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog AI automation cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/ai-automation-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog AI automation guide uk 2026
+
+- `https://sitebuildup.co.uk/blog/ai-automation-guide-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog AI automation tools 2025
+
+- `https://sitebuildup.co.uk/blog/ai-automation-tools-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog AI search visibility guide 2026
+
+- `https://sitebuildup.co.uk/blog/ai-search-visibility-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog business automation cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/business-automation-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog content strategy guide 2026
+
+- `https://sitebuildup.co.uk/blog/content-strategy-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog conversion rate optimisation guide 2026
+
+- `https://sitebuildup.co.uk/blog/conversion-rate-optimisation-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog ecommerce guide uk 2026
+
+- `https://sitebuildup.co.uk/blog/ecommerce-guide-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog ecommerce website cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/ecommerce-website-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog future of web development 2025 beyond
+
+- `https://sitebuildup.co.uk/blog/future-of-web-development-2025-beyond` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog how much does custom website cost uk 2025
+
+- `https://sitebuildup.co.uk/blog/how-much-does-custom-website-cost-uk-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog how to build a website step by step 2026
+
+- `https://sitebuildup.co.uk/blog/how-to-build-a-website-step-by-step-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog increase website conversion rate 2025
+
+- `https://sitebuildup.co.uk/blog/increase-website-conversion-rate-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog local SEO guide uk 2026
+
+- `https://sitebuildup.co.uk/blog/local-seo-guide-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog mobile app development cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/mobile-app-development-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog mobile app guide uk 2026
+
+- `https://sitebuildup.co.uk/blog/mobile-app-guide-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog mobile app vs web app 2025
+
+- `https://sitebuildup.co.uk/blog/mobile-app-vs-web-app-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog page speed optimisation guide 2026
+
+- `https://sitebuildup.co.uk/blog/page-speed-optimisation-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog react native vs flutter 2026
+
+- `https://sitebuildup.co.uk/blog/react-native-vs-flutter-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog react vs nextjs guide
+
+- `https://sitebuildup.co.uk/blog/react-vs-nextjs-guide` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog schema markup guide 2026
+
+- `https://sitebuildup.co.uk/blog/schema-markup-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog secure web authentication
+
+- `https://sitebuildup.co.uk/blog/secure-web-authentication` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog SEO mistakes killing your rankings 2025
+
+- `https://sitebuildup.co.uk/blog/seo-mistakes-killing-your-rankings-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog SEO services cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/seo-services-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog stripe vs paypal 2026
+
+- `https://sitebuildup.co.uk/blog/stripe-vs-paypal-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog technical SEO guide 2026
+
+- `https://sitebuildup.co.uk/blog/technical-seo-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog techstart AI case study
+
+- `https://sitebuildup.co.uk/blog/techstart-ai-case-study` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog web accessibility wcag 2026
+
+- `https://sitebuildup.co.uk/blog/web-accessibility-wcag-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog website analytics guide 2026
+
+- `https://sitebuildup.co.uk/blog/website-analytics-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog website design cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/website-design-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Blog why your business needs AI automation 2025
+
+- `https://sitebuildup.co.uk/blog/why-your-business-needs-ai-automation-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Careers
+
+- `https://sitebuildup.co.uk/careers` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Client portal
+
+- `https://sitebuildup.co.uk/client-portal` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Client portal projects id
+
+- `https://sitebuildup.co.uk/client-portal/projects/[id]` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Competitor checker
+
+- `https://sitebuildup.co.uk/competitor-checker` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Contracts sign
+
+- `https://sitebuildup.co.uk/contracts/sign` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Customer journey
+
+- `https://sitebuildup.co.uk/customer-journey` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Files
+
+- `https://sitebuildup.co.uk/files` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Hero examples agency proof
+
+- `https://sitebuildup.co.uk/hero-examples/agency-proof` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Hero examples demo
+
+- `https://sitebuildup.co.uk/hero-examples/demo` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Hero examples
+
+- `https://sitebuildup.co.uk/hero-examples` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Hero examples personalisation
+
+- `https://sitebuildup.co.uk/hero-examples/personalisation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Hero examples results
+
+- `https://sitebuildup.co.uk/hero-examples/results` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Hero examples scroll story
+
+- `https://sitebuildup.co.uk/hero-examples/scroll-story` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Hero examples social proof wall
+
+- `https://sitebuildup.co.uk/hero-examples/social-proof-wall` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Hero examples video bg
+
+- `https://sitebuildup.co.uk/hero-examples/video-bg` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Industries
+
+- `https://sitebuildup.co.uk/industries` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Landing
+
+- `https://sitebuildup.co.uk/landing` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Messages
+
+- `https://sitebuildup.co.uk/messages` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Mobile
+
+- `https://sitebuildup.co.uk/mobile` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Mobile check
+
+- `https://sitebuildup.co.uk/mobile-check` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Notifications
+
+- `https://sitebuildup.co.uk/notifications` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Offline
+
+- `https://sitebuildup.co.uk/offline` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Pathways check
+
+- `https://sitebuildup.co.uk/pathways-check` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Payment success
+
+- `https://sitebuildup.co.uk/payment-success` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Performance dashboard
+
+- `https://sitebuildup.co.uk/performance-dashboard` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Portfolio slug
+
+- `https://sitebuildup.co.uk/portfolio/[slug]` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Portfolio
+
+- `https://sitebuildup.co.uk/portfolio` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Price comparison
+
+- `https://sitebuildup.co.uk/price-comparison` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Pricing pdf
+
+- `https://sitebuildup.co.uk/pricing-pdf` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Projects
+
+- `https://sitebuildup.co.uk/projects` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Proposals token
+
+- `https://sitebuildup.co.uk/proposals/[token]` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Pwa status
+
+- `https://sitebuildup.co.uk/pwa-status` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Referrals
+
+- `https://sitebuildup.co.uk/referrals` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Resources
+
+- `https://sitebuildup.co.uk/resources` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Reviews submit
+
+- `https://sitebuildup.co.uk/reviews/submit` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — SEO strategy
+
+- `https://sitebuildup.co.uk/seo-strategy` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Subscription
+
+- `https://sitebuildup.co.uk/subscription` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Teams
+
+- `https://sitebuildup.co.uk/teams` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Technology
+
+- `https://sitebuildup.co.uk/technology` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Test
+
+- `https://sitebuildup.co.uk/test` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Test stripe
+
+- `https://sitebuildup.co.uk/test-stripe` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Google Business Profile
+
+- `https://business.google.com/create` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Clutch — get listed
+
+- `https://clutch.co/get-listed` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Trustpilot for business
+
+- `https://business.trustpilot.com` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — LinkedIn — SiteBuildUp page
+
+- `https://www.linkedin.com/company/sitebuildup` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — GoodFirms
+
+- `https://www.goodfirms.co` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — DesignRush
+
+- `https://www.designrush.com` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Sortlist
+
+- `https://www.sortlist.com` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — The Manifest
+
+- `https://themanifest.com` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — Yell
+
+- `https://www.yell.com` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — The profile pack in APP.md
+
+- `https://github.com/connorbdigital/DJKC/blob/main/sitebuildup/APP.md` — ok
 
 ### atlas.ts · DJKC — the site
 
@@ -1155,6 +1883,58 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `https://sitebuildup.co.uk/services/website-design` — external: On somebody else's server: not checked without a network.
 
+### atlas.ts · SiteBuildup — the agency site → E-commerce
+
+- `https://sitebuildup.co.uk/services/e-commerce` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Mobile apps
+
+- `https://sitebuildup.co.uk/services/mobile-apps` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → AI automation
+
+- `https://sitebuildup.co.uk/services/ai-automation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Business automation
+
+- `https://sitebuildup.co.uk/services/business-automation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Answer engine optimisation
+
+- `https://sitebuildup.co.uk/services/answer-engine-optimisation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Generative engine optimisation
+
+- `https://sitebuildup.co.uk/services/generative-engine-optimisation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Backend development
+
+- `https://sitebuildup.co.uk/services/backend-development` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Frontend development
+
+- `https://sitebuildup.co.uk/services/frontend-development` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Booking systems
+
+- `https://sitebuildup.co.uk/services/booking-systems` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → CRM setup
+
+- `https://sitebuildup.co.uk/services/crm-setup` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Membership portals
+
+- `https://sitebuildup.co.uk/services/membership-portals` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Design services
+
+- `https://sitebuildup.co.uk/services/design-services` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Hosting and support
+
+- `https://sitebuildup.co.uk/services/hosting-support` — external: On somebody else's server: not checked without a network.
+
 ### atlas.ts · SiteBuildup — the agency site → Pricing
 
 - `https://sitebuildup.co.uk/pricing` — external: On somebody else's server: not checked without a network.
@@ -1234,6 +2014,402 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### atlas.ts · SiteBuildup — the agency site → llms.txt
 
 - `https://sitebuildup.co.uk/llms.txt` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Accessibility
+
+- `https://sitebuildup.co.uk/accessibility` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Account logout
+
+- `https://sitebuildup.co.uk/account/logout` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Account signin
+
+- `https://sitebuildup.co.uk/account/signin` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Account signup
+
+- `https://sitebuildup.co.uk/account/signup` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Admin blog
+
+- `https://sitebuildup.co.uk/admin/blog` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Admin bookings
+
+- `https://sitebuildup.co.uk/admin/bookings` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Admin chat dashboard
+
+- `https://sitebuildup.co.uk/admin/chat-dashboard` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Admin invoices
+
+- `https://sitebuildup.co.uk/admin/invoices` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Admin leads
+
+- `https://sitebuildup.co.uk/admin/leads` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Admin live chat
+
+- `https://sitebuildup.co.uk/admin/live-chat` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Admin
+
+- `https://sitebuildup.co.uk/admin` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Admin projects
+
+- `https://sitebuildup.co.uk/admin/projects` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Admin reviews
+
+- `https://sitebuildup.co.uk/admin/reviews` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → AI tools
+
+- `https://sitebuildup.co.uk/ai-tools` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Analytics enhanced
+
+- `https://sitebuildup.co.uk/analytics/enhanced` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Analytics
+
+- `https://sitebuildup.co.uk/analytics` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → App
+
+- `https://sitebuildup.co.uk/app` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog AI automation cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/ai-automation-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog AI automation guide uk 2026
+
+- `https://sitebuildup.co.uk/blog/ai-automation-guide-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog AI automation tools 2025
+
+- `https://sitebuildup.co.uk/blog/ai-automation-tools-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog AI search visibility guide 2026
+
+- `https://sitebuildup.co.uk/blog/ai-search-visibility-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog business automation cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/business-automation-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog content strategy guide 2026
+
+- `https://sitebuildup.co.uk/blog/content-strategy-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog conversion rate optimisation guide 2026
+
+- `https://sitebuildup.co.uk/blog/conversion-rate-optimisation-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog ecommerce guide uk 2026
+
+- `https://sitebuildup.co.uk/blog/ecommerce-guide-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog ecommerce website cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/ecommerce-website-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog future of web development 2025 beyond
+
+- `https://sitebuildup.co.uk/blog/future-of-web-development-2025-beyond` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog how much does custom website cost uk 2025
+
+- `https://sitebuildup.co.uk/blog/how-much-does-custom-website-cost-uk-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog how to build a website step by step 2026
+
+- `https://sitebuildup.co.uk/blog/how-to-build-a-website-step-by-step-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog increase website conversion rate 2025
+
+- `https://sitebuildup.co.uk/blog/increase-website-conversion-rate-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog local SEO guide uk 2026
+
+- `https://sitebuildup.co.uk/blog/local-seo-guide-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog mobile app development cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/mobile-app-development-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog mobile app guide uk 2026
+
+- `https://sitebuildup.co.uk/blog/mobile-app-guide-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog mobile app vs web app 2025
+
+- `https://sitebuildup.co.uk/blog/mobile-app-vs-web-app-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog page speed optimisation guide 2026
+
+- `https://sitebuildup.co.uk/blog/page-speed-optimisation-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog react native vs flutter 2026
+
+- `https://sitebuildup.co.uk/blog/react-native-vs-flutter-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog react vs nextjs guide
+
+- `https://sitebuildup.co.uk/blog/react-vs-nextjs-guide` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog schema markup guide 2026
+
+- `https://sitebuildup.co.uk/blog/schema-markup-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog secure web authentication
+
+- `https://sitebuildup.co.uk/blog/secure-web-authentication` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog SEO mistakes killing your rankings 2025
+
+- `https://sitebuildup.co.uk/blog/seo-mistakes-killing-your-rankings-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog SEO services cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/seo-services-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog stripe vs paypal 2026
+
+- `https://sitebuildup.co.uk/blog/stripe-vs-paypal-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog technical SEO guide 2026
+
+- `https://sitebuildup.co.uk/blog/technical-seo-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog techstart AI case study
+
+- `https://sitebuildup.co.uk/blog/techstart-ai-case-study` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog web accessibility wcag 2026
+
+- `https://sitebuildup.co.uk/blog/web-accessibility-wcag-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog website analytics guide 2026
+
+- `https://sitebuildup.co.uk/blog/website-analytics-guide-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog website design cost uk 2026
+
+- `https://sitebuildup.co.uk/blog/website-design-cost-uk-2026` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Blog why your business needs AI automation 2025
+
+- `https://sitebuildup.co.uk/blog/why-your-business-needs-ai-automation-2025` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Careers
+
+- `https://sitebuildup.co.uk/careers` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Client portal
+
+- `https://sitebuildup.co.uk/client-portal` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Client portal projects id
+
+- `https://sitebuildup.co.uk/client-portal/projects/[id]` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Competitor checker
+
+- `https://sitebuildup.co.uk/competitor-checker` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Contracts sign
+
+- `https://sitebuildup.co.uk/contracts/sign` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Customer journey
+
+- `https://sitebuildup.co.uk/customer-journey` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Files
+
+- `https://sitebuildup.co.uk/files` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Hero examples agency proof
+
+- `https://sitebuildup.co.uk/hero-examples/agency-proof` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Hero examples demo
+
+- `https://sitebuildup.co.uk/hero-examples/demo` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Hero examples
+
+- `https://sitebuildup.co.uk/hero-examples` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Hero examples personalisation
+
+- `https://sitebuildup.co.uk/hero-examples/personalisation` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Hero examples results
+
+- `https://sitebuildup.co.uk/hero-examples/results` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Hero examples scroll story
+
+- `https://sitebuildup.co.uk/hero-examples/scroll-story` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Hero examples social proof wall
+
+- `https://sitebuildup.co.uk/hero-examples/social-proof-wall` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Hero examples video bg
+
+- `https://sitebuildup.co.uk/hero-examples/video-bg` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Industries
+
+- `https://sitebuildup.co.uk/industries` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Landing
+
+- `https://sitebuildup.co.uk/landing` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Messages
+
+- `https://sitebuildup.co.uk/messages` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Mobile
+
+- `https://sitebuildup.co.uk/mobile` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Mobile check
+
+- `https://sitebuildup.co.uk/mobile-check` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Notifications
+
+- `https://sitebuildup.co.uk/notifications` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Offline
+
+- `https://sitebuildup.co.uk/offline` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Pathways check
+
+- `https://sitebuildup.co.uk/pathways-check` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Payment success
+
+- `https://sitebuildup.co.uk/payment-success` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Performance dashboard
+
+- `https://sitebuildup.co.uk/performance-dashboard` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Portfolio slug
+
+- `https://sitebuildup.co.uk/portfolio/[slug]` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Portfolio
+
+- `https://sitebuildup.co.uk/portfolio` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Price comparison
+
+- `https://sitebuildup.co.uk/price-comparison` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Pricing pdf
+
+- `https://sitebuildup.co.uk/pricing-pdf` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Projects
+
+- `https://sitebuildup.co.uk/projects` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Proposals token
+
+- `https://sitebuildup.co.uk/proposals/[token]` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Pwa status
+
+- `https://sitebuildup.co.uk/pwa-status` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Referrals
+
+- `https://sitebuildup.co.uk/referrals` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Resources
+
+- `https://sitebuildup.co.uk/resources` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Reviews submit
+
+- `https://sitebuildup.co.uk/reviews/submit` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → SEO strategy
+
+- `https://sitebuildup.co.uk/seo-strategy` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Subscription
+
+- `https://sitebuildup.co.uk/subscription` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Teams
+
+- `https://sitebuildup.co.uk/teams` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Technology
+
+- `https://sitebuildup.co.uk/technology` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Test
+
+- `https://sitebuildup.co.uk/test` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Test stripe
+
+- `https://sitebuildup.co.uk/test-stripe` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Google Business Profile
+
+- `https://business.google.com/create` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Clutch — get listed
+
+- `https://clutch.co/get-listed` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Trustpilot for business
+
+- `https://business.trustpilot.com` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → LinkedIn — SiteBuildUp page
+
+- `https://www.linkedin.com/company/sitebuildup` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → GoodFirms
+
+- `https://www.goodfirms.co` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → DesignRush
+
+- `https://www.designrush.com` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Sortlist
+
+- `https://www.sortlist.com` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → The Manifest
+
+- `https://themanifest.com` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → Yell
+
+- `https://www.yell.com` — external: On somebody else's server: not checked without a network.
+
+### atlas.ts · SiteBuildup — the agency site → The profile pack in APP.md
+
+- `https://github.com/connorbdigital/DJKC/blob/main/sitebuildup/APP.md` — ok
 
 ### atlas.ts · The header
 
@@ -2660,6 +3836,26 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 - `#atlas/cap-supplier-catalogue` — ok
 - `#atlas/page-supplier-catalogue` — ok
 
+### everything.ts · Atlas menu · Bundle Builder, page and popout
+
+- `#atlas/cap-bundle-builder` — ok
+- `#atlas/page-bundle-builder` — ok
+
+### everything.ts · Atlas menu · Unified chat widget (AI, then human)
+
+- `#atlas/cap-unified-chat` — ok
+- `#atlas/page-unified-chat` — ok
+
+### everything.ts · Atlas menu · One price list, derived everywhere
+
+- `#atlas/cap-derived-price-catalogue` — ok
+- `#atlas/page-derived-price-catalogue` — ok
+
+### everything.ts · Atlas menu · Stripe + PayPal sales recording
+
+- `#atlas/cap-payment-recording` — ok
+- `#atlas/page-payment-recording` — ok
+
 ### everything.ts · Atlas menu · Emergency-Locksmiths
 
 - `#atlas/template-from-emergency-locksmiths` — ok
@@ -2786,6 +3982,686 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 ### everything.ts · Atlas menu · llms-full.txt
 
 - `#atlas/page-llms-full` — ok
+
+### everything.ts · Atlas menu · DJKC — Home
+
+- `#atlas/pg-djkc-36` — ok
+
+### everything.ts · Atlas menu · DJKC — Prices
+
+- `#atlas/pg-djkc-37` — ok
+
+### everything.ts · Atlas menu · DJKC — What a DJ costs
+
+- `#atlas/pg-djkc-38` — ok
+
+### everything.ts · Atlas menu · DJKC — Weddings
+
+- `#atlas/pg-djkc-39` — ok
+
+### everything.ts · Atlas menu · DJKC — DJ hire Manchester
+
+- `#atlas/pg-djkc-40` — ok
+
+### everything.ts · Atlas menu · DJKC — Live dates
+
+- `#atlas/pg-djkc-41` — ok
+
+### everything.ts · Atlas menu · DJKC — Questions
+
+- `#atlas/pg-djkc-42` — ok
+
+### everything.ts · Atlas menu · DJKC — Where KC plays
+
+- `#atlas/pg-djkc-43` — ok
+
+### everything.ts · Atlas menu · DJKC — About KC
+
+- `#atlas/pg-djkc-44` — ok
+
+### everything.ts · Atlas menu · Studio — Projects
+
+- `#atlas/pg-studio-45` — ok
+
+### everything.ts · Atlas menu · Studio — Packs
+
+- `#atlas/pg-studio-46` — ok
+
+### everything.ts · Atlas menu · Studio — Feature library
+
+- `#atlas/pg-studio-47` — ok
+
+### everything.ts · Atlas menu · Studio — Search
+
+- `#atlas/pg-studio-48` — ok
+
+### everything.ts · Atlas menu · Studio — Agent
+
+- `#atlas/pg-studio-49` — ok
+
+### everything.ts · Atlas menu · Studio — Anything
+
+- `#atlas/pg-studio-50` — ok
+
+### everything.ts · Atlas menu · Studio — Shelf
+
+- `#atlas/pg-studio-51` — ok
+
+### everything.ts · Atlas menu · Studio — Atlas (3D)
+
+- `#atlas/pg-studio-52` — ok
+
+### everything.ts · Atlas menu · Commerce — The shop
+
+- `#atlas/pg-commerce-53` — ok
+
+### everything.ts · Atlas menu · Commerce — Where it ships from
+
+- `#atlas/pg-commerce-54` — ok
+
+### everything.ts · Atlas menu · Commerce — The framework (README)
+
+- `#atlas/pg-commerce-55` — ok
+
+### everything.ts · Atlas menu · Commerce — What's missing (GAPS.md)
+
+- `#atlas/pg-commerce-56` — ok
+
+### everything.ts · Atlas menu · Commerce — Commission maths
+
+- `#atlas/pg-commerce-57` — ok
+
+### everything.ts · Atlas menu · Commerce — Where stock comes from
+
+- `#atlas/pg-commerce-58` — ok
+
+### everything.ts · Atlas menu · Commerce — Importing from AliExpress
+
+- `#atlas/pg-commerce-59` — ok
+
+### everything.ts · Atlas menu · Commerce — The long-run plan
+
+- `#atlas/pg-commerce-60` — ok
+
+### everything.ts · Atlas menu · Commerce — Supplier research
+
+- `#atlas/pg-commerce-61` — ok
+
+### everything.ts · Atlas menu · Commerce — The todo
+
+- `#atlas/pg-commerce-62` — ok
+
+### everything.ts · Atlas menu · The CRM — The app
+
+- `#atlas/pg-crm-63` — ok
+
+### everything.ts · Atlas menu · The CRM — The folder
+
+- `#atlas/pg-crm-64` — ok
+
+### everything.ts · Atlas menu · The CRM — Why the data is not here
+
+- `#atlas/pg-crm-65` — ok
+
+### everything.ts · Atlas menu · The CRM — The guard
+
+- `#atlas/pg-crm-66` — ok
+
+### everything.ts · Atlas menu · The CRM — The guard's runs
+
+- `#atlas/pg-crm-67` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Home
+
+- `#atlas/pg-sitebuildup-68` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Services
+
+- `#atlas/pg-sitebuildup-69` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Book a consultation
+
+- `#atlas/pg-sitebuildup-70` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Demo
+
+- `#atlas/pg-sitebuildup-71` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — SEO and marketing
+
+- `#atlas/pg-sitebuildup-72` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Website design
+
+- `#atlas/pg-sitebuildup-73` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — E-commerce
+
+- `#atlas/pg-sitebuildup-74` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Mobile apps
+
+- `#atlas/pg-sitebuildup-75` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — AI automation
+
+- `#atlas/pg-sitebuildup-76` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Business automation
+
+- `#atlas/pg-sitebuildup-77` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Answer engine optimisation
+
+- `#atlas/pg-sitebuildup-78` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Generative engine optimisation
+
+- `#atlas/pg-sitebuildup-79` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Backend development
+
+- `#atlas/pg-sitebuildup-80` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Frontend development
+
+- `#atlas/pg-sitebuildup-81` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Booking systems
+
+- `#atlas/pg-sitebuildup-82` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — CRM setup
+
+- `#atlas/pg-sitebuildup-83` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Membership portals
+
+- `#atlas/pg-sitebuildup-84` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Design services
+
+- `#atlas/pg-sitebuildup-85` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Hosting and support
+
+- `#atlas/pg-sitebuildup-86` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Pricing
+
+- `#atlas/pg-sitebuildup-87` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Quote calculator
+
+- `#atlas/pg-sitebuildup-88` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Comparison
+
+- `#atlas/pg-sitebuildup-89` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Bundle builder
+
+- `#atlas/pg-sitebuildup-90` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — About
+
+- `#atlas/pg-sitebuildup-91` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Team
+
+- `#atlas/pg-sitebuildup-92` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Contact
+
+- `#atlas/pg-sitebuildup-93` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog
+
+- `#atlas/pg-sitebuildup-94` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — The SEO guide
+
+- `#atlas/pg-sitebuildup-95` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Privacy
+
+- `#atlas/pg-sitebuildup-96` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Terms
+
+- `#atlas/pg-sitebuildup-97` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Cookies
+
+- `#atlas/pg-sitebuildup-98` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — The audit (apex)
+
+- `#atlas/pg-sitebuildup-99` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — SEO, AEO and GEO
+
+- `#atlas/pg-sitebuildup-100` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — What it needs to get clients
+
+- `#atlas/pg-sitebuildup-101` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — The prompt to Anything
+
+- `#atlas/pg-sitebuildup-102` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — The kit, written down
+
+- `#atlas/pg-sitebuildup-103` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — robots.txt
+
+- `#atlas/pg-sitebuildup-104` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — sitemap.xml
+
+- `#atlas/pg-sitebuildup-105` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — llms.txt
+
+- `#atlas/pg-sitebuildup-106` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Accessibility
+
+- `#atlas/pg-sitebuildup-107` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Account logout
+
+- `#atlas/pg-sitebuildup-108` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Account signin
+
+- `#atlas/pg-sitebuildup-109` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Account signup
+
+- `#atlas/pg-sitebuildup-110` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Admin blog
+
+- `#atlas/pg-sitebuildup-111` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Admin bookings
+
+- `#atlas/pg-sitebuildup-112` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Admin chat dashboard
+
+- `#atlas/pg-sitebuildup-113` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Admin invoices
+
+- `#atlas/pg-sitebuildup-114` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Admin leads
+
+- `#atlas/pg-sitebuildup-115` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Admin live chat
+
+- `#atlas/pg-sitebuildup-116` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Admin
+
+- `#atlas/pg-sitebuildup-117` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Admin projects
+
+- `#atlas/pg-sitebuildup-118` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Admin reviews
+
+- `#atlas/pg-sitebuildup-119` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — AI tools
+
+- `#atlas/pg-sitebuildup-120` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Analytics enhanced
+
+- `#atlas/pg-sitebuildup-121` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Analytics
+
+- `#atlas/pg-sitebuildup-122` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — App
+
+- `#atlas/pg-sitebuildup-123` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog AI automation cost uk 2026
+
+- `#atlas/pg-sitebuildup-124` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog AI automation guide uk 2026
+
+- `#atlas/pg-sitebuildup-125` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog AI automation tools 2025
+
+- `#atlas/pg-sitebuildup-126` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog AI search visibility guide 2026
+
+- `#atlas/pg-sitebuildup-127` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog business automation cost uk 2026
+
+- `#atlas/pg-sitebuildup-128` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog content strategy guide 2026
+
+- `#atlas/pg-sitebuildup-129` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog conversion rate optimisation guide 2026
+
+- `#atlas/pg-sitebuildup-130` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog ecommerce guide uk 2026
+
+- `#atlas/pg-sitebuildup-131` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog ecommerce website cost uk 2026
+
+- `#atlas/pg-sitebuildup-132` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog future of web development 2025 beyond
+
+- `#atlas/pg-sitebuildup-133` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog how much does custom website cost uk 2025
+
+- `#atlas/pg-sitebuildup-134` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog how to build a website step by step 2026
+
+- `#atlas/pg-sitebuildup-135` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog increase website conversion rate 2025
+
+- `#atlas/pg-sitebuildup-136` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog local SEO guide uk 2026
+
+- `#atlas/pg-sitebuildup-137` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog mobile app development cost uk 2026
+
+- `#atlas/pg-sitebuildup-138` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog mobile app guide uk 2026
+
+- `#atlas/pg-sitebuildup-139` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog mobile app vs web app 2025
+
+- `#atlas/pg-sitebuildup-140` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog page speed optimisation guide 2026
+
+- `#atlas/pg-sitebuildup-141` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog react native vs flutter 2026
+
+- `#atlas/pg-sitebuildup-142` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog react vs nextjs guide
+
+- `#atlas/pg-sitebuildup-143` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog schema markup guide 2026
+
+- `#atlas/pg-sitebuildup-144` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog secure web authentication
+
+- `#atlas/pg-sitebuildup-145` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog SEO mistakes killing your rankings 2025
+
+- `#atlas/pg-sitebuildup-146` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog SEO services cost uk 2026
+
+- `#atlas/pg-sitebuildup-147` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog stripe vs paypal 2026
+
+- `#atlas/pg-sitebuildup-148` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog technical SEO guide 2026
+
+- `#atlas/pg-sitebuildup-149` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog techstart AI case study
+
+- `#atlas/pg-sitebuildup-150` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog web accessibility wcag 2026
+
+- `#atlas/pg-sitebuildup-151` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog website analytics guide 2026
+
+- `#atlas/pg-sitebuildup-152` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog website design cost uk 2026
+
+- `#atlas/pg-sitebuildup-153` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Blog why your business needs AI automation 2025
+
+- `#atlas/pg-sitebuildup-154` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Careers
+
+- `#atlas/pg-sitebuildup-155` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Client portal
+
+- `#atlas/pg-sitebuildup-156` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Client portal projects id
+
+- `#atlas/pg-sitebuildup-157` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Competitor checker
+
+- `#atlas/pg-sitebuildup-158` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Contracts sign
+
+- `#atlas/pg-sitebuildup-159` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Customer journey
+
+- `#atlas/pg-sitebuildup-160` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Files
+
+- `#atlas/pg-sitebuildup-161` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Hero examples agency proof
+
+- `#atlas/pg-sitebuildup-162` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Hero examples demo
+
+- `#atlas/pg-sitebuildup-163` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Hero examples
+
+- `#atlas/pg-sitebuildup-164` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Hero examples personalisation
+
+- `#atlas/pg-sitebuildup-165` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Hero examples results
+
+- `#atlas/pg-sitebuildup-166` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Hero examples scroll story
+
+- `#atlas/pg-sitebuildup-167` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Hero examples social proof wall
+
+- `#atlas/pg-sitebuildup-168` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Hero examples video bg
+
+- `#atlas/pg-sitebuildup-169` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Industries
+
+- `#atlas/pg-sitebuildup-170` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Landing
+
+- `#atlas/pg-sitebuildup-171` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Messages
+
+- `#atlas/pg-sitebuildup-172` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Mobile
+
+- `#atlas/pg-sitebuildup-173` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Mobile check
+
+- `#atlas/pg-sitebuildup-174` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Notifications
+
+- `#atlas/pg-sitebuildup-175` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Offline
+
+- `#atlas/pg-sitebuildup-176` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Pathways check
+
+- `#atlas/pg-sitebuildup-177` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Payment success
+
+- `#atlas/pg-sitebuildup-178` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Performance dashboard
+
+- `#atlas/pg-sitebuildup-179` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Portfolio slug
+
+- `#atlas/pg-sitebuildup-180` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Portfolio
+
+- `#atlas/pg-sitebuildup-181` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Price comparison
+
+- `#atlas/pg-sitebuildup-182` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Pricing pdf
+
+- `#atlas/pg-sitebuildup-183` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Projects
+
+- `#atlas/pg-sitebuildup-184` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Proposals token
+
+- `#atlas/pg-sitebuildup-185` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Pwa status
+
+- `#atlas/pg-sitebuildup-186` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Referrals
+
+- `#atlas/pg-sitebuildup-187` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Resources
+
+- `#atlas/pg-sitebuildup-188` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Reviews submit
+
+- `#atlas/pg-sitebuildup-189` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — SEO strategy
+
+- `#atlas/pg-sitebuildup-190` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Subscription
+
+- `#atlas/pg-sitebuildup-191` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Teams
+
+- `#atlas/pg-sitebuildup-192` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Technology
+
+- `#atlas/pg-sitebuildup-193` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Test
+
+- `#atlas/pg-sitebuildup-194` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Test stripe
+
+- `#atlas/pg-sitebuildup-195` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Google Business Profile
+
+- `#atlas/pg-sitebuildup-196` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Clutch — get listed
+
+- `#atlas/pg-sitebuildup-197` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Trustpilot for business
+
+- `#atlas/pg-sitebuildup-198` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — LinkedIn — SiteBuildUp page
+
+- `#atlas/pg-sitebuildup-199` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — GoodFirms
+
+- `#atlas/pg-sitebuildup-200` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — DesignRush
+
+- `#atlas/pg-sitebuildup-201` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Sortlist
+
+- `#atlas/pg-sitebuildup-202` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — The Manifest
+
+- `#atlas/pg-sitebuildup-203` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — Yell
+
+- `#atlas/pg-sitebuildup-204` — ok
+
+### everything.ts · Atlas menu · SiteBuildup — The profile pack in APP.md
+
+- `#atlas/pg-sitebuildup-205` — ok
 
 ### everything.ts · Atlas menu · The header
 
@@ -5283,7 +7159,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `https://github.com/connorbdigital/DJKC/blob/main/commerce/COMMISSION.md` — ok
 
-### studio/src/App.tsx:591
+### studio/src/App.tsx:634
 
 - `#atlas` — ok
 
@@ -5327,7 +7203,7 @@ Nothing is broken: every hash opens a tab, a node or a room, every internal file
 
 - `/api/anything?probe=1` — external: A serverless function, which exists only when deployed.
 
-### studio/src/components/Atlas.tsx:2328
+### studio/src/components/Atlas.tsx:2340
 
 - `#tab=projects` — ok
 

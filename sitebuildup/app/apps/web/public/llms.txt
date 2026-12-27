@@ -176,6 +176,7 @@ Hosting, maintenance and express delivery add-ons that keep your site fast and s
 - [Book the free 30-minute call](https://sitebuildup.co.uk/book-consultation)
 - [Phone, email and the contact form](https://sitebuildup.co.uk/contact)
 - [Privacy policy](https://sitebuildup.co.uk/privacy)
+- [Accessibility statement: what we aim for, known limits, how to report a problem](https://sitebuildup.co.uk/accessibility)
 - [Terms of service](https://sitebuildup.co.uk/terms)
 - [Cookie policy](https://sitebuildup.co.uk/cookies)
 

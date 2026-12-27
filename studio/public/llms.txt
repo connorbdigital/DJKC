@@ -1,6 +1,6 @@
 # DJKC Studio
 
-> 324 things in one space: 7 business templates, 8 packs of processes, 31 pages the build writes, 26 todos and 50 shipped changes. The same data drives the 3D Atlas and this file.
+> 502 things in one space: 7 business templates, 8 packs of processes, 35 pages the build writes, 26 todos and 50 shipped changes. The same data drives the 3D Atlas and this file.
 
 ## What it is
 
@@ -24,6 +24,10 @@ A studio that builds sites from processes: a booking form with a deposit, a toke
 - [Storefront core: prices, catalogue, cart, checkout audit](/process/store-core.html): Integer-penny money, a product and variant model with a completeness validator, typo-tolerant search that never dead-ends, a cart that prices discounts and delivery deterministically, a guest-first checkout audit, and performance and accessibility budgets that fail a build.
 - [A page checker for SEO, AEO and GEO](/process/page-audit.html): One engine that reads a page and the three files beside it — robots.txt, sitemap.xml, llms.txt — and judges it for a search engine, an answer engine and a generative engine, with the evidence it found and the fix for each failure. Ships as a serverless endpoint and a page you can paste an address into.
 - [Product catalogue from a supplier CSV](/process/supplier-catalogue.html): A supplier CSV parser, column maps for four real feed shapes, per-row repair reporting, a Google Merchant feed exporter, and a build that turns the file into static product pages with structured data, llms.txt and a sitemap.
+- [Bundle Builder, page and popout](/process/bundle-builder.html): Pick services and tiers, watch the bundle discount land live, and send the selection to booking — as a full page and a slide-in popout that follows the visitor around the site.
+- [Unified chat widget (AI, then human)](/process/unified-chat.html): One chat button for the whole site: AI answers from the site's own content first, then a human takes over in the same window, with every conversation stored in the database.
+- [One price list, derived everywhere](/process/derived-price-catalogue.html): priceList.ts is the only hand-kept catalogue. The home page, pricing page, service pages, JSON-LD schema and llms.txt all derive from it, and a script fails the build if a second list disagrees.
+- [Stripe + PayPal sales recording](/process/payment-recording.html): Completed Stripe sessions (by webhook) and PayPal captures each write one payment_records row, with a guest account and an email receipt — no sale exists only inside a provider dashboard.
 - [The library as a tree](/process/index.html): Every shelf and every process under it, indented — the whole library in one page you can read without the 3D renderer.
 - [If it were started again](/process/start-again.html): The three properties and the Atlas, rebuilt on paper: what a price source, a page registry and one renderer would change, with an order of work for each.
 - [The seven templates](/templates/): One index for the seven business templates: what each one is, and a link into its own site.

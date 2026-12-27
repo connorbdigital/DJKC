@@ -59,7 +59,17 @@ export default defineConfig({
   define: {
     __BUILD_TIME__: JSON.stringify(new Date().toISOString().slice(0, 16).replace("T", " ")),
   },
-  build: { outDir: "dist" },
+  build: {
+    outDir: "dist",
+    rollupOptions: {
+      output: {
+        /* three.js (~600kB) is shared by the Atlas, the Anatomy and the City.
+           Its own chunk caches across deploys instead of being re-downloaded
+           inside whichever feature chunk happens to name it. */
+        manualChunks: { three: ["three"] },
+      },
+    },
+  },
   server: {
     /* The preview is served from a proxied host, and the Studio is also deployed
        on Vercel. Refusing unknown hosts breaks the preview, not an attack. */

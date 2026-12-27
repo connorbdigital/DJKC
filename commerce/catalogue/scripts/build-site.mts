@@ -2204,7 +2204,7 @@ ${breadcrumbs([{ label: "Home", href: "../index.html" }, { label: "Where it ship
         description: BRAND.description,
         start_url: "/index.html",
         scope: "/",
-        display: "browser",
+        display: "standalone",
         background_color: "#fdfaf6",
         theme_color: "#e8607f",
         lang: "en-GB",

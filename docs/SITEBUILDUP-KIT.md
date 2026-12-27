@@ -1,6 +1,6 @@
 # The SiteBuildup kit
 
-31 routes with their own head · 15 services and 37 tiers in one price list · robots.txt, sitemap.xml and llms.txt. Address: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom.
+39 routes with their own head · 15 services and 37 tiers in one price list · robots.txt, sitemap.xml and llms.txt. Address: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom.
 
 ## What is in it
 
@@ -61,6 +61,14 @@
 | Competitor checker | `/competitor-checker` | Check how your site compares | SiteBuildUp | 42 |
 | Price comparison | `/price-comparison` | What a website costs, compared honestly | SiteBuildUp | 53 |
 | Generative engine optimisation | `/services/generative-engine-optimisation` | GEO: getting quoted by AI answers | SiteBuildUp | 47 |
+| Answer engine optimisation | `/services/answer-engine-optimisation` | Answer engine optimisation from £395 | SiteBuildUp | 50 |
+| Backend development | `/services/backend-development` | Backend development from £795 | SiteBuildUp | 43 |
+| Frontend development | `/services/frontend-development` | Frontend development from £595 | SiteBuildUp | 44 |
+| Booking systems | `/services/booking-systems` | Booking systems from £395 | SiteBuildUp | 39 |
+| CRM setup | `/services/crm-setup` | CRM setup from £555 | SiteBuildUp | 33 |
+| Membership portals | `/services/membership-portals` | Membership portals from £1,195 | SiteBuildUp | 44 |
+| Design services | `/services/design-services` | Design services from £315 | SiteBuildUp | 39 |
+| Hosting and support | `/services/hosting-support` | Hosting and support from £20 | SiteBuildUp | 42 |
 | About | `/about` | About SiteBuildUp: who you are dealing with | SiteBuildUp | 57 |
 | Team | `/team` | The people who build your site | SiteBuildUp | 44 |
 | Writing | `/blog` | Guides on websites, search and AI | SiteBuildUp | 47 |

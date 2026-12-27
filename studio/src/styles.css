@@ -1433,6 +1433,7 @@ button.btn, a.btn {
 .std-state.is-yes { color: #8ef0d0; border-color: #8ef0d066; background: #8ef0d01a; }
 .std-state.is-partial { color: #ffd166; border-color: #ffd16666; background: #ffd16618; }
 .std-state.is-no { color: #ff8f8f; border-color: #ff8f8f55; background: #ff8f8f14; }
+.std-state.is-na { color: #b9a8d9; border-color: #b9a8d955; background: #b9a8d914; }
 .standards-area li > p { margin: .45rem 0 0; font-size: .82rem; color: #cfc2e0; }
 .standards-area .std-where { color: #9d8db6; font-size: .76rem; }
 .std-best { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: baseline; margin-top: .5rem; font-size: .74rem; }
@@ -1631,6 +1632,7 @@ button.menu-toggle { display: none; }
 .std-state.is-yes { color: #8ef0d0; border-color: #8ef0d066; background: #8ef0d01a; }
 .std-state.is-partial { color: #ffd166; border-color: #ffd16666; background: #ffd16618; }
 .std-state.is-no { color: #ff8f8f; border-color: #ff8f8f55; background: #ff8f8f14; }
+.std-state.is-na { color: #b9a8d9; border-color: #b9a8d955; background: #b9a8d914; }
 .standards-area li > p { margin: .45rem 0 0; font-size: .82rem; color: #cfc2e0; }
 .standards-area .std-where { color: #9d8db6; font-size: .76rem; }
 .std-best { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: baseline; margin-top: .5rem; font-size: .74rem; }
@@ -1917,7 +1919,9 @@ button.menu-toggle { display: none; }
     radial-gradient(90% 80% at 100% 100%, rgba(27, 11, 51, .5) 0%, transparent 55%),
     rgba(6, 3, 12, .86);
   backdrop-filter: blur(7px);
-  overflow: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .space-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .space-kicker { margin: 0; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
@@ -1946,7 +1950,11 @@ button.menu-toggle { display: none; }
   grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 1fr);
   gap: 1rem;
   align-items: start;
-  flex: 1;
+  /* Not flex: 1. A shrinking flex item clips its overflowing grid to the
+     viewport height: the scroll box never grows, and the bottom of a long
+     list (138 pages and counting) is painted past the fold, unreachable.
+     Sized to content, the overlay itself scrolls instead. */
+  flex: 0 0 auto;
 }
 .space-map { margin: 0; display: flex; flex-direction: column; gap: .4rem; }
 .space-map svg {
@@ -1984,7 +1992,7 @@ button.menu-toggle { display: none; }
 .space-card p { margin: .2rem 0; }
 .space-actions { display: flex; gap: .4rem; flex-wrap: wrap; margin: .5rem 0 .2rem; }
 .space-warn { color: var(--warn); font-size: .8rem; }
-.space-list ul { list-style: none; margin: 0; padding: 0; }
+.space-list ul { list-style: none; margin: 0; padding: 0; max-height: 52vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-right: .3rem; }
 .space-list li { display: flex; align-items: center; gap: .4rem; border-bottom: 1px solid var(--line); }
 .space-list li:last-child { border-bottom: none; }
 .space-list li.hub .space-row-name { color: var(--pink); }
@@ -2239,7 +2247,7 @@ button.menu-toggle { display: none; }
 .space3d-card h3 { margin: .15rem 0 .3rem; font-size: 1.1rem; }
 .space3d-address { margin: 0 0 .35rem; font-size: .78rem; color: #cfc2e0; word-break: break-all; }
 .space3d-state { margin: 0 0 .6rem; font-size: .78rem; color: var(--dim); }
-.space3d-list { position: fixed; inset: 0; }
+.space3d-list { position: fixed; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .space3d-list-back {
   position: fixed;
   right: clamp(.8rem, 3vw, 2.2rem);
