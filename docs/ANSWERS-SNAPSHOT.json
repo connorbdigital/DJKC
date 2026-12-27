@@ -1,5 +1,5 @@
 {
-  "taken": "2026-12-24T05:54:03.502Z",
+  "taken": "2026-12-27T00:50:05.478Z",
   "kind": "site",
   "source": "the pages this repository builds",
   "pages": [
@@ -67,6 +67,17 @@
       ]
     },
     {
+      "url": "https://studio-connorbdigital.vercel.app/process/bundle-builder.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
       "url": "https://studio-connorbdigital.vercel.app/process/calendar-feed.html",
       "score": 65,
       "failed": [
@@ -79,6 +90,17 @@
     },
     {
       "url": "https://studio-connorbdigital.vercel.app/process/deploy-window.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/derived-price-catalogue.html",
       "score": 65,
       "failed": [
         "aeo:answer-first",
@@ -128,6 +150,17 @@
     },
     {
       "url": "https://studio-connorbdigital.vercel.app/process/page-audit.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/payment-recording.html",
       "score": 65,
       "failed": [
         "aeo:answer-first",
@@ -207,6 +240,17 @@
     },
     {
       "url": "https://studio-connorbdigital.vercel.app/process/theme-colour.html",
+      "score": 65,
+      "failed": [
+        "aeo:answer-first",
+        "aeo:questions-answered",
+        "geo:prices",
+        "geo:contact-facts",
+        "geo:sources"
+      ]
+    },
+    {
+      "url": "https://studio-connorbdigital.vercel.app/process/unified-chat.html",
       "score": 65,
       "failed": [
         "aeo:answer-first",

@@ -2,14 +2,14 @@
   "name": "DJKC Studio",
   "what": "A studio of sites and the processes they are made of, a shop, an artist site, and a space that draws all of it.",
   "measured": {
-    "nodes": 324,
+    "nodes": 502,
     "edges": 45,
     "districts": 9,
     "byKind": {
-      "capability": 16,
+      "capability": 20,
       "template": 12,
       "pack": 8,
-      "page": 31,
+      "page": 205,
       "project": 5,
       "component": 24,
       "room": 30,
@@ -21,7 +21,7 @@
       "brief": 14,
       "site": 8
     },
-    "pages": 31,
+    "pages": 35,
     "templates": 7,
     "packs": 8,
     "todos": 26,
@@ -32,7 +32,7 @@
       "id": "library",
       "label": "The library",
       "blurb": "13 processes on 7 shelves. The centre of the space: everything else refers to it.",
-      "holds": 16
+      "holds": 20
     },
     {
       "id": "projects",
@@ -74,7 +74,7 @@
       "id": "pages",
       "label": "The pages",
       "blurb": "Every page the build writes: one per process, and the seven template sites. Click one and it opens at a size you can read — the space is for finding them, not for reading them.",
-      "holds": 31
+      "holds": 205
     },
     {
       "id": "studio",
@@ -179,6 +179,30 @@
       "url": "/process/supplier-catalogue.html",
       "group": "A page per process",
       "line": "A supplier CSV parser, column maps for four real feed shapes, per-row repair reporting, a Google Merchant feed exporter, and a build that turns the file into static product pages with structured data, llms.txt and a sitemap."
+    },
+    {
+      "label": "Bundle Builder, page and popout",
+      "url": "/process/bundle-builder.html",
+      "group": "A page per process",
+      "line": "Pick services and tiers, watch the bundle discount land live, and send the selection to booking — as a full page and a slide-in popout that follows the visitor around the site."
+    },
+    {
+      "label": "Unified chat widget (AI, then human)",
+      "url": "/process/unified-chat.html",
+      "group": "A page per process",
+      "line": "One chat button for the whole site: AI answers from the site's own content first, then a human takes over in the same window, with every conversation stored in the database."
+    },
+    {
+      "label": "One price list, derived everywhere",
+      "url": "/process/derived-price-catalogue.html",
+      "group": "A page per process",
+      "line": "priceList.ts is the only hand-kept catalogue. The home page, pricing page, service pages, JSON-LD schema and llms.txt all derive from it, and a script fails the build if a second list disagrees."
+    },
+    {
+      "label": "Stripe + PayPal sales recording",
+      "url": "/process/payment-recording.html",
+      "group": "A page per process",
+      "line": "Completed Stripe sessions (by webhook) and PayPal captures each write one payment_records row, with a guest account and an email receipt — no sale exists only inside a provider dashboard."
     },
     {
       "label": "The library as a tree",
@@ -601,6 +625,30 @@
       "kind": "capability",
       "label": "Product catalogue from a supplier CSV",
       "line": "A supplier CSV parser, column maps for four real feed shapes, per-row repair reporting, a Google Merchant feed exporter, and a build that turns the file into static product pages with structured data, llms.txt and a sitemap."
+    },
+    {
+      "id": "cap-bundle-builder",
+      "kind": "capability",
+      "label": "Bundle Builder, page and popout",
+      "line": "Pick services and tiers, watch the bundle discount land live, and send the selection to booking — as a full page and a slide-in popout that follows the visitor around the site."
+    },
+    {
+      "id": "cap-unified-chat",
+      "kind": "capability",
+      "label": "Unified chat widget (AI, then human)",
+      "line": "One chat button for the whole site: AI answers from the site's own content first, then a human takes over in the same window, with every conversation stored in the database."
+    },
+    {
+      "id": "cap-derived-price-catalogue",
+      "kind": "capability",
+      "label": "One price list, derived everywhere",
+      "line": "priceList.ts is the only hand-kept catalogue. The home page, pricing page, service pages, JSON-LD schema and llms.txt all derive from it, and a script fails the build if a second list disagrees."
+    },
+    {
+      "id": "cap-payment-recording",
+      "kind": "capability",
+      "label": "Stripe + PayPal sales recording",
+      "line": "Completed Stripe sessions (by webhook) and PayPal captures each write one payment_records row, with a guest account and an email receipt — no sale exists only inside a provider dashboard."
     },
     {
       "id": "sitepack-sitebuildup",

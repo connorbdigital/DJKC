@@ -1,5 +1,5 @@
 {
-  "taken": "2026-12-24T05:54:03.502Z",
+  "taken": "2026-12-27T00:50:05.478Z",
   "projects": [
     {
       "project": "The Studio",
@@ -872,6 +872,21 @@
           "private": true
         },
         {
+          "url": "https://studio-connorbdigital.vercel.app/process/bundle-builder.html",
+          "title": "Bundle Builder, page and popout — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 88,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
           "url": "https://studio-connorbdigital.vercel.app/process/calendar-feed.html",
           "title": "Public calendar feed — a process in the Studio library",
           "aeo": 67,
@@ -892,6 +907,21 @@
           "aeo": 67,
           "geo": 63,
           "seo": 88,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/derived-price-catalogue.html",
+          "title": "One price list, derived everywhere — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 75,
           "failed": 5,
           "worst": "The answer comes before the pitch",
           "owner": {
@@ -937,6 +967,21 @@
           "aeo": 67,
           "geo": 63,
           "seo": 75,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/payment-recording.html",
+          "title": "Stripe + PayPal sales recording — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 88,
           "failed": 5,
           "worst": "The answer comes before the pitch",
           "owner": {
@@ -1027,6 +1072,21 @@
           "aeo": 67,
           "geo": 63,
           "seo": 88,
+          "failed": 5,
+          "worst": "The answer comes before the pitch",
+          "owner": {
+            "project": "The Studio",
+            "file": "studio/scripts/write-process-pages.mts",
+            "note": "One page per process in the capability library, written from studio/src/features.ts."
+          },
+          "private": true
+        },
+        {
+          "url": "https://studio-connorbdigital.vercel.app/process/unified-chat.html",
+          "title": "Unified chat widget (AI, then human) — a process in the Studio library",
+          "aeo": 67,
+          "geo": 63,
+          "seo": 75,
           "failed": 5,
           "worst": "The answer comes before the pitch",
           "owner": {
@@ -1776,7 +1836,7 @@
         "seo": 90
       },
       "shells": 0,
-      "line": "73 pages · answer engine 47 · generative 25 · search 90 · 12 things to fix · 17 noindex pages measured but not queued."
+      "line": "77 pages · answer engine 47 · generative 25 · search 90 · 12 things to fix · 21 noindex pages measured but not queued."
     },
     {
       "project": "DJKC",
@@ -2671,5 +2731,5 @@
       "line": "2 pages · answer engine 50 · generative 75 · search 100 · 5 things to fix."
     }
   ],
-  "line": "93 pages across 4 projects · 36 fixes in the queue."
+  "line": "97 pages across 4 projects · 36 fixes in the queue."
 }

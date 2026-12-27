@@ -1,12 +1,12 @@
 # The workbench
 
-Built from the sweeps taken 2026-12-24. 93 pages across 4 projects · 36 fixes in the queue.
+Built from the sweeps taken 2026-12-27. 97 pages across 4 projects · 36 fixes in the queue.
 
 Every failure is filed against the file that writes the page, because that is the thing somebody opens.
 
 ## The Studio
 
-73 pages · answer engine 47 · generative 25 · search 90 · 12 things to fix · 17 noindex pages measured but not queued.
+77 pages · answer engine 47 · generative 25 · search 90 · 12 things to fix · 21 noindex pages measured but not queued.
 
 | page | AEO | GEO | SEO | no-JS |
 | --- | --- | --- | --- | --- |
@@ -71,17 +71,21 @@ Every failure is filed against the file that writes the page, because that is th
 | studio-connorbdigital.vercel.app/process/booking-chat.html | 67 | 63 | 100 | server-rendered |
 | studio-connorbdigital.vercel.app/process/booking-desk.html | 67 | 63 | 100 | server-rendered |
 | studio-connorbdigital.vercel.app/process/booking-form-deposits.html | 67 | 63 | 88 | server-rendered |
+| studio-connorbdigital.vercel.app/process/bundle-builder.html | 67 | 63 | 88 | server-rendered |
 | studio-connorbdigital.vercel.app/process/calendar-feed.html | 67 | 63 | 100 | server-rendered |
 | studio-connorbdigital.vercel.app/process/deploy-window.html | 67 | 63 | 88 | server-rendered |
+| studio-connorbdigital.vercel.app/process/derived-price-catalogue.html | 67 | 63 | 75 | server-rendered |
 | studio-connorbdigital.vercel.app/process/mailing-list.html | 67 | 63 | 100 | server-rendered |
 | studio-connorbdigital.vercel.app/process/notifications.html | 67 | 63 | 100 | server-rendered |
 | studio-connorbdigital.vercel.app/process/page-audit.html | 67 | 63 | 75 | server-rendered |
+| studio-connorbdigital.vercel.app/process/payment-recording.html | 67 | 63 | 88 | server-rendered |
 | studio-connorbdigital.vercel.app/process/static-seo-pages.html | 67 | 63 | 88 | server-rendered |
 | studio-connorbdigital.vercel.app/process/sticky-cta-bar.html | 67 | 63 | 100 | server-rendered |
 | studio-connorbdigital.vercel.app/process/storage-kv.html | 67 | 63 | 88 | server-rendered |
 | studio-connorbdigital.vercel.app/process/store-core.html | 67 | 63 | 75 | server-rendered |
 | studio-connorbdigital.vercel.app/process/supplier-catalogue.html | 67 | 63 | 75 | server-rendered |
 | studio-connorbdigital.vercel.app/process/theme-colour.html | 67 | 63 | 88 | server-rendered |
+| studio-connorbdigital.vercel.app/process/unified-chat.html | 67 | 63 | 75 | server-rendered |
 | studio-connorbdigital.vercel.app/process/wordpress-bridge.html | 67 | 63 | 88 | server-rendered |
 
 ### The queue

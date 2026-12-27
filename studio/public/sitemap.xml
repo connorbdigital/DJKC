@@ -2,130 +2,826 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://studio-connorbdigital.vercel.app/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/booking-form-deposits.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/storage-kv.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/wordpress-bridge.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/deploy-window.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/booking-desk.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/mailing-list.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/booking-chat.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/blocked-dates.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/notifications.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/calendar-feed.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/static-seo-pages.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/sticky-cta-bar.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/theme-colour.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/store-core.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/page-audit.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/supplier-catalogue.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.app/process/bundle-builder.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.app/process/unified-chat.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.app/process/derived-price-catalogue.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.app/process/payment-recording.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/index.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/rooms.txt</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/index.txt</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/process/start-again.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/templates/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/templates/emergency-plumber/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/templates/neighbourhood-cafe/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/templates/hair-and-beauty/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/templates/wedding-venue/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/templates/personal-trainer/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/templates/small-maker/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/templates/accountant/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/atlas.json</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/llms.txt</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://studio-connorbdigital.vercel.app/llms-full.txt</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://kaysie.sitebuildup.co.uk/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://kaysie.sitebuildup.co.uk/prices.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://kaysie.sitebuildup.co.uk/how-much-does-a-dj-cost.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://kaysie.sitebuildup.co.uk/wedding-dj.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://kaysie.sitebuildup.co.uk/dj-hire-manchester.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://kaysie.sitebuildup.co.uk/shows.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://kaysie.sitebuildup.co.uk/faq.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://kaysie.sitebuildup.co.uk/coverage.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://kaysie.sitebuildup.co.uk/about.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://studio-connorbdigital.vercel.app/#tab=projects</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://studio-connorbdigital.vercel.app/#tab=packs</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://studio-connorbdigital.vercel.app/#tab=features</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://studio-connorbdigital.vercel.app/#tab=search</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://studio-connorbdigital.vercel.app/#tab=draft</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://studio-connorbdigital.vercel.app/#tab=anything</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://studio-connorbdigital.vercel.app/#tab=resources</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://studio-connorbdigital.vercel.app/#tab=atlas</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://ecommerce-two-psi-13.vercel.app/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://ecommerce-two-psi-13.vercel.app/pages/where-it-ships-from.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/commerce/README.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/commerce/GAPS.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/commerce/COMMISSION.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/commerce/SUPPLIERS.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/docs/aliexpress-import-runbook.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/docs/aliexpress-to-stock-plan.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/docs/supplier-sourcing-2026-11-20.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/docs/TODO.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://crm-connorbdigital.vercel.app</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/tree/main/crm</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/crm/README.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/.github/workflows/guard.yml</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/actions/workflows/guard.yml</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/book-consultation</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/demo</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/seo-marketing</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/website-design</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/e-commerce</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/mobile-apps</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/ai-automation</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/business-automation</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/answer-engine-optimisation</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/generative-engine-optimisation</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/backend-development</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/frontend-development</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/booking-systems</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/crm-setup</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/membership-portals</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/design-services</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/services/hosting-support</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/pricing</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/quote-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/comparison</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/bundle-builder</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/about</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/team</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/contact</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/seo-guide-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/privacy</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/terms</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/cookies</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/docs/sitebuildup-apex-audit-2026-11-20.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/docs/sitebuildup-seo-aeo-geo-2026-11-20.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/docs/sitebuildup-clients-2026-11-20.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/docs/anything-prompt-digital-solutions-agency.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/docs/SITEBUILDUP-KIT.md</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/robots.txt</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/sitemap.xml</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/llms.txt</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/accessibility</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/account/logout</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/account/signin</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/account/signup</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/admin/blog</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/admin/bookings</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/admin/chat-dashboard</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/admin/invoices</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/admin/leads</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/admin/live-chat</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/admin</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/admin/projects</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/admin/reviews</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/ai-tools</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/analytics/enhanced</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/analytics</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/app</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/ai-automation-cost-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/ai-automation-guide-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/ai-automation-tools-2025</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/ai-search-visibility-guide-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/business-automation-cost-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/content-strategy-guide-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/conversion-rate-optimisation-guide-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/ecommerce-guide-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/ecommerce-website-cost-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/future-of-web-development-2025-beyond</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/how-much-does-custom-website-cost-uk-2025</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/how-to-build-a-website-step-by-step-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/increase-website-conversion-rate-2025</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/local-seo-guide-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/mobile-app-development-cost-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/mobile-app-guide-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/mobile-app-vs-web-app-2025</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/page-speed-optimisation-guide-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/react-native-vs-flutter-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/react-vs-nextjs-guide</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/schema-markup-guide-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/secure-web-authentication</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/seo-mistakes-killing-your-rankings-2025</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/seo-services-cost-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/stripe-vs-paypal-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/technical-seo-guide-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/techstart-ai-case-study</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/web-accessibility-wcag-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/website-analytics-guide-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/website-design-cost-uk-2026</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/blog/why-your-business-needs-ai-automation-2025</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/careers</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/client-portal</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/client-portal/projects/[id]</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/competitor-checker</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/contracts/sign</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/customer-journey</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/files</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/hero-examples/agency-proof</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/hero-examples/demo</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/hero-examples</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/hero-examples/personalisation</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/hero-examples/results</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/hero-examples/scroll-story</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/hero-examples/social-proof-wall</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/hero-examples/video-bg</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/industries</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/landing</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/messages</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/mobile</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/mobile-check</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/notifications</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/offline</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/pathways-check</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/payment-success</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/performance-dashboard</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/portfolio/[slug]</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/portfolio</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/price-comparison</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/pricing-pdf</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/projects</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/proposals/[token]</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/pwa-status</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/referrals</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/resources</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/reviews/submit</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/seo-strategy</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/subscription</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/teams</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/technology</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/test</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://sitebuildup.co.uk/test-stripe</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://business.google.com/create</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://clutch.co/get-listed</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://business.trustpilot.com</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://www.linkedin.com/company/sitebuildup</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://www.goodfirms.co</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://www.designrush.com</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://www.sortlist.com</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://themanifest.com</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://www.yell.com</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://studio-connorbdigital.vercel.apphttps://github.com/connorbdigital/DJKC/blob/main/sitebuildup/APP.md</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>

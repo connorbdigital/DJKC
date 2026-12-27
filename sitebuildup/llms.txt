@@ -55,6 +55,14 @@
 - [Competitor checker](https://sitebuildup.co.uk/competitor-checker): Check how your site compares | SiteBuildUp
 - [Price comparison](https://sitebuildup.co.uk/price-comparison): What a website costs, compared honestly | SiteBuildUp
 - [Generative engine optimisation](https://sitebuildup.co.uk/services/generative-engine-optimisation): GEO: getting quoted by AI answers | SiteBuildUp
+- [Answer engine optimisation](https://sitebuildup.co.uk/services/answer-engine-optimisation): Answer engine optimisation from £395 | SiteBuildUp
+- [Backend development](https://sitebuildup.co.uk/services/backend-development): Backend development from £795 | SiteBuildUp
+- [Frontend development](https://sitebuildup.co.uk/services/frontend-development): Frontend development from £595 | SiteBuildUp
+- [Booking systems](https://sitebuildup.co.uk/services/booking-systems): Booking systems from £395 | SiteBuildUp
+- [CRM setup](https://sitebuildup.co.uk/services/crm-setup): CRM setup from £555 | SiteBuildUp
+- [Membership portals](https://sitebuildup.co.uk/services/membership-portals): Membership portals from £1,195 | SiteBuildUp
+- [Design services](https://sitebuildup.co.uk/services/design-services): Design services from £315 | SiteBuildUp
+- [Hosting and support](https://sitebuildup.co.uk/services/hosting-support): Hosting and support from £20 | SiteBuildUp
 - [About](https://sitebuildup.co.uk/about): About SiteBuildUp: who you are dealing with | SiteBuildUp
 - [Team](https://sitebuildup.co.uk/team): The people who build your site | SiteBuildUp
 - [Writing](https://sitebuildup.co.uk/blog): Guides on websites, search and AI | SiteBuildUp
