@@ -152,9 +152,9 @@ export default function ShoppingCartModal({ isOpen, onClose, cart, updateCart, r
           <div className="flex-1 p-6 overflow-y-auto">
             {cart.length === 0 ? (
               <div className="text-center py-12">
-                <ShoppingCart size={64} className="text-white/30 mx-auto mb-4" />
+                <ShoppingCart size={64} className="text-white/60 mx-auto mb-4" />
                 <p className="text-white/60 text-lg mb-2">Your cart is empty</p>
-                <p className="text-white/40 text-sm">Add services to get started</p>
+                <p className="text-white/60 text-sm">Add services to get started</p>
               </div>
             ) : (
               <div className="space-y-4">

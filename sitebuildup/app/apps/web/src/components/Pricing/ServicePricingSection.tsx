@@ -49,10 +49,10 @@ function TierCard({ tier, isPopular }) {
             <span className="text-4xl font-black text-white">
               {priceDisplay()}
             </span>
-            <span className="text-white/40 text-sm">{tier.priceNote}</span>
+            <span className="text-white/60 text-sm">{tier.priceNote}</span>
           </div>
           {tier.timeline && (
-            <p className="text-white/40 text-xs mt-1">⏱ {tier.timeline}</p>
+            <p className="text-white/60 text-xs mt-1">⏱ {tier.timeline}</p>
           )}
         </div>
 
@@ -182,7 +182,7 @@ export default function ServicePricingSection({
         </div>
 
         <div className="mt-5 text-center">
-          <p className="text-white/40 text-sm">
+          <p className="text-white/60 text-sm">
             Need to spread the cost?{" "}
             <a
               href="/book-consultation"

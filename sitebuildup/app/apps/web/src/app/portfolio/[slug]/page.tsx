@@ -244,8 +244,7 @@ export default function ProjectDetailPage({ params }) {
               <img
                 src={project.gallery[currentImageIndex]}
                 alt={`${project.title} - Image ${currentImageIndex + 1}`}
-                className="w-full h-96 object-cover rounded-xl"
-              />
+                className="w-full h-96 object-cover rounded-xl" fetchPriority="high" decoding="async" />
               
               {/* Navigation Buttons */}
               {project.gallery.length > 1 && (
@@ -293,8 +292,7 @@ export default function ProjectDetailPage({ params }) {
                     <img
                       src={image}
                       alt={`Thumbnail ${index + 1}`}
-                      className="w-full h-full object-cover"
-                    />
+                      className="w-full h-full object-cover" loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>
@@ -382,8 +380,7 @@ export default function ProjectDetailPage({ params }) {
                     <img
                       src={relatedProject.image}
                       alt={relatedProject.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" decoding="async" />
                   </div>
                   <div className="p-6">
                     <h3 className="text-xl font-bold text-white mb-2">{relatedProject.title}</h3>

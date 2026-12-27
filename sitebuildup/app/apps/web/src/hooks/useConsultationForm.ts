@@ -5,6 +5,7 @@ import {
   trackFormSubmission,
   trackConsultationBooking,
   trackEvent,
+  trackFirstParty,
 } from "@/utils/analytics";
 
 export function useConsultationForm() {
@@ -118,6 +119,7 @@ export function useConsultationForm() {
     e.preventDefault();
     setIsSubmitting(true);
     setError("");
+    trackFirstParty("booking_started", {});
 
     try {
       // Convert services array to a service string for the API
@@ -146,6 +148,7 @@ export function useConsultationForm() {
       }
 
       trackConsultationBooking(serviceString, formData.budget);
+      trackFirstParty("booking_completed", {});
       trackFormSubmission("consultation_booking", {
         service: serviceString,
         budget: formData.budget,

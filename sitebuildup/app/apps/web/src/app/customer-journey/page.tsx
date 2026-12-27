@@ -281,7 +281,7 @@ export default function CustomerJourneyPage() {
                     <span className={`px-3 py-1 bg-linear-to-r ${step.color} text-white text-xs font-medium rounded-full`}>
                       {step.stage}
                     </span>
-                    <ArrowRight size={16} className="text-white/40" />
+                    <ArrowRight size={16} className="text-white/60" />
                   </div>
                 </div>
               );
@@ -399,7 +399,7 @@ export default function CustomerJourneyPage() {
                   
                   {index < conversionMetrics.length - 1 && (
                     <div className="flex justify-center mt-4">
-                      <ArrowRight size={20} className="text-white/40" />
+                      <ArrowRight size={20} className="text-white/60" />
                     </div>
                   )}
                 </div>

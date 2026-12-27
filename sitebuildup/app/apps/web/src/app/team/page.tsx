@@ -134,7 +134,7 @@ export default function TeamPage() {
                 className={`text-sm font-semibold capitalize pb-3 border-b-2 transition-colors ${
                   activeTab === t
                     ? "text-[#9333EA] border-[#9333EA]"
-                    : "text-white/40 border-transparent hover:text-white/70"
+                    : "text-white/60 border-transparent hover:text-white/70"
                 }`}
               >
                 {t === "team"
@@ -189,19 +189,19 @@ export default function TeamPage() {
                     <div className="flex items-center gap-3 pt-4 border-t border-white/10">
                       <a
                         href={member.linkedin}
-                        className="text-white/40 hover:text-[#0077B5] transition-colors"
+                        className="text-white/60 hover:text-[#0077B5] transition-colors"
                       >
                         <Linkedin size={18} />
                       </a>
                       <a
                         href={member.twitter}
-                        className="text-white/40 hover:text-[#1DA1F2] transition-colors"
+                        className="text-white/60 hover:text-[#1DA1F2] transition-colors"
                       >
                         <Twitter size={18} />
                       </a>
                       <a
                         href={`mailto:${member.email}`}
-                        className="text-white/40 hover:text-white transition-colors"
+                        className="text-white/60 hover:text-white transition-colors"
                       >
                         <Mail size={18} />
                       </a>

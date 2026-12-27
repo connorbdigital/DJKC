@@ -51,6 +51,15 @@ export default function PrivacyPolicy() {
                   <li>Cookies and similar tracking technologies</li>
                   <li>Device information and operating system</li>
                 </ul>
+                <p className="text-white/80 leading-relaxed mt-4">
+                  Our own analytics: with your analytics consent, we record
+                  page views, button clicks, booking steps, searches that
+                  found nothing, and how fast pages loaded and responded
+                  (Core Web Vitals) in our own database. We do not generate
+                  an identifier for you, and we do not send this data to
+                  Google or anyone else. Without that consent, none of it
+                  is recorded.
+                </p>
               </div>
             </div>
           </section>

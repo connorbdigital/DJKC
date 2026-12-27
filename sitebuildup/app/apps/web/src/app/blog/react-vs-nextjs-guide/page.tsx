@@ -43,7 +43,7 @@ export default function ReactVsNextJSPage() {
             Picking the right framework can save you thousands in development
             costs. Here's the definitive guide for UK business owners.
           </p>
-          <div className="flex flex-wrap gap-6 text-sm text-white/40">
+          <div className="flex flex-wrap gap-6 text-sm text-white/60">
             <span className="flex items-center gap-2">
               <User className="w-4 h-4" /> SiteBuildUp Team
             </span>
@@ -63,7 +63,7 @@ export default function ReactVsNextJSPage() {
         >
           <div className="text-center">
             <div className="text-6xl mb-4">⚛️</div>
-            <p className="text-white/40 text-sm">
+            <p className="text-white/60 text-sm">
               React vs Next.js — 2025 Edition
             </p>
           </div>
@@ -308,7 +308,7 @@ export default function ReactVsNextJSPage() {
                       "Already have a backend API",
                     ].map((i) => (
                       <li key={i} className="flex items-center gap-2">
-                        <CheckCircle className="w-3 h-3 text-white/40" />
+                        <CheckCircle className="w-3 h-3 text-white/60" />
                         {i}
                       </li>
                     ))}

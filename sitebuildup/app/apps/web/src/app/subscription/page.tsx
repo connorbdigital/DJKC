@@ -373,11 +373,11 @@ export default function SubscriptionPage() {
 
           {subscriptions.length === 0 ? (
             <div className="text-center py-12">
-              <CreditCard size={64} className="text-white/30 mx-auto mb-4" />
+              <CreditCard size={64} className="text-white/60 mx-auto mb-4" />
               <p className="text-white/60 text-lg mb-2">
                 No active subscriptions
               </p>
-              <p className="text-white/40 text-sm">
+              <p className="text-white/60 text-sm">
                 Subscribe to our services to see them here
               </p>
               <a
@@ -465,9 +465,9 @@ export default function SubscriptionPage() {
 
           {paymentHistory.length === 0 ? (
             <div className="text-center py-12">
-              <Calendar size={64} className="text-white/30 mx-auto mb-4" />
+              <Calendar size={64} className="text-white/60 mx-auto mb-4" />
               <p className="text-white/60 text-lg mb-2">No payment history</p>
-              <p className="text-white/40 text-sm">
+              <p className="text-white/60 text-sm">
                 Your payments will appear here once you make a purchase
               </p>
             </div>

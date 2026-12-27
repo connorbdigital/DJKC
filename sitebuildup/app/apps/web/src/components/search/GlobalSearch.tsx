@@ -2,6 +2,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { Search, X, ArrowRight } from "lucide-react";
+import { trackFirstParty } from "@/utils/analytics";
 
 export default function GlobalSearch() {
   const [isOpen, setIsOpen] = useState(false);
@@ -108,6 +109,9 @@ export default function GlobalSearch() {
         const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
         if (!res.ok) return;
         const data = await res.json();
+        if ((!data.results || data.results.length === 0) && localFiltered.length === 0) {
+          trackFirstParty("search_no_results", { source: "global_search" });
+        }
         if (data.results && data.results.length > 0) {
           // Merge server results (dedupe by url), server results first
           const seen = new Set();
@@ -192,7 +196,7 @@ export default function GlobalSearch() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 autoFocus
-                className="flex-1 bg-transparent text-white text-lg outline-hidden placeholder-white/40"
+                className="flex-1 bg-transparent text-white text-lg outline-hidden placeholder-white/60"
               />
               <button
                 onClick={() => setIsOpen(false)}
@@ -226,7 +230,7 @@ export default function GlobalSearch() {
                         </div>
                         <ArrowRight
                           size={16}
-                          className="text-white/40 group-hover:text-white group-hover:translate-x-1 transition-all"
+                          className="text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all"
                         />
                       </a>
                     );
@@ -259,7 +263,7 @@ export default function GlobalSearch() {
             </div>
 
             {/* Footer */}
-            <div className="p-3 border-t border-white/10 flex items-center justify-between text-xs text-white/40">
+            <div className="p-3 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
               <span>Press ESC to close</span>
               <span>↑↓ to navigate</span>
             </div>

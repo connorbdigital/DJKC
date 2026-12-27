@@ -3,6 +3,7 @@
 import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import sql from "@/app/api/utils/sql";
+import { searchItems, type SearchItem } from "@/lib/siteSearch";
 
 async function GET(request) {
   try {
@@ -11,20 +12,26 @@ async function GET(request) {
     if (!q || q.length < 2) {
       return Response.json({ results: [] });
     }
-    const like = `%${q}%`;
-
-    // Search blog posts (static routes are file-based; search known slugs via DB if present, else fallback list)
-    let blogResults = [];
+    // Search blog posts (static routes are file-based; search known slugs via DB if present, else fallback list).
+    // Matching happens in siteSearch.ts: synonyms and typo tolerance need the
+    // words themselves, which a SQL LIKE cannot forgive, so the published
+    // posts (a few dozen) are fetched and matched in code.
+    let blogItems: SearchItem[] = [];
     try {
-      blogResults = await sql`
-        SELECT slug, title, excerpt, 'blog' as type
+      const rows = (await sql`
+        SELECT slug, title, excerpt
         FROM blog_posts
         WHERE status = 'published'
-        AND (LOWER(title) LIKE ${like} OR LOWER(excerpt) LIKE ${like})
-        LIMIT 5
-      `;
+        LIMIT 200
+      `) as unknown as { slug: string; title: string; excerpt: string | null }[];
+      blogItems = rows.map((row) => ({
+        title: row.title,
+        description: row.excerpt ?? "",
+        href: `/blog/${row.slug}`,
+        type: "blog",
+      }));
     } catch {
-      blogResults = [];
+      blogItems = [];
     }
 
     // Static content search — services, pages, resources
@@ -128,22 +135,11 @@ async function GET(request) {
         type: "page",
       },
     ]
-      .filter(
-        (item) =>
-          item.title.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q),
-      )
-      .slice(0, 8)
-      .map((item) => ({ ...item, slug: item.href }));
 
-    const results = [
-      ...staticIndex,
-      ...blogResults.map((b) => ({
-        ...b,
-        href: `/blog/${b.slug}`,
-        type: "blog",
-      })),
-    ];
+    const results = searchItems([...staticIndex, ...blogItems], q).map((item) => ({
+      ...item,
+      slug: item.href,
+    }));
 
     return Response.json({ results, query: q });
   } catch (err) {

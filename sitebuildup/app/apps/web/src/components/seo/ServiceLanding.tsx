@@ -57,13 +57,13 @@ export default function ServiceLanding({ serviceId, path }) {
                   </p>
                   <p className="text-3xl font-black text-white mb-1">
                     {gbp(tier.price)}
-                    <span className="text-white/40 text-sm font-medium">
+                    <span className="text-white/60 text-sm font-medium">
                       {" "}
                       {basisWords(tier.basis)}
                     </span>
                   </p>
                   {masterTier?.timeline && (
-                    <p className="text-white/40 text-xs mb-4">
+                    <p className="text-white/60 text-xs mb-4">
                       Typical timeline: {masterTier.timeline}
                     </p>
                   )}

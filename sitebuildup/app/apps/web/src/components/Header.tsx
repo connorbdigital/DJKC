@@ -257,7 +257,7 @@ export default function Header() {
                 </a>
               ))}
               <div className="border-t border-white/10 pt-4 mt-4 space-y-2">
-                <p className="text-white/30 text-xs px-4 mb-2 font-semibold tracking-wider">
+                <p className="text-white/60 text-xs px-4 mb-2 font-semibold tracking-wider">
                   SERVICES
                 </p>
                 {SERVICE_LINKS.map((s) => (

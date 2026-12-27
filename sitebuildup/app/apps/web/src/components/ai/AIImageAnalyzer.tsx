@@ -205,8 +205,7 @@ export default function AIImageAnalyzer() {
                 <img
                   src={imagePreview}
                   alt="Preview"
-                  className="w-full max-h-80 object-contain rounded-xl bg-black/20"
-                />
+                  className="w-full max-h-80 object-contain rounded-xl bg-black/20" decoding="async" />
                 <button
                   onClick={clearImage}
                   className="absolute top-2 right-2 p-2 bg-red-500/80 hover:bg-red-500 rounded-lg text-white transition-colors"
@@ -294,7 +293,7 @@ export default function AIImageAnalyzer() {
                 )}
               </div>
             ) : (
-              <div className="h-full flex items-center justify-center text-white/40">
+              <div className="h-full flex items-center justify-center text-white/60">
                 <div className="text-center">
                   <Eye size={48} className="mx-auto mb-4 opacity-50" />
                   <p>Upload an image and click "Analyze" to get AI insights</p>

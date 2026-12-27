@@ -59,7 +59,7 @@ function ScoreRing({ score }) {
     >
       <div className="w-28 h-28 rounded-full bg-white/5 flex flex-col items-center justify-center">
         <span className="text-4xl font-black text-white">{score}</span>
-        <span className="text-white/40 text-xs">/ 100</span>
+        <span className="text-white/60 text-xs">/ 100</span>
       </div>
     </div>
   );
@@ -134,7 +134,7 @@ export default function CompetitorCheckerPage() {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="competitor-website.co.uk"
-            className="flex-1 bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-white/30 focus:outline-hidden focus:border-[#9333EA] text-lg"
+            className="flex-1 bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-white/60 focus:outline-hidden focus:border-[#9333EA] text-lg"
           />
           <button
             type="submit"

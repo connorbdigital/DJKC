@@ -317,7 +317,7 @@ export default function EnhancedLiveChat() {
                         ))}
                       </div>
                     )}
-                    <div className="text-white/40 text-xs mt-1">
+                    <div className="text-white/60 text-xs mt-1">
                       {message.time}
                     </div>
                   </div>
@@ -376,7 +376,7 @@ export default function EnhancedLiveChat() {
                     e.key === "Enter" && handleSendMessage(inputValue)
                   }
                   placeholder="Type your message..."
-                  className="flex-1 bg-white/10 text-white placeholder-white/40 px-4 py-3 rounded-xl border border-white/10 focus:border-[#9333EA] focus:outline-hidden"
+                  className="flex-1 bg-white/10 text-white placeholder-white/60 px-4 py-3 rounded-xl border border-white/10 focus:border-[#9333EA] focus:outline-hidden"
                 />
                 <button
                   onClick={() => handleSendMessage(inputValue)}
@@ -386,7 +386,7 @@ export default function EnhancedLiveChat() {
                   <Send className="w-5 h-5" />
                 </button>
               </div>
-              <div className="text-white/40 text-xs mt-2 text-center">
+              <div className="text-white/60 text-xs mt-2 text-center">
                 Powered by AI • Average response time: 2 minutes
               </div>
             </div>

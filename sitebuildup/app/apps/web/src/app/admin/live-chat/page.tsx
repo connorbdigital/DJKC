@@ -169,14 +169,14 @@ export default function AdminLiveChatPage() {
         {/* Sessions list */}
         <div className="w-80 border-r border-white/10 flex flex-col shrink-0 overflow-y-auto">
           {loading ? (
-            <div className="p-6 text-white/40 text-sm text-center">
+            <div className="p-6 text-white/60 text-sm text-center">
               Loading conversations...
             </div>
           ) : sessions.length === 0 ? (
             <div className="p-6 text-center">
-              <MessageCircle size={32} className="text-white/20 mx-auto mb-3" />
-              <p className="text-white/40 text-sm">No {statusFilter} chats</p>
-              <p className="text-white/20 text-xs mt-1">
+              <MessageCircle size={32} className="text-white/60 mx-auto mb-3" />
+              <p className="text-white/60 text-sm">No {statusFilter} chats</p>
+              <p className="text-white/60 text-xs mt-1">
                 Conversations will appear here when visitors start chatting
               </p>
             </div>
@@ -211,13 +211,13 @@ export default function AdminLiveChatPage() {
                         {session.unread_count}
                       </div>
                     )}
-                    <div className="text-white/30 text-[10px]">
+                    <div className="text-white/60 text-[10px]">
                       {timeAgo(session.last_message_at || session.updated_at)}
                     </div>
                   </div>
                 </div>
                 {session.last_message && (
-                  <p className="text-white/40 text-xs mt-2 truncate pl-10">
+                  <p className="text-white/60 text-xs mt-2 truncate pl-10">
                     {session.last_message}
                   </p>
                 )}
@@ -282,7 +282,7 @@ export default function AdminLiveChatPage() {
                       )}
                     <p className="text-sm leading-relaxed">{msg.content}</p>
                     <p
-                      className={`text-[10px] mt-1 ${msg.sender_type === "agent" ? "text-white/60 text-right" : "text-white/40"}`}
+                      className={`text-[10px] mt-1 ${msg.sender_type === "agent" ? "text-white/60 text-right" : "text-white/60"}`}
                     >
                       {formatTime(msg.created_at)}
                     </p>
@@ -307,7 +307,7 @@ export default function AdminLiveChatPage() {
                     e.key === "Enter" && !e.shiftKey && handleReply()
                   }
                   placeholder="Type your reply..."
-                  className="flex-1 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-hidden focus:border-[#9333EA] transition-colors"
+                  className="flex-1 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/60 focus:outline-hidden focus:border-[#9333EA] transition-colors"
                 />
                 <button
                   onClick={handleReply}
@@ -324,7 +324,7 @@ export default function AdminLiveChatPage() {
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <MessageCircle size={48} className="text-white/10 mx-auto mb-4" />
-              <p className="text-white/30 text-sm">
+              <p className="text-white/60 text-sm">
                 Select a conversation to reply
               </p>
             </div>

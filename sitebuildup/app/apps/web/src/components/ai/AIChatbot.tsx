@@ -374,7 +374,7 @@ Current context: You're helping potential clients and existing customers with th
                 <Send size={20} />
               </button>
             </form>
-            <p className="text-xs text-white/40 mt-2 text-center">
+            <p className="text-xs text-white/60 mt-2 text-center">
               AI responses may contain errors. Always verify important
               information.
             </p>

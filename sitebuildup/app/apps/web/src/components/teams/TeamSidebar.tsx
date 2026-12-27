@@ -29,7 +29,7 @@ export default function TeamSidebar({
           </div>
         ) : teams.length === 0 ? (
           <div className="text-center py-8">
-            <Users size={48} className="mx-auto text-white/20 mb-4" />
+            <Users size={48} className="mx-auto text-white/60 mb-4" />
             <p className="text-white/60 text-sm">No teams yet</p>
             <button
               onClick={() => setShowCreateTeam(true)}

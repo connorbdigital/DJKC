@@ -93,8 +93,7 @@ export default function AIAutomationToolsPost() {
               <img
                 src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=400&fit=crop"
                 alt="AI Automation Tools 2025"
-                className="w-full h-full object-cover"
-              />
+                className="w-full h-full object-cover" fetchPriority="high" decoding="async" />
               <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent"></div>
               <div className="absolute bottom-6 left-6">
                 <span className="bg-linear-to-r from-[#F59E0B] to-[#EF4444] px-3 py-1 rounded-full text-white text-sm font-medium">

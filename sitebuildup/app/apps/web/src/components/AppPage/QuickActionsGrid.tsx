@@ -40,7 +40,7 @@ export function QuickActionsGrid({ quickActions, onActionClick }) {
             </p>
             <ChevronRight
               size={14}
-              className="text-white/40 mt-1 sm:mt-2 group-hover:translate-x-1 transition-transform duration-300 sm:w-4 sm:h-4"
+              className="text-white/60 mt-1 sm:mt-2 group-hover:translate-x-1 transition-transform duration-300 sm:w-4 sm:h-4"
             />
           </button>
         ))}

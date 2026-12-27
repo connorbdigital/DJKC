@@ -204,7 +204,7 @@ export default function InteractivePricingCalculator() {
               {svc.name}
             </div>
             {svc.monthly && (
-              <div className="text-white/40 text-xs text-center">/month</div>
+              <div className="text-white/60 text-xs text-center">/month</div>
             )}
           </button>
         ))}
@@ -344,7 +344,7 @@ export default function InteractivePricingCalculator() {
                 £{totalPrice.toLocaleString()}
               </div>
               {service?.monthly && (
-                <div className="text-white/40 text-sm">
+                <div className="text-white/60 text-sm">
                   /month, billed monthly
                 </div>
               )}
@@ -374,7 +374,7 @@ export default function InteractivePricingCalculator() {
               Book Free Consultation <ArrowRight className="w-5 h-5" />
             </a>
 
-            <p className="text-white/40 text-xs text-center">
+            <p className="text-white/60 text-xs text-center">
               No commitment required • Get a detailed proposal
             </p>
           </div>

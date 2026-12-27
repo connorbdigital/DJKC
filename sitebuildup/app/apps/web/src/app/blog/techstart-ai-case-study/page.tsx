@@ -70,7 +70,7 @@ export default function TechStartCaseStudyPage() {
             TechStart UK went from £42k to £127k monthly revenue in 6 months.
             Here's exactly what we did — and what you can learn from it.
           </p>
-          <div className="flex flex-wrap gap-6 text-sm text-white/40">
+          <div className="flex flex-wrap gap-6 text-sm text-white/60">
             <span className="flex items-center gap-2">
               <User className="w-4 h-4" /> SiteBuildUp Team
             </span>
@@ -95,7 +95,7 @@ export default function TechStartCaseStudyPage() {
                 {change}
               </div>
               <div className="text-white text-xs font-bold mb-2">{metric}</div>
-              <div className="text-white/30 text-xs">
+              <div className="text-white/60 text-xs">
                 {before} → {after}
               </div>
             </div>

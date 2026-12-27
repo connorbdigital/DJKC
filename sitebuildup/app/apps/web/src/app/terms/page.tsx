@@ -1,6 +1,7 @@
 // @ts-nocheck
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { BUSINESS } from "@/data/business";
 
 export default function TermsOfService() {
   return (
@@ -109,12 +110,36 @@ export default function TermsOfService() {
                 agreements. General terms include:
               </p>
               <ul className="list-disc list-inside text-white/80 space-y-2">
-                <li>Deposits may be required before project commencement</li>
+                <li>{BUSINESS.paymentSchedule}</li>
                 <li>Invoices are due within 30 days unless otherwise agreed</li>
                 <li>Late payments may incur additional fees</li>
                 <li>Work may be suspended for overdue accounts</li>
                 <li>All prices are exclusive of applicable taxes</li>
               </ul>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-bold mb-4 text-[#9333EA]">
+              Cancellation and refunds
+            </h2>
+            <p className="text-white/80 leading-relaxed">
+              {BUSINESS.cancellation}
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-bold mb-4 text-[#9333EA]">
+              If we deliver late
+            </h2>
+            <div className="space-y-4">
+              <p className="text-white/80 leading-relaxed">
+                {BUSINESS.guarantee}
+              </p>
+              <p className="text-white/80 leading-relaxed">
+                {BUSINESS.liabilityCap} These terms are governed by the law of{" "}
+                {BUSINESS.governingLaw}.
+              </p>
             </div>
           </section>
 

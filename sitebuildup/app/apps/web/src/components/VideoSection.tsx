@@ -25,8 +25,7 @@ export default function VideoSection({
               <img
                 src={thumbnail}
                 alt={title}
-                className="w-full h-full object-cover"
-              />
+                className="w-full h-full object-cover" loading="lazy" decoding="async" />
             ) : (
               <div className="text-center p-8">
                 <h3 className="text-3xl font-black text-white mb-2">{title}</h3>

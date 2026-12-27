@@ -315,14 +315,14 @@ export default function AdminDashboard() {
                         <p className="text-white/80 text-sm">
                           {activity.description}
                         </p>
-                        <p className="text-white/40 text-xs mt-1">
+                        <p className="text-white/60 text-xs mt-1">
                           {new Date(activity.created_at).toLocaleString()}
                         </p>
                       </div>
                     </div>
                   ))
                 ) : (
-                  <p className="text-white/40 text-sm">No recent activity</p>
+                  <p className="text-white/60 text-sm">No recent activity</p>
                 )}
               </div>
             </div>
@@ -355,7 +355,7 @@ export default function AdminDashboard() {
                     </div>
                   ))
                 ) : (
-                  <p className="text-white/40 text-sm">No upcoming bookings</p>
+                  <p className="text-white/60 text-sm">No upcoming bookings</p>
                 )}
               </div>
               <a

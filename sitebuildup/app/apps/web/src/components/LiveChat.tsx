@@ -222,7 +222,7 @@ export default function LiveChat() {
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyPress={(e) => e.key === "Enter" && handleSend()}
                     placeholder="Type your message..."
-                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-hidden focus:border-[#9333EA] transition-colors text-sm"
+                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/60 focus:outline-hidden focus:border-[#9333EA] transition-colors text-sm"
                   />
                   <button
                     onClick={handleSend}
@@ -231,7 +231,7 @@ export default function LiveChat() {
                     <Send className="w-5 h-5" />
                   </button>
                 </div>
-                <p className="text-white/40 text-xs mt-2">
+                <p className="text-white/60 text-xs mt-2">
                   Avg. response time: &lt;2 minutes
                 </p>
               </div>

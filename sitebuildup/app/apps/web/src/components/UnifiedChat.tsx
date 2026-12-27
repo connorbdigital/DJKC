@@ -136,7 +136,7 @@ function AIChatTab() {
             >
               <p className="leading-relaxed">{msg.content}</p>
               <p
-                className={`text-[10px] mt-1 ${msg.role === "user" ? "text-white/60 text-right" : "text-white/40"}`}
+                className={`text-[10px] mt-1 ${msg.role === "user" ? "text-white/60 text-right" : "text-white/60"}`}
               >
                 {formatTime(msg.timestamp)}
               </p>
@@ -208,7 +208,7 @@ function AIChatTab() {
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask anything..."
           disabled={isLoading}
-          className="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-white/40 focus:outline-hidden focus:border-[#9333EA] transition-colors"
+          className="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-white/60 focus:outline-hidden focus:border-[#9333EA] transition-colors"
         />
         <button
           type="submit"
@@ -398,7 +398,7 @@ function LiveChatTab() {
                 value={visitorName}
                 onChange={(e) => setVisitorName(e.target.value)}
                 placeholder="e.g. John Smith"
-                className="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-white/40 focus:outline-hidden focus:border-green-500 transition-colors"
+                className="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-white/60 focus:outline-hidden focus:border-green-500 transition-colors"
               />
             </div>
             <div>
@@ -410,7 +410,7 @@ function LiveChatTab() {
                 value={visitorEmail}
                 onChange={(e) => setVisitorEmail(e.target.value)}
                 placeholder="your@email.com"
-                className="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-white/40 focus:outline-hidden focus:border-green-500 transition-colors"
+                className="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-white/60 focus:outline-hidden focus:border-green-500 transition-colors"
               />
             </div>
             <button
@@ -424,7 +424,7 @@ function LiveChatTab() {
           </div>
 
           <div className="border-t border-white/10 pt-4 space-y-2">
-            <p className="text-white/40 text-xs text-center mb-2">
+            <p className="text-white/60 text-xs text-center mb-2">
               Or reach us directly
             </p>
             <a
@@ -481,7 +481,7 @@ function LiveChatTab() {
               )}
               <p className="leading-relaxed">{msg.content}</p>
               <p
-                className={`text-[10px] mt-1 ${msg.sender_type === "visitor" ? "text-white/60 text-right" : "text-white/40"}`}
+                className={`text-[10px] mt-1 ${msg.sender_type === "visitor" ? "text-white/60 text-right" : "text-white/60"}`}
               >
                 {formatTime(msg.created_at)}
               </p>
@@ -502,7 +502,7 @@ function LiveChatTab() {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSend()}
           placeholder="Type your message..."
-          className="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-white/40 focus:outline-hidden focus:border-green-500 transition-colors"
+          className="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-white/60 focus:outline-hidden focus:border-green-500 transition-colors"
         />
         <button
           onClick={handleSend}

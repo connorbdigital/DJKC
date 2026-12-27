@@ -133,18 +133,18 @@ export default function AdminProjects() {
         {/* Filters */}
         <div className="flex flex-col md:flex-row gap-4 mb-8">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40 w-5 h-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60 w-5 h-5" />
             <input
               type="text"
               placeholder="Search projects..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-hidden focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+              className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/60 focus:outline-hidden focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
             />
           </div>
           <div className="flex items-center space-x-4">
             <div className="relative">
-              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40 w-5 h-5" />
+              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60 w-5 h-5" />
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
@@ -163,9 +163,9 @@ export default function AdminProjects() {
         {/* Projects Grid */}
         {filteredProjects.length === 0 ? (
           <div className="text-center py-16">
-            <FolderOpen className="w-16 h-16 text-white/20 mx-auto mb-4" />
+            <FolderOpen className="w-16 h-16 text-white/60 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-white/60 mb-2">No projects found</h3>
-            <p className="text-white/40 mb-6">Get started by creating your first project</p>
+            <p className="text-white/60 mb-6">Get started by creating your first project</p>
             <button
               onClick={() => setShowCreateModal(true)}
               className="bg-[#050510] text-white px-6 py-3 rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-200"

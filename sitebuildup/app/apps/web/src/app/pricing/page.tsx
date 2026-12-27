@@ -141,12 +141,12 @@ function PriceCard({ pkg, onSelect }) {
             <span className="text-white/50 text-sm">{pkg.priceNote}</span>
           </div>
           {pkg.timeline && (
-            <p className="text-white/40 text-xs mt-1">
+            <p className="text-white/60 text-xs mt-1">
               ⏱ Delivery: {pkg.timeline}
             </p>
           )}
           {pkg.commitment && (
-            <p className="text-white/40 text-xs mt-1">📅 {pkg.commitment}</p>
+            <p className="text-white/60 text-xs mt-1">📅 {pkg.commitment}</p>
           )}
           {pkg.results && (
             <div className="mt-2 inline-flex items-center gap-1.5 bg-green-500/10 border border-green-500/20 text-green-400 text-xs px-2.5 py-1 rounded-full font-medium">
@@ -175,7 +175,7 @@ function PriceCard({ pkg, onSelect }) {
             pkg.notIncluded.map((f) => (
               <div
                 key={f}
-                className="flex items-start gap-2 text-sm text-white/30"
+                className="flex items-start gap-2 text-sm text-white/60"
               >
                 <X size={14} className="shrink-0 mt-0.5" />
                 <span>{f}</span>
@@ -329,7 +329,7 @@ export default function PricingPage() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                     billingType === b.id
                       ? "bg-white/20 text-white"
-                      : "text-white/40 hover:text-white"
+                      : "text-white/60 hover:text-white"
                   }`}
                 >
                   {b.label}
@@ -375,7 +375,7 @@ export default function PricingPage() {
                       <div className="text-4xl font-black text-white">
                         {formatPrice(bundle.bundlePrice)}
                       </div>
-                      <div className="text-white/30 text-xs line-through mb-1">
+                      <div className="text-white/60 text-xs line-through mb-1">
                         {formatPrice(bundle.originalPrice)}
                       </div>
                     </div>
@@ -396,7 +396,7 @@ export default function PricingPage() {
                         </li>
                       ))}
                     </ul>
-                    <p className="text-white/30 text-xs mb-4">
+                    <p className="text-white/60 text-xs mb-4">
                       ⏱ {bundle.deliveryWeeks} weeks delivery
                     </p>
                     <a
@@ -575,12 +575,12 @@ export default function PricingPage() {
                             <span className="text-4xl font-black text-white">
                               {displayPrice}
                             </span>
-                            <span className="text-white/40 text-sm">
+                            <span className="text-white/60 text-sm">
                               {tier.priceNote}
                             </span>
                           </div>
                           {tier.timeline && (
-                            <p className="text-white/40 text-xs mb-3">
+                            <p className="text-white/60 text-xs mb-3">
                               ⏱ {tier.timeline}
                             </p>
                           )}
@@ -718,7 +718,7 @@ function FAQItem({ q, a }) {
         {open ? (
           <ChevronUp size={18} className="text-[#9333EA] shrink-0" />
         ) : (
-          <ChevronDown size={18} className="text-white/40 shrink-0" />
+          <ChevronDown size={18} className="text-white/60 shrink-0" />
         )}
       </button>
       {open && (

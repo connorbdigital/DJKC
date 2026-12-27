@@ -465,7 +465,7 @@ function TasksTab({ tasks }) {
       {tasks.length === 0 ? (
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-lg p-6">
           <div className="text-center py-12">
-            <CheckCircle className="w-12 h-12 text-white/30 mx-auto mb-4" />
+            <CheckCircle className="w-12 h-12 text-white/60 mx-auto mb-4" />
             <p className="text-white/70">No tasks found for this project</p>
           </div>
         </div>
@@ -548,7 +548,7 @@ function FilesTab({ project }) {
 
       <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-lg p-6">
         <div className="text-center py-12">
-          <FileText className="w-12 h-12 text-white/30 mx-auto mb-4" />
+          <FileText className="w-12 h-12 text-white/60 mx-auto mb-4" />
           <p className="text-white/70">File sharing feature coming soon</p>
           <p className="text-white/50 text-sm mt-2">
             Project files and documents will be available here

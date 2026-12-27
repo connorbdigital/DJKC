@@ -19,8 +19,7 @@ export default function CaseStudyCard({ study }) {
           <img
             src={study.logo}
             alt={study.clientName}
-            className="w-16 h-16 rounded-lg object-cover"
-          />
+            className="w-16 h-16 rounded-lg object-cover" loading="lazy" decoding="async" />
         )}
       </div>
 

@@ -74,7 +74,7 @@ function DownloadGate({ resource, onClose, onProceed }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
+            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
           />
           <input
             type="email"
@@ -82,7 +82,7 @@ function DownloadGate({ resource, onClose, onProceed }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
+            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
           />
           {error && <p className="text-red-400 text-sm">{error}</p>}
           <button
@@ -92,7 +92,7 @@ function DownloadGate({ resource, onClose, onProceed }) {
           >
             {loading ? "Getting your copy..." : "Get Free Access →"}
           </button>
-          <p className="text-white/30 text-xs text-center">
+          <p className="text-white/60 text-xs text-center">
             No spam. Unsubscribe any time.
           </p>
         </form>
@@ -305,14 +305,14 @@ export default function ResourcesPage() {
             <div className="max-w-md mx-auto relative">
               <Search
                 size={20}
-                className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white/40"
+                className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white/60"
               />
               <input
                 type="text"
                 placeholder="Search resources..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-hidden focus:ring-2 focus:ring-[#9333EA] focus:border-transparent backdrop-blur-xl"
+                className="w-full pl-12 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-hidden focus:ring-2 focus:ring-[#9333EA] focus:border-transparent backdrop-blur-xl"
               />
             </div>
           </div>
@@ -337,8 +337,7 @@ export default function ResourcesPage() {
                     <img
                       src={resource.image}
                       alt={resource.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
                   </div>
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-3">
@@ -412,7 +411,7 @@ export default function ResourcesPage() {
           <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8 flex items-center gap-3">
             <span className="w-2 h-2 bg-linear-to-r from-[#9333EA] to-[#4F46E5] rounded-full"></span>
             All Resources
-            <span className="ml-1 text-white/40 text-lg">
+            <span className="ml-1 text-white/60 text-lg">
               ({filteredResources.length})
             </span>
           </h2>
@@ -426,8 +425,7 @@ export default function ResourcesPage() {
                   <img
                     src={resource.image}
                     alt={resource.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
                 </div>
                 <div className="p-4 flex flex-col flex-1">
                   <div className="flex items-center justify-between mb-3">
@@ -475,7 +473,7 @@ export default function ResourcesPage() {
           {filteredResources.length === 0 && (
             <div className="text-center py-12">
               <div className="w-24 h-24 mx-auto mb-4 bg-white/10 rounded-full flex items-center justify-center">
-                <Search size={32} className="text-white/40" />
+                <Search size={32} className="text-white/60" />
               </div>
               <h3 className="text-xl font-bold text-white mb-2">
                 No resources found

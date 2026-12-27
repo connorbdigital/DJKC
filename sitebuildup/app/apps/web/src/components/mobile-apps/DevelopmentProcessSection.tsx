@@ -58,7 +58,7 @@ export default function DevelopmentProcessSection({ developmentProcess }) {
 
               {index < developmentProcess.length - 1 && (
                 <div className="hidden lg:block absolute top-1/2 -right-3 transform -translate-y-1/2">
-                  <ArrowRight size={20} className="text-white/40" />
+                  <ArrowRight size={20} className="text-white/60" />
                 </div>
               )}
             </div>

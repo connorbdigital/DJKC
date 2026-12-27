@@ -439,7 +439,7 @@ export default function PricingBrochure() {
           <p className="text-xl text-white/70 mb-4 max-w-xl mx-auto">
             Enterprise-grade digital solutions for ambitious UK businesses.
           </p>
-          <p className="text-sm text-white/40 mb-12 uppercase tracking-widest">
+          <p className="text-sm text-white/60 mb-12 uppercase tracking-widest">
             2026 Edition · All prices in GBP · sitebuildup.co.uk
           </p>
 
@@ -736,7 +736,7 @@ export default function PricingBrochure() {
                   ))}
                 </ul>
                 <div className="border-t border-white/10 pt-5">
-                  <div className="text-white/40 text-sm line-through mb-0.5">
+                  <div className="text-white/60 text-sm line-through mb-0.5">
                     Was {b.was}
                   </div>
                   <div className="text-white font-black text-3xl">
@@ -920,7 +920,7 @@ export default function PricingBrochure() {
             </a>
           </div>
 
-          <div className="border-t border-white/10 pt-8 flex flex-wrap justify-between items-center gap-4 text-white/30 text-sm">
+          <div className="border-t border-white/10 pt-8 flex flex-wrap justify-between items-center gap-4 text-white/60 text-sm">
             <span>
               © {COMPANY.year} {COMPANY.name}. All rights reserved.
             </span>

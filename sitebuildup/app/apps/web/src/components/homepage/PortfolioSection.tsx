@@ -128,8 +128,7 @@ export default function PortfolioSection() {
                 <img
                   src={study.image}
                   alt={study.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-linear-to-t from-[#050510] to-transparent"></div>
                 <div className="absolute top-4 left-4">
                   <span className="bg-[#9333EA] text-white px-3 py-1 rounded-full text-xs font-bold">

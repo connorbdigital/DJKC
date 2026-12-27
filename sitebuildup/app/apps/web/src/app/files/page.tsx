@@ -237,13 +237,13 @@ export default function FilesPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
             {/* Search */}
             <div className="relative">
-              <Search size={16} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40" />
+              <Search size={16} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60" />
               <input
                 type="text"
                 placeholder="Search files..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2 text-white placeholder-white/40 focus:outline-hidden focus:border-[#9333EA] transition-colors"
+                className="w-full bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2 text-white placeholder-white/60 focus:outline-hidden focus:border-[#9333EA] transition-colors"
               />
             </div>
 
@@ -343,7 +343,7 @@ export default function FilesPage() {
             </div>
           ) : files.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-64 text-center">
-              <Upload size={48} className="text-white/40 mb-4" />
+              <Upload size={48} className="text-white/60 mb-4" />
               <h3 className="text-xl font-semibold text-white mb-2">No files found</h3>
               <p className="text-white/60 mb-4">
                 {searchTerm || selectedFileType !== 'all' || selectedProject
@@ -393,8 +393,7 @@ export default function FilesPage() {
                           <img
                             src={file.file_url}
                             alt={file.original_name}
-                            className="w-full h-full object-cover rounded-lg"
-                          />
+                            className="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async" />
                         ) : (
                           getFileIcon(file.file_type, file.mime_type)
                         )}
@@ -416,12 +415,12 @@ export default function FilesPage() {
                           )}</span>
                         </div>
 
-                        <div className="flex items-center space-x-2 text-xs text-white/40">
+                        <div className="flex items-center space-x-2 text-xs text-white/60">
                           <User size={12} />
                           <span className="truncate">{file.uploaded_by_name}</span>
                         </div>
 
-                        <div className="flex items-center space-x-2 text-xs text-white/40">
+                        <div className="flex items-center space-x-2 text-xs text-white/60">
                           <Calendar size={12} />
                           <span>{formatDate(file.created_at)}</span>
                         </div>
@@ -674,7 +673,7 @@ function UploadModal({ onClose, onUpload, selectedProject, projects, isLoading }
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-white/40 resize-none"
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-white/60 resize-none"
               rows={3}
               placeholder="Add a description for these files..."
             />
@@ -795,8 +794,7 @@ function FileDetailsModal({ file, onClose, onDelete }) {
                 <img
                   src={file.file_url}
                   alt={file.original_name}
-                  className="max-w-full max-h-full object-contain rounded-lg"
-                />
+                  className="max-w-full max-h-full object-contain rounded-lg" loading="lazy" decoding="async" />
               ) : file.file_type === 'video' ? (
                 <video
                   src={file.file_url}
@@ -813,7 +811,7 @@ function FileDetailsModal({ file, onClose, onDelete }) {
                 />
               ) : (
                 <div className="text-center">
-                  <File size={64} className="text-white/40 mx-auto mb-4" />
+                  <File size={64} className="text-white/60 mx-auto mb-4" />
                   <p className="text-white/60 mb-4">Preview not available</p>
                   <a
                     href={file.file_url}
@@ -941,7 +939,7 @@ function FileDetailsModal({ file, onClose, onDelete }) {
                           commentType === 'rejection' ? 'Please make the following changes...' :
                           'Add your comment...'
                         }
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-white/40 resize-none text-sm"
+                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-white/60 resize-none text-sm"
                         rows={3}
                       />
                     </div>
@@ -986,7 +984,7 @@ function FileDetailsModal({ file, onClose, onDelete }) {
                               {comment.comment_type}
                             </span>
                           </div>
-                          <span className="text-white/40 text-xs">{formatDate(comment.created_at)}</span>
+                          <span className="text-white/60 text-xs">{formatDate(comment.created_at)}</span>
                         </div>
                         <p className="text-white/80 text-sm">{comment.comment}</p>
                       </div>

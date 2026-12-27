@@ -193,7 +193,7 @@ export default function AdminLeadsPage() {
             >
               ← Admin
             </a>
-            <span className="text-white/30">/</span>
+            <span className="text-white/60">/</span>
             <div className="flex items-center gap-2">
               <Mail className="text-purple-400" size={20} />
               <h1 className="text-xl font-bold text-white">
@@ -275,7 +275,7 @@ export default function AdminLeadsPage() {
             <div className="flex flex-wrap gap-3 mb-5">
               <div className="relative flex-1 min-w-[180px]">
                 <Search
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60"
                   size={15}
                 />
                 <input
@@ -286,7 +286,7 @@ export default function AdminLeadsPage() {
                     setSearch(e.target.value);
                     setPage(1);
                   }}
-                  className="w-full pl-9 pr-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-hidden focus:border-purple-500 text-sm"
+                  className="w-full pl-9 pr-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-hidden focus:border-purple-500 text-sm"
                 />
               </div>
               <select
@@ -324,8 +324,8 @@ export default function AdminLeadsPage() {
                 </div>
               ) : filteredLeads.length === 0 ? (
                 <div className="text-center py-16">
-                  <Mail size={36} className="text-white/20 mx-auto mb-3" />
-                  <p className="text-white/40">No leads found</p>
+                  <Mail size={36} className="text-white/60 mx-auto mb-3" />
+                  <p className="text-white/60">No leads found</p>
                 </div>
               ) : (
                 <div className="overflow-x-auto">
@@ -342,7 +342,7 @@ export default function AdminLeadsPage() {
                         ].map((h) => (
                           <th
                             key={h}
-                            className="text-left text-white/40 text-xs font-semibold px-4 py-3 uppercase tracking-wider"
+                            className="text-left text-white/60 text-xs font-semibold px-4 py-3 uppercase tracking-wider"
                           >
                             {h}
                           </th>
@@ -364,7 +364,7 @@ export default function AdminLeadsPage() {
                               {lead.email}
                             </p>
                             {lead.company && (
-                              <p className="text-white/30 text-xs flex items-center gap-1 mt-0.5">
+                              <p className="text-white/60 text-xs flex items-center gap-1 mt-0.5">
                                 <Building size={10} />
                                 {lead.company}
                               </p>
@@ -387,7 +387,7 @@ export default function AdminLeadsPage() {
                               {lead.status}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-white/40 text-xs">
+                          <td className="px-4 py-3 text-white/60 text-xs">
                             {new Date(lead.created_at).toLocaleDateString(
                               "en-GB",
                             )}
@@ -434,7 +434,7 @@ export default function AdminLeadsPage() {
               {/* Pagination */}
               {pagination.totalPages > 1 && (
                 <div className="flex items-center justify-between px-4 py-3 border-t border-white/10">
-                  <p className="text-white/40 text-sm">
+                  <p className="text-white/60 text-sm">
                     Page {page} of {pagination.totalPages}
                   </p>
                   <div className="flex gap-2">
@@ -470,7 +470,7 @@ export default function AdminLeadsPage() {
                   </h3>
                   <button
                     onClick={() => setSelectedLead(null)}
-                    className="p-1 hover:bg-white/10 rounded-lg text-white/40 hover:text-white transition-all"
+                    className="p-1 hover:bg-white/10 rounded-lg text-white/60 hover:text-white transition-all"
                   >
                     <X size={14} />
                   </button>
@@ -503,13 +503,13 @@ export default function AdminLeadsPage() {
                     },
                   ].map((item) => (
                     <div key={item.label}>
-                      <p className="text-white/40 text-xs">{item.label}</p>
+                      <p className="text-white/60 text-xs">{item.label}</p>
                       <p className="text-white font-medium">{item.v}</p>
                     </div>
                   ))}
                   {selectedLead.message && (
                     <div>
-                      <p className="text-white/40 text-xs">Message</p>
+                      <p className="text-white/60 text-xs">Message</p>
                       <p className="text-white/70 leading-relaxed text-xs">
                         {selectedLead.message}
                       </p>
@@ -519,7 +519,7 @@ export default function AdminLeadsPage() {
 
                 {/* Status Buttons */}
                 <div className="mb-5">
-                  <p className="text-white/40 text-xs mb-2">Update Status</p>
+                  <p className="text-white/60 text-xs mb-2">Update Status</p>
                   <div className="grid grid-cols-2 gap-1.5">
                     {["pending", "contacted", "converted", "declined"].map(
                       (s) => (

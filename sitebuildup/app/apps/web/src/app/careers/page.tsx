@@ -293,7 +293,7 @@ export default function CareersPage() {
                         </div>
                       </div>
                     </div>
-                    <ChevronRight className="w-6 h-6 text-white/40 group-hover:text-[#9333EA] group-hover:translate-x-1 transition-all" />
+                    <ChevronRight className="w-6 h-6 text-white/60 group-hover:text-[#9333EA] group-hover:translate-x-1 transition-all" />
                   </div>
                   <p className="text-white/70">{job.description}</p>
                 </div>
@@ -371,7 +371,7 @@ export default function CareersPage() {
                     <input
                       type="text"
                       required
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-hidden focus:border-[#9333EA]"
+                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/60 focus:outline-hidden focus:border-[#9333EA]"
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
                       }
@@ -384,7 +384,7 @@ export default function CareersPage() {
                     <input
                       type="email"
                       required
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-hidden focus:border-[#9333EA]"
+                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/60 focus:outline-hidden focus:border-[#9333EA]"
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
@@ -408,7 +408,7 @@ export default function CareersPage() {
                     <textarea
                       rows={4}
                       required
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-hidden focus:border-[#9333EA]"
+                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/60 focus:outline-hidden focus:border-[#9333EA]"
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }

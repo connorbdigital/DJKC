@@ -391,7 +391,7 @@ export default function BundleBuilderPopout() {
             {BUNDLE_DISCOUNTS.map((b) => (
               <div
                 key={b.count}
-                className={`flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg border ${totalSelected >= b.count ? "bg-white/10 border-white/20 text-white" : "border-white/5 text-white/30"}`}
+                className={`flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg border ${totalSelected >= b.count ? "bg-white/10 border-white/20 text-white" : "border-white/5 text-white/60"}`}
               >
                 <Zap className="w-3 h-3" />
                 {b.label}: {Math.round(b.discount * 100)}% off
@@ -481,7 +481,7 @@ export default function BundleBuilderPopout() {
           {/* Summary footer */}
           <div className="shrink-0 border-t border-white/10 p-5 space-y-3">
             {totalSelected === 0 ? (
-              <p className="text-white/40 text-sm text-center py-2">
+              <p className="text-white/60 text-sm text-center py-2">
                 Select at least one service above to see your price
               </p>
             ) : (
@@ -517,7 +517,7 @@ export default function BundleBuilderPopout() {
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
-                <div className="flex items-center justify-center gap-4 text-xs text-white/30">
+                <div className="flex items-center justify-center gap-4 text-xs text-white/60">
                   <span className="flex items-center gap-1">
                     <Shield className="w-3 h-3" />
                     30-day guarantee
@@ -536,7 +536,7 @@ export default function BundleBuilderPopout() {
 
             <a
               href="/bundle-builder"
-              className="block text-center text-xs text-white/40 hover:text-white/60 transition-colors"
+              className="block text-center text-xs text-white/60 hover:text-white/60 transition-colors"
             >
               Open full bundle builder →
             </a>
