@@ -25,13 +25,19 @@ import { Gate } from "./components/Gate";
 
 
 import type { Command } from "./palette";
-import { PROJECTS, buildAtlas } from "./atlas";
-import { Everything } from "./components/Everything";
-import { menuLine, studioEverything } from "./everything";
+import { PROJECTS } from "./atlas";
+import type { Entry } from "./everything";
 import { describeSplit, readSplit, splitLabel, splitLayout, splitTitle, writeSplit } from "./splitView";
 /* three.js is ~700kB; nobody pays for it until they ask for the space. */
 const Atlas = lazy(() => import("./components/Atlas").then((module) => ({ default: module.Atlas })));
 const City = lazy(() => import("./components/City"));
+const Everything = lazy(() => import("./components/Everything").then((module) => ({ default: module.Everything })));
+
+/* Warm the Atlas chunk on hover, focus or idle, so opening the space is a
+   paint rather than a download. three.js rides in that chunk. */
+const preloadAtlas = (): void => {
+  void import("./components/Atlas").catch(() => undefined);
+};
 
 const Deploys = lazy(() => import("./components/Deploys").then((module) => ({ default: module.Deploys })));
 
@@ -294,10 +300,30 @@ export function App() {
   const [preview, setPreview] = useState(false);
   /* Everything in the Studio: the full index overlay (tabs, rooms, projects,
      parts, documents) — the counterpart to the Atlas's own Everything list.
-     The atlas data is built on first open, so a closed menu costs nothing. */
+     The atlas data and the overlay load on first open, so a closed menu
+     costs nothing in the first paint. */
   const [everythingOpen, setEverythingOpen] = useState(false);
-  const [everythingAtlas, setEverythingAtlas] = useState<ReturnType<typeof buildAtlas> | null>(null);
-  const everythingEntries = everythingAtlas ? studioEverything(everythingAtlas) : [];
+  const [everythingEntries, setEverythingEntries] = useState<Entry[]>([]);
+  const [everythingNote, setEverythingNote] = useState("");
+  const openEverything = (): void => {
+    void (async () => {
+      const [{ buildAtlas }, { studioEverything, menuLine }] = await Promise.all([
+        import("./atlas"),
+        import("./everything"),
+      ]);
+      const entries = studioEverything(buildAtlas());
+      setEverythingEntries(entries);
+      setEverythingNote(menuLine(entries));
+      setEverythingOpen(true);
+    })();
+  };
+
+  /* Warm the 3D chunk shortly after first paint: by the time a visitor asks
+     for the space, it is already here. */
+  useEffect(() => {
+    const timer = window.setTimeout(preloadAtlas, 2500);
+    return () => window.clearTimeout(timer);
+  }, []);
   /* The Studio is not the gate. The Atlas, the shelf and the notes need no key,
      so a visit without one lands in the Studio on a tab that works, and the
      repository tabs ask for the key when — and only when — you reach them. */
@@ -593,10 +619,7 @@ export function App() {
             className="btn ghost everything-open"
             type="button"
             aria-expanded={everythingOpen}
-            onClick={() => {
-              setEverythingAtlas((atlas) => atlas ?? buildAtlas());
-              setEverythingOpen(true);
-            }}
+            onClick={openEverything}
             title="Everything in the Studio: every tab, room, project, part and document"
           >
             ☰ Everything
@@ -609,6 +632,8 @@ export function App() {
           <a
             className="btn ghost space-door"
             href="#atlas"
+            onPointerEnter={preloadAtlas}
+            onFocus={preloadAtlas}
             onClick={() => {
               if (tab !== "atlas") setReturnTab(tab);
               setTab("atlas");
@@ -651,9 +676,10 @@ export function App() {
       </header>
 
       {everythingOpen && (
+        <Suspense fallback={null}>
         <Everything
           title="Everything in the Studio"
-          note={menuLine(everythingEntries)}
+          note={everythingNote}
           entries={everythingEntries}
           onClose={() => setEverythingOpen(false)}
           onChoose={(entry) => {
@@ -666,6 +692,7 @@ export function App() {
             window.open(entry.href, "_blank", "noopener");
           }}
         />
+        </Suspense>
       )}
 
       <nav className="tabs" aria-label="Studio sections">
@@ -674,6 +701,8 @@ export function App() {
             key={entry.id}
             className={`tab${tab === entry.id ? " is-on" : ""}`}
             aria-current={tab === entry.id ? "page" : undefined}
+            onPointerEnter={() => { if (entry.id === "atlas") preloadAtlas(); }}
+            onFocus={() => { if (entry.id === "atlas") preloadAtlas(); }}
             onClick={() => {
               if (tab !== "atlas") setReturnTab(tab);
               setTab(entry.id);
