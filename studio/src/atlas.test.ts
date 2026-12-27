@@ -64,7 +64,9 @@ describe("the space", () => {
     expect(atlas.nodes.filter((node) => node.kind === "template")).toHaveLength(
       SITE_TEMPLATES.length + templatesFromRepos().templates.length,
     );
-    expect(atlas.nodes.filter((node) => node.kind === "page")).toHaveLength(STUDIO_PAGES.length);
+    expect(atlas.nodes.filter((node) => node.kind === "page")).toHaveLength(
+      STUDIO_PAGES.length + PROJECTS.reduce((sum, project) => sum + (project.pages?.length ?? 0), 0),
+    );
     expect(atlas.nodes.length).toBe(
       CAPABILITIES.length +
         PACKS.length +
@@ -82,7 +84,8 @@ describe("the space", () => {
         PROJECTS.length +
         SITE_TEMPLATES.length +
         templatesFromRepos().templates.length +
-        STUDIO_PAGES.length
+        STUDIO_PAGES.length +
+        PROJECTS.reduce((sum, project) => sum + (project.pages?.length ?? 0), 0)
     );
   });
 

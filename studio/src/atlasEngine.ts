@@ -575,25 +575,26 @@ function chalkboardTexture(board: Chalkboard) {
   return texture;
 }
 
-/** The heat a kind keeps in the sky. Projects are stars; everything else is a
- * marker that happens to glow a little, so the eye lands on the five doors. */
+/** The heat a kind keeps in the sky. Everything glows like a star again —
+ * projects brightest, then sites, apps and pages — so the sky reads as a sky
+ * and the eye still lands on the doors first. */
 function kindHeatFor(kind: AtlasNode["kind"]): number {
   switch (kind) {
     case "project":
       return 1;
     case "site":
     case "app":
-      return 0.55;
+      return 0.85;
+    case "page":
+      return 0.8;
     case "pack":
     case "template":
-      return 0.42;
+      return 0.6;
     case "capability":
     case "room":
-      return 0.4;
-    case "page":
-      return 0.36;
+      return 0.55;
     default:
-      return 0.3;
+      return 0.45;
   }
 }
 
