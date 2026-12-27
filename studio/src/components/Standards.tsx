@@ -11,7 +11,7 @@ import {
   type StandardState,
 } from "../siteStandards";
 
-const STATE_CLASS: Record<StandardState, string> = { yes: "is-yes", partial: "is-partial", no: "is-no" };
+const STATE_CLASS: Record<StandardState, string> = { yes: "is-yes", partial: "is-partial", no: "is-no", na: "is-na" };
 
 /**
  * The board: every line a site is expected to have, scored for the shop and for
