@@ -24,12 +24,9 @@ try {
 }
 
 async function POST(req) {
-  console.log("\n🚀 ========== CHECKOUT API CALLED ==========");
-
   try {
     // Parse request body
     const body = await req.json();
-    console.log("📦 Request body received:", JSON.stringify(body, null, 2));
 
     // Extract data with fallbacks
     const {
@@ -45,16 +42,6 @@ async function POST(req) {
       tier,
       currency: requestedCurrency,
     } = body;
-
-    console.log("🔍 Extracted data:", {
-      serviceName,
-      price,
-      guestEmail,
-      guestName,
-      hasDescription: !!description,
-      hasFeatures: !!features,
-      hasTier: !!tier,
-    });
 
     // Validate Stripe is initialized
     if (!stripe) {
@@ -113,28 +100,17 @@ async function POST(req) {
       );
     }
 
-    console.log("✅ Validation passed");
-    console.log("💰 Price calculation:", {
-      originalPrice: price,
-      priceInPence: priceInPence,
-      currency: chargeCurrency,
-    });
-
     // Get app URL
     const appUrl =
       process.env.NEXT_PUBLIC_APP_URL ||
       process.env.APP_URL ||
       "https://www.sitebuildup.co.uk";
 
-    console.log("🌐 App URL:", appUrl);
-
     // Build product description
     const productDescription =
       description ||
       `Professional ${serviceName} service` +
         (timeline ? ` - ${timeline}` : "");
-
-    console.log("📝 Product description:", productDescription);
 
     // Create line items
     const lineItems = [
@@ -155,8 +131,6 @@ async function POST(req) {
         quantity: 1,
       },
     ];
-
-    console.log("📋 Line items created:", JSON.stringify(lineItems, null, 2));
 
     // Get authenticated user if available
     const session = await auth();
@@ -197,22 +171,16 @@ async function POST(req) {
       sessionConfig.customer_email = customerEmail;
     }
 
-    console.log("🔨 Creating Stripe checkout session...");
-    console.log("Session config:", JSON.stringify(sessionConfig, null, 2));
-
-    // Create checkout session
+    // Create checkout session. The session config contains customer PII
+    // (email, name) and must never be logged.
     const stripeSession = await stripe.checkout.sessions.create(sessionConfig);
 
-    console.log("✅ SUCCESS! Stripe session created:", {
+    console.log("✅ Stripe checkout session created:", {
       sessionId: stripeSession.id,
-      url: stripeSession.url,
       amount: stripeSession.amount_total,
       currency: stripeSession.currency,
-      customerEmail:
-        stripeSession.customer_email || stripeSession.customer_details?.email,
+      hasCustomer: !!stripeSession.customer_email,
     });
-
-    console.log("========== CHECKOUT API SUCCESS ==========\n");
 
     return Response.json({
       success: true,
@@ -222,13 +190,11 @@ async function POST(req) {
       currency: (stripeSession.currency || "gbp").toUpperCase(),
     });
   } catch (error) {
-    console.error("\n❌ ========== CHECKOUT ERROR ==========");
-    console.error("Error type:", error.type);
-    console.error("Error code:", error.code);
-    console.error("Error message:", error.message);
-    console.error("Full error:", error);
-    console.error("Stack trace:", error.stack);
-    console.error("========================================\n");
+    console.error("❌ Checkout session creation failed:", {
+      type: error.type,
+      code: error.code,
+      message: error.message,
+    });
 
     // Determine error type and return appropriate response
     let errorMessage = "Failed to create checkout session";

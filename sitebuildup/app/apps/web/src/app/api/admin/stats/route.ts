@@ -4,16 +4,80 @@ import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import sql from "@/app/api/utils/sql";
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 
 async function GET() {
   try {
     const session = await auth();
 
-    if (!session?.user?.id) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    const denied = requireAdmin(session);
+    if (denied) return denied;
+
+    // Get all stats in parallel for better performance.
+    // Each query is isolated so one missing table cannot take down the whole
+    // dashboard, but failures are surfaced instead of being silently turned
+    // into zero-valued stats.
+    const queries = [
+      ["totalProjects", sql`SELECT COUNT(*) as count FROM projects`],
+      ["totalTeams", sql`SELECT COUNT(*) as count FROM teams`],
+      [
+        "pendingBookings",
+        sql`SELECT COUNT(*) as count FROM consultation_bookings WHERE status = 'pending'`,
+      ],
+      [
+        "messagesToday",
+        sql`SELECT COUNT(*) as count FROM messages WHERE DATE(created_at) = CURRENT_DATE`,
+      ],
+      [
+        "completedTasks",
+        sql`SELECT COUNT(*) as count FROM tasks WHERE status = 'completed'`,
+      ],
+      ["totalUsers", sql`SELECT COUNT(*) as count FROM auth_users`],
+      [
+        "activeProjects",
+        sql`SELECT COUNT(*) as count FROM projects WHERE status = 'active'`,
+      ],
+      [
+        "revenueThisMonth",
+        sql`SELECT COALESCE(SUM(budget), 0) as revenue FROM projects WHERE EXTRACT(MONTH FROM created_at) = EXTRACT(MONTH FROM CURRENT_DATE) AND EXTRACT(YEAR FROM created_at) = EXTRACT(YEAR FROM CURRENT_DATE)`,
+      ],
+      [
+        "invoiceStats",
+        sql`SELECT
+            COALESCE(SUM(CASE WHEN status = 'paid' THEN total_amount ELSE 0 END), 0) as paid,
+            COALESCE(SUM(CASE WHEN status != 'paid' THEN total_amount ELSE 0 END), 0) as pending
+          FROM invoices`,
+      ],
+    ];
+
+    const settled = await Promise.all(
+      queries.map(async ([name, query]) => {
+        try {
+          const rows = await query;
+          return { name, rows, error: null };
+        } catch (error) {
+          console.error(`Admin stats query "${name}" failed:`, error);
+          return { name, rows: undefined, error };
+        }
+      }),
+    );
+
+    const failures = settled.filter((result) => result.error);
+    if (failures.length === queries.length) {
+      // Every query failed — the database is unreachable or misconfigured.
+      // Return an error instead of a misleading all-zero payload.
+      return Response.json(
+        {
+          error: "Failed to fetch stats",
+          details: failures.map((failure) => failure.name),
+        },
+        { status: 500 },
+      );
     }
 
-    // Get all stats in parallel for better performance
+    const result = Object.fromEntries(
+      settled.map(({ name, rows }) => [name, rows]),
+    );
     const [
       totalProjects,
       totalTeams,
@@ -24,50 +88,17 @@ async function GET() {
       activeProjects,
       revenueThisMonth,
       invoiceStats,
-    ] = await Promise.all([
-      sql`SELECT COUNT(*) as count FROM projects`,
-      sql`SELECT COUNT(*) as count FROM teams`,
-      sql`SELECT COUNT(*) as count FROM consultation_bookings WHERE status = 'pending'`,
-      sql`SELECT COUNT(*) as count FROM messages WHERE DATE(created_at) = CURRENT_DATE`,
-      sql`SELECT COUNT(*) as count FROM tasks WHERE status = 'completed'`,
-      sql`SELECT COUNT(*) as count FROM auth_users`,
-      sql`SELECT COUNT(*) as count FROM projects WHERE status = 'active'`,
-      sql`SELECT COALESCE(SUM(budget), 0) as revenue FROM projects WHERE EXTRACT(MONTH FROM created_at) = EXTRACT(MONTH FROM CURRENT_DATE) AND EXTRACT(YEAR FROM created_at) = EXTRACT(YEAR FROM CURRENT_DATE)`,
-      sql`SELECT 
-          COALESCE(SUM(CASE WHEN status = 'paid' THEN total_amount ELSE 0 END), 0) as paid,
-          COALESCE(SUM(CASE WHEN status != 'paid' THEN total_amount ELSE 0 END), 0) as pending
-        FROM invoices`,
-    ]).catch(async (err) => {
-      console.error("Stats query failed, falling back to basics:", err.message);
-      // Fallback: return safe defaults if any table is missing
-      const safe = async (q, fallback) => {
-        try {
-          const r = await q;
-          return r;
-        } catch {
-          return [{ count: 0, revenue: 0, paid: 0, pending: 0 }];
-        }
-      };
-      return Promise.all([
-        safe(sql`SELECT COUNT(*) as count FROM projects`),
-        safe(sql`SELECT COUNT(*) as count FROM teams`),
-        safe(
-          sql`SELECT COUNT(*) as count FROM consultation_bookings WHERE status = 'pending'`,
-        ),
-        safe(
-          sql`SELECT COUNT(*) as count FROM messages WHERE DATE(created_at) = CURRENT_DATE`,
-        ),
-        safe(
-          sql`SELECT COUNT(*) as count FROM tasks WHERE status = 'completed'`,
-        ),
-        safe(sql`SELECT COUNT(*) as count FROM auth_users`),
-        safe(
-          sql`SELECT COUNT(*) as count FROM projects WHERE status = 'active'`,
-        ),
-        safe(sql`SELECT COALESCE(SUM(budget), 0) as revenue FROM projects`),
-        safe(sql`SELECT 0 as paid, 0 as pending`),
-      ]);
-    });
+    ] = [
+      result.totalProjects ?? [{ count: 0 }],
+      result.totalTeams ?? [{ count: 0 }],
+      result.pendingBookings ?? [{ count: 0 }],
+      result.messagesToday ?? [{ count: 0 }],
+      result.completedTasks ?? [{ count: 0 }],
+      result.totalUsers ?? [{ count: 0 }],
+      result.activeProjects ?? [{ count: 0 }],
+      result.revenueThisMonth ?? [{ revenue: 0 }],
+      result.invoiceStats ?? [{ paid: 0, pending: 0 }],
+    ];
 
     const stats = {
       totalProjects: parseInt(totalProjects[0].count),
@@ -81,6 +112,12 @@ async function GET() {
       revenue: parseFloat(invoiceStats[0]?.paid || 0),
       revenuePending: parseFloat(invoiceStats[0]?.pending || 0),
     };
+
+    if (failures.length > 0) {
+      // Partial failure: report which metrics could not be read.
+      stats.partial = true;
+      stats.unavailable = failures.map((failure) => failure.name);
+    }
 
     return Response.json(stats);
   } catch (error) {

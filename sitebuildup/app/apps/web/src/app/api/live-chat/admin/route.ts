@@ -4,13 +4,14 @@ import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import sql from "@/app/api/utils/sql";
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 
 async function GET(request) {
   try {
+    // Admin-only: exposes every visitor chat session and its messages.
     const session = await auth();
-    if (!session) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status") || "active";
@@ -60,10 +61,10 @@ async function GET(request) {
 
 async function POST(request) {
   try {
+    // Admin-only: lets an operator read and reply to visitor chats.
     const session = await auth();
-    if (!session) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const body = await request.json();
     const { sessionId, content, action } = body;

@@ -4,12 +4,20 @@ import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import sql from "@/app/api/utils/sql";
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 
 async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
     const limit = parseInt(searchParams.get("limit") || "20");
     const status = searchParams.get("status") || "approved";
+    // Only approved reviews are public. Asking for pending/rejected (which is
+    // what the admin dashboard does) requires admin access.
+    if (status !== "approved") {
+      const session = await auth();
+      const denied = requireAdmin(session);
+      if (denied) return denied;
+    }
     const reviews = await sql(
       `SELECT id, client_name, client_company, service_type, rating, review_text, status, created_at
        FROM reviews
@@ -79,8 +87,8 @@ async function POST(request) {
 async function PATCH(request) {
   try {
     const session = await auth();
-    if (!session?.user?.id)
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const { id, status } = await request.json();
     if (!id || !["approved", "rejected", "pending"].includes(status)) {

@@ -1,0 +1,44 @@
+name: Web app CI
+
+# Type-check + unit tests for the sitebuildup web app. The app has a large
+# number of `@ts-nocheck` files (see security review); this gate keeps new
+# code honest and runs the vitest suite.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sitebuildup/app/package.json'
+      - 'sitebuildup/app/yarn.lock'
+      - 'sitebuildup/app/.yarnrc.yml'
+      - 'sitebuildup/app/apps/web/**'
+      - '.github/workflows/web-app-ci.yml'
+  pull_request:
+    paths:
+      - 'sitebuildup/app/package.json'
+      - 'sitebuildup/app/yarn.lock'
+      - 'sitebuildup/app/.yarnrc.yml'
+      - 'sitebuildup/app/apps/web/**'
+      - '.github/workflows/web-app-ci.yml'
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sitebuildup/app/apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: sitebuildup/app/.nvmrc
+          cache: yarn
+          cache-dependency-path: sitebuildup/app/yarn.lock
+      - name: Install dependencies
+        # The checked-in lockfile is not yet being treated as immutable
+        # (see MIGRATION.md, "Run it locally"); respect .yarnrc.yml here and
+        # tighten this to --immutable once the lockfile has been refreshed.
+        run: yarn install
+      - name: Type check
+        run: yarn typecheck
+      - name: Unit tests
+        run: yarn test

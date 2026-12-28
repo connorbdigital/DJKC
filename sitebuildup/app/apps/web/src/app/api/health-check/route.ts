@@ -8,19 +8,17 @@ async function GET() {
     status: "healthy",
     stripe: {
       configured: !!process.env.STRIPE_SECRET_KEY,
-      keyPrefix: process.env.STRIPE_SECRET_KEY?.substring(0, 7) + "...",
-      keyLength: process.env.STRIPE_SECRET_KEY?.length || 0,
       status: process.env.STRIPE_SECRET_KEY ? "ready" : "missing_key",
-      isTestKey: process.env.STRIPE_SECRET_KEY?.startsWith("sk_test_") || false,
-      isLiveKey: process.env.STRIPE_SECRET_KEY?.startsWith("sk_live_") || false,
     },
     database: {
       configured: !!process.env.DATABASE_URL,
       status: process.env.DATABASE_URL ? "ready" : "missing_connection",
     },
     auth: {
-      configured: !!process.env.AUTH_SECRET,
-      status: process.env.AUTH_SECRET ? "ready" : "missing_secret",
+      // Better Auth signs sessions with BETTER_AUTH_SECRET. Never expose any
+      // part of it (prefix, length, mode) — this endpoint is unauthenticated.
+      configured: !!process.env.BETTER_AUTH_SECRET,
+      status: process.env.BETTER_AUTH_SECRET ? "ready" : "missing_secret",
     },
   };
 

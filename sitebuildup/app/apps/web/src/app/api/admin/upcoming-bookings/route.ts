@@ -4,14 +4,14 @@ import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import sql from "@/app/api/utils/sql";
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 
 async function GET() {
   try {
     const session = await auth();
-    
-    if (!session?.user?.id) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
-    }
+
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     // Get upcoming bookings
     const bookings = await sql`

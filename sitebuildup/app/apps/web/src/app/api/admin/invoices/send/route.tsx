@@ -3,17 +3,14 @@
 import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import sql from "@/app/api/utils/sql";
 
 async function POST(request) {
   try {
     const session = await auth();
-    if (!session?.user) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const { invoiceId, senderEmail } = await request.json();
 

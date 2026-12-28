@@ -4,6 +4,7 @@ import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import sql from "@/app/api/utils/sql";
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 
 async function GET(request) {
   try {
@@ -11,11 +12,27 @@ async function GET(request) {
     const includeAll = searchParams.get("all") === "true";
     const slug = searchParams.get("slug");
 
+    // Draft and unpublished posts are admin-only.
+    if (includeAll) {
+      const session = await auth();
+      const denied = requireAdmin(session);
+      if (denied) return denied;
+    }
+
     if (slug) {
       const rows =
         await sql`SELECT * FROM blog_posts WHERE slug = ${slug} LIMIT 1`;
       if (!rows[0])
         return Response.json({ error: "Not found" }, { status: 404 });
+
+      // A slug must not expose drafts or other unpublished posts publicly.
+      if (rows[0].status !== "published") {
+        const session = await auth();
+        const denied = requireAdmin(session);
+        if (denied)
+          return Response.json({ error: "Not found" }, { status: 404 });
+      }
+
       return Response.json({ post: rows[0] });
     }
 
@@ -36,8 +53,8 @@ async function GET(request) {
 async function POST(request) {
   try {
     const session = await auth();
-    if (!session?.user?.id)
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const body = await request.json();
     const {
@@ -79,8 +96,8 @@ async function POST(request) {
 async function PUT(request) {
   try {
     const session = await auth();
-    if (!session?.user?.id)
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const body = await request.json();
     const {
@@ -126,8 +143,8 @@ async function PUT(request) {
 async function DELETE(request) {
   try {
     const session = await auth();
-    if (!session?.user?.id)
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
