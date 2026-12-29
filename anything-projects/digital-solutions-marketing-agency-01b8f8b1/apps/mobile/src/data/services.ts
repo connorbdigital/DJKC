@@ -1,0 +1,66 @@
+// @ts-nocheck
+import {
+  Globe,
+  Smartphone,
+  Bot,
+  TrendingUp,
+  ShoppingCart,
+  Settings,
+} from "lucide-react-native";
+
+export const services = [
+  {
+    id: 1,
+    title: "Website Design",
+    description: "Custom websites that convert visitors into customers",
+    icon: Globe,
+    color: "#9333EA",
+    bgColor: "#9333EA20",
+    price: 2999,
+  },
+  {
+    id: 2,
+    title: "Mobile Apps",
+    description: "Native iOS & Android apps for your business",
+    icon: Smartphone,
+    color: "#4F46E5",
+    bgColor: "#4F46E520",
+    price: 7999,
+  },
+  {
+    id: 3,
+    title: "AI Integration",
+    description: "Smart AI chatbots and automation for your business",
+    icon: Bot,
+    color: "#059669",
+    bgColor: "#05966920",
+    price: 1999,
+  },
+  {
+    id: 4,
+    title: "SEO & Marketing",
+    description: "Drive more traffic and grow your online presence",
+    icon: TrendingUp,
+    color: "#DC2626",
+    bgColor: "#DC262620",
+    price: 1499,
+  },
+  {
+    id: 5,
+    title: "E-Commerce",
+    description: "Online stores that sell 24/7",
+    icon: ShoppingCart,
+    color: "#EA580C",
+    bgColor: "#EA580C20",
+    price: 4999,
+  },
+  {
+    id: 6,
+    title: "Business Automation",
+    description: "Automate repetitive tasks and save time",
+    icon: Settings,
+    color: "#7C2D12",
+    bgColor: "#7C2D1220",
+    price: 3999,
+  },
+];
