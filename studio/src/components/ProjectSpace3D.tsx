@@ -5,7 +5,7 @@ import type { AtlasNode } from "../atlas";
 import { buildSpace, mergeLive, type Space } from "../atlasSpace";
 import { knownPlate, loadPlate } from "../plateClient";
 import { plateLayout } from "../plate";
-import { plateTexture } from "../plateDraw";
+import { plateTexture, screenshotWindowTexture } from "../plateDraw";
 import { arcPoints, framingFor, PLATE_HEIGHT, PLATE_WIDTH, ringLayout, ringRadius, toneFor, type Vec3 } from "../space3d";
 import { anatomyStack, disposeStack } from "../anatomyScene";
 import { holoFor, noteFor, type Holo } from "../projectHologram";
@@ -331,11 +331,32 @@ function starfield(count = 900, spread = 260): THREE.Points {
 
 export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps) {
   const isApp = Boolean(project.modules?.length) && !project.pages?.length;
-  const parts = useMemo(
-    () => project.pages ?? (project.modules ?? []).map((label) => ({ label, href: "" })),
-    [project.pages, project.modules]
+  /* A project with parts rings its parts — in the record's own group order —
+     and a part that is also a page (its label is a path) keeps its live poster.
+     Without parts, the ring is the pages, or an app's modules, as before. */
+  const partsMode = Boolean(project.parts?.length);
+  const ringItems = useMemo<{ label: string; href: string; group?: string }[]>(() => {
+    if (!partsMode) return project.pages ?? (project.modules ?? []).map((label) => ({ label, href: "" }));
+    let origin = "";
+    try {
+      origin = project.href ? new URL(project.href).origin : "";
+    } catch {
+      origin = "";
+    }
+    return (project.parts ?? []).map((part) => ({
+      label: part.label,
+      href: part.label.startsWith("/") && origin ? origin + part.label : "",
+      group: part.group,
+    }));
+  }, [partsMode, project.pages, project.modules, project.parts, project.href]);
+  const seed = useMemo(
+    () =>
+      buildSpace(project.label, project.href ?? "", ringItems, {
+        keepOrder: partsMode,
+        groups: ringItems.map((item) => item.group ?? ""),
+      }),
+    [project.label, project.href, ringItems, partsMode]
   );
-  const seed = useMemo(() => buildSpace(project.label, project.href ?? "", parts), [project.label, project.href, parts]);
 
   const [space, setSpace] = useState<Space>(seed);
   const [readings, setReadings] = useState<Record<string, Reading>>({});
@@ -454,7 +475,18 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       await Promise.all(
         withHref.map(async (node) => {
           const plate = knownPlate(node.href) || (await loadPlate(node.href));
-          if (!live || !plate) return;
+          if (!live) return;
+          if (!plate) {
+            /* The page could not be read from here — a sandbox server that cannot
+               reach it, a slow answer, a refusal. The visitor's own browser can
+               still fetch a render of the page, so the window shows the actual
+               page as a picture rather than staying bare glass. */
+            const fallback = await screenshotWindowTexture(node.href);
+            if (!live || !fallback) return;
+            paintPlate(node.id, fallback);
+            setPlated((count) => count + 1);
+            return;
+          }
           /* The parts first: they are read from the page itself and arrive with
              the plate, so the room shows a shape before it shows a picture. */
           if (plate.anatomy) buildStack(node.id, plate);
@@ -482,7 +514,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
     const moduleNames = !project.pages?.length && project.modules?.length ? project.modules : null;
     /* An app's parts are sheets to read, so its ring closes in: the same radius
        that keeps nine posters apart puts twelve names too far away to read. */
-    const ring = moduleNames ? Math.min(ringRadius(seed.nodes.length), 11) : ringRadius(seed.nodes.length);
+    const ring = partsMode ? Math.min(ringRadius(seed.nodes.length) * 1.7, 42) : moduleNames ? Math.min(ringRadius(seed.nodes.length), 11) : ringRadius(seed.nodes.length);
     const framing = framingFor(ring);
     const camera = new THREE.PerspectiveCamera(framing.fov, 1, 0.1, 600);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
@@ -554,8 +586,19 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
 
     /* The ring: one star, one poster, one label each. */
     const layout = ringLayout(seed.nodes.map((node) => node.id), { radius: ring });
+    let lastGroup = "";
     layout.forEach((item, index) => {
       const node = seed.nodes[index]!;
+      /* A sign at the head of each group, on the ring's outer edge: the parts
+         are ordered by their group, so the room reads as shelves, not a crowd. */
+      if (partsMode && node.group && node.group !== lastGroup) {
+        lastGroup = node.group;
+        const step = (Math.PI * 2) / layout.length;
+        const mid = item.angle - step / 2;
+        const header = labelSprite(node.group.toUpperCase(), "#c4b5fd", 0.52);
+        header.position.set(Math.cos(mid) * ring * 1.18, 2.6, Math.sin(mid) * ring * 1.18);
+        scene.add(header);
+      }
       const tone = toneFor(index, seed.nodes.length);
       const star = new THREE.Mesh(
         new THREE.SphereGeometry(item.radius, 24, 18),
@@ -572,16 +615,17 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       stars.set(node.id, star);
       positions.set(node.id, item.position);
 
-      const label = moduleNames ? null : labelSprite(node.label, "#dcd6f2", 0.34);
+      const label = moduleNames || partsMode ? null : labelSprite(node.label, "#dcd6f2", 0.34);
       if (label) {
         label.position.set(item.position[0] * 1.06, item.position[1] - item.radius - 0.55, item.position[2] * 1.06);
         scene.add(label);
       }
 
-      if (moduleNames) {
+      if (moduleNames || partsMode) {
         /* A hologram above the star, and a hairline down to it, so the sheet
-           belongs to the star it is hanging over. */
-        const partName = moduleNames[index] ?? node.label;
+           belongs to the star it is hanging over. Parts ring their name the
+           same way; a part that is also a page keeps its poster below. */
+        const partName = partsMode ? node.label : moduleNames?.[index] ?? node.label;
         const sprite = holoCard(partName, tone, index, noteFor(project, partName));
         /* Two heights, alternating: on one ring the sheets read as a fence. */
         const lift = item.radius + (index % 2 === 0 ? 1.15 : 1.95);
@@ -593,7 +637,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
           new THREE.Vector3(item.position[0], item.position[1] + lift - 1.12, item.position[2]),
         ]);
         scene.add(new THREE.Line(thread, new THREE.LineBasicMaterial({ color: tone, transparent: true, opacity: 0.45 })));
-        return;
+        if (!partsMode || !node.href) return;
       }
 
       /* The poster: dark glass until a picture arrives, so a page with no
@@ -682,6 +726,23 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       frame.className = "space3d-live";
       frame.style.width = `${LIVE_W}px`;
       frame.style.height = `${LIVE_H}px`;
+      /* The browser window around the page: dots, the address it is showing, and
+         a LIVE tag — the CSS lays the frame out as chrome over body, so the page
+         itself takes whatever height is left. */
+      const chrome = document.createElement("div");
+      chrome.className = "bw-chrome";
+      const dots = document.createElement("span");
+      dots.className = "bw-dots";
+      dots.setAttribute("aria-hidden", "true");
+      dots.innerHTML = "<i></i><i></i><i></i>";
+      const address = document.createElement("span");
+      address.className = "bw-address";
+      address.textContent = `🔒 ${node.href.replace(/^https?:\/\//, "")}`;
+      const liveTag = document.createElement("span");
+      liveTag.className = "bw-live";
+      liveTag.textContent = "LIVE";
+      chrome.append(dots, address, liveTag);
+      frame.appendChild(chrome);
       const iframe = document.createElement("iframe");
       /* The page's own markup, fetched and made safe by /api/site?page=, so it can
          be shown even where the site refuses to be framed. Sandboxed with no
@@ -695,7 +756,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       iframe.setAttribute("referrerpolicy", "no-referrer");
       iframe.setAttribute("title", `${node.label}, the page itself`);
       iframe.style.width = "100%";
-      iframe.style.height = "100%";
+      /* No height of its own: the flex column gives it the space under the chrome. */
       iframe.style.border = "0";
       iframe.style.background = "#0b0714";
       iframe.addEventListener("load", () => {
@@ -1085,7 +1146,7 @@ export default function ProjectSpace3D({ project, onClose }: ProjectSpace3DProps
       <p className="space3d-legend">
         {isApp
           ? "Drag to turn, wheel to fly in · every star is a part of the app · every sheet is that part's own name, lit"
-          : "Drag to turn, wheel to fly in · a star is a page · a panel is that page itself, fetched and made safe, not a drawing of it · a stream is a link read off the page"}
+          : "Drag to turn, wheel to fly in · a star is a page · a browser window is that page itself, fetched and made safe, not a drawing of it · a stream is a link read off the page"}
       </p>
     </div>
   );

@@ -1,4 +1,4 @@
-The library — 16
+The library — 20
   13 processes on 7 shelves. The centre of the space: everything else refers to it.
   · Booking form with Stripe deposits
   · Vercel KV storage layer
@@ -16,6 +16,10 @@ The library — 16
   · Storefront core: prices, catalogue, cart, checkout audit
   · A page checker for SEO, AEO and GEO
   · Product catalogue from a supplier CSV
+  · Bundle Builder, page and popout
+  · Unified chat widget (AI, then human)
+  · One price list, derived everywhere
+  · Stripe + PayPal sales recording
 
 Projects — 22
   The repositories this Studio has read, and what is in them.
@@ -157,7 +161,7 @@ The shelf — 62
   · commerce/SUPPLIERS.md
   · commerce/COMMISSION.md
 
-The pages — 31
+The pages — 205
   Every page the build writes: one per process, and the seven template sites. Click one and it opens at a size you can read — the space is for finding them, not for reading them.
   · Booking form with Stripe deposits
   · Vercel KV storage layer
@@ -175,6 +179,10 @@ The pages — 31
   · Storefront core: prices, catalogue, cart, checkout audit
   · A page checker for SEO, AEO and GEO
   · Product catalogue from a supplier CSV
+  · Bundle Builder, page and popout
+  · Unified chat widget (AI, then human)
+  · One price list, derived everywhere
+  · Stripe + PayPal sales recording
   · The library as a tree
   · Every room, as text
   · The library as plain text
@@ -190,6 +198,176 @@ The pages — 31
   · The space as data
   · llms.txt
   · llms-full.txt
+  · DJKC — Home
+  · DJKC — Prices
+  · DJKC — What a DJ costs
+  · DJKC — Weddings
+  · DJKC — DJ hire Manchester
+  · DJKC — Live dates
+  · DJKC — Questions
+  · DJKC — Where KC plays
+  · DJKC — About KC
+  · Studio — Projects
+  · Studio — Packs
+  · Studio — Feature library
+  · Studio — Search
+  · Studio — Agent
+  · Studio — Anything
+  · Studio — Shelf
+  · Studio — Atlas (3D)
+  · Commerce — The shop
+  · Commerce — Where it ships from
+  · Commerce — The framework (README)
+  · Commerce — What's missing (GAPS.md)
+  · Commerce — Commission maths
+  · Commerce — Where stock comes from
+  · Commerce — Importing from AliExpress
+  · Commerce — The long-run plan
+  · Commerce — Supplier research
+  · Commerce — The todo
+  · The CRM — The app
+  · The CRM — The folder
+  · The CRM — Why the data is not here
+  · The CRM — The guard
+  · The CRM — The guard's runs
+  · SiteBuildup — Home
+  · SiteBuildup — Services
+  · SiteBuildup — Book a consultation
+  · SiteBuildup — Demo
+  · SiteBuildup — SEO and marketing
+  · SiteBuildup — Website design
+  · SiteBuildup — E-commerce
+  · SiteBuildup — Mobile apps
+  · SiteBuildup — AI automation
+  · SiteBuildup — Business automation
+  · SiteBuildup — Answer engine optimisation
+  · SiteBuildup — Generative engine optimisation
+  · SiteBuildup — Backend development
+  · SiteBuildup — Frontend development
+  · SiteBuildup — Booking systems
+  · SiteBuildup — CRM setup
+  · SiteBuildup — Membership portals
+  · SiteBuildup — Design services
+  · SiteBuildup — Hosting and support
+  · SiteBuildup — Pricing
+  · SiteBuildup — Quote calculator
+  · SiteBuildup — Comparison
+  · SiteBuildup — Bundle builder
+  · SiteBuildup — About
+  · SiteBuildup — Team
+  · SiteBuildup — Contact
+  · SiteBuildup — Blog
+  · SiteBuildup — The SEO guide
+  · SiteBuildup — Privacy
+  · SiteBuildup — Terms
+  · SiteBuildup — Cookies
+  · SiteBuildup — The audit (apex)
+  · SiteBuildup — SEO, AEO and GEO
+  · SiteBuildup — What it needs to get clients
+  · SiteBuildup — The prompt to Anything
+  · SiteBuildup — The kit, written down
+  · SiteBuildup — robots.txt
+  · SiteBuildup — sitemap.xml
+  · SiteBuildup — llms.txt
+  · SiteBuildup — Accessibility
+  · SiteBuildup — Account logout
+  · SiteBuildup — Account signin
+  · SiteBuildup — Account signup
+  · SiteBuildup — Admin blog
+  · SiteBuildup — Admin bookings
+  · SiteBuildup — Admin chat dashboard
+  · SiteBuildup — Admin invoices
+  · SiteBuildup — Admin leads
+  · SiteBuildup — Admin live chat
+  · SiteBuildup — Admin
+  · SiteBuildup — Admin projects
+  · SiteBuildup — Admin reviews
+  · SiteBuildup — AI tools
+  · SiteBuildup — Analytics enhanced
+  · SiteBuildup — Analytics
+  · SiteBuildup — App
+  · SiteBuildup — Blog AI automation cost uk 2026
+  · SiteBuildup — Blog AI automation guide uk 2026
+  · SiteBuildup — Blog AI automation tools 2025
+  · SiteBuildup — Blog AI search visibility guide 2026
+  · SiteBuildup — Blog business automation cost uk 2026
+  · SiteBuildup — Blog content strategy guide 2026
+  · SiteBuildup — Blog conversion rate optimisation guide 2026
+  · SiteBuildup — Blog ecommerce guide uk 2026
+  · SiteBuildup — Blog ecommerce website cost uk 2026
+  · SiteBuildup — Blog future of web development 2025 beyond
+  · SiteBuildup — Blog how much does custom website cost uk 2025
+  · SiteBuildup — Blog how to build a website step by step 2026
+  · SiteBuildup — Blog increase website conversion rate 2025
+  · SiteBuildup — Blog local SEO guide uk 2026
+  · SiteBuildup — Blog mobile app development cost uk 2026
+  · SiteBuildup — Blog mobile app guide uk 2026
+  · SiteBuildup — Blog mobile app vs web app 2025
+  · SiteBuildup — Blog page speed optimisation guide 2026
+  · SiteBuildup — Blog react native vs flutter 2026
+  · SiteBuildup — Blog react vs nextjs guide
+  · SiteBuildup — Blog schema markup guide 2026
+  · SiteBuildup — Blog secure web authentication
+  · SiteBuildup — Blog SEO mistakes killing your rankings 2025
+  · SiteBuildup — Blog SEO services cost uk 2026
+  · SiteBuildup — Blog stripe vs paypal 2026
+  · SiteBuildup — Blog technical SEO guide 2026
+  · SiteBuildup — Blog techstart AI case study
+  · SiteBuildup — Blog web accessibility wcag 2026
+  · SiteBuildup — Blog website analytics guide 2026
+  · SiteBuildup — Blog website design cost uk 2026
+  · SiteBuildup — Blog why your business needs AI automation 2025
+  · SiteBuildup — Careers
+  · SiteBuildup — Client portal
+  · SiteBuildup — Client portal projects id
+  · SiteBuildup — Competitor checker
+  · SiteBuildup — Contracts sign
+  · SiteBuildup — Customer journey
+  · SiteBuildup — Files
+  · SiteBuildup — Hero examples agency proof
+  · SiteBuildup — Hero examples demo
+  · SiteBuildup — Hero examples
+  · SiteBuildup — Hero examples personalisation
+  · SiteBuildup — Hero examples results
+  · SiteBuildup — Hero examples scroll story
+  · SiteBuildup — Hero examples social proof wall
+  · SiteBuildup — Hero examples video bg
+  · SiteBuildup — Industries
+  · SiteBuildup — Landing
+  · SiteBuildup — Messages
+  · SiteBuildup — Mobile
+  · SiteBuildup — Mobile check
+  · SiteBuildup — Notifications
+  · SiteBuildup — Offline
+  · SiteBuildup — Pathways check
+  · SiteBuildup — Payment success
+  · SiteBuildup — Performance dashboard
+  · SiteBuildup — Portfolio slug
+  · SiteBuildup — Portfolio
+  · SiteBuildup — Price comparison
+  · SiteBuildup — Pricing pdf
+  · SiteBuildup — Projects
+  · SiteBuildup — Proposals token
+  · SiteBuildup — Pwa status
+  · SiteBuildup — Referrals
+  · SiteBuildup — Resources
+  · SiteBuildup — Reviews submit
+  · SiteBuildup — SEO strategy
+  · SiteBuildup — Subscription
+  · SiteBuildup — Teams
+  · SiteBuildup — Technology
+  · SiteBuildup — Test
+  · SiteBuildup — Test stripe
+  · SiteBuildup — Google Business Profile
+  · SiteBuildup — Clutch — get listed
+  · SiteBuildup — Trustpilot for business
+  · SiteBuildup — LinkedIn — SiteBuildUp page
+  · SiteBuildup — GoodFirms
+  · SiteBuildup — DesignRush
+  · SiteBuildup — Sortlist
+  · SiteBuildup — The Manifest
+  · SiteBuildup — Yell
+  · SiteBuildup — The profile pack in APP.md
 
 The Studio itself — 155
   Every component of this interface — the header, the tabs, the gate, the cards — each one a star you can open.

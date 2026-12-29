@@ -155,10 +155,13 @@ export const STARTING_PRICE = WEBSITE_FROM;
 
 // Metrics — ONE claim per metric across the whole site. Only metrics the
 // owner can verify belong here. These render server-side as final numbers.
+/* Kept in sync with priceList.ts (15 services / 37 tiers) and the 32 posts in
+   app/blog. The homepage hero derives its counts from priceList.ts directly;
+   this export remains for any surface that reads it. */
 export const METRICS = [
   { value: "2019", label: "Founded", suffix: "" },
-  { value: "6", label: "Core services", suffix: "" },
-  { value: "33", label: "Free guides published", suffix: "" },
+  { value: "15", label: "Fixed-price services", suffix: "" },
+  { value: "32", label: "Free guides published", suffix: "" },
   { value: "30", label: "Min free strategy call", suffix: "" },
 ];
 

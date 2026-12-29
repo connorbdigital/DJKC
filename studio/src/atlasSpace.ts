@@ -22,6 +22,8 @@ export interface SpaceNode extends SpacePage {
   x: number;
   y: number;
   r: number;
+  /** The record's group for this thing ("What it sells"), when it has one. */
+  group?: string;
   /** Whether this page's own links have been read. */
   read: boolean;
 }
@@ -47,7 +49,12 @@ export function pageId(href: string): string {
   return bare.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "page";
 }
 
-export function buildSpace(label: string, href: string, pages: { label: string; href: string }[]): Space {
+export function buildSpace(
+  label: string,
+  href: string,
+  pages: { label: string; href: string }[],
+  options: { keepOrder?: boolean; groups?: string[] } = {}
+): Space {
   const hub: SpaceNode = { id: pageId(href || label), label, href, kind: "hub", x: 0, y: 0, r: 0.1, read: false };
   const seen = new Set<string>([hub.id]);
   const ring: SpaceNode[] = [];
@@ -60,7 +67,19 @@ export function buildSpace(label: string, href: string, pages: { label: string; 
   }
   /* Even spacing, ordered by label so the shape is the same every time it opens:
      a constellation that rearranges itself is a screenshot, not a map. */
-  const ordered = [...ring].sort((a, b) => a.label.localeCompare(b.label));
+  /* Ordered by label by default, so the shape is the same every time it opens.
+     A caller that passes keepOrder (a project's parts, already grouped by the
+     record) gets its own order back, with each node's group attached. */
+  const sourceOrder = new Map(pages.map((page, index) => [pageId(page.href || page.label), index]));
+  const ordered = options.keepOrder
+    ? [...ring].sort((a, b) => (sourceOrder.get(a.id) ?? 0) - (sourceOrder.get(b.id) ?? 0))
+    : [...ring].sort((a, b) => a.label.localeCompare(b.label));
+  if (options.groups) {
+    for (const node of ordered) {
+      const at = sourceOrder.get(node.id) ?? -1;
+      if (at >= 0) node.group = options.groups[at] || undefined;
+    }
+  }
   /* Past fourteen, one ring is a crowd: alternate the radius so neighbours are
      never shoulder to shoulder, and a forty-part app still reads its labels. */
   const crowded = ordered.length > 14;

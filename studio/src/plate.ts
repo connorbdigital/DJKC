@@ -21,6 +21,14 @@ export const PLATE = { width: 640, height: 400 } as const;
 /** 640 × 400 is 1.6 : 1, and every sprite that carries a plate is sized with this. */
 export const PLATE_ASPECT = PLATE.width / PLATE.height;
 
+/**
+ * Height of the browser chrome band a plate is drawn inside: traffic-light dots
+ * and the address the page was cut from, so a plate reads as a window onto the
+ * page and not as a coloured card. The gallery panels pass `chrome: false`
+ * because the panel's own head already is that bar.
+ */
+export const BROWSER_CHROME_HEIGHT = 40;
+
 export interface PageFacts {
   /** The page this was read from, as asked for. */
   url: string;
@@ -38,6 +46,7 @@ export interface PageFacts {
 
 export type PlateOp =
   | { kind: "fill"; x: number; y: number; w: number; h: number; colour: string; alpha?: number }
+  | { kind: "circle"; x: number; y: number; r: number; colour: string }
   | {
       kind: "text";
       x: number;
@@ -266,10 +275,13 @@ function inkOn(background: string): { ink: string; dim: string } {
 }
 
 /**
- * A plate for one page: the palette band across the top, the page's heading,
- * its description, and its own picture on the right where there is one.
+ * A plate for one page: a browser window — chrome band, dots and address bar —
+ * with the page's palette band under it, its heading, its description, and its
+ * own picture on the right where there is one.
  */
-export function plateLayout(facts: PageFacts): PlateLayout {
+export function plateLayout(facts: PageFacts, options: { chrome?: boolean } = {}): PlateLayout {
+  const chrome = options.chrome ?? true;
+  const offset = chrome ? BROWSER_CHROME_HEIGHT : 0;
   const { width, height } = PLATE;
   const palette = facts.palette.slice(0, 6);
   const background = palette[0] ?? PAPER;
@@ -278,24 +290,48 @@ export function plateLayout(facts: PageFacts): PlateLayout {
   const ink = inkOn(background);
   const ops: PlateOp[] = [{ kind: "fill", x: 0, y: 0, w: width, h: height, colour: background }];
 
+  /* The chrome: one dark bar, the three dots every browser starts with, and
+     the address pill naming the page this window holds. It is the Studio's
+     furniture, not the page's, so its colour is fixed rather than the page's. */
+  if (chrome) {
+    ops.push({ kind: "fill", x: 0, y: 0, w: width, h: BROWSER_CHROME_HEIGHT, colour: "#17102a" });
+    ["#ff5f57", "#febc2e", "#28c840"].forEach((colour, index) => {
+      ops.push({ kind: "circle", x: 28 + index * 24, y: BROWSER_CHROME_HEIGHT / 2, r: 7, colour });
+    });
+    ops.push({ kind: "fill", x: 104, y: 8, w: width - 120, h: 24, colour: "#ffffff", alpha: 0.1 });
+    const stripped = facts.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    ops.push({
+      kind: "text",
+      x: 118,
+      y: 13,
+      size: 13,
+      colour: "#e6def7",
+      text: `🔒 ${stripped.length > 58 ? `${stripped.slice(0, 57)}…` : stripped}`,
+      mono: true,
+    });
+  }
+
   /* The band says "these are the page's colours", so it is drawn even for one. */
   const swatchWidth = width / Math.max(palette.length, 1);
   palette.forEach((colour, index) => {
-    ops.push({ kind: "fill", x: index * swatchWidth, y: 0, w: swatchWidth, h: 12, colour });
+    ops.push({ kind: "fill", x: index * swatchWidth, y: offset, w: swatchWidth, h: 12, colour });
   });
 
   const hasImage = Boolean(facts.image);
   const columnWidth = hasImage ? 344 : width - 56;
 
-  ops.push({
-    kind: "text",
-    x: 28,
-    y: 34,
-    size: 12,
-    colour: ink.dim,
-    text: hostOf(facts.url).toUpperCase(),
-    mono: true,
-  });
+  /* Without the chrome the host line is the only address on the plate, so it stays. */
+  if (!chrome) {
+    ops.push({
+      kind: "text",
+      x: 28,
+      y: 34,
+      size: 12,
+      colour: ink.dim,
+      text: hostOf(facts.url).toUpperCase(),
+      mono: true,
+    });
+  }
 
   const headingSize = facts.h1.length > 46 ? 27 : facts.h1.length > 28 ? 31 : 36;
   const heading = wrapText(facts.h1, charsFor(columnWidth, headingSize, false, true), 3);
@@ -303,7 +339,7 @@ export function plateLayout(facts: PageFacts): PlateLayout {
     ops.push({
       kind: "text",
       x: 28,
-      y: 58 + index * (headingSize + 6),
+      y: 58 + offset + index * (headingSize + 6),
       size: headingSize,
       colour: ink.ink,
       text: line,
@@ -311,7 +347,7 @@ export function plateLayout(facts: PageFacts): PlateLayout {
     });
   });
 
-  const afterHeading = 58 + heading.length * (headingSize + 6) + 12;
+  const afterHeading = 58 + offset + heading.length * (headingSize + 6) + 12;
   const body = wrapText(facts.description, charsFor(columnWidth, 15), 4);
   body.forEach((line, index) => {
     ops.push({
@@ -335,7 +371,7 @@ export function plateLayout(facts: PageFacts): PlateLayout {
     mono: true,
   });
 
-  const imageSlot = hasImage ? { x: 392, y: 34, w: 220, h: 296 } : null;
+  const imageSlot = hasImage ? { x: 392, y: 34 + offset, w: 220, h: 296 - offset } : null;
   if (imageSlot) {
     /* The slot is washed in the page's own colour, not grey: if the picture will
        not load the plate should look unfinished, not broken. */

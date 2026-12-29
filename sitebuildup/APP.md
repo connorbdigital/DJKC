@@ -289,3 +289,163 @@ database. Everything behind a sign-in needs one: the client portal, the admin ar
 invoices, bookings, live chat, and the checkout and webhook routes that record
 payments. `database/production.sql` and `development.sql` in the zip are the dumps
 to restore into it; they are deliberately not in this repository.
+
+---
+
+## Off-site profiles: reviews and directories (paste-ready copy)
+
+Paste-ready copy for Google Business Profile, Clutch, Trustpilot, LinkedIn and the
+agency directories. Written from `data/business.ts` and `data/priceList.ts` — nothing
+invented: no clients, ratings or team size. Fields marked **[YOU]** need a fact only
+the owner knows (employee band, review links once each profile is live).
+Drafted from the site's own data (`src/data/business.ts` + `src/data/priceList.ts`).
+Nothing invented: no clients, no ratings, no team size. Fields marked
+**[YOU]** need a fact only you know (employee band, review links once live).
+
+### Master details — use exactly these everywhere
+
+- **Name:** SiteBuildUp
+- **Legal name:** SiteBuildUp Ltd
+- **Tagline:** Websites, apps and AI for UK businesses
+- **Founded:** 2019
+- **Website:** https://sitebuildup.co.uk
+- **Email:** hello@sitebuildup.co.uk
+- **Phone:** +44 7842 630368
+- **Address:** 71-75 Shelton Street, London, WC2H 9JQ, United Kingdom
+- **Hours:** Monday–Friday, 9:00am–6:00pm (UK time)
+- **Payment terms:** 50% deposit to start, 50% on completion before launch. Monthly services billed monthly in advance.
+- **Guarantee:** If we miss the delivery date agreed in your proposal for reasons within our control, you get 10% of the project fee back for every week we're late, up to 50%.
+
+### 1. Google Business Profile — https://business.google.com/create
+
+- **Business name:** SiteBuildUp
+- **Primary category:** Web designer
+- **Additional categories (pick if offered):** Marketing agency · Software company
+- **Website:** https://sitebuildup.co.uk
+- **Phone:** +44 7842 630368
+- **Hours:** Mon–Fri 09:00–18:00
+
+**Description (paste as-is):**
+
+> SiteBuildUp Ltd (founded 2019) is a London-based digital agency building websites, apps and AI automation for UK businesses. Every service has a published fixed price before you enquire — websites from £795, with no hourly billing. We cover website design and build, e-commerce stores, mobile apps, AI chatbots and automation, SEO, AEO and GEO, branding, and ongoing hosting and support. Every project starts with a free 30-minute strategy call and a fixed-price quote, paid 50% upfront and 50% on completion. If we miss the agreed delivery date for reasons within our control, you receive 10% of the project fee back for every week we're late, up to 50%.
+
+**Services to add (name — from-price):**
+
+- Website design & development — from £795
+- E-commerce development — from £1,995
+- Mobile app development — from £1,595
+- AI chatbot integration — from £395
+- Automation workflows — from £315
+- SEO & digital marketing — from £240
+- Answer Engine Optimisation (AEO) — from £395
+- Generative Engine Optimisation (GEO) — from £395
+- Booking system integration — from £395
+- CRM setup — from £555
+- Design & branding — from £40
+- Hosting & support — from £20
+
+After the profile is live, copy your short review link from the GBP dashboard
+(Reviews → "Get more reviews") and put it in the email template below.
+
+### 2. Clutch — https://clutch.co/get-listed (choose the free **Basic** profile)
+
+- **Company name:** SiteBuildUp
+- **Tagline:** Websites, apps and AI for UK businesses — fixed prices published upfront
+- **Website:** https://sitebuildup.co.uk
+- **Location:** London, United Kingdom
+- **Minimum project size:** $1,000+ (your lowest fixed tier is £795)
+- **Employees:** **[YOU]** select your real band
+- **Avg. hourly rate:** Clutch asks for one, but you don't charge hourly — if forced to enter a number, use your internal day-rate equivalent; never publish an hourly rate on your own site.
+
+**Overview (paste as-is):**
+
+> SiteBuildUp is a UK-based digital agency, founded in 2019, that designs and builds websites, mobile apps and AI automation for businesses. Our model is fixed-price: every service and tier is published on our website before a client enquires, quotes are fixed before work starts, and there is no hourly billing. Core services include website design and development (from £795), e-commerce development (from £1,995), mobile app development (from £1,595), AI chatbot integration and automation workflows (from £395), SEO, AEO and GEO (from £240/month), and branding and design. We work in the open: payment is 50% upfront and 50% on completion, and if we miss an agreed delivery date for reasons within our control, clients receive 10% of the project fee back for every week we're late, up to 50%.
+
+**Service focus (suggested split — adjust to your real mix):**
+
+- Web Development — 35%
+- E-Commerce Development — 15%
+- Mobile App Development — 15%
+- AI Development / Automation — 15%
+- Search Engine Optimisation — 10%
+- Branding & Design — 10%
+
+**Leave blank for now:** key clients and case studies. Add them only with a
+named client's permission. After publishing (~3 days for Clutch's review),
+use your profile's review link for the email template below.
+
+### 3. Trustpilot — https://business.trustpilot.com (claim your domain)
+
+- **Company name:** SiteBuildUp
+- **Categories (suggested):** Web designer · Marketing agency
+
+**Description (paste as-is):**
+
+> SiteBuildUp is a London-based digital agency (est. 2019) building websites, mobile apps and AI automation for UK businesses at published fixed prices — websites from £795, no hourly billing. Web development, e-commerce, apps, AI chatbots, SEO, AEO/GEO, branding and ongoing support. Free 30-minute strategy call, 50/50 payment terms, and a late-delivery guarantee.
+
+### 4. LinkedIn page — https://www.linkedin.com/company/setup/new/
+
+(One already exists and is linked from the site — complete it rather than creating a second.)
+
+- **Tagline:** Websites, apps and AI for UK businesses — fixed prices published upfront
+- **Industry:** Design Services (or Software Development — pick your real main activity)
+- **Founded:** 2019
+- **Headquarters:** London, England
+- **Company size:** **[YOU]** select your real band
+- **Website:** https://sitebuildup.co.uk
+
+**About (paste as-is):**
+
+> SiteBuildUp is a London-based digital agency founded in 2019. We design and build websites, mobile apps and AI automation for UK businesses — and we publish every price before you enquire.
+>
+> Websites from £795, e-commerce from £1,995, mobile apps from £1,595, AI chatbots from £395, SEO and AEO/GEO from £240/month. Fixed-price quotes, 50% upfront and 50% on completion, no hourly billing ever.
+>
+> If we miss the delivery date agreed in your proposal for reasons within our control, you get 10% of the project fee back for every week we're late, up to 50%.
+>
+> Start with a free 30-minute strategy call: https://sitebuildup.co.uk
+
+**Specialties:** Website Design, Web Development, Mobile App Development, E-Commerce Development, AI Chatbots, Business Automation, SEO, AEO, GEO, Branding, CRM Setup, Booking Systems, Hosting and Support
+
+### 5. Directory blurb (GoodFirms etc., ≤400 characters)
+
+> SiteBuildUp is a London-based agency (est. 2019) building websites, mobile apps and AI automation for UK businesses at published fixed prices — websites from £795, no hourly billing. Web, e-commerce, apps, AI chatbots, SEO/AEO/GEO, branding and support. Free 30-minute strategy call; 50/50 payment; late-delivery guarantee.
+
+### 6. Review-request email (send after a project completes)
+
+**Subject:** A quick favour, [First name]?
+
+> Hi [First name],
+>
+> Thanks again for trusting us with [project — e.g. your new website]. It's live now at [link], and we hope it's already earning its keep.
+>
+> If we earned it, would you mind leaving a short review? A sentence or two about what we built and how it went helps other businesses find us far more than any ad. Honest words are what we're after — good or constructive, both are useful.
+>
+> It takes about two minutes: **[GOOGLE REVIEW LINK]**
+>
+> Thank you,
+> [Your name]
+> SiteBuildUp
+>
+> P.S. If you'd rather tell it to Clutch (they verify every review by interview), here's our profile: **[CLUTCH PROFILE LINK]**
+
+**Follow-up nudge (send once, ~1 week later):**
+
+> Hi [First name] — just floating this to the top of your inbox. If you have two minutes, here's that review link again: **[GOOGLE REVIEW LINK]**. No hard sell either way. Thanks!
+
+**Rules that keep you safe:** one ask per project, honest wording only, never
+offer a discount or gift in exchange for a review (banned under the DMCCA),
+and never write or buy reviews yourself.
+
+### Where to paste all this (priority order)
+
+1. Google Business Profile — https://business.google.com/create
+2. Clutch (free Basic) — https://clutch.co/get-listed
+3. LinkedIn page — complete the existing one: https://www.linkedin.com/company/sitebuildup
+4. Trustpilot — https://business.trustpilot.com
+5. GoodFirms (free but vetted; ~23% of applicants accepted) — https://www.goodfirms.co → "Add Company"
+6. DesignRush (free listing, vetted) — https://www.designrush.com → create agency account
+7. Sortlist (European alternative to UpCity) — https://www.sortlist.com
+8. The Manifest (Clutch's sister site) — https://themanifest.com
+9. Yell — https://www.yell.com → "Add your business"
+
+Skip UpCity: it shut down in November 2025.

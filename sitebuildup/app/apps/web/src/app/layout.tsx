@@ -4,11 +4,20 @@ import UnifiedChat from "@/components/UnifiedChat";
 import ExitIntentNewsletter from "@/components/ExitIntentNewsletter";
 import BundleBuilderPopout from "@/components/BundleBuilderPopout";
 import RouteMeta from "@/components/RouteMeta";
+import type { Viewport } from "next";
+import { BUSINESS } from "@/data/business";
+import {
+  SERVICE_COUNT,
+  TIER_COUNT,
+  WEBSITE_FROM,
+  fromPrice,
+  gbp,
+} from "@/data/priceList";
 
-const SITE_TITLE =
-  "SiteBuildUp | Website Design, Mobile Apps & AI Automation for UK Businesses — From £795";
-const SITE_DESCRIPTION =
-  "UK digital agency building conversion-focused websites from £795, e-commerce from £1,995, apps from £1,595 and AI automation from £395 — 15 services, 37 fixed-price tiers, all published. Book a free 30-minute call.";
+/* Title and description derive from the canonical price list, so they can
+   never drift from what /pricing shows. */
+const SITE_TITLE = `Website Design, Mobile Apps & AI Automation UK — From ${gbp(WEBSITE_FROM)} | SiteBuildUp`;
+const SITE_DESCRIPTION = `${SERVICE_COUNT} services & ${TIER_COUNT} published prices: websites from ${gbp(WEBSITE_FROM)}, apps from ${gbp(fromPrice("mobile-app-development"))}, AI from ${gbp(fromPrice("ai-chatbot-integration"))}, e-commerce ${gbp(fromPrice("ecommerce-development"))}+. Fixed prices, no hourly billing. Book a free strategy call.`;
 const SITE_KEYWORDS =
   "website design UK, web design agency UK, custom website development, small business website UK, mobile app development UK, app developers UK, React Native app developers, AI automation for business, AI automation agency UK, business process automation, e-commerce website development, Shopify developer UK, SEO services UK, local SEO UK, digital agency UK, website design cost UK";
 
@@ -27,6 +36,17 @@ export const metadata = {
   },
 };
 
+// Proper App Router viewport export. A hand-written <meta name="viewport">
+// inside a manual <head> is ignored by Next.js, which left phones rendering
+// at desktop width ("squashed" layout). This export is what makes the
+// browser use the device width.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#9333EA",
+};
+
 const LIGHT_THEME_CSS = `
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -37,7 +57,7 @@ const LIGHT_THEME_CSS = `
     --sb-bg: #050510;
     --sb-accent: #9333EA;
     --sb-accent-2: #4F46E5;
-    --sb-accent-3: #06B6D4;
+    --sb-accent-3: #7C3AED;
     --sb-card: rgba(255,255,255,0.03);
     --sb-border: rgba(255,255,255,0.10);
   }
@@ -56,6 +76,8 @@ const LIGHT_THEME_CSS = `
   h1, h2 { font-weight: 800; }
   ::selection { background: #9333EA; color: #ffffff; }
   :focus-visible { outline: 2px solid rgba(147,51,234,0.75); outline-offset: 2px; }
+  .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .skip-link:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; z-index: 9999; background: #9333EA; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; }
 
   [data-theme="light"] body { background: #f4f5fb; color: #0a0a1a; }
   [data-theme="light"] .bg-\\[\\#050510\\],
@@ -92,19 +114,34 @@ const LIGHT_THEME_CSS = `
 export default function RootLayout({ children }) {
   // Branded social share image (PNG, 1200x630) — social platforms require
   // raster images; SVG is not supported for og:image.
-  const ogImageUrl =
-    "/anything-uploads/2cd50fb8-9f09-430d-94c4-e08b3968c5c3.jpg";
+  /* A committed, owned asset: the Anything-uploads file this used to name is
+     deliberately not in the repository (client uploads stay in the zip), so on
+     Vercel the share image was a 404. */
+  const ogImageUrl = "/og-sitebuildup.png";
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const fbPixelId = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": "https://sitebuildup.co.uk/#organization",
     name: "SiteBuildUp",
     description:
-      "UK digital agency specialising in custom website design, mobile app development, AI automation, e-commerce and SEO marketing.",
+      "UK-based digital agency offering website design, mobile app development, AI chatbots and automation, SEO, e-commerce and branding at published fixed prices — websites from £795, no hourly billing.",
     url: "https://sitebuildup.co.uk",
-    telephone: "+447842630368",
+    logo: "https://sitebuildup.co.uk/icon.png",
+    sameAs: [BUSINESS.social.linkedin],
+    knowsAbout: [
+      "Website design",
+      "Mobile app development",
+      "AI chatbots and automation",
+      "SEO",
+      "E-commerce development",
+      "Branding and logo design",
+      "Social media marketing",
+      "Business automation",
+    ],
+    telephone: BUSINESS.phone,
     email: "hello@sitebuildup.co.uk",
     address: {
       "@type": "PostalAddress",
@@ -115,11 +152,9 @@ export default function RootLayout({ children }) {
     },
     areaServed: ["GB", "US", "AU", "CA", "IE"],
     priceRange: "££",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "200",
-    },
+    /* No aggregateRating: there is no sourced review score yet, and schema
+       must not claim what the page does not show. Add it when real reviews
+       exist — never before. */
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -135,21 +170,31 @@ export default function RootLayout({ children }) {
     "@type": "WebSite",
     name: "SiteBuildUp",
     url: "https://sitebuildup.co.uk",
+    inLanguage: "en-GB",
+    publisher: { "@id": "https://sitebuildup.co.uk/#organization" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "SiteBuildUp services",
+      itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Design", url: "https://sitebuildup.co.uk/website-design" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development", url: "https://sitebuildup.co.uk/mobile-apps" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Chatbot Integration", url: "https://sitebuildup.co.uk/ai-services" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO Services", url: "https://sitebuildup.co.uk/seo" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "E-commerce Development", url: "https://sitebuildup.co.uk/ecommerce" } },
+      ],
+    },
   };
 
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=5"
-        />
+        {/* viewport + theme-color are emitted by Next from the `viewport`
+            export above — do not hand-write those meta tags here. */}
         <title>{SITE_TITLE}</title>
         <meta name="description" content={SITE_DESCRIPTION} />
         <meta name="keywords" content={SITE_KEYWORDS} />
         <meta name="author" content="SiteBuildUp" />
-        <meta name="theme-color" content="#9333EA" />
         <meta
           name="robots"
           content="index, follow, max-snippet:-1, max-image-preview:large"
@@ -166,6 +211,8 @@ export default function RootLayout({ children }) {
         <meta property="og:description" content={SITE_DESCRIPTION} />
         <meta property="og:url" content="https://sitebuildup.co.uk" />
         <meta property="og:image" content={ogImageUrl} />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta property="og:locale" content="en_GB" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={SITE_TITLE} />
@@ -215,8 +262,9 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <ClientProviders>
+          <a className="skip-link" href="#content">Skip to main content</a>
           <RouteMeta />
-          {children}
+          <div id="content" tabIndex={-1}>{children}</div>
           <UnifiedChat />
           <BundleBuilderPopout />
           <ExitIntentNewsletter />

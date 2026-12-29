@@ -5,7 +5,7 @@ import { defineConfig } from "vitest/config";
    and they need the app's 1,200 packages installed to even import. */
 export default defineConfig({
   test: {
-    exclude: ["**/node_modules/**", "**/dist/**", "studio/**", "commerce/**", "sitebuildup/app/**", "anything-projects/**/apps/mobile/**"],
+    exclude: ["**/node_modules/**", "**/dist/**", "studio/**", "commerce/**", "sitebuildup/app/**"],
     setupFiles: ["tests/setup.ts"],
   },
 });

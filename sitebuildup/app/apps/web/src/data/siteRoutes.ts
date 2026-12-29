@@ -102,6 +102,7 @@ export const SITE_ROUTES: SiteRoute[] = [
   { path: "/book-consultation", priority: 0.8, changefreq: "monthly", line: "Book the free 30-minute call" },
   { path: "/contact", priority: 0.8, changefreq: "monthly", line: "Phone, email and the contact form" },
   { path: "/privacy", priority: 0.3, changefreq: "yearly", line: "Privacy policy" },
+  { path: "/accessibility", priority: 0.3, changefreq: "yearly", line: "Accessibility statement: what we aim for, known limits, how to report a problem" },
   { path: "/terms", priority: 0.3, changefreq: "yearly", line: "Terms of service" },
   { path: "/cookies", priority: 0.3, changefreq: "yearly", line: "Cookie policy" },
 ];

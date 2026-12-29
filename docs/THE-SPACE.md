@@ -1,6 +1,6 @@
 # The space
 
-324 things in 6 forms: 62 a star · 25 a plinth and a star · 38 a column and a star · 61 a star in a wireframe room · 130 a hologram of the thing · 8 a ringed world.
+502 things in 6 forms: 62 a star · 25 a plinth and a star · 42 a column and a star · 235 a star in a wireframe room · 130 a hologram of the thing · 8 a ringed world.
 
 ## The forms
 
@@ -14,11 +14,11 @@ Nothing is only a sphere. What a thing is decides what it is drawn as.
 
 *Because:* A project or a pack is somewhere you can stand, so it stands on something.
 
-### a column and a star — 38
+### a column and a star — 42
 
 *Because:* A process is a thing with a spine: it is read from the bottom to the top.
 
-### a star in a wireframe room — 61
+### a star in a wireframe room — 235
 
 *Because:* A room, a page or a container is a space with parts in it, so it is drawn as one.
 
@@ -178,7 +178,7 @@ The CRM — Wigan Leads: 5 pages, 10 parts, a room 23 across.
 
 ### SiteBuildup — the agency site
 
-SiteBuildup — the agency site: 26 pages, 22 parts, a room 30 across.
+SiteBuildup — the agency site: 138 pages, 78 parts, a room 30 across.
 
 - Middle: [Home](https://sitebuildup.co.uk/)
 - Round the edge: [Services](https://sitebuildup.co.uk/services)
@@ -186,19 +186,19 @@ SiteBuildup — the agency site: 26 pages, 22 parts, a room 30 across.
 - Round the edge: [Demo](https://sitebuildup.co.uk/demo)
 - Round the edge: [SEO and marketing](https://sitebuildup.co.uk/services/seo-marketing)
 - Round the edge: [Website design](https://sitebuildup.co.uk/services/website-design)
-- Round the edge: [Pricing](https://sitebuildup.co.uk/pricing)
-- Round the edge: [Quote calculator](https://sitebuildup.co.uk/quote-calculator)
-- Round the edge: [Comparison](https://sitebuildup.co.uk/comparison)
-- Round the edge: [Bundle builder](https://sitebuildup.co.uk/bundle-builder)
-- Round the edge: [About](https://sitebuildup.co.uk/about)
-- Round the edge: [Team](https://sitebuildup.co.uk/team)
-- Round the edge: [Contact](https://sitebuildup.co.uk/contact)
-- On the floor: /services
-- On the floor: /services/seo-marketing
-- On the floor: /services/website-design
-- On the floor: /pricing
-- On the floor: /quote-calculator
-- On the floor: /comparison
-- On the floor: /bundle-builder
-- On the floor: /
+- Round the edge: [E-commerce](https://sitebuildup.co.uk/services/e-commerce)
+- Round the edge: [Mobile apps](https://sitebuildup.co.uk/services/mobile-apps)
+- Round the edge: [AI automation](https://sitebuildup.co.uk/services/ai-automation)
+- Round the edge: [Business automation](https://sitebuildup.co.uk/services/business-automation)
+- Round the edge: [Answer engine optimisation](https://sitebuildup.co.uk/services/answer-engine-optimisation)
+- Round the edge: [Generative engine optimisation](https://sitebuildup.co.uk/services/generative-engine-optimisation)
+- Round the edge: [Backend development](https://sitebuildup.co.uk/services/backend-development)
+- On the floor: Hero
+- On the floor: Services grid
+- On the floor: Process
+- On the floor: Featured work
+- On the floor: ROI calculator
+- On the floor: Why not a freelancer
+- On the floor: Pricing on the home page
+- On the floor: Blog rail
 
