@@ -3,14 +3,14 @@
 import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import sql from "@/app/api/utils/sql";
 
 async function GET(request) {
   try {
     const session = await auth();
-    if (!session?.user) {
-      return new Response("Unauthorized", { status: 401 });
-    }
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const url = new URL(request.url);
     const invoiceId = url.searchParams.get("id");

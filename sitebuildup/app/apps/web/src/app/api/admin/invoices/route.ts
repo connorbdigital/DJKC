@@ -3,37 +3,19 @@
 import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
+import { ensureInvoicesSchema, nextInvoiceNumber } from "@/lib/invoices-schema";
 import sql from "@/app/api/utils/sql";
 
 async function GET(request) {
   try {
     const session = await auth();
-    if (!session?.user) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
-    // Create invoices table if not exists
-    await sql`
-      CREATE TABLE IF NOT EXISTS invoices (
-        id SERIAL PRIMARY KEY,
-        invoice_number VARCHAR(50) UNIQUE NOT NULL,
-        client_name VARCHAR(255) NOT NULL,
-        client_email VARCHAR(255) NOT NULL,
-        invoice_date DATE NOT NULL,
-        due_date DATE NOT NULL,
-        subtotal DECIMAL(10,2) NOT NULL,
-        tax DECIMAL(10,2) DEFAULT 0,
-        total_amount DECIMAL(10,2) NOT NULL,
-        status VARCHAR(50) DEFAULT 'draft',
-        items JSONB NOT NULL,
-        notes TEXT,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-      )
-    `;
+    // Ensured once per process as a compatibility fallback; the canonical
+    // schema is applied by db/after-restore/003-invoices.sql.
+    await ensureInvoicesSchema();
 
     const invoices = await sql`
       SELECT * FROM invoices
@@ -56,14 +38,62 @@ async function GET(request) {
 async function POST(request) {
   try {
     const session = await auth();
-    if (!session?.user) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const data = await request.json();
+
+    // Validate the invoice payload before any DB write.
+    const isNonEmptyString = (value: unknown) =>
+      typeof value === 'string' && value.trim().length > 0;
+    const isValidDate = (value: unknown) =>
+      typeof value === 'string' && !Number.isNaN(Date.parse(value));
+
+    if (
+      !data ||
+      typeof data !== 'object' ||
+      Array.isArray(data) ||
+      !Array.isArray(data.items) ||
+      data.items.length === 0 ||
+      !isNonEmptyString(data.client_name) ||
+      !isNonEmptyString(data.client_email) ||
+      !data.client_email.includes('@') ||
+      !isValidDate(data.invoice_date) ||
+      !isValidDate(data.due_date) ||
+      (data.notes !== undefined && typeof data.notes !== 'string')
+    ) {
+      return new Response(
+        JSON.stringify({
+          error:
+            'Invalid invoice: client_name, client_email, invoice_date, due_date and a non-empty items array are required.',
+        }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } },
+      );
+    }
+    for (const item of data.items) {
+      if (
+        !item ||
+        typeof item !== 'object' ||
+        Array.isArray(item) ||
+        typeof item.quantity !== 'number' ||
+        !Number.isFinite(item.quantity) ||
+        item.quantity <= 0 ||
+        typeof item.rate !== 'number' ||
+        !Number.isFinite(item.rate) ||
+        item.rate < 0 ||
+        (item.description !== undefined &&
+          item.description !== null &&
+          typeof item.description !== 'string')
+      ) {
+        return new Response(
+          JSON.stringify({
+            error:
+              'Invalid invoice: each item needs a positive quantity and a non-negative rate.',
+          }),
+          { status: 400, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+    }
 
     // Calculate totals
     const subtotal = data.items.reduce(
@@ -72,10 +102,22 @@ async function POST(request) {
     );
     const tax = subtotal * 0.2; // 20% VAT
     const total = subtotal + tax;
+    if (
+      !Number.isFinite(subtotal) ||
+      !Number.isFinite(total) ||
+      subtotal > 99999999.99 ||
+      tax > 99999999.99 ||
+      total > 99999999.99
+    ) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid invoice: totals are out of range.' }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } },
+      );
+    }
 
-    // Generate invoice number
-    const count = await sql`SELECT COUNT(*) as count FROM invoices`;
-    const invoiceNumber = `INV-${String(parseInt(count[0].count) + 1).padStart(5, "0")}`;
+    // Generate a unique, race-free invoice number from a Postgres sequence
+    // (avoiding the COUNT(*)+1 collision under concurrency).
+    const invoiceNumber = await nextInvoiceNumber();
 
     // Insert invoice
     const result = await sql`

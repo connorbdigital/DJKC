@@ -60,10 +60,18 @@ async function POST(req) {
     );
   }
 
-  // Check for admin secret header to prevent accidental public calls
+  // Check for admin secret header to prevent accidental public calls.
+  // ADMIN_SECRET has no default: a hardcoded fallback would let anyone who
+  // read the source call this endpoint against a live Stripe account.
+  const adminSecret = process.env.ADMIN_SECRET;
+  if (!adminSecret) {
+    return Response.json(
+      { error: "ADMIN_SECRET is not set. Stripe seeding is disabled." },
+      { status: 503 },
+    );
+  }
   const authHeader = req.headers.get("x-admin-secret");
-  const adminSecret = process.env.ADMIN_SECRET || "stripe-seed-2025";
-  if (authHeader !== adminSecret) {
+  if (!authHeader || authHeader !== adminSecret) {
     return Response.json(
       { error: "Unauthorized. Pass x-admin-secret header." },
       { status: 401 },
@@ -187,9 +195,15 @@ async function GET(req) {
     );
   }
 
+  const adminSecret = process.env.ADMIN_SECRET;
+  if (!adminSecret) {
+    return Response.json(
+      { error: "ADMIN_SECRET is not set. Stripe seeding is disabled." },
+      { status: 503 },
+    );
+  }
   const authHeader = req.headers.get("x-admin-secret");
-  const adminSecret = process.env.ADMIN_SECRET || "stripe-seed-2025";
-  if (authHeader !== adminSecret) {
+  if (!authHeader || authHeader !== adminSecret) {
     return Response.json(
       { error: "Unauthorized. Pass x-admin-secret header." },
       { status: 401 },

@@ -4,17 +4,14 @@ import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import sql from "@/app/api/utils/sql";
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 
 async function GET(request) {
   try {
     const session = await auth();
-    
-    if (!session?.user?.id) {
-      return Response.json(
-        { success: false, error: 'Authentication required' },
-        { status: 401 }
-      );
-    }
+
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     // Get all conversations with message counts and last message info
     const conversations = await sql`

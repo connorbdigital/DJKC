@@ -4,14 +4,15 @@ import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import sql from "@/app/api/utils/sql";
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 
 async function GET(request) {
   try {
-    // Check if user is authenticated (basic admin protection)
+    // Waitlist entries are customer lead data (name, email, company).
+    // Admin-only — the public signup form posts to /api/waitlist/submit.
     const session = await auth();
-    if (!session?.user) {
-      return Response.json({ error: "Unauthorized access" }, { status: 401 });
-    }
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const { searchParams } = new URL(request.url);
     const page = parseInt(searchParams.get("page") || "1");
@@ -104,11 +105,10 @@ async function GET(request) {
 
 async function PUT(request) {
   try {
-    // Check if user is authenticated
+    // Admin-only: moderating waitlist entries exposes customer lead data.
     const session = await auth();
-    if (!session?.user) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const denied = requireAdmin(session);
+    if (denied) return denied;
 
     const body = await request.json();
     const { id, status } = body;

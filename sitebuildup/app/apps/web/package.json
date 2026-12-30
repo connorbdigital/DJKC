@@ -6,6 +6,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "site-files": "tsx scripts/generate-site-files.mts",
     "check-prices": "node scripts/check-prices.mjs",
     "prebuild": "yarn check-proof && yarn check-prices && yarn site-files",

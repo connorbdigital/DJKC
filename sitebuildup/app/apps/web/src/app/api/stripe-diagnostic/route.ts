@@ -3,8 +3,17 @@
 import { adaptV1Route as adaptV1Route } from '@/utils/v1-route-handler';
 // @ts-nocheck
 import Stripe from "stripe";
+import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 
 async function GET(req) {
+  // This endpoint validates the configured Stripe secret and calls the
+  // Stripe API, so it must never be public. Admins still get the detailed
+  // diagnostics, but no key fragments are returned or logged.
+  const session = await auth();
+  const denied = requireAdmin(session);
+  if (denied) return denied;
+
   console.log("\n🔍 ========== STRIPE DIAGNOSTIC ==========");
 
   const key = process.env.STRIPE_SECRET_KEY;
@@ -18,10 +27,8 @@ async function GET(req) {
     });
   }
 
-  // Analyze the key without exposing it
+  // Analyze the key internally; never return or log any part of it.
   const keyLength = key.length;
-  const keyStart = key.substring(0, 8);
-  const keyEnd = key.substring(key.length - 4);
   const hasWhitespace = /\s/.test(key);
   const hasNewlines = /\n/.test(key);
   const isTestKey = key.startsWith("sk_test_");
@@ -40,26 +47,23 @@ async function GET(req) {
   }
   if (!isValidFormat) {
     issues.push(
-      `❌ Key doesn't start with 'sk_test_' or 'sk_live_' (starts with '${keyStart}')`,
+      "❌ Key doesn't start with 'sk_test_' or 'sk_live_'",
     );
   }
   if (keyLength < 50) {
     issues.push(
-      `❌ Key too short (${keyLength} chars) - Stripe keys are ~100+ chars`,
+      "❌ Key is unexpectedly short - Stripe keys are ~100+ chars",
     );
   }
   if (keyLength > 150) {
     warnings.push(
-      `⚠️ Key unusually long (${keyLength} chars) - might have extra content`,
+      "⚠️ Key is unusually long - it might have extra content",
     );
   }
 
   const result = {
     status: issues.length === 0 ? "✅ FORMAT OK" : "❌ FORMAT ISSUES",
     keyInfo: {
-      length: keyLength,
-      starts: keyStart + "...",
-      ends: "..." + keyEnd,
       type: isTestKey
         ? "🧪 TEST MODE"
         : isLiveKey
@@ -107,7 +111,11 @@ async function GET(req) {
 
       console.log("✅ Stripe API test successful!");
     } catch (apiError) {
-      console.error("❌ Stripe API test failed:", apiError);
+      console.error("❌ Stripe API test failed:", {
+        type: apiError.type,
+        code: apiError.code,
+        message: apiError.message,
+      });
 
       result.apiTest = {
         status: "❌ API KEY INVALID",
@@ -150,7 +158,7 @@ async function GET(req) {
     ];
   }
 
-  console.log("Diagnostic result:", result);
+  console.log("Stripe diagnostic completed:", result.status);
   console.log("========================================\n");
 
   return Response.json(result, { status: 200 });
