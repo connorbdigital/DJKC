@@ -6,6 +6,7 @@ import ClientLogosSection from "@/components/homepage/ClientLogosSection";
 import LazySection from "@/components/LazySection";
 import {
   ArrowRight,
+  ArrowUpRight,
   Calendar,
   CheckCircle,
   Star,
@@ -417,143 +418,112 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden bg-[#050510]"
+      className="relative overflow-hidden bg-[#050510]"
     >
       {/* Background */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ overflow: "hidden" }}
-      >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {/* Particle network canvas */}
         <ParticleCanvas />
         {/* Top border glow */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 1,
-            background:
-              "linear-gradient(90deg, transparent, rgba(147,51,234,0.4), transparent)",
-          }}
-        />
+        <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-purple-500/40 to-transparent" />
         {/* Radial vignette */}
         <div
+          className="absolute inset-0"
           style={{
-            position: "absolute",
-            inset: 0,
             background:
-              "radial-gradient(ellipse 80% 60% at 50% -5%, rgba(147,51,234,0.12), transparent)",
+              "radial-gradient(ellipse 80% 60% at 50% -5%, rgba(147,51,234,0.14), transparent)",
           }}
         />
-        {/* Grid */}
+        {/* Grid, fading toward the edges so it reads as atmosphere, not graph paper */}
         <div
+          className="absolute inset-0"
           style={{
-            position: "absolute",
-            inset: 0,
             backgroundImage:
-              "linear-gradient(rgba(147,51,234,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(147,51,234,0.03) 1px, transparent 1px)",
+              "linear-gradient(rgba(147,51,234,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(147,51,234,0.035) 1px, transparent 1px)",
             backgroundSize: "72px 72px",
+            maskImage:
+              "radial-gradient(ellipse 75% 65% at 50% 40%, black, transparent)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 75% 65% at 50% 40%, black, transparent)",
           }}
         />
-        {/* Glow orbs */}
-        <div
-          style={{
-            position: "absolute",
-            top: "30%",
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: 600,
-            height: 600,
-            background: "rgba(147,51,234,0.07)",
-            borderRadius: "50%",
-            filter: "blur(120px)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            top: "15%",
-            right: "20%",
-            width: 500,
-            height: 500,
-            background: "rgba(79,70,229,0.06)",
-            borderRadius: "50%",
-            filter: "blur(110px)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: "25%",
-            left: "15%",
-            width: 400,
-            height: 400,
-            background: "rgba(79,70,229,0.05)",
-            borderRadius: "50%",
-            filter: "blur(100px)",
-          }}
-        />
+        {/* Glow orbs sized to the viewport instead of fixed pixels */}
+        <div className="absolute left-1/2 top-[28%] h-[420px] w-[min(92vw,620px)] -translate-x-1/2 rounded-full bg-purple-600/10 blur-[120px]" />
+        <div className="absolute right-[12%] top-[12%] h-[380px] w-[min(70vw,500px)] rounded-full bg-indigo-600/10 blur-[110px]" />
+        <div className="absolute bottom-[18%] left-[8%] h-[320px] w-[min(60vw,400px)] rounded-full bg-indigo-500/10 blur-[100px]" />
+        {/* Melt into the next section instead of ending on a hard line */}
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-[#050510] to-transparent" />
       </div>
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-20 flex flex-col items-center text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-16 pt-32 text-center sm:px-8 sm:pb-20 sm:pt-36 lg:pt-40">
         {/* Live badge */}
-        <div className="inline-flex items-center gap-2.5 bg-[#9333EA]/10 border border-[#9333EA]/20 text-[#9333EA] rounded-full px-5 py-2 text-sm font-medium mb-10">
-          <span
-            className="w-2 h-2 rounded-full bg-[#10B981] shrink-0"
-            style={{ boxShadow: "0 0 8px #10B981" }}
-          />
-          Fixed prices · UK-based · Free 30-min strategy call
+        <div className="mb-7 inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[13px] font-semibold tracking-wide text-purple-100 shadow-[0_0_0_1px_rgba(147,51,234,0.08)] backdrop-blur-sm sm:mb-9 sm:px-5">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)] motion-safe:animate-pulse" />
+          <span className="leading-snug">Fixed prices · Published upfront · UK-based</span>
         </div>
 
         {/* Headline */}
-        <h1 className="text-4xl sm:text-7xl lg:text-[88px] font-black text-white leading-[1.02] sm:leading-[0.88] tracking-[-0.025em] mb-7 max-w-5xl">
+        <h1 className="mb-6 max-w-4xl text-balance text-[clamp(2.75rem,9vw,6.5rem)] font-black leading-[0.98] tracking-[-0.035em] text-white sm:mb-7">
           Websites, apps &amp; AI
-          <br />
-          <span className="bg-linear-to-br from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
+          <br className="hidden sm:block" />{" "}
+          <span className="bg-linear-to-br from-[#C084FC] via-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
             for UK businesses.
           </span>
         </h1>
 
         {/* Subline */}
-        <p className="text-lg sm:text-xl lg:text-2xl text-white/70 max-w-2xl mb-3 leading-relaxed font-light">
-          Fixed prices, published upfront — websites from{" "}
-          <span className="text-white/90">{gbp(WEBSITE_FROM)}</span>, apps, AI
-          automation, SEO and e-commerce across {SERVICE_COUNT} services, with
-          no hourly billing, ever. What we quote is what you pay.
+        <p className="mb-6 max-w-3xl text-pretty text-lg font-light leading-relaxed text-white/70 sm:text-xl lg:text-[1.35rem]">
+          Fixed-price websites from{" "}
+          <span className="font-semibold text-white">{gbp(WEBSITE_FROM)}</span>, plus
+          apps, AI automation, SEO and e-commerce — {SERVICE_COUNT} services, quoted
+          upfront with no hourly billing. What we quote is what you pay.
         </p>
 
         {/* Guarantee claim */}
-        <p className="flex items-center gap-2 text-[#10B981] text-sm font-semibold mb-12">
-          <TrendingUp className="w-4 h-4" />
-          Late delivery? 10% of the fee back per week, up to 50% — in writing.
+        <p className="inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-center text-sm font-semibold leading-snug text-emerald-200">
+          <TrendingUp className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+          <span>Late delivery? 10% of the fee back per week, up to 50% — in writing.</span>
         </p>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-3 mb-8">
+        <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
           <a
             href="/book-consultation"
             onClick={() => trackCTAClick("Get Free Strategy Session", "hero")}
-            className="group relative flex items-center justify-center gap-3 bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white px-8 py-4 rounded-2xl font-bold text-lg overflow-hidden shadow-2xl shadow-purple-900/50 hover:opacity-90 transition-all"
-            style={{ boxShadow: "0 8px 32px rgba(147,51,234,0.35)" }}
+            className="group relative inline-flex min-h-[52px] items-center justify-center gap-3 overflow-hidden rounded-2xl bg-linear-to-r from-[#9333EA] to-[#4F46E5] px-7 py-4 text-base font-bold text-white shadow-[0_10px_36px_rgba(147,51,234,0.35)] transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050510] sm:text-lg"
           >
-            <Calendar className="w-5 h-5" />
-            Book a Free Strategy Call
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <Calendar className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>Book a Free Strategy Call</span>
+            <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
           <a
             href="/bundle-builder"
             onClick={() => trackCTAClick("Build Your Bundle", "hero")}
-            className="flex items-center justify-center gap-3 bg-white/5 border border-[#9333EA]/30 text-white hover:border-[#9333EA]/60 px-8 py-4 rounded-2xl font-semibold text-base transition-all"
+            aria-label="Build your bundle and save up to 25%"
+            className="inline-flex min-h-[52px] flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-2xl border border-white/15 bg-white/[0.04] px-7 py-4 text-base font-semibold text-white backdrop-blur-sm transition hover:border-purple-400/50 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050510]"
           >
-            <Package className="w-5 h-5 text-[#9333EA]" />
-            Build Your Bundle — Save up to 25%
+            <Package className="h-5 w-5 shrink-0 text-[#C084FC]" aria-hidden="true" />
+            <span>Build Your Bundle</span>
+            <span className="rounded-full bg-[#9333EA]/20 px-2.5 py-1 text-xs font-bold text-purple-100">
+              Save up to 25%
+            </span>
           </a>
         </div>
 
+        <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-white/55">
+          <span>Free 30-minute call</span>
+          <span aria-hidden="true">·</span>
+          <span>No obligation</span>
+          <span aria-hidden="true">·</span>
+          <span>Fixed-price quote before work starts</span>
+        </p>
+
         {/* Quick links — the flagship services, no scrolling to find them */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        <nav
+          aria-label="Popular services"
+          className="mb-10 mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-2"
+        >
+          <span className="sr-only">Popular services:</span>
           {[
             ["Websites", "/services/website-design"],
             ["Apps", "/services/mobile-apps"],
@@ -564,47 +534,47 @@ function Hero() {
             <a
               key={href}
               href={href}
-              className="px-4 py-2 rounded-full bg-white/3 border border-white/8 text-white/50 text-sm font-medium hover:border-[#9333EA]/50 hover:text-white transition-all"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white/70 backdrop-blur-sm transition hover:border-purple-400/40 hover:bg-white/[0.07] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300"
             >
               {label}
+              <ArrowUpRight
+                className="h-3.5 w-3.5 opacity-60 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </a>
           ))}
-        </div>
+        </nav>
 
         {/* Fact strip — METRICS from data/business.ts: only numbers the owner can
             verify, rendered as final values, not animated from invented ones. */}
-        <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 mb-14">
+        <dl className="grid w-full grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:grid-cols-4">
           {HERO_FACTS.map((m) => (
-            <div
-              key={m.label}
-              className="bg-white/3 border border-white/6 rounded-2xl p-5 sm:p-6 hover:bg-white/5 transition-all"
-            >
-              <div className="text-3xl sm:text-4xl font-black text-white tabular-nums">
-                {m.value}
-                {m.suffix}
-              </div>
-              <div className="text-white/60 text-xs sm:text-sm mt-1">
-                {m.label}
+            <div key={m.label} className="bg-[#070714]/95 px-5 py-5 sm:px-6 sm:py-6">
+              <div className="flex flex-col items-center text-center">
+                <dt className="order-2 mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55 sm:text-xs">
+                  {m.label}
+                </dt>
+                <dd className="order-1 text-3xl font-black tabular-nums text-white sm:text-4xl">
+                  {m.value}
+                  {m.suffix}
+                </dd>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* No client strip: only facts a reader can check. */}
-        <div className="w-full">
-          <p className="text-white/50 text-xs tracking-[0.18em] uppercase">
-            {SERVICE_COUNT} services · {TIER_COUNT} published prices · trading
-            since {BUSINESS.foundedYear}
-          </p>
-        </div>
+        </dl>
 
         {/* Scroll indicator */}
         <button
+          type="button"
           onClick={() => go("services")}
-          className="mt-14 flex flex-col items-center gap-2 text-white/50 hover:text-white/65 transition-colors mx-auto"
+          aria-label="Scroll to services section"
+          className="group mx-auto mt-10 flex flex-col items-center gap-2 rounded-full px-3 py-2 text-white/50 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300"
         >
-          <div className="w-px h-10 bg-linear-to-b from-transparent to-white/20" />
-          <ChevronDown className="w-4 h-4" />
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">
+            Explore services
+          </span>
+          <span className="h-10 w-px bg-linear-to-b from-transparent to-white/25 transition group-hover:to-purple-300/70" />
+          <ChevronDown className="h-4 w-4 transition group-hover:translate-y-0.5" aria-hidden="true" />
         </button>
       </div>
     </section>
