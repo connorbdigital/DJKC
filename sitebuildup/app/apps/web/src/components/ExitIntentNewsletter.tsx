@@ -73,7 +73,7 @@ export default function ExitIntentNewsletter() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 animate-fadeIn">
+    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/80 backdrop-blur-xs"
@@ -82,7 +82,7 @@ export default function ExitIntentNewsletter() {
 
       {/* Modal */}
       <div
-        className="relative max-w-2xl w-full rounded-3xl border border-white/10 overflow-hidden shadow-2xl"
+        className="relative max-w-2xl w-full max-h-[calc(100dvh-2rem)] overflow-y-auto overflow-x-hidden rounded-3xl border border-white/10 shadow-2xl"
         style={{
           background:
             "linear-gradient(135deg, rgba(7,7,20,0.98) 0%, rgba(147,51,234,0.1) 100%)",
@@ -134,7 +134,7 @@ export default function ExitIntentNewsletter() {
               {/* Form */}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <div className="relative flex-1">
+                  <div className="relative flex-1 min-w-0">
                     <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                     <input
                       type="email"
@@ -148,7 +148,7 @@ export default function ExitIntentNewsletter() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white px-8 py-4 rounded-xl font-bold hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 whitespace-nowrap"
+                    className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white px-8 py-4 rounded-xl font-bold hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                   >
                     {loading ? (
                       <>Loading...</>
