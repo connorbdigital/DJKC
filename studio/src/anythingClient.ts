@@ -5,8 +5,8 @@
  * page; every shape that comes back is treated as untrusted, because it crossed
  * a network and a third party's release schedule to get here.
  */
-import { APEX_AUDIT_BRIEF } from "./anythingAudit";
-import { actionToken } from "./actionToken";
+import { APEX_AUDIT_BRIEF } from "./anythingAudit.js";
+import { actionToken } from "./actionToken.js";
 import {
   ME_PATH,
   PROJECTS_PATH,
@@ -14,7 +14,7 @@ import {
   type AnythingMe,
   type AnythingProject,
   type AnythingProjectInfo,
-} from "./anything";
+} from "./anything.js";
 
 /** What the Atlas and the tab both want: one app, flattened. */
 export interface AnythingApp {

@@ -18,7 +18,7 @@
  * Pure: a string in, data out. No DOM, no three.js, no fetch, so the tests can
  * hold the reading still while the drawing changes.
  */
-import { pageFacts } from "./plate";
+import { pageFacts } from "./plate.js";
 
 export type AnatomyKind = "header" | "nav" | "hero" | "section" | "cards" | "sidebar" | "form" | "footer" | "body";
 

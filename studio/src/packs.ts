@@ -1,6 +1,6 @@
-import type { Capability } from "./types";
-import { CAPABILITIES, capabilityById } from "./features";
-import { targetPath } from "./paths";
+import type { Capability } from "./types.js";
+import { CAPABILITIES, capabilityById } from "./features.js";
+import { targetPath } from "./paths.js";
 
 /**
  * Packs are the honest shortcut: several capabilities that belong together,

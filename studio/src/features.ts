@@ -1,4 +1,4 @@
-import type { Capability, Category } from "./types";
+import type { Capability, Category } from "./types.js";
 
 /**
  * The feature library. Every entry is something that already ships in one of

@@ -11,7 +11,7 @@
  * its robots.txt, its sitemap, /pricing, /services/website-design and /about.
  * Each one says what was seen, not what is probably true.
  */
-import { TODOS } from "./resources";
+import { TODOS } from "./resources.js";
 
 export type SitePackSeverity = "now" | "next" | "later";
 

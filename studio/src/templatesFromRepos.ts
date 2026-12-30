@@ -13,7 +13,9 @@
  * Nothing here invents a section: if a repository has no components to read, it is
  * listed as unreadable rather than filled in.
  */
-import facts from "./repoTemplates.json";
+/* The attribute is for plain Node: the deployed functions load this module
+   outside Vite, and Node refuses a JSON module that does not declare itself. */
+import facts from "./repoTemplates.json" with { type: "json" };
 
 export interface RepoTemplate {
   /** `from-<repo>`, so it cannot collide with the eight written templates. */

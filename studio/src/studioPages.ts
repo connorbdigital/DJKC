@@ -10,8 +10,8 @@
  * This list is the truth about what exists: if a page is not written by the build
  * it is not here, and if it is here, the build writes it.
  */
-import { CAPABILITIES } from "./features";
-import { SITE_TEMPLATES } from "./siteTemplates";
+import { CAPABILITIES } from "./features.js";
+import { SITE_TEMPLATES } from "./siteTemplates.js";
 
 export interface StudioPage {
   id: string;

@@ -11,7 +11,7 @@
  * inside it in the tab's own terms. The plan coordinates are 0–100 on both axes,
  * so one table draws the flat map and can hang the same places in 3D.
  */
-import { TABS, type Group, type Tab } from "./tabs";
+import { TABS, type Group, type Tab } from "./tabs.js";
 
 export type StudioDistrictId = "entrance" | "workshop" | "observatory" | "counting" | "library" | "gallery" | "showroom";
 

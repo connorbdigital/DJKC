@@ -11,7 +11,7 @@
  * Pure functions, so the rules are testable in node without a browser or a
  * serverless function.
  */
-import type { AnythingApp } from "./anythingClient";
+import type { AnythingApp } from "./anythingClient.js";
 
 export type SourceId = "studio" | "anything" | "vercel" | "github" | "sites";
 
