@@ -1229,6 +1229,7 @@ export class AtlasEngine {
   private flight: { from: THREE.Vector3; to: THREE.Vector3; look: THREE.Vector3; t: number } | null = null;
   private selected: string | null = null;
   private disposed = false;
+  private sizing: ResizeObserver | null = null;
   private xrControllers: THREE.Group[] = [];
 
   constructor(
@@ -1256,6 +1257,17 @@ export class AtlasEngine {
     this.cssRenderer.setSize(host.clientWidth || 1, host.clientHeight || 1);
     this.cssRenderer.domElement.className = "atlas-css";
     cssHost.appendChild(this.cssRenderer.domElement);
+
+    /* The host can be measured before it has a size - a lazy tab still
+       mounting, a gate lifting underneath it - and a window resize was
+       the only thing that used to heal a canvas sized at 1x1, which is
+       no healing at all when nothing resizes. Watch the host itself, so
+       the first honest size it ever gets is the size both layers are
+       drawn at. */
+    if (typeof ResizeObserver !== "undefined") {
+      this.sizing = new ResizeObserver(() => this.resize());
+      this.sizing.observe(host);
+    }
 
     this.scene.fog = new THREE.Fog(0x0a0512, 60, 420);
     this.scene.add(this.rig);
@@ -4246,6 +4258,8 @@ export class AtlasEngine {
     this.plated.clear();
     this.panelFaces.clear();
     this.renderer.dispose();
+    this.sizing?.disconnect();
+    this.sizing = null;
     try {
       /* Give the context slot back: Safari allows only a handful of live
          contexts, and a leaked one is a space that will not start next time. */

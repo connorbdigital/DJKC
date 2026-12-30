@@ -114,7 +114,7 @@ export default function Header() {
             </button>
 
             {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden xl:flex items-center gap-1">
               {NAV_ITEMS.map((item) => {
                 const id = item.href.replace("#", "");
                 const isActive = activeSection === id;
@@ -206,7 +206,7 @@ export default function Header() {
               </a>
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="lg:hidden p-2 text-white/80 hover:text-white transition-colors"
+                className="xl:hidden p-2 text-white/80 hover:text-white transition-colors"
               >
                 {menuOpen ? (
                   <X className="w-6 h-6" />
@@ -221,7 +221,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[90] lg:hidden">
+        <div className="fixed inset-0 z-[90] xl:hidden">
           <div
             className="absolute inset-0 bg-black/70 backdrop-blur-xs"
             onClick={() => setMenuOpen(false)}
