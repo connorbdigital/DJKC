@@ -10,7 +10,7 @@
  * be checked without a browser: no two things in the same place, nothing outside
  * the room's own footprint, and the same answer every time.
  */
-import type { District } from "./atlas";
+import type { District } from "./atlas.js";
 
 export type LayoutName = "wall" | "ring" | "shelf";
 

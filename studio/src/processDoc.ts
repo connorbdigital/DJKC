@@ -1,4 +1,4 @@
-import { CAPABILITIES, CATEGORIES, inCategory } from "./features";
+import { CAPABILITIES, CATEGORIES, inCategory } from "./features.js";
 
 /**
  * The process catalogue.

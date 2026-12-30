@@ -1012,6 +1012,46 @@ export interface HologramEntry {
   accent?: string;
 }
 
+/**
+ * The renderer, asked for plainly and then more plainly.
+ *
+ * Safari on iPad can refuse the first asking: a high-performance context under
+ * memory pressure comes back null, and three.js then fails deep inside its
+ * shader setup \u2014 `getShaderPrecisionFormat` on a null context \u2014 rather than at
+ * the door. Each retry asks for less: no antialiasing, the default GPU, no
+ * stencil. A context that never materialised is named here, at the door,
+ * instead of being discovered three frames in.
+ */
+function createRenderer(): THREE.WebGLRenderer {
+  const attempts: THREE.WebGLRendererParameters[] = [
+    { antialias: true, alpha: false, powerPreference: "high-performance" },
+    { antialias: true, alpha: false, powerPreference: "default" },
+    { antialias: false, alpha: false, powerPreference: "default", stencil: false },
+    { antialias: false, alpha: true, powerPreference: "low-power", stencil: false },
+  ];
+  let lastProblem: unknown = new Error("WebGL did not start in this browser");
+  for (const parameters of attempts) {
+    let renderer: THREE.WebGLRenderer | null = null;
+    try {
+      renderer = new THREE.WebGLRenderer(parameters);
+      const gl = typeof renderer.getContext === "function" ? renderer.getContext() : undefined;
+      if (gl === null) throw new Error("WebGL context was not created");
+      return renderer;
+    } catch (problem) {
+      lastProblem = problem;
+      /* A half-made renderer still holds a context slot on some browsers;
+         give it back before asking again. */
+      try {
+        renderer?.dispose();
+        renderer?.forceContextLoss();
+      } catch {
+        /* The slot is all we wanted; failing to free it is not fatal. */
+      }
+    }
+  }
+  throw lastProblem instanceof Error ? lastProblem : new Error("WebGL did not start in this browser");
+}
+
 export class AtlasEngine {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly cssRenderer: CSS3DRenderer;
@@ -1202,7 +1242,7 @@ export class AtlasEngine {
     this.atlas = atlas;
     this.handlers = handlers;
 
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+    this.renderer = createRenderer();
     /* Phones have enough pixels already: uncapped devicePixelRatio costs frames
        and buys nothing on a 6-inch screen. */
     const coarse = typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches;
@@ -4206,6 +4246,13 @@ export class AtlasEngine {
     this.plated.clear();
     this.panelFaces.clear();
     this.renderer.dispose();
+    try {
+      /* Give the context slot back: Safari allows only a handful of live
+         contexts, and a leaked one is a space that will not start next time. */
+      this.renderer.forceContextLoss();
+    } catch {
+      /* Losing the context is a courtesy to the next visit, never a requirement. */
+    }
     this.host.innerHTML = "";
     this.cssHost.innerHTML = "";
   }

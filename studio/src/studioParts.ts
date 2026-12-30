@@ -22,8 +22,8 @@
  * exists, and every part in the atlas has a place in the sky.
  */
 
-import { PLACES, ROOMS, STUDIO_DISTRICTS, type StudioDistrictId } from "./studioAtlas";
-import type { Group, Tab } from "./tabs";
+import { PLACES, ROOMS, STUDIO_DISTRICTS, type StudioDistrictId } from "./studioAtlas.js";
+import type { Group, Tab } from "./tabs.js";
 
 export interface StudioPart {
   id: string;

@@ -13,7 +13,7 @@
  * reading of names, not a reading of code, because the Anything API exposes an
  * inventory and not a repository.
  */
-import type { Category } from "./types";
+import type { Category } from "./types.js";
 
 export interface PartReading {
   name: string;

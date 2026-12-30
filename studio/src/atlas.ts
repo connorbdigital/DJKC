@@ -7,20 +7,20 @@
  * Nothing here imports three.js: this file is geometry and wording, so it can be
  * tested in node and drawn by the canvas, the DOM or a headset.
  */
-import { BUILDER_STEPS } from "./processDoc";
-import { CAPABILITIES, CATEGORIES, categoryInfo } from "./features";
-import { PACKS, resolvePack } from "./packs";
-import { BRIEFS } from "./atlasBriefs";
-import { SITE_TEMPLATES, templateSections } from "./siteTemplates";
-import { templatesFromRepos } from "./templatesFromRepos";
-import { STUDIO_PAGES, pageAddress } from "./studioPages";
-import { PLACES, STUDIO_DISTRICTS } from "./studioAtlas";
-import { partsOf } from "./studioParts";
-import { SITE_PACKS, SEVERITY_LABEL, STUDIO_ORIGIN } from "./sitePacks";
-import { wallLayout } from "./rooms";
-import type { AnythingApp } from "./anythingClient";
-import { categoryOrder, classifyPart } from "./anythingCategories";
-import { LINKS, LINK_GROUP_LABEL, TODOS, type Effort, type StudioTodo, type TodoState, type TodoWhere } from "./resources";
+import { BUILDER_STEPS } from "./processDoc.js";
+import { CAPABILITIES, CATEGORIES, categoryInfo } from "./features.js";
+import { PACKS, resolvePack } from "./packs.js";
+import { BRIEFS } from "./atlasBriefs.js";
+import { SITE_TEMPLATES, templateSections } from "./siteTemplates.js";
+import { templatesFromRepos } from "./templatesFromRepos.js";
+import { STUDIO_PAGES, pageAddress } from "./studioPages.js";
+import { PLACES, STUDIO_DISTRICTS } from "./studioAtlas.js";
+import { partsOf } from "./studioParts.js";
+import { SITE_PACKS, SEVERITY_LABEL, STUDIO_ORIGIN } from "./sitePacks.js";
+import { wallLayout } from "./rooms.js";
+import type { AnythingApp } from "./anythingClient.js";
+import { categoryOrder, classifyPart } from "./anythingCategories.js";
+import { LINKS, LINK_GROUP_LABEL, TODOS, type Effort, type StudioTodo, type TodoState, type TodoWhere } from "./resources.js";
 
 export type NodeKind =
   | "project"
