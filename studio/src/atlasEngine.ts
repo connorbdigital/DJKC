@@ -24,6 +24,14 @@ import {
   pitchLabel,
   type Vector3Like,
 } from "./flight";
+import {
+  VR_DASH_DISTANCE,
+  VR_GLIDE_SPEED,
+  applyDeadzone,
+  dashDestination,
+  nearestNodeToRay,
+  snapTurn,
+} from "./atlasVr";
 import { DISTRICT_INK, type BlueprintSheet } from "./blueprint";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
@@ -50,6 +58,20 @@ import type { Atlas, AtlasNode, District, NodeKind } from "./atlas";
 import { compass, kindColour, nearestDistrict, nearestNode, partShape, responsiveFov } from "./atlas";
 import { formFor } from "./atlasStructure";
 import type { PartShape } from "./atlas";
+
+/**
+ * The slice of three's XR spaces this engine drives. The full types live in
+ * three's internal webxr module, which the package entry does not export, so
+ * the handful of members used here are described structurally. The runtime
+ * objects are three's own; this only tells the compiler their shape.
+ */
+type XrSpaceLike = THREE.Group & {
+  addEventListener(
+    type: "selectstart" | "squeezestart" | "squeezeend" | "pinchstart" | "pinchend",
+    listener: () => void
+  ): void;
+  joints?: Partial<Record<string, THREE.Object3D & { jointRadius?: number }>>;
+};
 
 export interface EngineHandlers {
   onSelect: (node: AtlasNode | null) => void;
@@ -1230,7 +1252,21 @@ export class AtlasEngine {
   private selected: string | null = null;
   private disposed = false;
   private sizing: ResizeObserver | null = null;
-  private xrControllers: THREE.Group[] = [];
+  private xrControllers: XrSpaceLike[] = [];
+  private xrHands: XrSpaceLike[] = [];
+  private xrRays: THREE.Mesh[] = [];
+  private xrRings: THREE.Mesh[] = [];
+  private xrBuilt = false;
+  /** True between sessionstart and sessionend: the headset owns the camera. */
+  private presenting = false;
+  private xrHover: (AtlasNode | null)[] = [null, null];
+  private xrSqueeze: boolean[] = [false, false];
+  private xrSnapLatched: boolean[] = [false, false];
+  private xrLastTrigger: [number, number] = [0, 0];
+  private savedPose: { position: THREE.Vector3; yaw: number; pitch: number } | null = null;
+  private vrBoard: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial> | null = null;
+  private vrBoardTexture: THREE.CanvasTexture | null = null;
+  private vrBoardCanvas: HTMLCanvasElement | null = null;
 
   constructor(
     private readonly host: HTMLElement,
@@ -1251,6 +1287,13 @@ export class AtlasEngine {
     this.renderer.setSize(host.clientWidth || 1, host.clientHeight || 1);
     this.renderer.setClearColor(0x0a0512, 1);
     this.renderer.xr.enabled = true;
+    /* Foveation is free frame rate in a headset: the periphery the eye
+       cannot resolve stops being rendered at full density. Three-quarters
+       leaves the labels readable on a Quest-class panel without asking
+       its GPU for a desktop's worth of pixels. */
+    this.renderer.xr.setFoveation(0.75);
+    this.renderer.xr.addEventListener("sessionstart", () => this.onXRSessionStart());
+    this.renderer.xr.addEventListener("sessionend", () => this.onXRSessionEnd());
     host.appendChild(this.renderer.domElement);
 
     this.cssRenderer = new CSS3DRenderer();
@@ -2431,19 +2474,15 @@ export class AtlasEngine {
   }
 
   /**
-   * What was clicked.
+   * The node under the current raycast, if the ray is on one.
    *
-   * The raycast is exact, which is right for a big sun and wrong for everything
-   * else: a two-unit star forty metres away is four pixels wide, and asking a
-   * person to hit four pixels with a mouse — or a thumb — is asking them to miss.
-   * So the geometry gets the first word, and if it misses, the nearest node
-   * within a thumb's width on screen gets the click instead. That is why some of
-   * the planets could not be clicked before.
+   * This is the exact half of picking, factored out of `nodeAt` so a headset
+   * can ask the same question from a controller instead of a pointer: the
+   * raycast is exact in both cases, and what happens on a miss — a thumb's
+   * width of screen on desktop, an angle of wobble in VR — belongs to the
+   * caller, because a screen pixel and a pointing hand forgive differently.
    */
-  private nodeAt(clientX: number, clientY: number): AtlasNode | null {
-    const rect = this.renderer.domElement.getBoundingClientRect();
-    this.pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
-    this.raycaster.setFromCamera(this.pointer, this.camera);
+  private pickFromRay(): AtlasNode | null {
     const visible = this.pickables.filter((entry) => entry.mesh.visible);
     /* Two kinds of target: the sky's instance batches, whose hit says which
        instance rather than which object, and everything that is still its own
@@ -2472,7 +2511,24 @@ export class AtlasEngine {
       });
       if (owner) return owner.node;
     }
-    return this.nearestOnScreen(clientX, clientY, 20);
+    return null;
+  }
+
+  /**
+   * What was clicked.
+   *
+   * The raycast is exact, which is right for a big sun and wrong for everything
+   * else: a two-unit star forty metres away is four pixels wide, and asking a
+   * person to hit four pixels with a mouse — or a thumb — is asking them to miss.
+   * So the geometry gets the first word, and if it misses, the nearest node
+   * within a thumb's width on screen gets the click instead. That is why some of
+   * the planets could not be clicked before.
+   */
+  private nodeAt(clientX: number, clientY: number): AtlasNode | null {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    this.pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+    this.raycaster.setFromCamera(this.pointer, this.camera);
+    return this.pickFromRay() ?? this.nearestOnScreen(clientX, clientY, 20);
   }
 
   /**
@@ -2612,6 +2668,9 @@ export class AtlasEngine {
         this.haloRing.material.opacity = 0.6;
       }
     }
+    /* The CSS3D board is invisible inside a headset; in VR the selection is
+       carried by a plane in the world instead (see refreshVrBoard). */
+    this.refreshVrBoard(node);
     this.handlers.onSelect(node);
   }
 
@@ -3651,38 +3710,549 @@ export class AtlasEngine {
     this.updateEdges();
   }
 
+  /**
+   * Enter the space in a headset (Meta Quest-class WebXR).
+   *
+   * The session is requested with a floor and hands where the hardware offers
+   * them, and the reference space is pinned to `local-floor` before the
+   * session starts — that is the space in which the wearer's feet are the
+   * origin, which is what makes the rig's position a place instead of an
+   * offset. Where a floor is on offer it is used; where it is not, three
+   * falls back to a head-relative space and the space still opens. Either
+   * way the staging below is the same.
+   *
+   * Returns false — and says why, in the status line — when no headset is
+   * reachable from this browser. A browser without WebXR never gets here:
+   * the button that calls this is disabled until support is proven.
+   */
   async enterVR(): Promise<boolean> {
     const xr = (navigator as Navigator & { xr?: XRSystem }).xr;
-    if (!xr) return false;
-    const supported = await xr.isSessionSupported("immersive-vr");
-    if (!supported) return false;
-    const session = await xr.requestSession("immersive-vr", { optionalFeatures: ["local-floor", "bounded-floor"] });
-    await this.renderer.xr.setSession(session);
-    this.cssHost.style.display = "none";
-    this.host.classList.add("is-vr");
-    session.addEventListener("end", () => {
-      this.cssHost.style.display = "";
-      this.host.classList.remove("is-vr");
-    });
-    if (!this.xrControllers.length) this.buildControllers();
+    /* Already presenting is not a failure — the wearer is in, and the button
+       behind them cannot be reached. Silence is correct there. */
+    if (this.renderer.xr.isPresenting) return false;
+    if (!xr) {
+      this.handlers.onStatus("This browser has no WebXR \u2014 open the Studio in the Quest browser to enter in a headset.");
+      return false;
+    }
+    let supported = false;
+    try {
+      supported = await xr.isSessionSupported("immersive-vr");
+    } catch {
+      supported = false;
+    }
+    if (!supported) {
+      this.handlers.onStatus("No headset is connected to this browser \u2014 put the Quest on, open the Studio there, and the button lights up.");
+      return false;
+    }
+    let session: XRSession | null = null;
+    try {
+      this.renderer.xr.setReferenceSpaceType("local-floor");
+      session = await xr.requestSession("immersive-vr", {
+        optionalFeatures: ["local-floor", "bounded-floor", "hand-tracking"],
+      });
+      await this.renderer.xr.setSession(session);
+    } catch (problem) {
+      /* A granted session whose handover failed is still a session: it must
+         be ended by hand or the headset stays parked in an app with no
+         renderer attached. */
+      void session?.end().catch(() => undefined);
+      this.handlers.onStatus(
+        problem instanceof Error
+          ? `The headset session did not start: ${problem.message}`
+          : "The headset session did not start."
+      );
+      return false;
+    }
+    if (!this.xrBuilt) this.buildXRDevices();
     return true;
   }
 
-  private buildControllers() {
+  /**
+   * The sessionstart half of entering: remember where the screen was, then
+   * stand somewhere worth standing. The desktop arrival viewpoint is reused
+   * deliberately — a headset's first sight of the space should be the same
+   * composed view, not wherever a wander happened to end.
+   */
+  private onXRSessionStart() {
+    this.presenting = true;
+    this.cssHost.style.display = "none";
+    this.host.classList.add("is-vr");
+    /* A drive and an open room are desktop arrangements: both hang their
+       meaning on CSS3D panels a headset cannot see, and entering a room
+       would swap this engine for the room's own view mid-session. VR always
+       starts from the sky. */
+    if (this.driving) this.drive(false);
+    if (this.inside) this.closeInside(false);
+    this.savedPose = { position: this.rig.position.clone(), yaw: this.yaw, pitch: this.pitch };
+    const home = this.vrHomePose();
+    if (home && !this.city) {
+      this.rig.position.copy(home.position);
+      this.yaw = home.yaw;
+    }
+    /* The rig's yaw is the user's heading in the room; the camera's local
+       rotation is the headset's to fill, frame by frame, and is zeroed here
+       so no flat-screen pitch survives into the first pose. */
+    this.rig.rotation.set(0, this.yaw, 0);
+    this.camera.rotation.set(0, 0, 0);
+    this.pitch = 0;
+    this.flight = null;
+    this.keys.clear();
+    this.xrHover = [null, null];
+    this.xrSqueeze = [false, false];
+    this.xrSnapLatched = [false, false];
+    if (this.vrBoard) this.vrBoard.visible = false;
+    if (this.selected) {
+      const node = this.atlas.nodes.find((entry) => entry.id === this.selected) ?? null;
+      this.refreshVrBoard(node);
+    }
+    this.handlers.onStatus(
+      "In the headset: point at a star and pull the trigger to fly to it — trigger on empty sky dashes that way. Thumbstick glides and snap-turns; squeeze + thumbstick flies up and down. A pinch does the same as a trigger."
+    );
+  }
+
+  /**
+   * The sessionend half: put the screen back exactly as it was. The wearer
+   * has-body travelled in VR; the desktop viewpoint they left is restored
+   * whole — position and heading — because a space you must re-find after
+   * every headset session is a space you stop visiting.
+   */
+  private onXRSessionEnd() {
+    this.presenting = false;
+    this.cssHost.style.display = "";
+    this.host.classList.remove("is-vr");
+    if (this.vrBoard) this.vrBoard.visible = false;
+    for (const ring of this.xrRings) ring.visible = false;
+    this.xrHover = [null, null];
+    this.xrSqueeze = [false, false];
+    this.xrSnapLatched = [false, false];
+    if (this.savedPose) {
+      this.rig.position.copy(this.savedPose.position);
+      this.yaw = this.savedPose.yaw;
+      this.pitch = this.savedPose.pitch;
+      this.savedPose = null;
+    }
+    cameraLook(this.rig, this.camera, this.yaw, this.pitch);
+    this.flight = null;
+    this.keys.clear();
+  }
+
+  /**
+   * Where a headset arrives: the same projects viewpoint the desktop
+   * constructor uses, recomputed from the atlas as it stands now. Yaw only —
+   * pitch is the wearer's neck, and this function has no business supplying one.
+   */
+  private vrHomePose(): { position: THREE.Vector3; yaw: number } | null {
+    const projects = this.atlas.nodes.filter((n) => n.kind === "project");
+    if (!projects.length) return null;
+    const centre = new THREE.Vector3();
+    for (const p of projects) centre.add(new THREE.Vector3(p.position[0], p.position[1], p.position[2]));
+    centre.divideScalar(projects.length);
+    let spread = 0;
+    for (const p of projects) {
+      spread = Math.max(spread, Math.hypot(p.position[0] - centre.x, p.position[2] - centre.z));
+    }
+    const dist = Math.min(Math.max(spread * 2.1 + 34, 74), 210);
+    const position = new THREE.Vector3(centre.x, centre.y + dist * 0.36, centre.z + dist);
+    const dir = centre.clone().sub(position).normalize();
+    return { position, yaw: Math.atan2(-dir.x, -dir.z) };
+  }
+
+  /**
+   * The hands' hardware, built once: for each side, a pointing beam and a
+   * grip marker on the controller, a skeleton of joint spheres on the hand,
+   * and a target ring that lives in the world where the beam lands.
+   *
+   * Everything is a child of the rig — the original wiring added each
+   * controller to the rig and then to the scene, and the second add silently
+   * reparented it, so the beams stayed at the world origin while the wearer
+   * travelled. A controller that does not travel with you is not a hand.
+   */
+  private buildXRDevices() {
+    this.xrBuilt = true;
+    /* One unit of beam, anchored at the controller and running down its -Z:
+       scaling z stretches it to whatever the ray currently reaches, so the
+       beam and the ring always agree about where "pointed at" ends. */
+    const rayGeometry = new THREE.CylinderGeometry(0.0035, 0.0035, 1, 6, 1, true);
+    rayGeometry.rotateX(Math.PI / 2);
+    rayGeometry.translate(0, 0, -0.5);
+    const rayMaterial = new THREE.MeshBasicMaterial({
+      color: 0xff5df2,
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const jointGeometry = new THREE.SphereGeometry(1, 8, 6);
+    const jointMaterial = new THREE.MeshBasicMaterial({
+      color: 0x7dd3fc,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
     for (let index = 0; index < 2; index++) {
-      const controller = this.renderer.xr.getController(index);
-      controller.addEventListener("selectstart", () => {
-        const direction = new THREE.Vector3(0, 0, -1).applyQuaternion(controller.getWorldQuaternion(new THREE.Quaternion()));
-        this.rig.position.addScaledVector(direction, 9);
-        this.handlers.onStatus("Moved 9 units along the controller ray");
+      const controller = this.renderer.xr.getController(index) as unknown as XrSpaceLike;
+      const ray = new THREE.Mesh(rayGeometry, rayMaterial);
+      ray.frustumCulled = false;
+      controller.add(ray);
+      controller.addEventListener("selectstart", () => this.onXRTrigger(index));
+      controller.addEventListener("squeezestart", () => {
+        this.xrSqueeze[index] = true;
+      });
+      controller.addEventListener("squeezeend", () => {
+        this.xrSqueeze[index] = false;
       });
       this.rig.add(controller);
-      this.scene.add(controller);
       this.xrControllers.push(controller);
+      this.xrRays.push(ray);
+
+      const grip = this.renderer.xr.getControllerGrip(index);
+      grip.add(
+        new THREE.Mesh(
+          new THREE.SphereGeometry(0.018, 12, 10),
+          new THREE.MeshBasicMaterial({ color: 0xff2bd6 })
+        )
+      );
+      this.rig.add(grip);
+
+      /* Hands: when tracking is present the manager poses each joint space;
+         a small sphere on every joint is the difference between invisible
+         hands and hands you can see pinch with. The pinch itself usually
+         also arrives as a select on the controller space — onXRTrigger
+         de-duplicates the pair. */
+      const hand = this.renderer.xr.getHand(index) as unknown as XrSpaceLike;
+      if (hand.joints) {
+        for (const joint of Object.values(hand.joints)) {
+          if (!joint) continue;
+          const knuckle = new THREE.Mesh(jointGeometry, jointMaterial);
+          const radius = joint.jointRadius;
+          knuckle.scale.setScalar(
+            radius && Number.isFinite(radius) ? Math.min(0.014, Math.max(0.005, radius)) : 0.008
+          );
+          joint.add(knuckle);
+          hand.add(joint);
+        }
+      }
+      hand.addEventListener("pinchstart", () => this.onXRTrigger(index));
+      this.rig.add(hand);
+      this.xrHands.push(hand);
+
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.82, 1, 40),
+        new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.9,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      ring.visible = false;
+      ring.frustumCulled = false;
+      this.scene.add(ring);
+      this.xrRings.push(ring);
     }
-    const grip = this.renderer.xr.getControllerGrip(0);
-    grip.add(new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 12), new THREE.MeshBasicMaterial({ color: 0xff2bd6 })));
-    this.scene.add(grip);
+  }
+
+  /** A controller's ray in world space: its origin, and where its -Z points. */
+  private xrRay(index: number): { origin: THREE.Vector3; direction: THREE.Vector3 } | null {
+    const device = this.xrControllers[index];
+    if (!device) return null;
+    return {
+      origin: device.getWorldPosition(new THREE.Vector3()),
+      direction: new THREE.Vector3(0, 0, -1).applyQuaternion(
+        device.getWorldQuaternion(new THREE.Quaternion())
+      ),
+    };
+  }
+
+  /**
+   * What a pointing hand is on: the exact raycast first, and on a miss the
+   * most nearly pointed-at node within a wobble's worth of angle — the VR
+   * counterpart of the desktop's thumb-width forgiveness.
+   */
+  private nodeOnRay(
+    origin: THREE.Vector3,
+    direction: THREE.Vector3
+  ): { node: AtlasNode; distance: number } | null {
+    this.raycaster.set(origin, direction);
+    const picked = this.pickFromRay();
+    if (picked) {
+      return { node: picked, distance: origin.distanceTo(new THREE.Vector3(...picked.position)) };
+    }
+    const near = nearestNodeToRay(
+      origin,
+      direction,
+      this.pickables.filter((entry) => entry.mesh.visible).map((entry) => entry.node)
+    );
+    if (!near) return null;
+    const node = this.atlas.nodes.find((entry) => entry.id === near.id) ?? null;
+    return node ? { node, distance: near.distance } : null;
+  }
+
+  /**
+   * Per-frame (every other frame) beam-and-ring housekeeping: where each
+   * beam lands, ringed; how long the beam reaches; and the status line — but
+   * only when the target changes, because a status write per frame is a
+   * React render per frame, in a headset, twice.
+   */
+  private updateXRHover() {
+    for (let index = 0; index < 2; index++) {
+      const ray = this.xrRay(index);
+      const ring = this.xrRings[index];
+      const beam = this.xrRays[index];
+      if (!ray || !ring || !beam) continue;
+      const hit = this.nodeOnRay(ray.origin, ray.direction);
+      const node = hit?.node ?? null;
+      if (node !== this.xrHover[index]) {
+        this.xrHover[index] = node;
+        if (node) this.handlers.onStatus(`\u201C${node.label}\u201D \u2014 trigger to fly there.`);
+      }
+      if (hit) {
+        ring.visible = true;
+        ring.position.set(hit.node.position[0], hit.node.position[1], hit.node.position[2]);
+        ring.lookAt(ray.origin);
+        ring.scale.setScalar(Math.max(hit.node.size * 1.5, 0.5));
+        beam.scale.set(1, 1, Math.min(Math.max(hit.distance, 0.5), 60));
+      } else {
+        ring.visible = false;
+        beam.scale.set(1, 1, 30);
+      }
+    }
+  }
+
+  /**
+   * Trigger (or pinch): fly to what is pointed at, or dash along the beam
+   * when nothing is. Two arrivals can report the same gesture — a pinch is
+   * a select as well as a pinchstart — so the same hand inside a quarter
+   * second is one gesture, not two.
+   */
+  private onXRTrigger(index: number) {
+    const now = performance.now();
+    if (now - this.xrLastTrigger[index] < 250) return;
+    this.xrLastTrigger[index] = now;
+    const ray = this.xrRay(index);
+    if (!ray) return;
+    const hit = this.nodeOnRay(ray.origin, ray.direction);
+    this.flight = null;
+    this.handlers.onInteract?.();
+    if (hit) {
+      const { node } = hit;
+      if (node.id === this.selected) {
+        this.diveTo(node.id);
+      } else {
+        /* A project is a door on desktop: a click steps inside its own space,
+           which unmounts this engine. In a headset that door stays a star —
+           framed like everything else — because the room it would open is
+           exactly the view this session cannot survive swapping to. The
+           screen remains where doors are opened. */
+        this.flyTo(node);
+      }
+      return;
+    }
+    const to = dashDestination(this.rig.position, ray.direction, VR_DASH_DISTANCE, {
+      maxRadius: 300,
+      minY: EYE_HEIGHT,
+      maxY: 160,
+    });
+    this.rig.position.set(to.x, to.y, to.z);
+    this.clampRig();
+    this.handlers.onStatus("Dashed ahead \u2014 point at a star and pull the trigger to fly to it.");
+  }
+
+  /**
+   * The thumbsticks, polled from the session while presenting. Forward is
+   * level glide along the wearer's heading (the rig's yaw — snap turns own
+   * it), squeeze turns the stick vertical, and left/right snap-turn in
+   * latched 30° steps. This is the whole VR locomotion surface; everything
+   * it decides was decided in atlasVr.ts first.
+   */
+  private updateXRInput(delta: number) {
+    const session = this.renderer.xr.getSession();
+    if (!session) return;
+    for (const source of session.inputSources) {
+      const gamepad = source.gamepad;
+      if (!gamepad) continue;
+      const index = source.handedness === "right" ? 1 : 0;
+      /* Touch controllers report the thumbstick as axes 2/3 (0/1 are the
+         touchpad); a pad with only the one pair gets that pair believed. */
+      const stickX = applyDeadzone(gamepad.axes.length >= 4 ? gamepad.axes[2] ?? 0 : gamepad.axes[0] ?? 0);
+      const stickY = applyDeadzone(gamepad.axes.length >= 4 ? gamepad.axes[3] ?? 0 : gamepad.axes[1] ?? 0);
+
+      const turn = snapTurn(this.yaw, stickX, this.xrSnapLatched[index]);
+      this.xrSnapLatched[index] = turn.latched;
+      if (turn.yaw !== this.yaw) {
+        this.yaw = turn.yaw;
+        this.rig.rotation.y = this.yaw;
+      }
+
+      const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.rig.quaternion);
+      forward.y = 0;
+      if (forward.lengthSq() < 1e-6) continue;
+      forward.normalize();
+
+      let moved = false;
+      if (this.xrSqueeze[index]) {
+        if (stickY) {
+          this.rig.position.y += -stickY * VR_GLIDE_SPEED * delta;
+          moved = true;
+        }
+      } else if (stickY) {
+        this.rig.position.addScaledVector(forward, -stickY * VR_GLIDE_SPEED * delta);
+        moved = true;
+      }
+      if (moved) {
+        this.flight = null;
+        this.clampRig();
+        this.handlers.onInteract?.();
+      }
+    }
+  }
+
+  /* ------------------------------------------------- the board, in-world */
+
+  /**
+   * The selection card a headset can actually read. The desktop board is a
+   * React element in the CSS3D layer, and DOM does not exist inside an
+   * immersive session — so in VR the same facts are drawn to a canvas
+   * texture on a plane that hangs where it was placed, like its desktop
+   * sibling, and turns to face the wearer rather than chasing their head.
+   */
+  private ensureVrBoard(): THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial> {
+    if (this.vrBoard) return this.vrBoard;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 640;
+    this.vrBoardCanvas = canvas;
+    this.vrBoardTexture = new THREE.CanvasTexture(canvas);
+    this.vrBoardTexture.colorSpace = THREE.SRGBColorSpace;
+    this.vrBoardTexture.minFilter = THREE.LinearFilter;
+    const board = new THREE.Mesh(
+      new THREE.PlaneGeometry(7.2, 4.5),
+      new THREE.MeshBasicMaterial({ map: this.vrBoardTexture, transparent: true })
+    );
+    board.visible = false;
+    board.renderOrder = 20;
+    this.scene.add(board);
+    this.vrBoard = board;
+    return board;
+  }
+
+  /** Show, redraw or hide the in-headset card for a selection. */
+  private refreshVrBoard(node: AtlasNode | null) {
+    const board = this.ensureVrBoard();
+    if (!this.presenting || !node) {
+      board.visible = false;
+      return;
+    }
+    this.drawVrBoard(node);
+    this.placeVrBoard();
+    board.visible = true;
+  }
+
+  /** Hang the card in front of the wearer, a little below eye line. */
+  private placeVrBoard() {
+    const board = this.vrBoard;
+    if (!board) return;
+    const cameraPos = this.camera.getWorldPosition(new THREE.Vector3());
+    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(
+      this.camera.getWorldQuaternion(new THREE.Quaternion())
+    );
+    board.position.copy(cameraPos).addScaledVector(forward, 7);
+    board.position.y -= 0.3;
+    board.lookAt(cameraPos);
+  }
+
+  /** Keep the card facing the wearer as they move around it, without moving it. */
+  private aimVrBoard() {
+    if (!this.vrBoard?.visible) return;
+    this.vrBoard.lookAt(this.camera.getWorldPosition(new THREE.Vector3()));
+  }
+
+  /** Word-wrap for the canvas card, with an ellipsis when the space runs out. */
+  private wrapCanvasText(
+    context: CanvasRenderingContext2D,
+    text: string,
+    maxWidth: number,
+    maxLines: number
+  ): string[] {
+    const words = text.split(/\s+/).filter(Boolean);
+    const lines: string[] = [];
+    let current = "";
+    let consumed = 0;
+    for (const word of words) {
+      const trial = current ? `${current} ${word}` : word;
+      if (context.measureText(trial).width <= maxWidth || !current) {
+        current = trial;
+        consumed++;
+      } else {
+        lines.push(current);
+        current = word;
+        consumed++;
+        if (lines.length >= maxLines) break;
+      }
+    }
+    if (current && lines.length < maxLines) lines.push(current);
+    if (consumed < words.length && lines.length) {
+      const last = lines.length - 1;
+      lines[last] = `${lines[last].replace(/\s+\S*$/, "")}\u2026`;
+    }
+    return lines;
+  }
+
+  private drawVrBoard(node: AtlasNode) {
+    const canvas = this.vrBoardCanvas;
+    const texture = this.vrBoardTexture;
+    if (!canvas || !texture) return;
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    const fit = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}\u2026` : text);
+    const width = canvas.width;
+    const height = canvas.height;
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = "rgba(9, 5, 18, 0.92)";
+    context.beginPath();
+    context.roundRect(6, 6, width - 12, height - 12, 28);
+    context.fill();
+    const accent = kindColour[node.kind];
+    context.strokeStyle = accent;
+    context.lineWidth = 3;
+    context.beginPath();
+    context.roundRect(6, 6, width - 12, height - 12, 28);
+    context.stroke();
+    context.fillStyle = accent;
+    context.fillRect(48, 54, 14, 96);
+    context.textAlign = "left";
+    context.textBaseline = "top";
+    context.fillStyle = "#f5efff";
+    context.font = "700 62px Manrope, system-ui, sans-serif";
+    context.fillText(fit(node.label, 30), 86, 50);
+    context.font = "500 34px Manrope, system-ui, sans-serif";
+    context.fillStyle = accent;
+    context.fillText(fit(`${node.kind} \u00B7 ${node.category ?? node.district}`, 52), 88, 130);
+    let y = 200;
+    context.font = "400 36px Manrope, system-ui, sans-serif";
+    context.fillStyle = "#d9ccf5";
+    for (const line of this.wrapCanvasText(context, node.line, width - 140, 2)) {
+      context.fillText(line, 48, y);
+      y += 48;
+    }
+    context.font = "400 30px Manrope, system-ui, sans-serif";
+    context.fillStyle = "#a893d6";
+    for (const line of this.wrapCanvasText(context, node.detail, width - 140, 3)) {
+      context.fillText(line, 48, y + 8);
+      y += 42;
+    }
+    y += 16;
+    context.font = "500 30px Manrope, system-ui, sans-serif";
+    context.fillStyle = "#cbbcf0";
+    for (const bullet of (node.bullets ?? []).slice(0, 3)) {
+      if (y > height - 72) break;
+      context.fillText(fit(`\u2022 ${bullet}`, 56), 48, y);
+      y += 42;
+    }
+    texture.needsUpdate = true;
   }
 
   /** Narrow screens get a wider vertical field of view and a touch more tilt. */
@@ -3701,6 +4271,9 @@ export class AtlasEngine {
    * the extra speed read as speed rather than as a number changing.
    */
   private settleFov(delta: number) {
+    /* While presenting, the headset's per-eye projections are the camera's;
+       writing a flat-screen fov over them would fight every frame. */
+    if (this.presenting) return;
     const wanted = responsiveFov(this.camera.aspect) + (this.boosting ? 8 : 0);
     if (Math.abs(this.camera.fov - wanted) < 0.01) return;
     /* The fit-to-window FOV must not be overwritten permanently: this lerps back. */
@@ -3709,6 +4282,9 @@ export class AtlasEngine {
   }
 
   resize = () => {
+    /* The mirror window behind a headset is not the framebuffer: resizing
+       to it mid-session would letterbox the wearer's eyes. */
+    if (this.presenting) return;
     const width = this.host.clientWidth || 1;
     const height = this.host.clientHeight || 1;
     this.camera.aspect = width / height;
@@ -3728,7 +4304,9 @@ export class AtlasEngine {
       if (this.disposed) return;
       this.step();
       this.renderer.render(this.scene, this.camera);
-      this.cssRenderer.render(this.scene, this.camera);
+      /* In a headset there is no DOM layer to paint into: the CSS3D pass
+         would only cost main-thread time the mirror does not need. */
+      if (!this.renderer.xr.isPresenting) this.cssRenderer.render(this.scene, this.camera);
     });
   }
 
@@ -3777,13 +4355,22 @@ export class AtlasEngine {
       this.flight.t = Math.min(1, this.flight.t + delta / 1.15);
       const eased = easeInOut(this.flight.t);
       this.rig.position.lerpVectors(this.flight.from, this.flight.to, eased);
-      const direction = new THREE.Vector3().subVectors(this.flight.look, this.rig.position).normalize();
-      const wanted = Math.atan2(-direction.x, -direction.z);
-      this.yaw = lerpAngle(this.yaw, wanted, Math.min(1, delta * 6));
-      const pitch = Math.asin(clamp(direction.y, -1, 1));
-      this.pitch = this.pitch + (pitch - this.pitch) * Math.min(1, delta * 6);
-      cameraLook(this.rig, this.camera, this.yaw, this.pitch);
+      /* In a headset the flight carries the body and leaves the head alone:
+         rotating the wearer's world to face the destination is the one
+         movement guaranteed to turn a stomach. The star gets bigger; the
+         horizon stays where the neck left it. */
+      if (!this.presenting) {
+        const direction = new THREE.Vector3().subVectors(this.flight.look, this.rig.position).normalize();
+        const wanted = Math.atan2(-direction.x, -direction.z);
+        this.yaw = lerpAngle(this.yaw, wanted, Math.min(1, delta * 6));
+        const pitch = Math.asin(clamp(direction.y, -1, 1));
+        this.pitch = this.pitch + (pitch - this.pitch) * Math.min(1, delta * 6);
+        cameraLook(this.rig, this.camera, this.yaw, this.pitch);
+      }
       if (this.flight.t >= 1) this.flight = null;
+    } else if (this.presenting) {
+      /* The headset drives: stick glide and snap turns, in updateXRInput. */
+      this.updateXRInput(delta);
     } else {
       this.applyKeys(delta);
     }
@@ -3813,6 +4400,11 @@ export class AtlasEngine {
         const material = entry.material as THREE.MeshStandardMaterial;
         material.emissiveIntensity = hot && this.highlight.has(entry.node.id) ? 2.1 : entry.node.kind === "project" ? 1.1 : 0.8;
       }
+    }
+
+    if (this.presenting) {
+      if (this.frame % 2 === 0) this.updateXRHover();
+      this.aimVrBoard();
     }
 
     /* Labels keep a readable size on screen instead of shrinking into pixels.
@@ -4231,6 +4823,11 @@ export class AtlasEngine {
   }
 
   dispose() {
+    if (this.renderer.xr.isPresenting) {
+      /* Free the headset on the way out; the session-end handler restores
+         the screen pose, which is harmless mid teardown. */
+      void this.renderer.xr.getSession()?.end().catch(() => undefined);
+    }
     if (this.car) {
       this.scene.remove(this.car.group);
       this.car.dispose();

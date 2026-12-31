@@ -370,7 +370,7 @@ export const TODOS: StudioTodo[] = [
   {
     id: "vr-hardware",
     title: "Test the Atlas in a headset",
-    why: "WebXR is wired and has only ever answered 'No headset'. Untested is not the same as working.",
+    why: "The Atlas runs in a headset properly now \u2014 controllers and hand tracking, point-and-trigger flight, thumbstick glide with snap turns, and a readable card in the headset \u2014 but every check so far has been answered by emulators, not hardware. One session in the Quest browser turns \u2018built\u2019 into \u2018works\u2019.",
     effort: "S",
     where: "studio",
     state: "later",
