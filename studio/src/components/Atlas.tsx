@@ -1119,8 +1119,10 @@ export function Atlas({ onClose, docked = false }: { onClose?: () => void; docke
   const enterVr = async () => {
     if (!engine.current) return;
     try {
-      const entered = await engine.current.enterVR();
-      setStatus(entered ? "Headset connected. Trigger moves you along the ray; the panels stay on the screen view." : "No headset is connected to this browser.");
+      /* The engine writes its own status for both outcomes \u2014 the controls
+         summary on the way in, the reason on any failure \u2014 so the click
+         handler stays silent and nothing overwrites it. */
+      await engine.current.enterVR();
     } catch (problem) {
       setStatus(problem instanceof Error ? problem.message : "The headset session did not start.");
     }
