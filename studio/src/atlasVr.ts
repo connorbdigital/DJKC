@@ -169,10 +169,12 @@ export function nearestNodeToRay(
       to.z - dir.z * along
     );
     const angle = Math.atan2(miss, along);
-    /* A node justifies a ray that passes within roughly its own radius,
-       widened a little for a wobbling hand and for far targets whose
-       on-screen size has shrunk below pointing accuracy. */
-    const tolerance = Math.atan2(Math.max(node.size * 1.6, 0.6), along) + 0.012;
+    /* A node justifies a ray that passes within roughly its own diameter,
+       widened for a wobbling hand and for far targets whose size has shrunk
+       below pointing accuracy. At spawn distance in a headset a star is a
+       degree or two wide; a tolerance tighter than the wobble is a target
+       that cannot be hit, however willing the hand. */
+    const tolerance = Math.atan2(Math.max(node.size * 2.2, 0.9), along) + 0.03;
     if (angle > tolerance) continue;
     if (!best || angle < best.angle || (angle === best.angle && along < best.distance)) {
       best = { id: node.id, distance: along, angle };
