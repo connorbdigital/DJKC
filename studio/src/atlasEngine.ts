@@ -663,7 +663,7 @@ function labelSprite(text: string, options: { size?: number; colour?: string; we
   const texture = new THREE.CanvasTexture(canvas);
   texture.minFilter = THREE.LinearFilter;
   texture.colorSpace = THREE.SRGBColorSpace;
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false, fog: false }));
   const scale = options.weight === 700 ? 0.014 : 0.0095;
   sprite.scale.set(width * scale, height * scale, 1);
   return sprite;
@@ -756,7 +756,7 @@ function cardSprite(node: AtlasNode) {
   /* Depth-tested but not depth-written: a hologram behind a star is behind it,
      and two holograms never punch holes in each other. */
   const sprite = new THREE.Sprite(
-    new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false, depthTest: true })
+    new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false, depthTest: true, fog: false })
   );
   sprite.scale.set(3.4, 1.92, 1);
   return sprite;
@@ -1264,6 +1264,8 @@ export class AtlasEngine {
   private xrSnapLatched: boolean[] = [false, false];
   private xrLastTrigger: [number, number] = [0, 0];
   private savedPose: { position: THREE.Vector3; yaw: number; pitch: number } | null = null;
+  private savedFog: { near: number; far: number } | null = null;
+  private vrHelpPending = false;
   private vrBoard: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial> | null = null;
   private vrBoardTexture: THREE.CanvasTexture | null = null;
   private vrBoardCanvas: HTMLCanvasElement | null = null;
@@ -1288,10 +1290,10 @@ export class AtlasEngine {
     this.renderer.setClearColor(0x0a0512, 1);
     this.renderer.xr.enabled = true;
     /* Foveation is free frame rate in a headset: the periphery the eye
-       cannot resolve stops being rendered at full density. Three-quarters
-       leaves the labels readable on a Quest-class panel without asking
-       its GPU for a desktop's worth of pixels. */
-    this.renderer.xr.setFoveation(0.75);
+       cannot resolve stops being rendered at full density. Full foveation
+       keeps the foveated centre — where every label and beam lives — sharp
+       while the sky's edges, which are stars and haze, cost almost nothing. */
+    this.renderer.xr.setFoveation(1);
     this.renderer.xr.addEventListener("sessionstart", () => this.onXRSessionStart());
     this.renderer.xr.addEventListener("sessionend", () => this.onXRSessionEnd());
     host.appendChild(this.renderer.domElement);
@@ -1399,9 +1401,9 @@ export class AtlasEngine {
    */
   private buildStars() {
     const shells = [
-      { count: 900, inner: 150, outer: 320, size: 2.2, opacity: 0.95, colour: 0xdfd2ff, speed: 0.0016 },
-      { count: 1500, inner: 320, outer: 560, size: 1.5, opacity: 0.7, colour: 0xb9a5ff, speed: 0.0009 },
-      { count: 2200, inner: 560, outer: 900, size: 1.0, opacity: 0.45, colour: 0x8fa6ff, speed: 0.0004 },
+      { count: 1100, inner: 130, outer: 320, size: 3.1, opacity: 0.98, colour: 0xe9ddff, speed: 0.0016 },
+      { count: 1700, inner: 320, outer: 560, size: 2.1, opacity: 0.82, colour: 0xc4b0ff, speed: 0.0009 },
+      { count: 2400, inner: 560, outer: 900, size: 1.4, opacity: 0.58, colour: 0x9fb4ff, speed: 0.0004 },
     ];
     const star = starTexture();
     shells.forEach((shell, index) => {
@@ -3747,6 +3749,10 @@ export class AtlasEngine {
     let session: XRSession | null = null;
     try {
       this.renderer.xr.setReferenceSpaceType("local-floor");
+      /* A slightly reduced framebuffer is the difference between a steady
+         72Hz and reprojection judder on Quest-class panels; the wearer
+         reads judder as the two eyes disagreeing. Restored on session end. */
+      this.renderer.xr.setFramebufferScaleFactor(0.85);
       session = await xr.requestSession("immersive-vr", {
         optionalFeatures: ["local-floor", "bounded-floor", "hand-tracking"],
       });
@@ -3777,6 +3783,14 @@ export class AtlasEngine {
     this.presenting = true;
     this.cssHost.style.display = "none";
     this.host.classList.add("is-vr");
+    /* Desktop fog is tuned for a screen: at headset spawn distances it
+       eats exactly the labels and suns the wearer came to read. Push it
+       far out for the session; the screen gets its fog back on exit. */
+    if (this.scene.fog instanceof THREE.Fog) {
+      this.savedFog = { near: this.scene.fog.near, far: this.scene.fog.far };
+      this.scene.fog.near = 220;
+      this.scene.fog.far = 1400;
+    }
     /* A drive and an open room are desktop arrangements: both hang their
        meaning on CSS3D panels a headset cannot see, and entering a room
        would swap this engine for the room's own view mid-session. VR always
@@ -3800,10 +3814,19 @@ export class AtlasEngine {
     this.xrHover = [null, null];
     this.xrSqueeze = [false, false];
     this.xrSnapLatched = [false, false];
-    if (this.vrBoard) this.vrBoard.visible = false;
     if (this.selected) {
       const node = this.atlas.nodes.find((entry) => entry.id === this.selected) ?? null;
       this.refreshVrBoard(node);
+      this.vrHelpPending = false;
+    } else {
+      /* Nothing selected: the card's first headset job is teaching, not
+         describing. It is drawn now (into the selection board's own canvas)
+         and placed on the first presenting frame, when the headset pose is
+         real; the first selection replaces it with the node's own story. */
+      const board = this.ensureVrBoard();
+      this.drawVrHelp();
+      board.visible = true;
+      this.vrHelpPending = true;
     }
     this.handlers.onStatus(
       "In the headset: point at a star and pull the trigger to fly to it — trigger on empty sky dashes that way. Thumbstick glides and snap-turns; squeeze + thumbstick flies up and down. A pinch does the same as a trigger."
@@ -3820,6 +3843,13 @@ export class AtlasEngine {
     this.presenting = false;
     this.cssHost.style.display = "";
     this.host.classList.remove("is-vr");
+    if (this.savedFog && this.scene.fog instanceof THREE.Fog) {
+      this.scene.fog.near = this.savedFog.near;
+      this.scene.fog.far = this.savedFog.far;
+      this.savedFog = null;
+    }
+    this.renderer.xr.setFramebufferScaleFactor(1);
+    this.vrHelpPending = false;
     if (this.vrBoard) this.vrBoard.visible = false;
     for (const ring of this.xrRings) ring.visible = false;
     this.xrHover = [null, null];
@@ -3851,8 +3881,23 @@ export class AtlasEngine {
     for (const p of projects) {
       spread = Math.max(spread, Math.hypot(p.position[0] - centre.x, p.position[2] - centre.z));
     }
-    const dist = Math.min(Math.max(spread * 2.1 + 34, 74), 210);
-    const position = new THREE.Vector3(centre.x, centre.y + dist * 0.36, centre.z + dist);
+    /* Much closer than the desktop arrival: in a headset, a star 150 units
+       away is a speck with a faded name, and nothing at that range can be
+       pointed at. Thirty-odd units puts the projects at reading distance
+       with their labels honest, and the trigger does the travelling. */
+    const dist = Math.min(Math.max(spread * 0.55 + 20, 30), 58);
+    const position = new THREE.Vector3(centre.x, centre.y + dist * 0.18, centre.z + dist);
+    /* Among the suns, never inside one: step back until clear of every
+       project, so the first sight is the ring of them, not a corona. */
+    for (let step = 0; step < 10; step++) {
+      const tooClose = projects.some(
+        (p) =>
+          position.distanceTo(new THREE.Vector3(p.position[0], p.position[1], p.position[2])) <
+          p.size * 3 + 8
+      );
+      if (!tooClose) break;
+      position.z += 6;
+    }
     const dir = centre.clone().sub(position).normalize();
     return { position, yaw: Math.atan2(-dir.x, -dir.z) };
   }
@@ -3869,6 +3914,15 @@ export class AtlasEngine {
    */
   private buildXRDevices() {
     this.xrBuilt = true;
+    /* Sprites (labels, coronas, halos) are decoration, never targets — and
+       a billboard raycast is the expensive kind. One pass now takes every
+       sprite out of every hover test this session will run; without it,
+       each sweep paid for well over a thousand sprite intersections and
+       the frame time wandered, which in a headset is felt as the eyes
+       disagreeing with each other. */
+    this.scene.traverse((object) => {
+      if (object instanceof THREE.Sprite) object.raycast = () => undefined;
+    });
     /* One unit of beam, anchored at the controller and running down its -Z:
        scaling z stretches it to whatever the ray currently reaches, so the
        beam and the ring always agree about where "pointed at" ends. */
@@ -4013,11 +4067,11 @@ export class AtlasEngine {
         ring.visible = true;
         ring.position.set(hit.node.position[0], hit.node.position[1], hit.node.position[2]);
         ring.lookAt(ray.origin);
-        ring.scale.setScalar(Math.max(hit.node.size * 1.5, 0.5));
-        beam.scale.set(1, 1, Math.min(Math.max(hit.distance, 0.5), 60));
+        ring.scale.setScalar(Math.max(hit.node.size * 1.5, 0.8));
+        beam.scale.set(1, 1, Math.min(Math.max(hit.distance, 0.5), 160));
       } else {
         ring.visible = false;
-        beam.scale.set(1, 1, 30);
+        beam.scale.set(1, 1, 120);
       }
     }
   }
@@ -4199,6 +4253,60 @@ export class AtlasEngine {
       lines[last] = `${lines[last].replace(/\s+\S*$/, "")}\u2026`;
     }
     return lines;
+  }
+
+  /**
+   * The card's first headset job is teaching, not describing: drawn into the
+   * same canvas as the selection board and shown until the first selection
+   * replaces it with the node's own story. A wearer who arrives to a wall of
+   * undifferentiated stars has been given a place with no door; this is the door.
+   */
+  private drawVrHelp() {
+    const canvas = this.vrBoardCanvas;
+    const texture = this.vrBoardTexture;
+    if (!canvas || !texture) return;
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    const width = canvas.width;
+    const height = canvas.height;
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = "rgba(9, 5, 18, 0.92)";
+    context.beginPath();
+    context.roundRect(6, 6, width - 12, height - 12, 28);
+    context.fill();
+    context.strokeStyle = "#ff2bd6";
+    context.lineWidth = 3;
+    context.beginPath();
+    context.roundRect(6, 6, width - 12, height - 12, 28);
+    context.stroke();
+    context.textAlign = "left";
+    context.textBaseline = "top";
+    context.fillStyle = "#f5efff";
+    context.font = "700 58px Manrope, system-ui, sans-serif";
+    context.fillText("You are standing in the Atlas", 48, 44);
+    context.font = "400 34px Manrope, system-ui, sans-serif";
+    context.fillStyle = "#a893d6";
+    context.fillText("Every star is a project, process or post.", 48, 122);
+    const rows: [string, string][] = [
+      ["Trigger / pinch on a star", "Fly to it; again to dive in"],
+      ["Trigger on empty sky", "Dash that way"],
+      ["Thumbstick up / down", "Glide forward / back"],
+      ["Thumbstick left / right", "Snap-turn 30\u00B0"],
+      ["Squeeze + thumbstick", "Fly up / down"],
+    ];
+    let y = 200;
+    context.font = "500 31px Manrope, system-ui, sans-serif";
+    for (const [gesture, meaning] of rows) {
+      context.fillStyle = "#ff8df0";
+      context.fillText(gesture, 48, y);
+      context.fillStyle = "#d9ccf5";
+      context.fillText(meaning, 520, y);
+      y += 56;
+    }
+    context.font = "400 30px Manrope, system-ui, sans-serif";
+    context.fillStyle = "#a893d6";
+    context.fillText("Point at a star to begin \u2014 this card steps aside for its story.", 48, y + 12);
+    texture.needsUpdate = true;
   }
 
   private drawVrBoard(node: AtlasNode) {
@@ -4403,7 +4511,13 @@ export class AtlasEngine {
     }
 
     if (this.presenting) {
-      if (this.frame % 2 === 0) this.updateXRHover();
+      if (this.frame % 4 === 0) this.updateXRHover();
+      /* The help card is placed on the first presenting frame, when the
+         headset pose exists to place it from. */
+      if (this.vrHelpPending) {
+        this.placeVrBoard();
+        this.vrHelpPending = false;
+      }
       this.aimVrBoard();
     }
 
@@ -4413,22 +4527,26 @@ export class AtlasEngine {
        drawn at all, and the star under it stays exactly where it was. */
     for (const label of this.labels) {
       const allowed = this.calm ? this.calm.has(label.id) : true;
-      const world = label.sprite.getWorldPosition(new THREE.Vector3());
+      const world = label.sprite.getWorldPosition(this.scratch);
       const away = world.distanceTo(this.rig.position);
       const factor = clamp(away / 34, 0.55, 2.4);
       label.sprite.scale.set(label.base.x * factor, label.base.y * factor, 1);
       /* Thirteen process names inside one sphere become a wall of text from
          across the room; they appear when you are close enough to read them. */
       if (!allowed) label.sprite.visible = false;
-      else if (label.kind === "capability" || label.kind === "step") label.sprite.visible = away < 62;
+      else if (label.kind === "capability" || label.kind === "step") label.sprite.visible = away < (this.presenting ? 150 : 62);
       /* Far names fade instead of shrinking into a dark smear: past the point
          where a name could be read it is texture, and texture is not a label. */
-      (label.sprite.material as THREE.SpriteMaterial).opacity = clamp(1 - (away - 70) / 110, 0, 1);
-      if (away > 180) label.sprite.visible = false;
+      const fade = clamp(1 - (away - 70) / 110, 0, 1);
+      /* In a headset the wearer cannot lean closer to read: names they are
+         meant to point at keep a readable floor instead of fading to 0. */
+      (label.sprite.material as THREE.SpriteMaterial).opacity =
+        this.presenting && allowed ? Math.max(fade, 0.55) : fade;
+      if (away > 180 && !this.presenting) label.sprite.visible = false;
       if (!allowed) label.sprite.visible = false;
     }
     for (const card of this.cards) {
-      const world = card.sprite.getWorldPosition(new THREE.Vector3());
+      const world = card.sprite.getWorldPosition(this.scratch);
       const away = world.distanceTo(this.rig.position);
       const factor = clamp(away / 42, 0.55, 1.9);
       card.sprite.scale.set(card.base.x * factor, card.base.y * factor, 1);

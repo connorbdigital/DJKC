@@ -91,17 +91,17 @@ const BODY = /* glsl */ `
     /* Sunspots: a few darker, slower patches — the thing that tells you a disc is
        a body turning and not a texture on a billboard. */
     float spot = smoothstep(0.74, 0.93, fbm(vNormal * 3.4 + vec3(SUN_SEED * 1.7, 0.0, churn * 0.25)));
-    surface = mix(surface, body * 0.28, spot * 0.6 * (1.0 - uFlat));
+    surface = mix(surface, body * 0.48, spot * 0.36 * (1.0 - uFlat));
 
     /* Limb darkening is what makes a disc read as a sphere: the middle burns, the
        edge falls away, and a thin hot rim carries the corona. */
     float limb = pow(facing, 1.45);
     float rim = pow(1.0 - facing, 6.0);
-    vec3 lit = surface * (0.36 + 1.0 * limb) + hot * rim * 0.95;
-    lit *= 1.1 * uHeat * SUN_HEAT;
+    vec3 lit = surface * (0.62 + 0.9 * limb) + hot * rim * 1.25;
+    lit *= 1.28 * uHeat * SUN_HEAT;
     /* Flatter looks trade the granulation for a clean gradient: the disc still
        reads as a sphere, but as a drawn one. */
-    lit = mix(lit, body * (0.34 + 0.9 * limb) * 1.05 * uHeat * SUN_HEAT, uFlat * 0.85);
+    lit = mix(lit, body * (0.58 + 0.95 * limb) * 1.18 * uHeat * SUN_HEAT, uFlat * 0.85);
     gl_FragColor = vec4(lit * SUN_FADE, 1.0);
   }
 `;
