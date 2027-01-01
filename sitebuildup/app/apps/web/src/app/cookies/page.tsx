@@ -301,7 +301,7 @@ export default function CookiePolicy() {
             </p>
             <div className="bg-white/5 border border-white/10 rounded-lg p-4">
               <p className="text-white/80">
-                <strong>Email:</strong> hello@sitebuildup.com
+                <strong>Email:</strong> hello@sitebuildup.co.uk
                 <br />
                 <strong>Address:</strong> 71-75 Shelton Street, London, WC2H
                 9JQ, United Kingdom
