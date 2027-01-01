@@ -1,6 +1,7 @@
 // @ts-nocheck
 "use client";
 import ServiceSchema from "@/components/seo/ServiceSchema";
+import PageTopImage from "@/components/PageTopImage";
 
 
 import React, { useState } from "react";
@@ -177,6 +178,9 @@ export default function AIAutomationPage() {
 
   return (
     <div className="min-h-screen bg-[#050510] pt-20">
+      <div className="mx-auto w-full max-w-6xl px-5 pt-4 sm:px-8">
+        <PageTopImage src="/images/top-ai.jpg" alt="AI automation dashboard on a studio wall screen" />
+      </div>
       <ServiceSchema serviceId="ai-chatbot-integration" url="https://sitebuildup.co.uk/services/ai-automation" />
       <HeroSection />
       <ServicesOverview

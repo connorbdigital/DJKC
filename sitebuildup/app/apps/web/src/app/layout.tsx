@@ -6,6 +6,7 @@ import BundleBuilderPopout from "@/components/BundleBuilderPopout";
 import RouteMeta from "@/components/RouteMeta";
 import type { Viewport } from "next";
 import { BUSINESS } from "@/data/business";
+import { SERVICE_AREAS } from "@/data/locations";
 import {
   SERVICE_COUNT,
   TIER_COUNT,
@@ -33,6 +34,34 @@ export const metadata = {
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
       ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
       : undefined,
+  },
+  /* Canonical, robots and social tags live HERE, in the metadata export —
+     not hand-written in <head>. The old manual tags printed the homepage
+     title/canonical on every page alongside the page's own, so a page's
+     real title was the second <title> in the document and browsers showed
+     the homepage one. Pages without their own metadata inherit these
+     values unchanged; pages with metadata now override them properly. */
+  alternates: { canonical: "https://sitebuildup.co.uk" },
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "SiteBuildUp",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "https://sitebuildup.co.uk",
+    images: ["/og-sitebuildup.png"],
+    locale: "en_GB",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/og-sitebuildup.png"],
   },
 };
 
@@ -117,7 +146,6 @@ export default function RootLayout({ children }) {
   /* A committed, owned asset: the Anything-uploads file this used to name is
      deliberately not in the repository (client uploads stay in the zip), so on
      Vercel the share image was a 404. */
-  const ogImageUrl = "/og-sitebuildup.png";
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const fbPixelId = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
 
@@ -150,7 +178,14 @@ export default function RootLayout({ children }) {
       postalCode: "WC2H 9JQ",
       addressCountry: "GB",
     },
-    areaServed: ["GB", "US", "AU", "CA", "IE"],
+    /* Every area on /locations, named — so search and AI engines can match a
+       "web designer in Leeds" query (or its international equivalent) to the
+       page that answers it. The list is generated from data/locations.ts,
+       which is also what the area pages themselves render. */
+    areaServed: SERVICE_AREAS.map((area) => ({
+      "@type": area.kind === "city" ? "City" : area.kind === "nation" ? "AdministrativeArea" : "Country",
+      name: area.name,
+    })),
     priceRange: "££",
     /* No aggregateRating: there is no sourced review score yet, and schema
        must not claim what the page does not show. Add it when real reviews
@@ -191,33 +226,17 @@ export default function RootLayout({ children }) {
         <meta charSet="utf-8" />
         {/* viewport + theme-color are emitted by Next from the `viewport`
             export above — do not hand-write those meta tags here. */}
-        <title>{SITE_TITLE}</title>
-        <meta name="description" content={SITE_DESCRIPTION} />
-        <meta name="keywords" content={SITE_KEYWORDS} />
+        {/* title, description, keywords, canonical, robots, Open Graph and
+            Twitter tags come from the metadata export above — hand-writing
+            them here duplicated every page's tags with the homepage's. */}
         <meta name="author" content="SiteBuildUp" />
-        <meta
-          name="robots"
-          content="index, follow, max-snippet:-1, max-image-preview:large"
-        />
-        <link rel="canonical" href="https://sitebuildup.co.uk" />
         <link rel="llms" href="/llms.txt" type="text/plain" />
         <link
           rel="icon"
           href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%239333EA'/><text y='.9em' font-size='72' x='14' font-family='system-ui,sans-serif' font-weight='900' fill='white'>S</text></svg>"
         />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="SiteBuildUp" />
-        <meta property="og:title" content={SITE_TITLE} />
-        <meta property="og:description" content={SITE_DESCRIPTION} />
-        <meta property="og:url" content="https://sitebuildup.co.uk" />
-        <meta property="og:image" content={ogImageUrl} />
         <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta property="og:locale" content="en_GB" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={SITE_TITLE} />
-        <meta name="twitter:description" content={SITE_DESCRIPTION} />
-        <meta name="twitter:image" content={ogImageUrl} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

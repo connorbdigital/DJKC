@@ -9,6 +9,8 @@
 // The blog is not listed here: those folders are read off the filesystem, so a new
 // post is in the sitemap the moment its folder exists.
 
+import { SERVICE_AREAS } from "./locations";
+
 export type Changefreq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 
 export type SiteRoute = {
@@ -23,6 +25,13 @@ export type SiteRoute = {
 export const SITE_ROUTES: SiteRoute[] = [
   { path: "/", priority: 1.0, changefreq: "weekly", line: "Home: what we build, starting prices, how to book a call" },
   { path: "/services", priority: 0.9, changefreq: "weekly", line: "Every service with its tiers and prices" },
+  { path: "/locations", priority: 0.9, changefreq: "monthly", line: "Areas we serve: UK cities and nations, and international countries — same fixed prices everywhere" },
+  ...SERVICE_AREAS.map((area) => ({
+    path: `/locations/${area.slug}`,
+    priority: area.kind === "city" ? 0.8 : 0.7,
+    changefreq: "monthly" as const,
+    line: `Websites, apps and AI for ${area.name} businesses — fixed prices, remote delivery, how it works`,
+  })),
   { path: "/services/website-design", priority: 0.9, changefreq: "monthly", line: "Website design and development" },
   { path: "/services/mobile-apps", priority: 0.9, changefreq: "monthly", line: "iOS and Android apps" },
   { path: "/services/ai-automation", priority: 0.9, changefreq: "monthly", line: "AI automation and agents" },
