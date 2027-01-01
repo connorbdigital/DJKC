@@ -69,6 +69,7 @@ export default function Footer() {
         { label: "FAQ", href: "/faq" },
         { label: "Blog", href: "/blog" },
         { label: "Contact", href: "/contact" },
+        { label: "For Larger Organisations", href: "/enterprise" },
         { label: "Book Consultation", href: "/book-consultation" },
       ],
     },

@@ -25,6 +25,7 @@ export type SiteRoute = {
 export const SITE_ROUTES: SiteRoute[] = [
   { path: "/", priority: 1.0, changefreq: "weekly", line: "Home: what we build, starting prices, how to book a call" },
   { path: "/services", priority: 0.9, changefreq: "weekly", line: "Every service with its tiers and prices" },
+  { path: "/enterprise", priority: 0.8, changefreq: "monthly", line: "For larger organisations: platforms, e-commerce and apps at fixed prices, written proposals and contracts" },
   { path: "/locations", priority: 0.9, changefreq: "monthly", line: "Areas we serve: UK cities and nations, and international countries — same fixed prices everywhere" },
   ...SERVICE_AREAS.map((area) => ({
     path: `/locations/${area.slug}`,

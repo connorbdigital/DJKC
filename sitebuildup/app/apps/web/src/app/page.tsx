@@ -67,6 +67,13 @@ import PageTopImage from "@/components/PageTopImage";
 
 const WEB_TIERS = PRICE_LIST.find((s) => s.id === "web-development")?.tiers ?? [];
 
+/* Top published tiers for the larger-organisations band — derived, not typed,
+   so the scale claim can never drift from the price list. */
+const TOP_TIER_OF = (id: string) =>
+  Math.max(...(PRICE_LIST.find((s) => s.id === id)?.tiers.map((t) => t.price) ?? [0]));
+const TOP_ECOMMERCE = TOP_TIER_OF("ecommerce-development");
+const TOP_APPS = TOP_TIER_OF("mobile-app-development");
+
 /* Hero facts are read off the canonical price list, not typed: the strip used
    to say "6 core services" long after the list grew to fifteen. */
 const HERO_FACTS = [
@@ -474,10 +481,11 @@ function Hero() {
 
         {/* Subline */}
         <p className="mb-6 max-w-3xl text-pretty text-lg font-light leading-relaxed text-white/70 sm:text-xl">
-          Fixed-price websites from{" "}
-          <span className="font-semibold text-white">{gbp(WEBSITE_FROM)}</span>, plus
-          apps, AI automation, SEO and e-commerce — {SERVICE_COUNT} services, quoted
-          upfront with no hourly billing. What we quote is what you pay.
+          Websites, apps, AI automation, SEO and e-commerce at published fixed
+          prices — what we quote is what you pay, with no hourly billing. Starter
+          websites from{" "}
+          <span className="font-semibold text-white">{gbp(WEBSITE_FROM)}</span>;
+          full platforms, apps and stores price from the same list.
         </p>
 
         {/* Guarantee claim */}
@@ -1936,6 +1944,36 @@ export default function HomePage() {
         <LazySection height="900px">
           <Pricing />
         </LazySection>
+        <section aria-labelledby="larger-builds" className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-12">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#C084FC]">
+              Larger organisations
+            </p>
+            <h2 id="larger-builds" className="max-w-2xl text-3xl font-black leading-tight text-white sm:text-4xl">
+              Planning a platform, store or app at bigger scope?
+            </h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-white/65">
+              The same published fixed prices run all the way up: e-commerce tiers
+              to £9,995 and app tiers to £6,995, written proposals and contracts as
+              standard, and anything beyond the published tiers quoted fixed in
+              writing before work starts. Bundling services saves up to 25%.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="/enterprise"
+                className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-[#9333EA] to-[#4F46E5] px-6 py-3 font-bold text-white transition hover:opacity-90"
+              >
+                For larger organisations <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/book-consultation"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3 font-semibold text-white transition hover:border-purple-400/50"
+              >
+                Book a scoping call
+              </a>
+            </div>
+          </div>
+        </section>
         <LazySection height="500px">
           <Blog />
         </LazySection>
