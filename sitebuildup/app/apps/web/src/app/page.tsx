@@ -63,6 +63,7 @@ import {
   gbp,
 } from "@/data/priceList";
 import { BUSINESS } from "@/data/business";
+import PageTopImage from "@/components/PageTopImage";
 
 const WEB_TIERS = PRICE_LIST.find((s) => s.id === "web-development")?.tiers ?? [];
 
@@ -1898,6 +1899,26 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#050510]">
       <main>
         <Hero />
+        {/* Top imagery — the studio and the work, before the service list */}
+        <section aria-label="Inside the studio" className="mx-auto w-full max-w-6xl px-5 pb-4 sm:px-8">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <PageTopImage
+              src="/images/top-webdesign.jpg"
+              alt="Website design work on studio monitors in violet light"
+              imageClassName="aspect-[16/10] h-full w-full object-cover"
+            />
+            <PageTopImage
+              src="/images/top-apps.jpg"
+              alt="Smartphones showing mobile app designs"
+              imageClassName="aspect-[16/10] h-full w-full object-cover"
+            />
+            <PageTopImage
+              src="/images/top-ai.jpg"
+              alt="AI automation dashboard on a studio wall screen"
+              imageClassName="aspect-[16/10] h-full w-full object-cover"
+            />
+          </div>
+        </section>
         <ClientLogosSection />
         <Services />
         <LazySection height="600px">

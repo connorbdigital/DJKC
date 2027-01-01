@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Zap, Mail, Phone, MapPin, Briefcase as Linkedin, ArrowRight, CheckCircle } from "lucide-react";
 import { BUSINESS } from "@/data/business";
+import { FOOTER_AREAS } from "@/data/locations";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -81,6 +82,16 @@ export default function Footer() {
         { label: "Complaints", href: "/contact" },
       ],
     },
+    {
+      title: "Areas We Serve",
+      links: [
+        ...FOOTER_AREAS.map((area) => ({
+          label: area.name,
+          href: `/locations/${area.slug}`,
+        })),
+        { label: "All areas & abroad", href: "/locations" },
+      ],
+    },
   ];
 
   return (
@@ -113,7 +124,7 @@ export default function Footer() {
         </div>
 
         {/* Main grid */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12 mb-14">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-8 lg:gap-12 mb-14">
           {/* Brand column */}
           <div className="col-span-2">
             <a href="/" className="flex items-center gap-3 mb-5 group">
