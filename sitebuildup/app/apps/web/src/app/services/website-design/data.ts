@@ -23,7 +23,7 @@ export const packages = {
   },
   business: {
     name: "Business Website",
-    price: "£1,995",
+    price: "£1,595",
     timeline: "3-4 weeks",
     description: "Professional business websites with advanced features",
     features: [
@@ -46,7 +46,7 @@ export const packages = {
   },
   ecommerce: {
     name: "E-Commerce Website",
-    price: "£2,495",
+    price: "£1,995",
     timeline: "4-6 weeks",
     description: "Complete online store with payment processing",
     features: [
@@ -72,7 +72,7 @@ export const packages = {
 export const calculatorServices = {
   starter: {
     name: "Starter Website",
-    basePrice: 995,
+    basePrice: 795,
     features: [
       { name: "Contact Form Integration", price: 0 },
       { name: "Blog Setup", price: 200 },
@@ -93,7 +93,7 @@ export const calculatorServices = {
   },
   business: {
     name: "Business Website",
-    basePrice: 1995,
+    basePrice: 1595,
     features: [
       { name: "Advanced SEO Package", price: 0 },
       { name: "CRM Integration", price: 400 },
@@ -114,7 +114,7 @@ export const calculatorServices = {
   },
   ecommerce: {
     name: "E-Commerce Website",
-    basePrice: 2495,
+    basePrice: 1995,
     features: [
       { name: "Payment Gateway Setup", price: 0 },
       { name: "Inventory Management", price: 0 },
@@ -235,6 +235,7 @@ export const metadata = {
   title: "Professional Website Design & Development | SiteBuildUp",
   description:
     "Transform your business with professional website design. From £795. Mobile-responsive, SEO-optimised websites that convert visitors into customers. Every price published, every delivery window stated.",
+  alternates: { canonical: "https://sitebuildup.co.uk/services/website-design" },
   keywords:
     "website design, web development, responsive design, SEO optimisation, business websites, e-commerce, UK web design",
   openGraph: {
@@ -244,7 +245,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/anything-uploads/2cd50fb8-9f09-430d-94c4-e08b3968c5c3.jpg",
+        url: "/og-sitebuildup.png",
         width: 1200,
         height: 630,
         alt: "SiteBuildUp — Websites, Apps & AI Automation",

@@ -362,18 +362,6 @@ export default function BlogPage() {
       tags: ["React Native", "Mobile", "Performance"],
     },
     {
-      title: "Case Study: 300% Revenue Increase with AI Integration",
-      excerpt:
-        "How we helped TechStart UK transform their business with custom AI automation — from £42k to £127k monthly revenue.",
-      image:
-        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=300&fit=crop",
-      date: "January 20, 2026",
-      readTime: "12 min read",
-      category: "Case Studies",
-      slug: "techstart-ai-case-study",
-      tags: ["Case Study", "AI", "ROI"],
-    },
-    {
       title: "17 Proven Ways to Increase Your Website Conversion Rate",
       excerpt:
         "The average UK website converts at 1.5%. These evidence-based tactics will multiply your leads without spending more on ads.",

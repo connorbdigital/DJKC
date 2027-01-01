@@ -9,7 +9,6 @@ import {
   BookOpen,
   Lightbulb,
   TrendingUp,
-  BarChart,
   ExternalLink,
 } from "lucide-react";
 
@@ -111,7 +110,6 @@ export default function ResourcesPage() {
     { id: "guides", name: "Guides", icon: FileText },
     { id: "templates", name: "Templates", icon: Download },
     { id: "insights", name: "Industry Insights", icon: Lightbulb },
-    { id: "case-studies", name: "Case Studies", icon: BarChart },
     { id: "tips", name: "Tips & Tricks", icon: TrendingUp },
   ];
 
@@ -148,9 +146,9 @@ export default function ResourcesPage() {
       id: 3,
       title: "E-commerce CRO Playbook 2026",
       description:
-        "How we increased conversion rates by up to 340% for e-commerce clients through strategic UX improvements, A/B testing, and checkout optimisation — with a replicable framework you can apply.",
-      category: "case-studies",
-      type: "Case Study",
+        "The conversion framework we apply on e-commerce builds: strategic UX improvements, A/B testing and checkout optimisation — a replicable playbook with the steps and checks you can run yourself.",
+      category: "guides",
+      type: "Playbook",
       readTime: "10 min read",
       downloadUrl: "/api/resources/download/3",
       image:
@@ -216,11 +214,11 @@ export default function ResourcesPage() {
     },
     {
       id: 8,
-      title: "B2B SaaS Growth Case Study 2026",
+      title: "B2B SaaS Growth Playbook 2026",
       description:
-        "How a B2B SaaS client scaled their platform and improved onboarding, retention, and referrals — a breakdown of the strategy, tools, and measurable outcomes over 9 months.",
-      category: "case-studies",
-      type: "Case Study",
+        "How to scale a B2B SaaS platform: onboarding, retention and referral systems — the strategy, tools and measurement framework, step by step.",
+      category: "guides",
+      type: "Playbook",
       readTime: "10 min read",
       downloadUrl: "/api/resources/download/8",
       image:
