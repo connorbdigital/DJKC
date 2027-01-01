@@ -4,6 +4,8 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Users, Award, Globe, Heart, Briefcase as Linkedin, AtSign as Twitter, Mail, Star, Rocket, Code, Smartphone, Bot, TrendingUp, Shield, Zap } from "lucide-react";
+import { SERVICE_COUNT } from "@/data/priceList";
+import { GUIDE_COUNT } from "@/data/business";
 
 const TEAM = [
   {
@@ -44,8 +46,8 @@ const VALUES = [
 
 const STATS = [
   { value: "2019", label: "Founded" },
-  { value: "6", label: "Core Services" },
-  { value: "33", label: "Free Guides Published" },
+  { value: String(SERVICE_COUNT), label: "Fixed-Price Services" },
+  { value: String(GUIDE_COUNT), label: "Free Guides Published" },
   { value: "30 min", label: "Free Strategy Call" },
 ];
 
@@ -68,7 +70,7 @@ const TIMELINE = [
   {
     year: "2026",
     title: "Today",
-    desc: "Six core services, 33 free guides, and every project still personally overseen by the founder.",
+    desc: `${SERVICE_COUNT} services, ${GUIDE_COUNT} free guides, and every project still personally overseen by the founder.`,
   },
 ];
 
