@@ -65,7 +65,7 @@ function faqsFor(area: ServiceArea) {
           a:
             area.slug === "london"
               ? "Yes — we are based at 71–75 Shelton Street, London WC2H, and in-person meetings in central London can be arranged around a booked call. Everything else runs over video, exactly as it does for clients anywhere else."
-              : "Our studio is in London, and the whole process is designed to run remotely: video calls inside UK hours, shared boards and recorded walkthroughs between them. If you are passing through London, an in-person session can be arranged around a booked call — most clients ${area.name} included find they never need one.",
+              : `Our studio is in London, and the whole process is designed to run remotely: video calls inside UK hours, shared boards and recorded walkthroughs between them. If you are passing through London, an in-person session can be arranged around a booked call — most clients in ${area.name} never need one.`,
         },
   ];
 }
