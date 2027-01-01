@@ -9,6 +9,8 @@ import {
   Award,
   Lightbulb,
 } from "lucide-react";
+import { SERVICE_COUNT } from "@/data/priceList";
+import { GUIDE_COUNT } from "@/data/business";
 
 export default function AboutPage() {
   const teamMembers = [
@@ -57,8 +59,8 @@ export default function AboutPage() {
      The 200+ projects / 98% satisfaction strip that stood here was invented. */
   const stats = [
     { number: "2019", label: "Founded" },
-    { number: "6", label: "Core services" },
-    { number: "33", label: "Free guides published" },
+    { number: String(SERVICE_COUNT), label: "Fixed-price services" },
+    { number: String(GUIDE_COUNT), label: "Free guides published" },
     { number: "30 min", label: "Free strategy call" },
   ];
 

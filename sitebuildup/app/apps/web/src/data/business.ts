@@ -153,6 +153,11 @@ export const HEADLINE_SERVICES = [
 export const STARTING_PRICE = WEBSITE_FROM;
 
 
+/** Published guides = post folders in src/app/blog (index page.tsx excluded).
+    Bump this when a post is published; the sitemap generator counts the same
+    folders, so the two cannot silently disagree for long. */
+export const GUIDE_COUNT = 32;
+
 // Metrics — ONE claim per metric across the whole site. Only metrics the
 // owner can verify belong here. These render server-side as final numbers.
 /* Kept in sync with priceList.ts (15 services / 37 tiers) and the 32 posts in
@@ -161,7 +166,7 @@ export const STARTING_PRICE = WEBSITE_FROM;
 export const METRICS = [
   { value: "2019", label: "Founded", suffix: "" },
   { value: "15", label: "Fixed-price services", suffix: "" },
-  { value: "32", label: "Free guides published", suffix: "" },
+  { value: String(GUIDE_COUNT), label: "Free guides published", suffix: "" },
   { value: "30", label: "Min free strategy call", suffix: "" },
 ];
 

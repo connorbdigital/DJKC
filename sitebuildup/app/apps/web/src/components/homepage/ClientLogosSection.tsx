@@ -1,6 +1,8 @@
 // @ts-nocheck
 "use client";
 
+import { BUSINESS, GUIDE_COUNT } from "@/data/business";
+
 // Named tech stack — real tools we use. AI engines and buyers both look for
 // these names; invented client logos were removed (DMCCA risk).
 const CLIENT_LOGOS = [
@@ -52,7 +54,7 @@ export default function ClientLogosSection() {
         </ul>
 
         <p className="mt-8 text-center text-sm text-white/45">
-          Founded 2019 · 33 free guides published
+          Founded {BUSINESS.foundedYear} · {GUIDE_COUNT} free guides published
         </p>
       </div>
     </section>
