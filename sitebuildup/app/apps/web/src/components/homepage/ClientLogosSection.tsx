@@ -1,6 +1,5 @@
 // @ts-nocheck
 "use client";
-import { Star, TrendingUp, Users, Award } from "lucide-react";
 
 // Named tech stack — real tools we use. AI engines and buyers both look for
 // these names; invented client logos were removed (DMCCA risk).
@@ -15,82 +14,47 @@ const CLIENT_LOGOS = [
   { name: "PostgreSQL", initial: "P", color: "from-blue-600 to-sky-500" },
 ];
 
-const STATS = [
-  { value: "2019", label: "Founded", icon: TrendingUp },
-  { value: "6", label: "Core services", icon: Users },
-  { value: "33", label: "Free guides published", icon: Star },
-  { value: "30 min", label: "Free strategy call", icon: Award },
-];
-
 /* No review numbers: Google 4.9 / Trustpilot 4.8 / Clutch 5.0 stood here as
    dead data. They were never sourced, and dead proof data is how it comes
    back. See REVIEWS in data/business.ts — no link, no number. */
 
+/**
+ * The stack strip. It used to be a scrolling marquee (clipped at both edges
+ * on every viewport, half-reading by design) followed by a second stats-card
+ * row that duplicated the hero's proof panel — with different numbers:
+ * "6 core services" under a hero that says 15. The marquee is now a calm
+ * wrapping row, and the facts that were unique to the old cards survive as
+ * one line of text under it. The hero panel above already carries the rest.
+ */
 export default function ClientLogosSection() {
   return (
-    <section className="py-16 px-4 border-y border-white/5">
-      <div className="max-w-6xl mx-auto">
-        {/* Label */}
-        <p className="text-center text-white/40 text-xs font-semibold tracking-widest uppercase mb-8">
+    <section className="border-b border-white/5 px-4 py-12 sm:px-6 sm:py-14">
+      <div className="mx-auto max-w-6xl">
+        <p className="mb-7 text-center text-xs font-semibold uppercase tracking-widest text-white/40">
           Technology we use to build fast, reliable products
         </p>
 
-        {/* Logo row — animated scroll */}
-        <div className="relative overflow-hidden mb-12">
-          <div className="flex gap-6 items-center logo-scroll">
-            {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, i) => (
-              <div
-                key={`${client.name}-${i}`}
-                className="shrink-0 flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-5 py-3 hover:border-white/20 transition-colors"
+        <ul className="flex flex-wrap items-center justify-center gap-2.5" aria-label="Technology stack">
+          {CLIENT_LOGOS.map((client) => (
+            <li
+              key={client.name}
+              className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-2 pl-2.5 pr-4 transition-colors hover:border-white/20 hover:bg-white/[0.06]"
+            >
+              <span
+                aria-hidden="true"
+                className={`flex h-6 w-6 items-center justify-center rounded-md bg-linear-to-br text-[11px] font-black text-white ${client.color}`}
               >
-                <div
-                  className={`w-8 h-8 rounded-lg bg-linear-to-br ${client.color} flex items-center justify-center text-white font-black text-sm`}
-                >
-                  {client.initial}
-                </div>
-                <span className="text-white/60 text-sm font-medium whitespace-nowrap">
-                  {client.name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+                {client.initial}
+              </span>
+              <span className="text-sm font-medium text-white/70">{client.name}</span>
+            </li>
+          ))}
+        </ul>
 
-        {/* Review badges removed — no live review profiles exist yet.
-            Per business.js: no link, no number. Add back when Clutch /
-            Trustpilot / Google profiles are live and linked. */}
-
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {STATS.map((stat) => {
-            const Icon = stat.icon;
-            return (
-              <div
-                key={stat.label}
-                className="text-center p-5 bg-white/5 rounded-2xl border border-white/5"
-              >
-                <Icon size={20} className="text-[#9333EA] mx-auto mb-2" />
-                <div className="text-3xl font-black text-white mb-1">
-                  {stat.value}
-                </div>
-                <div className="text-white/50 text-xs">{stat.label}</div>
-              </div>
-            );
-          })}
-        </div>
+        <p className="mt-8 text-center text-sm text-white/45">
+          Founded 2019 · 33 free guides published
+        </p>
       </div>
-
-      <style jsx global>{`
-        @keyframes logoScroll {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .logo-scroll {
-          animation: logoScroll 30s linear infinite;
-          width: max-content;
-        }
-        .logo-scroll:hover { animation-play-state: paused; }
-      `}</style>
     </section>
   );
 }

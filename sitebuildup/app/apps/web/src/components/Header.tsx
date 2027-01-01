@@ -89,10 +89,8 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? "bg-[#050510]/95 backdrop-blur-xl shadow-2xl shadow-black/40 border-b border-white/5"
-            : "bg-transparent"
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#050510]/85 backdrop-blur-xl border-b border-white/5 ${
+          scrolled ? "shadow-2xl shadow-black/40" : ""
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -185,11 +183,16 @@ export default function Header() {
 
             {/* Right side */}
             <div className="flex items-center gap-3">
-              <DarkModeToggle />
-              <div className="hidden md:block">
+              {/* Room controls live in the menu below xl: at tablet widths six
+                  competing controls beside the logo read as clutter, and every
+                  one of them is one tap away in the menu instead. */}
+              <div className="hidden xl:block">
+                <DarkModeToggle />
+              </div>
+              <div className="hidden xl:block">
                 <NotificationBell />
               </div>
-              <div className="hidden lg:block">
+              <div className="hidden xl:block">
                 <LanguageSwitcher />
               </div>
               <a
@@ -270,6 +273,11 @@ export default function Header() {
                     {s.name}
                   </a>
                 ))}
+              </div>
+              <div className="flex items-center gap-5 px-4 pt-4 mt-2">
+                <DarkModeToggle />
+                <NotificationBell />
+                <LanguageSwitcher />
               </div>
               <div className="border-t border-white/10 pt-4 mt-4 flex flex-col gap-3">
                 <a

@@ -455,7 +455,7 @@ function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-[#050510] to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-16 pt-32 text-center sm:px-8 sm:pb-20 sm:pt-36 lg:pt-40">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-20 pt-36 text-center sm:px-8 sm:pb-24 sm:pt-40 lg:pt-44">
         {/* Live badge */}
         <div className="mb-7 inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[13px] font-semibold tracking-wide text-purple-100 shadow-[0_0_0_1px_rgba(147,51,234,0.08)] backdrop-blur-sm sm:mb-9 sm:px-5">
           <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)] motion-safe:animate-pulse" />
@@ -463,7 +463,7 @@ function Hero() {
         </div>
 
         {/* Headline */}
-        <h1 className="mb-6 max-w-4xl text-balance text-[clamp(2.75rem,9vw,6.5rem)] font-black leading-[0.98] tracking-[-0.035em] text-white sm:mb-7">
+        <h1 className="mb-6 max-w-4xl text-balance text-[clamp(2.6rem,7.5vw,5.5rem)] font-black leading-[1.02] tracking-[-0.035em] text-white sm:mb-7">
           Websites, apps &amp; AI
           <br className="hidden sm:block" />{" "}
           <span className="bg-linear-to-br from-[#C084FC] via-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
@@ -472,7 +472,7 @@ function Hero() {
         </h1>
 
         {/* Subline */}
-        <p className="mb-6 max-w-3xl text-pretty text-lg font-light leading-relaxed text-white/70 sm:text-xl lg:text-[1.35rem]">
+        <p className="mb-6 max-w-3xl text-pretty text-lg font-light leading-relaxed text-white/70 sm:text-xl">
           Fixed-price websites from{" "}
           <span className="font-semibold text-white">{gbp(WEBSITE_FROM)}</span>, plus
           apps, AI automation, SEO and e-commerce — {SERVICE_COUNT} services, quoted
@@ -547,7 +547,7 @@ function Hero() {
 
         {/* Fact strip — METRICS from data/business.ts: only numbers the owner can
             verify, rendered as final values, not animated from invented ones. */}
-        <dl className="grid w-full grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:grid-cols-4">
+        <dl className="grid w-full max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:grid-cols-4">
           {HERO_FACTS.map((m) => (
             <div key={m.label} className="bg-[#070714]/95 px-5 py-5 sm:px-6 sm:py-6">
               <div className="flex flex-col items-center text-center">
@@ -634,7 +634,7 @@ function Services() {
   return (
     <section
       id="services"
-      className="py-24 sm:py-28 border-t border-white/5 px-4 sm:px-6 bg-[#050510] relative overflow-hidden"
+      className="py-20 sm:py-24 border-t border-white/5 px-4 sm:px-6 bg-[#050510] relative overflow-hidden"
     >
       {/* Background elements */}
       <div className="absolute inset-0 pointer-events-none">
@@ -659,13 +659,13 @@ function Services() {
             <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
               Services
             </p>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[0.92]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.05]">
               What services
               <br />
               <span className="text-white/55">do we offer?</span>
             </h2>
           </div>
-          <p className="text-white/65 max-w-sm text-sm leading-relaxed lg:text-right">
+          <p className="text-white/65 max-w-md text-sm leading-relaxed">
             {SERVICE_COUNT} services and {TIER_COUNT} fixed-price tiers. One
             team. What we quote is what you pay.
           </p>
@@ -688,7 +688,7 @@ function Services() {
                 href={s.href}
                 ref={(el) => (cardRefs.current[idx] = el)}
                 data-index={idx}
-                className="group relative rounded-3xl p-8 border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-105 flex flex-col gap-5"
+                className="group relative rounded-3xl p-8 border border-white/10 hover:border-white/20 transition-all duration-300 flex flex-col gap-5"
                 style={{
                   background: "rgba(255,255,255,0.03)",
                   backdropFilter: "blur(16px)",
@@ -772,14 +772,14 @@ function Services() {
 // ─── PROCESS ─────────────────────────────────────────────────────────────────
 function Process() {
   return (
-    <section className="py-24 sm:py-28 border-t border-white/5 bg-[#050510] relative overflow-hidden">
+    <section className="py-20 sm:py-24 border-t border-white/5 bg-[#050510] relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_35%_at_50%_100%,rgba(147,51,234,0.05),transparent)]" />
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-16">
           <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             How It Works
           </p>
-          <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
             What happens
             <br />
             after you enquire?
@@ -835,7 +835,7 @@ function FeaturedWork() {
      12 industries". A portfolio that has to invent its proof is worse than a
      portfolio with nothing in it, so it says what it has. */
   return (
-    <section id="work" className="py-24 sm:py-28 border-t border-white/5 bg-[#050510] relative overflow-hidden">
+    <section id="work" className="py-20 sm:py-24 border-t border-white/5 bg-[#050510] relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-[#9333EA]/10 blur-[100px] rounded-full pointer-events-none" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#9333EA]/10 border border-[#9333EA]/20 mb-4">
@@ -925,14 +925,14 @@ function ROICalc() {
   ];
 
   return (
-    <section id="roi" className="py-24 sm:py-28 border-t border-white/5 bg-[#050510] relative">
+    <section id="roi" className="py-20 sm:py-24 border-t border-white/5 bg-[#050510] relative">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(147,51,234,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(147,51,234,0.025)_1px,transparent_1px)] bg-[size:60px_60px]" />
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
           <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             ROI Calculator
           </p>
-          <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
             See your potential return
           </h2>
           <p className="text-white/65 text-sm max-w-lg mx-auto">
@@ -1049,13 +1049,13 @@ function Comparison() {
     );
 
   return (
-    <section className="py-24 sm:py-28 border-t border-white/5 bg-[#050510]">
+    <section className="py-20 sm:py-24 border-t border-white/5 bg-[#050510]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
           <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             Why Choose Us
           </p>
-          <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
             Why not a freelancer
             <br />
             or a big agency?
@@ -1153,13 +1153,13 @@ function Pricing() {
   };
 
   return (
-    <section id="pricing" className="py-24 sm:py-28 border-t border-white/5 bg-[#050510]">
+    <section id="pricing" className="py-20 sm:py-24 border-t border-white/5 bg-[#050510]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
           <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             Pricing
           </p>
-          <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
             How much
             <br />
             <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
@@ -1454,14 +1454,14 @@ function Blog() {
   ];
 
   return (
-    <section id="blog" className="py-24 sm:py-28 border-t border-white/5 bg-[#050510]">
+    <section id="blog" className="py-20 sm:py-24 border-t border-white/5 bg-[#050510]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
             <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
               Insights
             </p>
-            <h2 className="text-3xl sm:text-5xl font-black text-white">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
               Latest from the blog
             </h2>
           </div>
@@ -1526,14 +1526,14 @@ function FAQ() {
   };
 
   return (
-    <section className="py-24 sm:py-28 border-t border-white/5 bg-[#050510]">
+    <section className="py-20 sm:py-24 border-t border-white/5 bg-[#050510]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
-          <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
             Frequently asked questions
           </h2>
           <p className="text-white/65 text-sm">
@@ -1613,7 +1613,7 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 sm:py-28 border-t border-white/5 bg-[#050510] relative overflow-hidden"
+      className="py-20 sm:py-24 border-t border-white/5 bg-[#050510] relative overflow-hidden"
     >
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#9333EA]/4 rounded-full blur-[140px] pointer-events-none" />
 
@@ -1622,7 +1622,7 @@ function Contact() {
           <p className="text-[#C084FC] text-xs font-bold tracking-[0.2em] uppercase mb-6">
             Free Strategy Call
           </p>
-          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-[0.88] mb-5">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.02] mb-5">
             Let's build something
             <br />
             <span className="bg-linear-to-br from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
@@ -1925,7 +1925,9 @@ export default function HomePage() {
           <Contact />
         </LazySection>
       </main>
-      <GuaranteeBadge />
+      <div className="mx-auto w-full max-w-6xl px-5 pb-24 sm:px-8">
+        <GuaranteeBadge />
+      </div>
     </div>
   );
 }
