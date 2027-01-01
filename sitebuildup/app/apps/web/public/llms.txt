@@ -142,6 +142,7 @@ Hosting, maintenance and express delivery add-ons that keep your site fast and s
 
 - [Home: what we build, starting prices, how to book a call](https://sitebuildup.co.uk/)
 - [Every service with its tiers and prices](https://sitebuildup.co.uk/services)
+- [For larger organisations: platforms, e-commerce and apps at fixed prices, written proposals and contracts](https://sitebuildup.co.uk/enterprise)
 - [Areas we serve: UK cities and nations, and international countries — same fixed prices everywhere](https://sitebuildup.co.uk/locations)
 - [Websites, apps and AI for London businesses — fixed prices, remote delivery, how it works](https://sitebuildup.co.uk/locations/london)
 - [Websites, apps and AI for Birmingham businesses — fixed prices, remote delivery, how it works](https://sitebuildup.co.uk/locations/birmingham)

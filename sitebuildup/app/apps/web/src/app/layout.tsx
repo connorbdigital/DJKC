@@ -15,9 +15,12 @@ import {
   gbp,
 } from "@/data/priceList";
 
-/* Title and description derive from the canonical price list, so they can
-   never drift from what /pricing shows. */
-const SITE_TITLE = `Website Design, Mobile Apps & AI Automation UK — From ${gbp(WEBSITE_FROM)} | SiteBuildUp`;
+/* The description derives from the canonical price list, so the prices in
+   search snippets can never drift from what /pricing shows. The TITLE
+   deliberately carries no price: leading with "from £795" made the brand
+   sound budget in every tab and share preview. Prices stay one click away
+   on /pricing and in the description; the title sells the work. */
+const SITE_TITLE = "Website Design, Mobile Apps & AI Automation UK | SiteBuildUp";
 const SITE_DESCRIPTION = `${SERVICE_COUNT} services & ${TIER_COUNT} published prices: websites from ${gbp(WEBSITE_FROM)}, apps from ${gbp(fromPrice("mobile-app-development"))}, AI from ${gbp(fromPrice("ai-chatbot-integration"))}, e-commerce ${gbp(fromPrice("ecommerce-development"))}+. Fixed prices, no hourly billing. Book a free strategy call.`;
 const SITE_KEYWORDS =
   "website design UK, web design agency UK, custom website development, small business website UK, mobile app development UK, app developers UK, React Native app developers, AI automation for business, AI automation agency UK, business process automation, e-commerce website development, Shopify developer UK, SEO services UK, local SEO UK, digital agency UK, website design cost UK";

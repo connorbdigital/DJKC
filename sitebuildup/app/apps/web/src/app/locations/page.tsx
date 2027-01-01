@@ -62,8 +62,8 @@ export default function LocationsIndexPage() {
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/70">
           SiteBuildUp is based in London and works remotely with businesses
           across the UK and internationally. Every area gets the same deal:{" "}
-          {SERVICE_COUNT} services at published fixed prices (websites from{" "}
-          {gbp(WEBSITE_FROM)} inc VAT), quoted before work starts, with a free
+          {SERVICE_COUNT} services at published fixed prices, quoted before work
+          starts (starter websites from {gbp(WEBSITE_FROM)} inc VAT), with a free
           30-minute strategy call to begin. Pick your area for the local
           detail — or skip straight to the call.
         </p>

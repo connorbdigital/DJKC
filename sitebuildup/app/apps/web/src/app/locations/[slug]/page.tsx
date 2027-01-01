@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { AREA_GROUPS, SERVICE_AREAS, areaBySlug, type ServiceArea } from "@/data/locations";
 import { BUSINESS } from "@/data/business";
 import {
+  PRICE_LIST,
   SERVICE_COUNT,
   SERVICE_FROM,
   TIER_COUNT,
@@ -107,6 +108,9 @@ export default async function ServiceAreaPage({
   const area = areaBySlug(slug);
   if (!area) notFound();
 
+  const topTierPrice = Math.max(
+    ...PRICE_LIST.flatMap((service) => service.tiers.map((tier) => tier.price)),
+  );
   const faqs = faqsFor(area);
   const image = imageFor(area);
   const isInternational = area.kind === "country";
@@ -174,13 +178,16 @@ export default async function ServiceAreaPage({
           Fixed-price websites, apps &amp; AI for {area.name} businesses
         </h1>
 
-        {/* The direct answer, first: what it costs, what you get, how it runs. */}
+        {/* The direct answer, first: the model, the scale, then the starter price. */}
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/75">
-          SiteBuildUp builds websites from {gbp(WEBSITE_FROM)} inc VAT, mobile
-          apps and AI automation for businesses in {area.name} — {SERVICE_COUNT}{" "}
-          services at {TIER_COUNT} published fixed prices, quoted in writing
-          before work starts, with no hourly billing. We are based in London
-          and deliver remotely: the same process, the same price list, and{" "}
+          SiteBuildUp builds websites, mobile apps and AI automation for
+          businesses in {area.name} at published fixed prices — {SERVICE_COUNT}{" "}
+          services and {TIER_COUNT} tiers, quoted in writing before work starts
+          with no hourly billing. Starter websites from {gbp(WEBSITE_FROM)} inc
+          VAT; larger builds — e-commerce, apps, membership platforms — price
+          from the same list, up to {gbp(topTierPrice)} at published tiers and
+          fixed in writing beyond that. We are based in London and deliver
+          remotely: the same process, the same price list, and{" "}
           {isInternational ? "call times booked around your time zone" : "a free 30-minute strategy call to start"}.
         </p>
 
