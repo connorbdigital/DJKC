@@ -129,7 +129,7 @@ export default function AIAutomationToolsPost() {
                   In 2025, artificial intelligence isn't just a competitive
                   advantage—it's a business necessity. Companies leveraging AI
                   automation are seeing unprecedented efficiency gains, with
-                  some reporting up to 340% increases in productivity and
+                  businesses reporting major productivity gains and
                   significant cost reductions.
                 </p>
 
@@ -150,10 +150,10 @@ export default function AIAutomationToolsPost() {
                       <TrendingUp size={24} className="text-white" />
                     </div>
                     <div className="text-2xl font-bold text-white mb-2">
-                      340%
+                      24/7
                     </div>
                     <div className="text-white/70 text-sm">
-                      Average productivity increase
+                      Automated customer coverage
                     </div>
                   </div>
                   <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 text-center">
@@ -303,8 +303,7 @@ export default function AIAutomationToolsPost() {
                     Get Expert AI Implementation Support
                   </h3>
                   <p className="text-white/80 mb-6">
-                    Our team has helped 500+ businesses implement AI automation
-                    with an average 340% productivity increase.
+                    We help UK businesses implement AI automation that pays back — fixed prices, quoted in writing before we start.
                   </p>
                   <a
                     href="/contact"

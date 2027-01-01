@@ -40,7 +40,6 @@ const POST_META = {
     author: "SiteBuildUp Team",
   },
   "stripe-vs-paypal-2026": { date: "2026-01-15", author: "SiteBuildUp Team" },
-  "techstart-ai-case-study": { date: "2026-01-22", author: "SiteBuildUp Team" },
   "web-accessibility-wcag-2026": {
     date: "2026-01-05",
     author: "SiteBuildUp Team",

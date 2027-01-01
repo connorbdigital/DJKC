@@ -40,7 +40,7 @@ export default function HighConvertingLanding() {
       title: "I'm not getting enough website traffic",
       subtitle: "SEO & Marketing Solutions",
       icon: "📈",
-      solution: "Our proven SEO strategies have increased client traffic by 340% on average"
+      solution: "Technical SEO, content and links — measured monthly, reported in plain English"
     },
     {
       id: 'converts',

@@ -90,9 +90,9 @@ export function HeroSection() {
           </div>
           <div className="text-center">
             <div className="text-3xl sm:text-4xl font-bold text-white mb-2">
-              340%
+              £0
             </div>
-            <div className="text-white/60 text-sm">Avg ROI Increase</div>
+            <div className="text-white/60 text-sm">Hidden Fees</div>
           </div>
         </div>
       </div>

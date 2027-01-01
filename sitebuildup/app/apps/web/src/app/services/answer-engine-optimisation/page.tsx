@@ -19,6 +19,7 @@ export const metadata = {
   title: "Answer Engine Optimisation UK — Be the Answer | SiteBuildUp",
   description:
     "AEO services: audit & roadmap £395 one-off, retainer £795/month. Win featured snippets, knowledge panels and direct answers in Google and AI Overviews.",
+  alternates: { canonical: "https://sitebuildup.co.uk/services/answer-engine-optimisation" },
   keywords:
     "answer engine optimisation uk, aeo services uk, featured snippet optimisation, knowledge panel optimisation, ai overviews optimisation, direct answer optimisation, aeo vs seo, aeo agency uk",
 };

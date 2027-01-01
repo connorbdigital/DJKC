@@ -156,7 +156,7 @@ export const STARTING_PRICE = WEBSITE_FROM;
 /** Published guides = post folders in src/app/blog (index page.tsx excluded).
     Bump this when a post is published; the sitemap generator counts the same
     folders, so the two cannot silently disagree for long. */
-export const GUIDE_COUNT = 32;
+export const GUIDE_COUNT = 31;
 
 // Metrics — ONE claim per metric across the whole site. Only metrics the
 // owner can verify belong here. These render server-side as final numbers.

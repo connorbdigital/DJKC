@@ -19,6 +19,7 @@ export const metadata = {
   title: "Generative Engine Optimisation UK — Get Cited by AI | SiteBuildUp",
   description:
     "GEO services: audit & roadmap £395 one-off, retainer £795/month. Get your business cited by ChatGPT, Perplexity and Google AI Overviews, tracked with real prompt evidence.",
+  alternates: { canonical: "https://sitebuildup.co.uk/services/generative-engine-optimisation" },
   keywords:
     "generative engine optimisation uk, geo services uk, aeo agency uk, generative engine optimization agency, get cited by chatgpt, ai search visibility, llm optimisation uk, ai overviews optimisation, answer engine optimisation uk, geo vs seo",
 };
