@@ -199,6 +199,14 @@ const FAQS = [
     a: "Starter websites: 2–3 weeks. Professional sites: 3–5 weeks. Mobile apps: 8–16 weeks. AI automation: 2–8 weeks. We give you a firm delivery date in your proposal and we honour it.",
   },
   {
+    q: "Can you redesign my existing website?",
+    a: "Yes. A redesign is priced like any website build — from the published web tiers, fixed in writing before work starts. We migrate your content and the pages that matter, and redirect old URLs to their replacements so your search visibility carries over instead of being lost in the relaunch.",
+  },
+  {
+    q: "Do you build WordPress websites?",
+    a: "Our own builds use modern code (TypeScript, React/Next.js), not WordPress themes — faster to load and easier to keep secure. If your current site runs on WordPress, we can rebuild and migrate it onto our stack at a fixed price from the published web tiers.",
+  },
+  {
     q: "Do you offer payment plans?",
     a: "Yes — 50% upfront, 50% on completion for most projects. For larger builds we can arrange monthly instalments. Ask us and we'll find what works for your cash flow.",
   },
