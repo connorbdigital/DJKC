@@ -167,9 +167,9 @@ export default function PortfolioPage() {
               Our Portfolio
             </h1>
             <p className="text-xl text-white/80 max-w-3xl mx-auto mb-8">
-              Discover our latest projects showcasing innovative solutions
-              across web development, mobile applications, and digital
-              transformation initiatives.
+              Case studies appear here when a client agrees to be named and
+              the result was measured a way we can explain. Nothing is
+              published yet — honest numbers and references instead.
             </p>
 
             {/* Facts, not claims. These four are checkable: the founding year, the
@@ -192,103 +192,6 @@ export default function PortfolioPage() {
               <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl p-4">
                 <div className="text-2xl font-bold text-white">30 min</div>
                 <div className="text-white/70 text-sm">Free call, no obligation</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Filters — hidden while there is nothing to filter */}
-          <div
-            className={`bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 mb-8 ${
-              projectData.length === 0 ? "hidden" : ""
-            }`}
-          >
-            {/* Search Bar */}
-            <div className="relative mb-6">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white/50 w-5 h-5" />
-              <input
-                type="text"
-                placeholder="Search projects, technologies, or features..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-white/10 border border-white/20 rounded-xl pl-12 pr-4 py-4 text-white placeholder-white/50 focus:outline-hidden focus:ring-2 focus:ring-[#9333EA] focus:border-transparent"
-              />
-            </div>
-
-            <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
-              {/* Category Filter */}
-              <div className="flex flex-wrap gap-2">
-                <span className="text-white/70 text-sm font-medium mr-2 flex items-center">
-                  <Filter className="w-4 h-4 mr-1" />
-                  Category:
-                </span>
-                {categories.map((category) => (
-                  <button
-                    key={category.value}
-                    onClick={() => setSelectedCategory(category.value)}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                      selectedCategory === category.value
-                        ? "bg-linear-to-r from-[#9333EA] to-[#4F46E5] text-white"
-                        : "bg-white/10 text-white/80 hover:bg-white/20"
-                    }`}
-                  >
-                    {category.label} ({category.count})
-                  </button>
-                ))}
-              </div>
-
-              {/* Technology Filter */}
-              <div className="flex items-center gap-4">
-                <select
-                  value={selectedTechnology}
-                  onChange={(e) => setSelectedTechnology(e.target.value)}
-                  className="bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-[#9333EA]"
-                >
-                  {technologies.map((tech) => (
-                    <option
-                      key={tech.value}
-                      value={tech.value}
-                      className="bg-white/5 text-white"
-                    >
-                      {tech.label}
-                    </option>
-                  ))}
-                </select>
-
-                {/* View Mode Toggle */}
-                <div className="flex bg-white/10 rounded-lg p-1">
-                  <button
-                    onClick={() => setViewMode("grid")}
-                    className={`px-3 py-1 rounded-sm text-sm font-medium transition-colors ${
-                      viewMode === "grid"
-                        ? "bg-[#9333EA] text-white"
-                        : "text-white/70 hover:text-white"
-                    }`}
-                  >
-                    Grid
-                  </button>
-                  <button
-                    onClick={() => setViewMode("list")}
-                    className={`px-3 py-1 rounded-sm text-sm font-medium transition-colors ${
-                      viewMode === "list"
-                        ? "bg-[#9333EA] text-white"
-                        : "text-white/70 hover:text-white"
-                    }`}
-                  >
-                    List
-                  </button>
-                </div>
-
-                {/* Clear Filters */}
-                {(selectedCategory !== "all" ||
-                  selectedTechnology !== "all" ||
-                  searchTerm) && (
-                  <button
-                    onClick={clearFilters}
-                    className="text-white/70 hover:text-white text-sm font-medium underline"
-                  >
-                    Clear Filters
-                  </button>
-                )}
               </div>
             </div>
           </div>

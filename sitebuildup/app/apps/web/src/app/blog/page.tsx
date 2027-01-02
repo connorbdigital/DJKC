@@ -495,8 +495,8 @@ export default function BlogPage() {
                 Practical guides for UK businesses
               </h2>
               <p className="text-white/70 text-sm leading-relaxed mb-4">
-                Every guide is written from real client work — the same
-                playbooks we use when building{" "}
+                Every guide is built from the playbooks we use on client work — the same
+                methods we use when building{" "}
                 <a
                   href="/services/website-design"
                   className="text-[#C084FC] hover:text-white underline"

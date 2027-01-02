@@ -18,7 +18,7 @@ import {
 export const metadata = {
   title: "Generative Engine Optimisation UK — Get Cited by AI | SiteBuildUp",
   description:
-    "GEO services: audit & roadmap £395 one-off, retainer £795/month. Get your business cited by ChatGPT, Perplexity and Google AI Overviews, tracked with real prompt evidence.",
+    "GEO services: audit & roadmap £395 one-off, retainer £795/month. Get your business cited by ChatGPT, Gemini, Perplexity and Google AI Overviews, tracked with real prompt evidence.",
   alternates: { canonical: "https://sitebuildup.co.uk/services/generative-engine-optimisation" },
   keywords:
     "generative engine optimisation uk, geo services uk, aeo agency uk, generative engine optimization agency, get cited by chatgpt, ai search visibility, llm optimisation uk, ai overviews optimisation, answer engine optimisation uk, geo vs seo",
@@ -78,7 +78,7 @@ const FAQS = [
   },
   {
     q: "How do you measure GEO results?",
-    a: "We track four levels: (1) mention and citation rate across your fixed prompt set, (2) impressions in Google Search Console's AI reports, (3) referral sessions from ChatGPT, Perplexity and Gemini in your analytics, and (4) branded search growth — because people who get an AI recommendation often search your name next. You see the raw prompt evidence every month.",
+    a: "We track four levels: (1) mention and citation rate across your fixed prompt set, (2) impressions in Google Search Console's AI reports, (3) referral sessions from ChatGPT, Gemini, Perplexity and Google AI Overviews in your analytics, and (4) branded search growth — because people who get an AI recommendation often search your name next. You see the raw prompt evidence every month.",
   },
 ];
 
@@ -179,7 +179,7 @@ export default function GeoServicePage() {
               {
                 icon: BarChart3,
                 title: "Citation tracking",
-                body: "Your prompt set re-run weekly across ChatGPT, Perplexity and Google AI Overviews. You see mention rate, citation rate, and which competitors appear instead.",
+                body: "Your prompt set re-run weekly across ChatGPT, Gemini, Perplexity and Google AI Overviews. You see mention rate, citation rate, and which competitors appear instead.",
               },
               {
                 icon: Globe,

@@ -5,6 +5,7 @@ import {
   Phone,
   Clock,
   Users,
+  User,
   Target,
   Award,
   Lightbulb,
@@ -85,9 +86,10 @@ export default function AboutPage() {
               </span>
             </h1>
             <p className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-              We're a passionate team of developers, designers, and strategists
-              dedicated to transforming businesses through innovative technology
-              solutions.
+              SiteBuildUp is run by its founder — a UK-based developer and
+              strategist who handles strategy, development and delivery
+              personally, with specialist freelancers brought in when a
+              project needs them.
             </p>
           </div>
         </section>
@@ -228,12 +230,12 @@ export default function AboutPage() {
               <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
                 Meet the{" "}
                 <span className="bg-linear-to-r from-[#9333EA] to-[#4F46E5] bg-clip-text text-transparent">
-                  Team
+                  Founder
                 </span>
               </h2>
               <p className="text-white/70 max-w-2xl mx-auto">
-                Experienced professionals passionate about delivering
-                exceptional results for your business.
+                One person accountable for your project from first call to launch —
+                strategy, build and support, with no hand-offs.
               </p>
             </div>
 
@@ -245,12 +247,7 @@ export default function AboutPage() {
                 >
                   <div className="flex items-start space-x-4">
                     <div className="w-16 h-16 bg-linear-to-r from-[#9333EA] to-[#4F46E5] rounded-xl flex items-center justify-center shrink-0">
-                      <span className="text-white font-bold text-lg">
-                        {member.name
-                          .split(" ")
-                          .map((n) => n[0])
-                          .join("")}
-                      </span>
+                      <User className="w-8 h-8 text-white" />
                     </div>
                     <div className="flex-1">
                       <h3 className="text-lg font-semibold text-white mb-1">

@@ -181,7 +181,7 @@ export default function AeoServicePage() {
               {
                 icon: MessageSquare,
                 title: "FAQ & schema implementation",
-                body: "FAQ, HowTo and Service schema deployed properly, so machines can parse your answers instead of guessing at them.",
+                body: "FAQ and Service schema deployed properly, so machines can parse your answers instead of guessing at them. (Google has retired FAQ and HowTo rich results — schema helps engines understand your content; it never guarantees a featured answer.)",
               },
               {
                 icon: Globe,
