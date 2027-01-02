@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Users, Award, Globe, Heart, Briefcase as Linkedin, AtSign as Twitter, Mail, Star, Rocket, Code, Smartphone, Bot, TrendingUp, Shield, Zap } from "lucide-react";
+import { User, Users, Award, Globe, Heart, Briefcase as Linkedin, AtSign as Twitter, Mail, Star, Rocket, Code, Smartphone, Bot, TrendingUp, Shield, Zap } from "lucide-react";
 import { SERVICE_COUNT } from "@/data/priceList";
 import { GUIDE_COUNT } from "@/data/business";
 
@@ -60,7 +60,7 @@ const TIMELINE = [
   {
     year: "2021",
     title: "Mobile Apps",
-    desc: "Added React Native app development — same team, same fixed-price approach.",
+    desc: "Added React Native app development — same founder, same fixed-price approach.",
   },
   {
     year: "2023",
@@ -94,18 +94,18 @@ export default function TeamPage() {
             <div className="inline-flex items-center gap-2 bg-[#9333EA]/20 border border-[#9333EA]/30 rounded-full px-4 py-2 mb-6">
               <Users size={16} className="text-[#9333EA]" />
               <span className="text-white/80 text-sm font-medium">
-                Meet the team
+                Meet the founder
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
-              Small team.
+              One founder.
               <br />
               <span className="bg-linear-to-r from-[#9333EA] to-[#06B6D4] bg-clip-text text-transparent">
                 Personal service.
               </span>
             </h1>
             <p className="text-white/60 text-xl max-w-2xl mx-auto leading-relaxed">
-              SiteBuildUp is a small UK practice — every project is personally
+              SiteBuildUp is a founder-led UK practice — every project is personally
               overseen from first call to launch. No account managers, no
               hand-offs.
             </p>
@@ -140,7 +140,7 @@ export default function TeamPage() {
                 }`}
               >
                 {t === "team"
-                  ? "The Team"
+                  ? "The Founder"
                   : t === "story"
                     ? "Our Story"
                     : "Our Values"}
@@ -164,7 +164,7 @@ export default function TeamPage() {
                   >
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-16 h-16 rounded-2xl bg-linear-to-br from-[#9333EA] to-[#4F46E5] flex items-center justify-center text-white font-black text-xl shrink-0">
-                        {member.initials}
+                        <User className="w-9 h-9 text-white" />
                       </div>
                       <div>
                         <h3 className="text-white font-bold text-lg">
